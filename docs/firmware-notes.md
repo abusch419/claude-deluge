@@ -1,0 +1,34 @@
+# Deluge firmware notes (community branch, bef6d9d, read 2026-11-07)
+
+Paths are relative to `DelugeFirmware/src/deluge`.
+
+## What already works over USB, no firmware change
+
+- **SD card file access over sysex** (`storage/smsysex.cpp`, sysex id 4 "Json"). Header `F0 00 21 7B 01 04 <seq> {json}`. Tags: open, close, dir, read, write, delete, mkdir, rename, copy, move, utime, session, ping. Replies: `F0 00 21 7B 01 05 <seq> ...`. Binary is 7-bit packed. The commands are queued and run from a repeating task (`deluge.cpp:634`). So songs, synths, kits and samples can be read and written with the card left in the Deluge.
+- Notes, CC, clock/start/stop. MIDI Follow sends notes to the selected clip only.
+- Max incoming sysex is 1024 bytes. Bigger messages are dropped silently (`cable_types/usb_common.cpp:38`).
+
+## What does not exist
+
+Nothing over MIDI or sysex creates a clip, loads a preset, selects a clip, or presses buttons. Global commands are play/record/undo/etc. only. HID sysex only reads the display.
+
+## Plan: add tags to the JSON sysex handler
+
+Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). That reuses its queue, parser and replies.
+
+- `newClip {type: synth|kit, path}`
+  - Build it from `SessionView::createNewInstrumentClip` (gui/views/session_view.cpp:1717).
+  - Load the preset by path: `StorageManager::fileExists(path,&fp)`, then `loadInstrumentFromFile(currentSong, nullptr, type, false, &inst, &fp, &name, &dir)` (storage_manager.cpp:326).
+  - Then do what session_view.cpp:1605-1640 does: `loadAllAudioFiles(true)`, `setAudioInstrument`, `setupAsNewKitClipIfNecessary`, `addOutput`, `setActiveClip`.
+  - Set the instrument's `midiInput` to a channel so notes reach it without UI selection.
+- `writeNotes {clip, notes:[[pos,len,note,vel]]}`: `getOrCreateNoteRowForYNote` (instrument_clip.cpp:1076), then `NoteRow::attemptNoteAdd` (note_row.cpp:721). Positions are in ticks.
+- `tempo {bpm}`: `Song::setBPM` (song.cpp:2967).
+
+## Gotchas
+
+- SD reads yield to the scheduler (deluge.cpp:1003-1060), so UI and MIDI can run mid-load. Only run from the queued task.
+- Refuse while `currentUIMode != UI_MODE_NONE` or while the load/save browser is open.
+- Out-of-memory paths: copy the existing cleanup (storage_manager.cpp:358-364). The current code already leaks on `setAudioInstrument` failure (session_view.cpp:1622).
+- `insertAndResyncNewClip` crashes on an empty song (index 0). Grid layout places the clip differently.
+- Loading the same preset twice makes duplicate outputs. Check first.
+- `createNewInstrumentClip` wipes undo history.
