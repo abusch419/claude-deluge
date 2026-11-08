@@ -16,3 +16,14 @@
 - Deluge THRU merges ddrum + SPD-SX + Moog One into one USB stream for the Mac; each needs its own MIDI channel to be told apart.
 - Loop risk with THRU on: Deluge DIN in → thru → DIN out → Grandmother → Moog One → merger → Deluge DIN in. It only loops if the Moog One echoes incoming MIDI to its out (inferred; check Moog One MIDI echo/thru settings before turning Deluge THRU on).
 - Simmons already reaches the Mac directly, so the Mac can forward it to the Deluge on its own channel.
+
+## Second Notion page: "The Studio (Needs a better name)" (diagram + screenshot from 2025-03-24)
+Older, smaller map of the same rig: same MIDI chain (triggers → ddrum → MIDI box ← drum pad, Moog One → Deluge → Grandmother, Grandmother thru → Moog One optional). It differs from the main page in two places:
+- Grandmother mono audio goes to the soundboard here, but optionally into the Deluge on the main page. Both may be true (two outputs) — confirm.
+- No Simmons, Mac, Logic, QU-16 or Ensoniq on this one. Treat the main page as current.
+
+## To confirm in the new house (Alex: "could be wrong in a couple cases")
+- The "Soundboard" is the Allen & Heath QU-16 (its MIDI ports are on the Mac).
+- Moog One MIDI echo/thru setting (loop risk above).
+- Which MIDI channel each source sends on: ddrum, SPD-SX, Moog One, Simmons.
+- Whether Logic is still the clock, or the Deluge/Mac bridge takes over.
