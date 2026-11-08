@@ -32,3 +32,10 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `insertAndResyncNewClip` crashes on an empty song (index 0). Grid layout places the clip differently.
 - Loading the same preset twice makes duplicate outputs. Check first.
 - `createNewInstrumentClip` wipes undo history.
+
+## Alex's Deluge (checked 2026-11-08)
+
+- Firmware on the device: 1.1.1-DEV-9FBD773A (read off its settings screen).
+- Answers the Deluge ping. Does not answer the identity request or any JSON file command (session, dir), so the SD-over-sysex plan above needs a firmware update first.
+- MIDI Follow is on, channel 1, Port 1. It sends the current knob values back as CCs.
+- Port 3 also answers ping.
