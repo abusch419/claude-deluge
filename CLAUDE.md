@@ -21,3 +21,12 @@ Personal hobby project. Not related to centcom or Opendate work.
 - Never brick the Deluge: keep a known-good firmware file on hand; back up the SD card before first write.
 - Remote commands run from the queued task, never inside the MIDI handler (see notes).
 - KISS.
+
+## Alex's goals (2026-11-08)
+
+1. Drum-triggered parts: each acoustic drum has a MIDI trigger. Go past "arp only on kick/snare": hits that step through chord progressions, velocity that drives filters, fills that trigger builds.
+2. Tempo following: work out his base tempo from all drum hits (8th notes and fills must not double it), then drive the Deluge's clock.
+3. Style-aware collaborator: learn what he likes from his own songs (read-only, from the card backup), then generate parts from a short brief while he drums, reacting to his playing.
+4. On stage without a laptop: small box or phone runs the bridge; voice prompts via headset mic with push-to-talk pedal, maybe a silent-speech device (AlterEgo) later.
+
+Order: tempo following + hit-reactive engine on the Mac first (no card writes), then the style profile from the backup, then the Claude collaborator loop, then firmware 1.3.0 for file writes, then stage hardware + voice.
