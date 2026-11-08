@@ -3,7 +3,7 @@
 ## MIDI
 - Acoustic kit triggers → ddrum box ┐
 - SPD-SX pad                        ├→ MIDI merger box → Deluge 5-pin MIDI IN
-- Moog One MIDI out                 ┘
+- (Moog One MIDI out: NOT used, per Alex 2026-11-08; Notion is wrong here)
 - Deluge 5-pin MIDI OUT → Moog Grandmother → (thru) → Moog One
 - Simmons e-kit → USB → Mac
 - Deluge ↔ Mac over USB. Logic Pro has been the master clock for the Deluge.
@@ -27,3 +27,9 @@ Older, smaller map of the same rig: same MIDI chain (triggers → ddrum → MIDI
 - Moog One MIDI echo/thru setting (loop risk above).
 - Which MIDI channel each source sends on: ddrum, SPD-SX, Moog One, Simmons.
 - Whether Logic is still the clock, or the Deluge/Mac bridge takes over.
+
+## Confirmed by Alex 2026-11-08
+- Soundboard = QU-16.
+- Moog One: uses MIDI IN and THRU only; OUT is unused. So the Deluge THRU loop above cannot happen with today's cabling. Its MIDI settings can be set however we need.
+- Channels per source: figure out by listening (log notes with THRU on).
+- How he jams: dial in Deluge + Moogs, press record in Logic (Logic starts everything at his tempo as master clock), drum along, everything records in Logic.
