@@ -40,7 +40,7 @@ Naming rules:
 ### Number encodings used throughout
 - Plain ints: decimal (`storage/Serializer.cpp:78-84`).
 - Params: `"0x"` + 8 hex digits of a signed 32-bit value (`modulation/automation/auto_param.cpp:2005-2014`). The reader also accepts plain decimal (`auto_param.cpp:2051-2060`).
-- Hex is read with fixed-width fields; upper or lower case is accepted (`storage/Deserializer.cpp:672-686`).
+- Hex is read with fixed-width fields by `hexToIntFixedLength` → `hexCharToHalfByte`, which only handles `0-9A-F`: any char ≥ `'A'` becomes `c − 55`, so a lowercase `a` decodes as 42 and corrupts the value (`util/d_stringbuf.cpp:27-34`, `:56-66`). **Notes, params, automation and clipInstances must be UPPERCASE hex.** The firmware writes uppercase (`util/d_stringbuf.cpp:18-25`). (Only the rarely used `readTagOrAttributeValueHexBytes` path, which DX7 patches use, accepts lowercase: `storage/Deserializer.cpp:672-686`.)
 
 ## 3. Song XML (`<song>`)
 
@@ -99,7 +99,7 @@ The clip finds its track by matching `instrumentPresetName`/`instrumentPresetFol
 | 8-15 | `length` | ticks, ≥1 |
 | 16-17 | velocity | 1-127 (0 or >127 → 64) |
 | 18-19 | lift (note-off velocity) | 1-127 (0 or >127 → 64) |
-| 20-21 | probability | 1-20 = 5 %…100 % in 5 % steps (20 = always); bit 7 (0x80) = "linked to previous note's roll" (`model/note/note.h:63`, `src/definitions_cxx.hpp:709`) |
+| 20-21 | probability | 20 = always (`kNumProbabilityValues`, `src/definitions_cxx.hpp:709`, and the default for legacy notes at `note_row.cpp:3345`); lower values mean less likely, **5 % per step (inferred)**; bit 7 (0x80) = "based on a previous note" (`model/note/note.h:63`). The reader accepts 0-20 and 128-147 (`note_row.cpp:3494`) |
 | 22-25 | iterance | high byte = divisor 1-8, low byte = bitmask of which repeats play; `0000` = off, `0001` = first only, `0002` = last only (`model/iterance/iterance.cpp:58-70`, `src/definitions_cxx.hpp:713-719`) |
 | 26-27 | fill | 0 off, 1 not-fill, 2 fill (`src/definitions_cxx.hpp:727-731`) |
 
@@ -110,8 +110,15 @@ Reader rules (`note_row.cpp:3487-3515`): notes must be **sorted by pos and must 
 Older note formats still read by 1.3.0:
 - `noteData`: 20 chars, `pos8 len8 vel2 prob2` (V1.4 to 3.1, `note_row.cpp:3359-3361`).
 - `noteDataWithLift`: 22 chars, `pos8 len8 vel2 lift2 prob2`. Here the probability byte also packed fill (0 = fill, 128 = not-fill) and iterance presets (21…57) (`note_row.cpp:3422-3445`). **Only accepted when the file's firmwareVersion < c1.3.0** (`note_row.cpp:3522-3526`). This is what the user's c1.1.1 card files contain.
+
+> **The `firmwareVersion` you declare decides which note tag 1.3.0 reads.** `firmwareVersion="c1.3.0"` with `noteDataWithLift` loads with **zero notes, and nothing tells you**. `firmwareVersion="c1.1.1"` with `noteDataWithLift` loads on both 1.1.1 and 1.3.0. `noteDataWithSplitProb` is read regardless of version, but only firmware ≥ 1.3.0 knows it.
 - `noteDataWithIteranceAndFill`: 26 chars, a 1.3 nightly format (`note_row.cpp:3527-3531`).
 - `<notes><note pos length velocity/></notes>`: pre-V1.4 XML children (`note_row.cpp:3296-3356`).
+
+### Audio tracks and audio clips
+- `<audioTrack name mode inputChannel outputRecordingIndex …>` plus the Output attributes (`clipInstances`, `colour` …) and global-effectable FX (`processing/audio_output.cpp:306-325`). `outputRecordingIndex` = index into `<instruments>`, −1 = none. On load it is only used when `inputChannel` is the specific-track option, and out-of-range indices become "none" (`song.cpp:2267-2275`).
+- `<audioClip clipName trackName filePath startSamplePos endSamplePos pitchSpeedIndependent [linearInterpolation] [reversed] attack priority [transpose cents] overdubsShouldCloneAudioTrack …>` + the common clip attributes, and a `<params>` child with the clip's FX params (`model/clip/audio_clip.cpp:1059-1109`). The clip binds to its track by `trackName` = the `<audioTrack name>`; no match = `FILE_CORRUPTED` (`audio_clip.cpp:1224-1233`). `filePath` is card-relative like `fileName` (§5).
+- MIDI-instrument clip CC/automation data (`midiParams`, `instrument_clip.cpp:2401`, read `:2824`) is not covered here.
 
 ### Arranger: sections and clip instances
 - `<sections>` has one `<section id="0..23" numRepeats="…"/>` per section, optionally with a MIDI launch note (`song.cpp:1296-1320`, read `:1936-1990`). `kMaxNumSections = 24` in 1.3.0 (`src/definitions_cxx.hpp:450`); it was 12 in 1.1.1 and 1.2.0 (`git show v1.2.0:src/definitions_cxx.hpp`). A clip's `section` attribute is clamped to 0…23 (`model/clip/clip.cpp:716-719`).
@@ -158,7 +165,7 @@ Oscillators (`sound.cpp:3629-3720`, read `:3353-3470`):
 
 ### Param value scale (the `0x…` numbers)
 Params are signed 32-bit, so `0x80000000` = minimum and `0x7FFFFFFF` = maximum:
-- **Standard 0-50 knob/menu value** `v`: `v=0 → 0x80000000`, `v=50 → 0x7FFFFFFF`, otherwise `v × 85899345 − 2³¹` (`gui/menu_item/value_scaling.cpp:22-33`). So `0x00000000` = 25 (middle), and each step is `0x051EB851`. Reverse: `((x + 2³¹) × 50 + 2³¹) >> 32` (`value_scaling.cpp:6-8`). Example from the card: `volume="0x4CCCCCA8"` → 40.
+- **Standard 0-50 knob/menu value** `v`: `v=0 → 0x80000000`, `v=50 → 0x7FFFFFFF`, otherwise `v × 85899345 − 2³¹` (`gui/menu_item/value_scaling.cpp:22-33`). So `0x00000000` = 25 (middle), and each step is `0x051EB851`. Reverse: `((x + 2³¹) × 50 + 2³¹) >> 32` (`value_scaling.cpp:6-8`). Example from the card: `volume="0x4CCCCCA8"` → 40, **assuming volume uses the standard menu class (inferred: I didn't trace which menu item class each param uses)**.
 - **Pan**: −32…+32 relative, `0x00000000` = centre (`value_scaling.cpp:14-16`, `:47-57`).
 - **Pulse width and compressor params** use half precision: 0…50 maps to 0…`0x7FFFFFFF` (`value_scaling.cpp:35-45`).
 - **Patch-cable `amount`**: ±`0x40000000` = ±50.00 (display ×100 internally, `gui/menu_item/patch_cable_strength.cpp:206`, `src/definitions_cxx.hpp:339`).
@@ -190,7 +197,7 @@ Drum entries may also be tagged `sample` or `synth` (legacy aliases, `kit.cpp:26
 - Every song and preset root carries `firmwareVersion` (the writer's version, `"c1.3.0"` for this build: `storage/Serializer.cpp:42-44`, `version/CMakeLists.txt:24`) and `earliestCompatibleFirmware` (hard-coded `"4.1.0-alpha"` for songs/presets: `model/song/song.cpp:1169`, `model/output.cpp:248`, `processing/sound/sound_drum.cpp:123`).
 - Version compare (`util/firmware_version.h.in`, `util/firmware_version.cpp`): a leading `c` = community. Type is compared before the number, so **every community version is newer than every official one** (`c1.1.1` > `4.1.4`). A string that doesn't parse becomes type UNKNOWN (255) = newer than everything.
 - `firmwareVersion` matters for loading: it sets a global `song_firmware_version` that triggers ~20 legacy conversions (`grep song_firmware_version`): arp mode split before c1.1.0 (`modulation/arpeggiator.cpp:1753`), FM filter reset before c1.2.0 (`processing/sound/sound.cpp:3262`), and the swing/sync-level remap before 3.1.0 (`song.cpp:2124`). **If `firmwareVersion` is missing, the version resets to official 0.0.0** (`storage/Deserializer.cpp:62`), so every old-file conversion runs, and with 1.3.0 a `noteDataWithLift` row would still load. A hand-written file should declare `firmwareVersion="c1.3.0"`.
-- `earliestCompatibleFirmware` refusal ("Your firmware version is too old to open this file", `gui/l10n/g_english.cpp:29`): a synth or kit returns `FILE_FIRMWARE_VERSION_TOO_NEW` when the value > current (`storage/Deserializer.cpp:865-871`, propagated at `processing/sound/sound.cpp:1309-1312`, `model/instrument/kit.cpp:321-324`). **For songs, when it is an attribute on `<song>` (the modern layout), the result is thrown away** (`model/song/song.cpp:1629-1632`), and the same is true in v1.2.0 (`git show v1.2.0:src/deluge/model/song/song.cpp`, line 1505). Since 1.3.0 still writes `4.1.0-alpha`, an older firmware never refuses a 1.3.0 file; it just loads what it understands.
+- `earliestCompatibleFirmware` refusal ("Your firmware version is too old to open this file", `gui/l10n/g_english.cpp:29`): a synth or kit returns `FILE_FIRMWARE_VERSION_TOO_NEW` when the value > current (`storage/Deserializer.cpp:865-871`, propagated at `processing/sound/sound.cpp:1309-1312`, `model/instrument/kit.cpp:321-324`). **For songs, when it is an attribute on `<song>` (the modern layout), the return value is ignored** (`model/song/song.cpp:1629-1632`), and the same is true in v1.2.0 (`git show v1.2.0:src/deluge/model/song/song.cpp`, line 1505). The helper does call `closeWriter()` before returning TOO_NEW (`storage/Deserializer.cpp:869`), so what an over-new song actually does to the rest of the load is **not examined**. Since 1.3.0 writes `4.1.0-alpha`, the check never fires for 1.3.0 files on older firmware; they load with whatever that firmware understands. Always write `earliestCompatibleFirmware="4.1.0-alpha"`. An **unparseable** version string becomes type UNKNOWN (255), which ranks above the current version, so a preset with a typo there is refused (`util/firmware_version.cpp`, parse fallback).
 - **A song saved by 1.3.0 loads on 1.1.x/1.2.x with no notes (inferred, not run on hardware).** 1.3.0 writes only `noteDataWithSplitProb` (`note_row.cpp:3590`). v1.2.0 and the 1.1.1 bump commit `71287c39` read only `noteData` and `noteDataWithLift` (`git show v1.2.0:src/deluge/model/note/note_row.cpp` lines 3249, 3341), so the new tag gets skipped as unknown. The beta-only compatibility write of `noteDataWithLift` was deleted before release in commit `14366c40` ("1.3 songs therefore cannot be loaded with previous firmwares").
 - The user's card was written by c1.1.1 (46 files say `firmwareVersion="c1.1.1"`, and the card has `deluge-c1_1_1.bin`), along with older official 3.0.0 to 4.1.4-alpha files. **His device is probably on 1.1.1 (inferred). Files for it should use `noteDataWithLift` (22 chars) and avoid 1.3-only features, or he should upgrade first.**
 
@@ -207,14 +214,14 @@ Older firmware skips the tags it doesn't know **(inferred from the skip-unknown 
 
 ## 7. Writing a file the Deluge will load: checklist
 
-1. Start with `<?xml version="1.0" encoding="UTF-8"?>`. Root `<song>`, `<sound>` or `<kit>`, with `firmwareVersion` matching the target device (`c1.3.0`, or `c1.1.1` for his current one) and `earliestCompatibleFirmware="4.1.0-alpha"`.
+1. Start with `<?xml version="1.0" encoding="UTF-8"?>`. Root `<song>`, `<sound>` or `<kit>`, with `earliestCompatibleFirmware="4.1.0-alpha"` and a `firmwareVersion` that **agrees with the note tag you use**: `c1.3.0` + `noteDataWithSplitProb` (needs 1.3.0), or `c1.1.1` + `noteDataWithLift` (loads on 1.1.1 and 1.3.0).
 2. Plain ASCII in names: no `&`, `<`, `"`, comments or entities. Keep names/values under 255 chars.
 3. Song: every clip's `instrumentPresetName` + `instrumentPresetFolder` must match a `presetName` + `presetFolder` in `<instruments>`, or the load fails with corrupted-file.
 4. Song tempo: compute `timePerTimerTick`/`timerTickFraction` from BPM *and* `inputTickMagnitude` (§3). Positions and lengths are in ticks at that magnitude.
-5. Notes: hex records exactly 28 chars (1.3.0) or 22 chars (≤1.2), uppercase or lowercase, sorted, non-overlapping, length ≥ 1, velocity 1-127. Synth rows in ascending `y`. Kit rows' `drumIndex` < number of `soundSources`.
+5. Notes: hex records exactly 28 chars (1.3.0) or 22 chars (≤1.2), **UPPERCASE only**, sorted, non-overlapping, length ≥ 1, velocity 1-127. Synth rows in ascending `y`. Kit rows' `drumIndex` < number of `soundSources`.
 6. Kit: each `<sound>` drum needs a full Sound body (osc1/osc2 + `defaultParams`), or the load fails with "param manager missing" `FILE_CORRUPTED` (`storage/storage_manager.cpp:390-405`). **(inferred: a drum with no `defaultParams` never creates a ParamManager.)** Safest route: copy an existing drum block and edit it.
 7. Samples: paths start `SAMPLES/` and must exist and be non-empty, at most 1 GB.
-8. Params: `0x` + exactly 8 hex digits, using the §4 scale.
+8. Params: `0x` + exactly 8 UPPERCASE hex digits, using the §4 scale.
 9. Arranger: `clipInstances` in 24-char records, ascending and non-overlapping, indices valid.
 10. Easiest safe path: take a file the device saved, change values in place, and keep the structure.
 
