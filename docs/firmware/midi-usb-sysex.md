@@ -393,3 +393,10 @@ def split_reply(msg):            # msg = full SysEx incl. F0..F7
     return json.loads(js), msg[6], data
 ```
 Keep `write` out of every `open` you send unless you intend to overwrite.
+
+## MIDI thru: hearing the ddrum on the Mac (verified 2026-11-08)
+
+Alex's rig: drum triggers → ddrum module → 5-pin MIDI IN on the Deluge. With THRU on, the Deluge copies DIN input to USB, so the Mac sees every hit with no rewiring.
+- Off by default. 1.1.1: SETTINGS > MIDI > THRU, one global switch (`midi_engine.cpp:218` sets false; menu `menus.cpp:866/994`, release_1_1_1). 1.3.0: same global switch plus a per-device THRU toggle (`menus.cpp:1060/1238`, `menus.cpp:1192/1201`, default from global at `midi_device.cpp:38`).
+- No loop: thru only goes to USB when the message came from DIN (1.1.1 `midi_engine.cpp:1077-1081`, `shouldSendUSB = fromDevice == dinMIDIPorts`; 1.3.0 `midi_engine.cpp:1116-1127`). Notes from the Mac go out DIN only.
+- Watch for double triggers: if a Deluge track listens on the ddrum's channel and the Mac also sends notes on that channel, it plays twice. Keep the Mac's output channels separate from the ddrum's (inferred).
