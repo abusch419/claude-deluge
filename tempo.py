@@ -58,7 +58,7 @@ def run():
     outs.open_port(outs.get_ports().index("Deluge Port 1"))
     onsets, bpm, next_tick, running, tick, held, last_beat = [], None, None, False, 0, None, None
     first, start_at = None, None
-    cutoff, sent_cutoff = FILTER_BASE, None
+    cutoff, sent_cutoff, loudest = FILTER_BASE, None, 20
     try:
         while True:
             now = time.perf_counter()
@@ -71,7 +71,8 @@ def run():
                         hit = True
                     kick = kick or d[1] == KICK
                     if d[1] == SNARE:
-                        cutoff = max(cutoff, FILTER_BASE + (127 - FILTER_BASE) * d[2] / 127)
+                        loudest = max(loudest, d[2])
+                        cutoff = max(cutoff, FILTER_BASE + (127 - FILTER_BASE) * d[2] / loudest)
                     if first is None and d[1] == KICK and not running:
                         first = now
                     print(f"{now:.3f} hit {d[1]} vel {d[2]}", flush=True)
