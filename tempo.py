@@ -5,6 +5,9 @@ TRIGGER_NOTES = {35, 38, 43, 45, 48}
 WINDOW = 6.0
 MIN_BPM, MAX_BPM = 70, 170
 PREFERRED_BPM = 105
+SYNTH_CH = 0
+E, G, A, B, D = 40, 43, 45, 47, 50
+BASS = [E, None, E, E + 12, None, E, G, None, A, None, A, None, B, None, D, B]
 
 
 def estimate(onsets):
@@ -47,7 +50,7 @@ def run():
     ins, outs = rtmidi.MidiIn(), rtmidi.MidiOut()
     ins.open_port(ins.get_ports().index("Deluge Port 1"))
     outs.open_port(outs.get_ports().index("Deluge Port 1"))
-    onsets, bpm, next_tick, running = [], None, None, False
+    onsets, bpm, next_tick, running, tick, held = [], None, None, False, 0, None
     try:
         while True:
             now = time.perf_counter()
@@ -61,7 +64,8 @@ def run():
             onsets = [t for t in onsets if now - t < WINDOW]
             if onsets and now - onsets[-1] > 3 and running:
                 outs.send_message([0xFC])
-                running, bpm = False, None
+                outs.send_message([0xB0 | SYNTH_CH, 123, 0])
+                running, bpm, tick, held = False, None, 0, None
                 print("stopped", flush=True)
             est = estimate(onsets) if hit else None
             if est:
@@ -72,10 +76,18 @@ def run():
                 print(f"{bpm:6.1f} bpm", flush=True)
             if running and now >= next_tick:
                 outs.send_message([0xF8])
+                if tick % 6 == 0:
+                    if held is not None:
+                        outs.send_message([0x80 | SYNTH_CH, held, 0])
+                    held = BASS[(tick // 6) % 16]
+                    if held is not None:
+                        outs.send_message([0x90 | SYNTH_CH, held, 100])
+                tick += 1
                 next_tick += 60 / bpm / 24
             time.sleep(0.0005)
     finally:
         outs.send_message([0xFC])
+        outs.send_message([0xB0 | SYNTH_CH, 123, 0])
 
 
 if __name__ == "__main__":
