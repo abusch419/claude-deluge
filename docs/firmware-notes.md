@@ -39,3 +39,8 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - On 1.3.0: identity request answers 1.3.0. JSON file commands (session, dir) work on Ports 1 and 2; Port 3 does not answer them.
 - MIDI Follow is on, channel 1, Port 1. It sends the current knob values back as CCs.
 - Port 3 also answers ping.
+
+## File upload over USB (tools/upload.py, verified 2026-11-09 on 1.3.0)
+- `python3 tools/upload.py <local> </SONGS/NAME.XML> [--overwrite]`. Refuses to overwrite unless asked.
+- The write command drops the last byte before F7, so the uploader sends one padding byte after the packed data. Without it each 700-byte block wrote 699.
+- Replies come back as type 04 or 05 with seq 0 for session; match replies by their `^command` key.
