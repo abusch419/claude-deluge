@@ -53,6 +53,7 @@ def run():
     ins.open_port(ins.get_ports().index("Deluge Port 1"))
     outs.open_port(outs.get_ports().index("Deluge Port 1"))
     onsets, bpm, next_tick, running, tick, held, last_beat = [], None, None, False, 0, None, None
+    first, start_at = None, None
     try:
         while True:
             now = time.perf_counter()
@@ -64,18 +65,23 @@ def run():
                         onsets.append(now)
                         hit = True
                     kick = kick or d[1] == KICK
+                    if first is None and d[1] == KICK and not running:
+                        first = now
+                    print(f"{now:.3f} hit {d[1]} vel {d[2]}", flush=True)
             onsets = [t for t in onsets if now - t < WINDOW]
-            if onsets and now - onsets[-1] > 3 and running:
+            if onsets and now - onsets[-1] > 3:
+                onsets = []
                 outs.send_message([0xFC])
                 outs.send_message([0xB0 | SYNTH_CH, 123, 0])
                 running, bpm, tick, held, last_beat = False, None, 0, None, None
+                first, start_at = None, None
                 print("stopped", flush=True)
             est = estimate(onsets) if hit else None
             if est:
                 bpm = est if bpm is None else bpm + (est - bpm) * 0.3
-                if not running and len(onsets) >= 8 and kick:
-                    outs.send_message([0xFA])
-                    running, next_tick = True, now
+                if not running and len(onsets) >= 8 and first is not None:
+                    bar = 4 * 60 / bpm
+                    start_at = first + math.ceil((now - first) / bar) * bar
                 elif running and kick and last_beat is not None:
                     q = 60 / bpm
                     err = now - last_beat
@@ -84,10 +90,15 @@ def run():
                     if abs(err) < q / 4:
                         next_tick += err * PHASE_PULL
                 print(f"{bpm:6.1f} bpm", flush=True)
+            if start_at is not None and now >= start_at:
+                outs.send_message([0xFA])
+                running, next_tick, start_at = True, start_at, None
+                print(f"{now:.3f} START", flush=True)
             if running and now >= next_tick:
                 outs.send_message([0xF8])
                 if tick % 24 == 0:
                     last_beat = now
+                    print(f"{now:.3f} beat {tick // 24 % 4 + 1}", flush=True)
                 if tick % 6 == 0:
                     if held is not None:
                         outs.send_message([0x80 | SYNTH_CH, held, 0])
