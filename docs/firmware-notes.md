@@ -35,7 +35,7 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 
 ## Alex's Deluge (checked 2026-11-08)
 
-- Firmware on the device: 1.1.1-DEV-9FBD773A (read off its settings screen).
-- Answers the Deluge ping. Does not answer the identity request or any JSON file command (session, dir), so the SD-over-sysex plan above needs a firmware update first.
+- Firmware on the device: 1.3.0 (upgraded 2026-11-09; old 1.1.1 .bin is in ~/dev/deluge/card-backups/2026-11-09). Full card backup in the same folder.
+- On 1.3.0: identity request answers 1.3.0. JSON file commands (session, dir) work on Ports 1 and 2; Port 3 does not answer them.
 - MIDI Follow is on, channel 1, Port 1. It sends the current knob values back as CCs.
 - Port 3 also answers ping.
