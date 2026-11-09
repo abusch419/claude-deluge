@@ -5,6 +5,8 @@ TRIGGER_NOTES = {35, 38, 43, 45, 48}
 WINDOW = 6.0
 MIN_BPM, MAX_BPM = 70, 170
 PREFERRED_BPM = 105
+KICK = 35
+PHASE_PULL = 0.3
 SYNTH_CH = 0
 E, G, A, B, D = 40, 43, 45, 47, 50
 BASS = [E, None, E, E + 12, None, E, G, None, A, None, A, None, B, None, D, B]
@@ -50,32 +52,42 @@ def run():
     ins, outs = rtmidi.MidiIn(), rtmidi.MidiOut()
     ins.open_port(ins.get_ports().index("Deluge Port 1"))
     outs.open_port(outs.get_ports().index("Deluge Port 1"))
-    onsets, bpm, next_tick, running, tick, held = [], None, None, False, 0, None
+    onsets, bpm, next_tick, running, tick, held, last_beat = [], None, None, False, 0, None, None
     try:
         while True:
             now = time.perf_counter()
-            hit = False
+            hit = kick = False
             while (msg := ins.get_message()):
                 d = msg[0]
                 if len(d) == 3 and d[0] == 0x90 | DRUM_CH and d[2] > 0 and d[1] in TRIGGER_NOTES:
                     if not onsets or now - onsets[-1] > 0.03:
                         onsets.append(now)
                         hit = True
+                    kick = kick or d[1] == KICK
             onsets = [t for t in onsets if now - t < WINDOW]
             if onsets and now - onsets[-1] > 3 and running:
                 outs.send_message([0xFC])
                 outs.send_message([0xB0 | SYNTH_CH, 123, 0])
-                running, bpm, tick, held = False, None, 0, None
+                running, bpm, tick, held, last_beat = False, None, 0, None, None
                 print("stopped", flush=True)
             est = estimate(onsets) if hit else None
             if est:
                 bpm = est if bpm is None else bpm + (est - bpm) * 0.3
-                if not running and len(onsets) >= 8:
+                if not running and len(onsets) >= 8 and kick:
                     outs.send_message([0xFA])
                     running, next_tick = True, now
+                elif running and kick and last_beat is not None:
+                    q = 60 / bpm
+                    err = now - last_beat
+                    if err > q / 2:
+                        err -= q
+                    if abs(err) < q / 4:
+                        next_tick += err * PHASE_PULL
                 print(f"{bpm:6.1f} bpm", flush=True)
             if running and now >= next_tick:
                 outs.send_message([0xF8])
+                if tick % 24 == 0:
+                    last_beat = now
                 if tick % 6 == 0:
                     if held is not None:
                         outs.send_message([0x80 | SYNTH_CH, held, 0])
