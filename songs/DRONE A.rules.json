@@ -1,0 +1,30 @@
+{
+  "song": "DRONE A",
+  "song_file": "DRONE A.XML",
+  "bpm": 100,
+  "key": {"root": "A", "root_midi": 45, "scale": "mixolydian", "mode_notes": [0, 2, 4, 5, 7, 9, 10]},
+  "port": "Deluge Port 1",
+  "channels": {"drone": 2, "toms": 3, "ride": 4, "hat": 5},
+  "drums": {
+    "channel": 10,
+    "kick": 35,
+    "snare": 38,
+    "toms": {"low": 43, "mid": 45, "high": 48},
+    "ride": [51],
+    "hats": {"closed": 42, "open": 46, "pedal": 44}
+  },
+  "drone": {"notes": [45, 52, 57], "velocity": 100},
+  "combo": {"window_ms": 50},
+  "wobble": {"rate_hz": 5.0, "min_depth": 600, "max_depth": 3000, "min_s": 2.0, "max_s": 5.0, "update_hz": 80},
+  "tom_notes": {"low": 45, "mid": 52, "high": 55},
+  "note_length_s": {"toms": 0.15, "ride": 0.1, "hat": 0.04},
+  "echo_cc": {"delay": 52, "reverb": 91, "min": 20, "max": 100},
+  "hat_delay_cc": {"cc": 52, "min": 10, "max": 70},
+  "brightness": {
+    "start": 0.2,
+    "full_scale_bars": 8,
+    "cutoff_cc": 74, "cutoff_min": 30, "cutoff_max": 96,
+    "richness_cc": 26, "richness_min": 0, "richness_max": 90
+  },
+  "notes": "Channels are 1-based here; the song file stores them 0-based (inputMidiChannel 1/2/3/4). Ride and hat notes come from the Simmons, accepted on any channel. Toms map: 43 low/floor, 45 mid, 48 high per GM; physical toms unconfirmed, swap the numbers here if they are wrong. Synth CCs reach the tracks through midiKnobs saved in the song, not MIDI Follow. cutoff_max is the 3-octave cap, set by ear on the device. One brightness step per ride hit is 1/(full_scale_bars*4) at a quarter-note ride."
+}
