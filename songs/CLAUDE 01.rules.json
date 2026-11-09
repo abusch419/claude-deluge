@@ -1,0 +1,25 @@
+{
+  "song": "CLAUDE 01",
+  "song_file": "CLAUDE 01.XML",
+  "bpm": 118,
+  "key": {"root": "C", "root_midi": 48, "scale": "mixolydian", "mode_notes": [0, 2, 4, 5, 7, 9, 10]},
+  "drums": {"channel": 10, "kick": 35, "snare": 38, "toms": [43, 45, 48]},
+  "channels": {"bass": 1, "chords": 2, "lead": 3},
+  "progression": {
+    "names": ["C", "Bb", "F", "Gm"],
+    "offsets": [0, -2, 5, 7],
+    "chords": [[52, 55, 60], [50, 53, 58], [53, 57, 60], [55, 58, 62]]
+  },
+  "bass": {
+    "base_note": 48,
+    "steps_per_bar": 16,
+    "pattern": [0, null, null, 12, null, null, 0, null, null, null, null, 7, null, 12, 0, null],
+    "velocity": 100
+  },
+  "rules": {
+    "kick_on_one_changes_chord": {"note": 35, "beat": 1, "once_per_bar": true, "action": "next_chord"},
+    "tom_fill_build": {"notes": [43, 45, 48], "step_per_hit": 1, "build_max": 8, "octave_jump_at": 4, "octave_semitones": 12, "drop_on": "kick_on_one", "build_opens_filter": true},
+    "snare_velocity_filter": {"note": 38, "cc": 74, "channel": 1, "floor": 45, "ceiling": 127, "decay_per_tick": 0.03, "scale_to_loudest": true}
+  },
+  "notes": "Mirrors tempo.py constants (KICK, SNARE, TOMS, BUILD_MAX, FILTER_CC, FILTER_BASE, FILTER_DECAY, PROGRESSION, BASS) with this song's key. Bass pattern values are semitones above the current chord root; null = rest. Channels are 1-based here; the song file stores them 0-based (inputMidiChannel 0/1/2). The Sweet Mono Bass patch transposes -12, so base_note 48 sounds C2."
+}
