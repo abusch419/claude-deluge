@@ -30,3 +30,14 @@ Personal hobby project. Not related to centcom or Opendate work.
 4. On stage without a laptop: small box or phone runs the bridge; voice prompts via headset mic with push-to-talk pedal, maybe a silent-speech device (AlterEgo) later.
 
 Order: tempo following + hit-reactive engine on the Mac first (no card writes), then the style profile from the backup, then the Claude collaborator loop, then firmware 1.3.0 for file writes, then stage hardware + voice.
+
+## Starting a jam (do this, in order, every time)
+
+1. Run `./jam.sh` in the background (stop it when Alex is done). It reconnects by itself if the Deluge restarts.
+2. Check drum hits reach the Mac: `hit 35` / `hit 38` lines in its output within a few seconds of Alex playing. If none, the cause has always been Deluge settings, not code:
+   - Firmware 1.3.0 keeps Thru per port. Set **SHIFT+SELECT → MIDI → Devices → DIN ports → MIDI-Thru → On**. The main MIDI → Thru switch alone does nothing until a restart, and a saved per-port Off overrides it.
+   - **MIDI → MIDI Follow → Channel A = 1** ("Unassigned" means off; then the Deluge ignores the Mac's notes).
+   - A firmware upgrade resets both. Re-check after any upgrade.
+3. Alex selects a synth track and starts on the kick. The bass comes in on the next 1.
+
+Tell Alex one fix at a time, the exact menu path, and never ask him to run commands.
