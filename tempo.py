@@ -8,6 +8,8 @@ PREFERRED_BPM = 105
 KICK = 35
 PHASE_PULL = 0.3
 SNARE = 38
+TOMS = {43, 45, 48}
+BUILD_MAX = 8
 FILTER_CC = 74
 FILTER_BASE = 45
 FILTER_DECAY = 0.03
@@ -59,6 +61,7 @@ def run():
     onsets, bpm, next_tick, running, tick, held, last_beat = [], None, None, False, 0, None, None
     first, start_at = None, None
     cutoff, sent_cutoff, loudest = FILTER_BASE, None, 20
+    build = 0
     try:
         while True:
             now = time.perf_counter()
@@ -70,6 +73,11 @@ def run():
                         onsets.append(now)
                         hit = True
                     kick = kick or d[1] == KICK
+                    if d[1] in TOMS and running:
+                        build = min(build + 1, BUILD_MAX)
+                    if d[1] == KICK and build and running and round(tick / 24) % 4 == 0:
+                        build = 0
+                        print('drop', flush=True)
                     if d[1] == SNARE:
                         loudest = max(loudest, d[2])
                         cutoff = max(cutoff, FILTER_BASE + (127 - FILTER_BASE) * d[2] / loudest)
@@ -82,6 +90,7 @@ def run():
                 outs.send_message([0xFC])
                 outs.send_message([0xB0 | SYNTH_CH, 123, 0])
                 running, bpm, tick, held, last_beat = False, None, 0, None, None
+                build = 0
                 first, start_at = None, None
                 print("stopped", flush=True)
             est = estimate(onsets) if hit else None
@@ -112,8 +121,11 @@ def run():
                         outs.send_message([0x80 | SYNTH_CH, held, 0])
                     held = BASS[(tick // 6) % 16]
                     if held is not None:
+                        held += 12 if build >= 4 else 0
                         outs.send_message([0x90 | SYNTH_CH, held, 100])
-                cutoff += (FILTER_BASE - cutoff) * FILTER_DECAY
+                floor = FILTER_BASE + (127 - FILTER_BASE) * build / BUILD_MAX
+                cutoff = max(cutoff, floor)
+                cutoff += (floor - cutoff) * FILTER_DECAY
                 if round(cutoff) != sent_cutoff:
                     sent_cutoff = round(cutoff)
                     outs.send_message([0xB0 | SYNTH_CH, FILTER_CC, sent_cutoff])
