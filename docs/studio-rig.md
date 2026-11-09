@@ -33,3 +33,10 @@ Older, smaller map of the same rig: same MIDI chain (triggers → ddrum → MIDI
 - Moog One: uses MIDI IN and THRU only; OUT is unused. So the Deluge THRU loop above cannot happen with today's cabling. Its MIDI settings can be set however we need.
 - Channels per source: figure out by listening (log notes with THRU on).
 - How he jams: dial in Deluge + Moogs, press record in Logic (Logic starts everything at his tempo as master clock), drum along, everything records in Logic.
+
+## Drum MIDI map (captured 2026-11-09, Deluge THRU on, listen.py)
+All drums arrive on channel 10, on both Deluge Port 1 and Port 2 (duplicates: read Port 1 only).
+- 35 kick, 38 snare, 43 / 45 / 48 toms (GM low / mid / high tom; which physical tom is which not confirmed).
+- 60, 62, 63, 64, 65: one hit each, probably SPD-SX pads (inferred).
+- No hi-hat or cymbal notes came through (no triggers on them, or not hit).
+- The ch1 CCs in the log are MIDI Follow sending the Deluge's knob values back, not drums.
