@@ -1,0 +1,82 @@
+import math, sys, time, rtmidi
+
+DRUM_CH = 9
+TRIGGER_NOTES = {35, 38, 43, 45, 48}
+WINDOW = 6.0
+MIN_BPM, MAX_BPM = 70, 170
+PREFERRED_BPM = 105
+
+
+def estimate(onsets):
+    # ponytail: brute-force comb over candidate tempos, O(n^2 * candidates); fine for a few seconds of hits
+    if len(onsets) < 4:
+        return None
+    best, best_score = None, -1
+    bpm = MIN_BPM
+    while bpm <= MAX_BPM:
+        sub = 60 / bpm / 2
+        score = 0.0
+        for i, a in enumerate(onsets):
+            for b in onsets[i + 1:]:
+                beats = (b - a) / sub
+                err = beats - round(beats)
+                if round(beats) >= 1:
+                    score += math.exp(-(err * err) / 0.01)
+        score *= math.exp(-((math.log2(bpm / PREFERRED_BPM)) ** 2) / 0.5)
+        if score > best_score:
+            best, best_score = bpm, score
+        bpm += 0.5
+    return best
+
+
+def demo():
+    def beat(bpm, pattern, bars=3):
+        q = 60 / bpm
+        return [bar * 4 * q + p * q for bar in range(bars) for p in pattern]
+
+    rock = [0, 1, 2, 2.5, 3]
+    assert abs(estimate(beat(100, rock)) - 100) <= 1
+    eighths = [x / 2 for x in range(8)]
+    assert abs(estimate(beat(120, eighths)) - 120) <= 1
+    fill = beat(90, [0, 1, 2, 3], 2) + [8 * 60 / 90 + x * 60 / 90 / 4 for x in range(16)]
+    assert abs(estimate(fill) - 90) <= 1
+    print("ok")
+
+
+def run():
+    ins, outs = rtmidi.MidiIn(), rtmidi.MidiOut()
+    ins.open_port(ins.get_ports().index("Deluge Port 1"))
+    outs.open_port(outs.get_ports().index("Deluge Port 1"))
+    onsets, bpm, next_tick, running = [], None, None, False
+    try:
+        while True:
+            now = time.perf_counter()
+            hit = False
+            while (msg := ins.get_message()):
+                d = msg[0]
+                if len(d) == 3 and d[0] == 0x90 | DRUM_CH and d[2] > 0 and d[1] in TRIGGER_NOTES:
+                    if not onsets or now - onsets[-1] > 0.03:
+                        onsets.append(now)
+                        hit = True
+            onsets = [t for t in onsets if now - t < WINDOW]
+            if onsets and now - onsets[-1] > 3 and running:
+                outs.send_message([0xFC])
+                running, bpm = False, None
+                print("stopped", flush=True)
+            est = estimate(onsets) if hit else None
+            if est:
+                bpm = est if bpm is None else bpm + (est - bpm) * 0.3
+                if not running and len(onsets) >= 8:
+                    outs.send_message([0xFA])
+                    running, next_tick = True, now
+                print(f"{bpm:6.1f} bpm", flush=True)
+            if running and now >= next_tick:
+                outs.send_message([0xF8])
+                next_tick += 60 / bpm / 24
+            time.sleep(0.0005)
+    finally:
+        outs.send_message([0xFC])
+
+
+if __name__ == "__main__":
+    demo() if "--test" in sys.argv else run()

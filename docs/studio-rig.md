@@ -40,3 +40,4 @@ All drums arrive on channel 10, on both Deluge Port 1 and Port 2 (duplicates: re
 - 60, 62, 63, 64, 65: one hit each, probably SPD-SX pads (inferred).
 - No hi-hat or cymbal notes came through (no triggers on them, or not hit).
 - The ch1 CCs in the log are MIDI Follow sending the Deluge's knob values back, not drums.
+- Alex 2026-11-09: triggers are on the acoustic kick, snare and 3 toms only. Hi-hat and cymbal sounds come from the Simmons (USB to Mac) or his real acoustic hats (no trigger).
