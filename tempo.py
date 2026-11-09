@@ -7,6 +7,10 @@ MIN_BPM, MAX_BPM = 70, 170
 PREFERRED_BPM = 105
 KICK = 35
 PHASE_PULL = 0.3
+SNARE = 38
+FILTER_CC = 74
+FILTER_BASE = 45
+FILTER_DECAY = 0.03
 SYNTH_CH = 0
 E, G, A, B, D = 40, 43, 45, 47, 50
 BASS = [E, None, E, E + 12, None, E, G, None, A, None, A, None, B, None, D, B]
@@ -54,6 +58,7 @@ def run():
     outs.open_port(outs.get_ports().index("Deluge Port 1"))
     onsets, bpm, next_tick, running, tick, held, last_beat = [], None, None, False, 0, None, None
     first, start_at = None, None
+    cutoff, sent_cutoff = FILTER_BASE, None
     try:
         while True:
             now = time.perf_counter()
@@ -65,6 +70,8 @@ def run():
                         onsets.append(now)
                         hit = True
                     kick = kick or d[1] == KICK
+                    if d[1] == SNARE:
+                        cutoff = max(cutoff, FILTER_BASE + (127 - FILTER_BASE) * d[2] / 127)
                     if first is None and d[1] == KICK and not running:
                         first = now
                     print(f"{now:.3f} hit {d[1]} vel {d[2]}", flush=True)
@@ -105,6 +112,10 @@ def run():
                     held = BASS[(tick // 6) % 16]
                     if held is not None:
                         outs.send_message([0x90 | SYNTH_CH, held, 100])
+                cutoff += (FILTER_BASE - cutoff) * FILTER_DECAY
+                if round(cutoff) != sent_cutoff:
+                    sent_cutoff = round(cutoff)
+                    outs.send_message([0xB0 | SYNTH_CH, FILTER_CC, sent_cutoff])
                 tick += 1
                 next_tick += 60 / bpm / 24
             time.sleep(0.0005)
