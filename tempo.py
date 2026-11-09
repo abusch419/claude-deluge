@@ -10,6 +10,7 @@ PHASE_PULL = 0.3
 SNARE = 38
 TOMS = {43, 45, 48}
 BUILD_MAX = 8
+PROGRESSION = [0, -4, -2, 5]
 FILTER_CC = 74
 FILTER_BASE = 45
 FILTER_DECAY = 0.03
@@ -61,7 +62,7 @@ def run():
     onsets, bpm, next_tick, running, tick, held, last_beat = [], None, None, False, 0, None, None
     first, start_at = None, None
     cutoff, sent_cutoff, loudest = FILTER_BASE, None, 20
-    build = 0
+    build, chord, chord_bar = 0, 0, None
     try:
         while True:
             now = time.perf_counter()
@@ -75,6 +76,9 @@ def run():
                     kick = kick or d[1] == KICK
                     if d[1] in TOMS and running:
                         build = min(build + 1, BUILD_MAX)
+                    if d[1] == KICK and running and round(tick / 24) % 4 == 0 and round(tick / 24) // 4 != chord_bar:
+                        chord_bar = round(tick / 24) // 4
+                        chord = (chord + 1) % len(PROGRESSION)
                     if d[1] == KICK and build and running and round(tick / 24) % 4 == 0:
                         build = 0
                         print('drop', flush=True)
@@ -90,7 +94,7 @@ def run():
                 outs.send_message([0xFC])
                 outs.send_message([0xB0 | SYNTH_CH, 123, 0])
                 running, bpm, tick, held, last_beat = False, None, 0, None, None
-                build = 0
+                build, chord, chord_bar = 0, 0, None
                 first, start_at = None, None
                 print("stopped", flush=True)
             est = estimate(onsets) if hit else None
@@ -121,7 +125,7 @@ def run():
                         outs.send_message([0x80 | SYNTH_CH, held, 0])
                     held = BASS[(tick // 6) % 16]
                     if held is not None:
-                        held += 12 if build >= 4 else 0
+                        held += (12 if build >= 4 else 0) + PROGRESSION[chord]
                         outs.send_message([0x90 | SYNTH_CH, held, 100])
                 floor = FILTER_BASE + (127 - FILTER_BASE) * build / BUILD_MAX
                 cutoff = max(cutoff, floor)
