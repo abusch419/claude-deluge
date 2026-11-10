@@ -1,3 +1,5 @@
+import time
+import os
 import json, sys
 
 PER_MSG = 4
@@ -69,7 +71,50 @@ def notes(d, clip):
         print(f"{y:>4}: " + " ".join(f"{p}:{l}:{v}" for p, l, v in ns))
 
 
+SNAP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".snapshots")
+
+
+def get_rows(d, clip):
+    r = paged(lambda o: call(d, {"getNotes": {"clip": clip, "offset": o}}), "rows")
+    return merge_rows(r["rows"])
+
+
+def snapshot(d, clip):
+    os.makedirs(SNAP_DIR, exist_ok=True)
+    path = os.path.join(SNAP_DIR, f"{time.time():.3f}.json")
+    json.dump({"clip": clip, "rows": get_rows(d, clip)}, open(path, "w"))
+
+
+def put_rows(d, clip, rows):
+    for y, ns in rows.items():
+        for m in write_msgs(clip, int(y), ns, True):
+            r = call(d, m)
+            if "err" in r:
+                sys.exit(r["err"])
+
+
+def clear_clip(d, clip):
+    snapshot(d, clip)
+    put_rows(d, clip, {y: [] for y in get_rows(d, clip)})
+    print(f"cleared clip {clip}")
+
+
+def undo(d):
+    snaps = sorted(os.listdir(SNAP_DIR)) if os.path.isdir(SNAP_DIR) else []
+    if not snaps:
+        sys.exit("nothing to undo")
+    path = os.path.join(SNAP_DIR, snaps[-1])
+    snap = json.load(open(path))
+    clip, old = snap["clip"], snap["rows"]
+    rows = {str(y): [] for y in get_rows(d, clip)}
+    rows.update(old)
+    put_rows(d, clip, rows)
+    os.remove(path)
+    print(f"restored clip {clip} ({len(snaps) - 1} more undo steps)")
+
+
 def write(d, clip, y, notes, clear):
+    snapshot(d, clip)
     added = skipped = 0
     for m in write_msgs(clip, y, notes, clear):
         r = call(d, m)
@@ -114,9 +159,13 @@ if __name__ == "__main__":
         song(connect())
     elif a[:1] == ["notes"] and len(a) == 2:
         notes(connect(), int(a[1]))
+    elif a[:1] == ["clear"] and len(a) == 2:
+        clear_clip(connect(), int(a[1]))
+    elif a == ["undo"]:
+        undo(connect())
     elif a[:1] == ["write"] and len(a) >= 4:
         clear = "--clear" in a
         a = [x for x in a if x != "--clear"]
         write(connect(), int(a[1]), int(a[2]), [parse_note(x) for x in a[3:]], clear)
     else:
-        sys.exit("usage: live.py song | notes <clip> | write <clip> <pitch|drum row> pos:len:vel ... [--clear] | --test")
+        sys.exit("usage: live.py song | clear <clip> | undo | notes <clip> | write <clip> <pitch|drum row> pos:len:vel ... [--clear] | --test")
