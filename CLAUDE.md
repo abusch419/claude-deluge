@@ -41,3 +41,7 @@ Order: tempo following + hit-reactive engine on the Mac first (no card writes), 
 3. Alex selects a synth track and starts on the kick. The bass comes in on the next 1.
 
 Tell Alex one fix at a time, the exact menu path, and never ask him to run commands.
+
+## Song names
+
+Name every new song `YYYY.MM.DD Name`, e.g. `2026.11.10 Funky lil thing`.

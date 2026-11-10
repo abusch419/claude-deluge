@@ -2,7 +2,7 @@ import json, sys, time, rtmidi
 
 PORT = "Deluge Port 1"
 HDR = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x04]
-CHUNK = 700
+CHUNK = 350
 
 
 def pack(data):
@@ -56,12 +56,19 @@ def upload(local, remote, overwrite=False):
     fid = r["fid"]
     for addr in range(0, len(data), CHUNK):
         part = data[addr:addr + CHUNK]
-        w = d.call({"write": {"fid": fid, "addr": addr, "size": len(part)}}, part)
-        assert w["err"] == 0 and w["size"] == len(part), w
+        for _ in range(8):
+            w = d.call({"write": {"fid": fid, "addr": addr, "size": len(part)}}, part)
+            if w["err"] == 0 and w["size"] == len(part):
+                break
+        else:
+            raise IOError(w)
     assert d.call({"close": {"fid": fid}})["err"] == 0
     r = d.call({"open": {"path": remote, "write": 0}})
     d.call({"close": {"fid": r["fid"]}})
     assert r["size"] == len(data), (r, len(data))
+    import download
+    download.download(remote, "/tmp/_verify")
+    assert open("/tmp/_verify", "rb").read() == data, "card copy differs"
     print(f"uploaded {len(data)} bytes to {remote}")
 
 
