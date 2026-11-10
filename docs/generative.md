@@ -91,13 +91,12 @@ Scan of all `SONGS/*.XML` for notes with probability < 100%, pingpong, rows with
 
 Row level: `length` (independent loop) and `sequenceDirection` on `<noteRow>`; clip level `sequenceDirection`. Instrument level: arp randomizer attributes (above), LFO `type` (now includes `SAMPLE_AND_HOLD`, `RANDOM_WALK`, `WARBLER`, `src/definitions_cxx.hpp:402-404`) and `syncLevel`, `patchCable source="random"`.
 
-### Live `writeNotes` (our firmware branch `claude/newclip`)
-Only pos/len/vel. `writeNotesToClip` passes the row's defaults for probability, iterance and fill (`src/deluge/storage/smsysex.cpp:1024-1026`, our branch). Positions are also capped to the clip length (`:990`), so it can't write past a clip into a longer row.
-
-To add (firmware work, our branch only):
-1. Accept an optional 4th-6th number per note: `prob` (1-20, +128), `iter` (16-bit as above), `fill` (0-2), and pass them to `attemptNoteAdd` (signature `note_row.cpp:722-723` already takes them).
-2. A row command to set `loopLengthIfIndependent` and `sequenceDirectionMode`. Needs care: changing row length live goes through the same path as the UI's row-length edit, not a raw field write (inferred; not read).
-3. Optional: set arp randomizer values. These are unpatched params, so MIDI CCs 46-49, 112, 113 already reach some of them live on 1.3.0 (`docs/firmware/midi-usb-sysex.md` CC table), no firmware change needed.
+### Live `writeNotes` / `rowSettings` (our firmware branch `claude/newclip`, build `~/dev/deluge/builds/deluge-v1.3.0-gen.bin`, not yet on the device)
+- `writeNotes` notes are `[pos,len,vel]` or `[pos,len,vel,prob,iter,fill]` (missing fields use the row defaults). Positions are checked against the row's own length, so a long row can take notes past the clip end.
+- `getNotes` returns the extra three fields only when not default (prob 20, iter 0, fill 0), and per row `rowLen` / `dir` when the row has its own length or direction.
+- `{"rowSettings":{"clip":i,"y":Y,"length":ticks,"dir":"forward|reverse|pingpong|none"}}` goes through `NoteRow::setLength` and `setSequenceDirectionMode`, the same calls the UI uses. Length equal to the clip length means "follow the clip". A shorter length trims notes past it. Not on the device's undo stack.
+- `live.py write 0 36 0:24:100:10:1025:2`, `live.py row 0 36 --length 1536 --dir pingpong`; `undo` restores notes, fields, row lengths and directions.
+- Arp randomizer: unpatched params, so MIDI CCs 46-49, 112, 113 already reach some live on 1.3.0 (`docs/firmware/midi-usb-sysex.md` CC table).
 
 Until then: write the song file (with Alex's yes, card writes only), or set probability by hand on the device.
 

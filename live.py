@@ -43,9 +43,16 @@ def merge_rows(rows):
     return merged
 
 
+def row_settings(rows):
+    return {row["y"]: {"length": row.get("rowLen", 0), "dir": row.get("dir", "none")}
+            for row in rows if "rowLen" in row or "dir" in row}
+
+
 def parse_note(s):
-    pos, length, vel = (int(x) for x in s.split(":"))
-    return [pos, length, vel]
+    vals = [int(x) for x in s.split(":")]
+    if not 3 <= len(vals) <= 6:
+        sys.exit(f"bad note {s}: want pos:len:vel[:prob[:iter[:fill]]]")
+    return vals
 
 
 def write_msgs(clip, y, notes, clear):
@@ -67,22 +74,44 @@ def song(d):
 def notes(d, clip):
     r = paged(lambda o: call(d, {"getNotes": {"clip": clip, "offset": o}}), "rows")
     print(f"clip {clip}  len {r['len']}  {r['total']} notes{'  (kit: y is drum row)' if r['kit'] else ''}")
+    settings = row_settings(r["rows"])
     for y, ns in sorted(merge_rows(r["rows"]).items()):
-        print(f"{y:>4}: " + " ".join(f"{p}:{l}:{v}" for p, l, v in ns))
+        st = settings.get(y)
+        extra = f"  [len {st['length'] or r['len']} {st['dir']}]" if st else ""
+        print(f"{y:>4}: " + " ".join(":".join(map(str, n)) for n in ns) + extra)
 
 
 SNAP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".snapshots")
 
 
-def get_rows(d, clip):
+def get_clip(d, clip):
     r = paged(lambda o: call(d, {"getNotes": {"clip": clip, "offset": o}}), "rows")
-    return merge_rows(r["rows"])
+    return r["len"], merge_rows(r["rows"]), row_settings(r["rows"])
+
+
+def get_rows(d, clip):
+    return get_clip(d, clip)[1]
 
 
 def snapshot(d, clip):
     os.makedirs(SNAP_DIR, exist_ok=True)
     path = os.path.join(SNAP_DIR, f"{time.time():.3f}.json")
-    json.dump({"clip": clip, "rows": get_rows(d, clip)}, open(path, "w"))
+    _, rows, settings = get_clip(d, clip)
+    json.dump({"clip": clip, "rows": rows, "settings": settings}, open(path, "w"))
+
+
+def check(r):
+    if "err" in r:
+        sys.exit(r["err"])
+    return r
+
+
+def restore_msgs(clip, clip_len, current, old):
+    msgs = []
+    for y in sorted(set(current) | set(old), key=int):
+        st = old.get(y, {"length": 0, "dir": "none"})
+        msgs.append({"rowSettings": {"clip": clip, "y": int(y), "length": st["length"] or clip_len, "dir": st["dir"]}})
+    return msgs
 
 
 def put_rows(d, clip, rows):
@@ -106,7 +135,10 @@ def undo(d):
     path = os.path.join(SNAP_DIR, snaps[-1])
     snap = json.load(open(path))
     clip, old = snap["clip"], snap["rows"]
-    rows = {str(y): [] for y in get_rows(d, clip)}
+    clip_len, current, cur_settings = get_clip(d, clip)
+    for m in restore_msgs(clip, clip_len, {str(y): v for y, v in cur_settings.items()}, snap.get("settings", {})):
+        check(call(d, m))
+    rows = {str(y): [] for y in current}
     rows.update(old)
     put_rows(d, clip, rows)
     os.remove(path)
@@ -123,6 +155,17 @@ def write(d, clip, y, notes, clear):
         added += r["added"]
         skipped += r["skipped"]
     print(f"added {added}, skipped {skipped} (overlap)")
+
+
+def row(d, clip, y, length, direction):
+    snapshot(d, clip)
+    args = {"clip": clip, "y": y}
+    if length is not None:
+        args["length"] = length
+    if direction is not None:
+        args["dir"] = direction
+    check(call(d, {"rowSettings": args}))
+    print(f"row {y} of clip {clip} set")
 
 
 def test():
@@ -148,6 +191,17 @@ def test():
          {"total": 3, "count": 1, "rows": [{"y": 60, "notes": [[192, 24, 80]]}, {"y": 64, "notes": []}]}]
     r = paged(lambda o: n[0] if o == 0 else n[1], "rows")
     assert merge_rows(r["rows"]) == {60: [[0, 48, 100], [96, 48, 90], [192, 24, 80]], 64: []}
+    assert parse_note("0:96:100:10:1025:2") == [0, 96, 100, 10, 1025, 2]
+    assert parse_note("0:96:100:138") == [0, 96, 100, 138]
+    rows = [{"y": 36, "rowLen": 1536, "dir": "pingpong", "notes": [[0, 24, 100, 10, 0, 0]]}, {"y": 37, "notes": []},
+            {"y": 38, "dir": "reverse", "notes": []}]
+    st = row_settings(rows)
+    assert st == {36: {"length": 1536, "dir": "pingpong"}, 38: {"length": 0, "dir": "reverse"}}
+    snap = json.loads(json.dumps({"settings": st}))["settings"]
+    m = restore_msgs(1, 384, {"37": {"length": 768, "dir": "forward"}}, snap)
+    assert m == [{"rowSettings": {"clip": 1, "y": 36, "length": 1536, "dir": "pingpong"}},
+                 {"rowSettings": {"clip": 1, "y": 37, "length": 384, "dir": "none"}},
+                 {"rowSettings": {"clip": 1, "y": 38, "length": 384, "dir": "reverse"}}]
     print("ok")
 
 
@@ -163,9 +217,15 @@ if __name__ == "__main__":
         clear_clip(connect(), int(a[1]))
     elif a == ["undo"]:
         undo(connect())
+    elif a[:1] == ["row"] and len(a) >= 3:
+        opts = dict(zip(a[3::2], a[4::2]))
+        if set(opts) - {"--length", "--dir"} or len(a[3:]) % 2:
+            sys.exit("usage: live.py row <clip> <y> [--length N] [--dir forward|reverse|pingpong|none]")
+        length = opts.get("--length")
+        row(connect(), int(a[1]), int(a[2]), int(length) if length else None, opts.get("--dir"))
     elif a[:1] == ["write"] and len(a) >= 4:
         clear = "--clear" in a
         a = [x for x in a if x != "--clear"]
         write(connect(), int(a[1]), int(a[2]), [parse_note(x) for x in a[3:]], clear)
     else:
-        sys.exit("usage: live.py song | clear <clip> | undo | notes <clip> | write <clip> <pitch|drum row> pos:len:vel ... [--clear] | --test")
+        sys.exit("usage: live.py song | clear <clip> | undo | notes <clip> | write <clip> <pitch|drum row> pos:len:vel[:prob[:iter[:fill]]] ... [--clear] | row <clip> <y> [--length N] [--dir D] | --test")
