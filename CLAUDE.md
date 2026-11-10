@@ -18,7 +18,7 @@ Personal hobby project. Not related to centcom or Opendate work.
 
 ## Rules
 
-- Never brick the Deluge: keep a known-good firmware file on hand; back up the SD card before first write.
+- Never brick the Deluge: follow docs/never-brick.md before any firmware install or card write. Never update the bootloader. Never touch SETTINGS/ on the card.
 - Remote commands run from the queued task, never inside the MIDI handler (see notes).
 - KISS.
 
