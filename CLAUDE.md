@@ -44,4 +44,4 @@ Tell Alex one fix at a time, the exact menu path, and never ask him to run comma
 
 ## Song names
 
-Name every new song `YYYY.MM.DD Name`, e.g. `2026.11.10 Funky lil thing`.
+Name every new song `YYYY.MM.DD Name`, e.g. `2026.11.10 Funky lil thing`, and put it in `/SONGS/CLAUDE/` on the card. Never move or change his own songs.
