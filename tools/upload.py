@@ -28,7 +28,7 @@ class Deluge:
         seq = self.seq
         msg = HDR + [seq] + list(json.dumps(cmd, separators=(",", ":")).encode())
         if data is not None:
-            msg += [0] + pack(data) + [0]
+            msg += [0] + pack(data)
         self.o.send_message(msg + [0xF7])
         if hasattr(self, "lo"):
             self.seq = self.lo if self.seq >= self.hi else self.seq + 1

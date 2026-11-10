@@ -22,7 +22,7 @@ def raw(d, cmd):
             j, _, data = body.partition(b"\x00")
             r = json.loads(j)
             if "^" + next(iter(cmd)) in r:
-                return r["^" + next(iter(cmd))], unpack(data.rstrip(b"\x00"))
+                return r["^" + next(iter(cmd))], unpack(data)
         time.sleep(0.002)
     raise TimeoutError(cmd)
 
