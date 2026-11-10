@@ -44,3 +44,9 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `python3 tools/upload.py <local> </SONGS/NAME.XML> [--overwrite]`. Refuses to overwrite unless asked.
 - The write command drops the last byte before F7, so the uploader sends one padding byte after the packed data. Without it each 700-byte block wrote 699.
 - Replies come back as type 04 or 05 with seq 0 for session; match replies by their `^command` key.
+
+## Live song commands (branch claude/newclip, builds/deluge-v1.3.0-live.bin, not flashed yet)
+- `{"getSong":{"offset":N}}` → bpm (rounded), root, mode (12-bit mask), scale, bar (ticks), total, offset, clips `[{i,type,name,ch,len,play}]`. Paged by reply size; next offset = offset + len(clips).
+- `{"getNotes":{"clip":i,"offset":N}}` → clip, kit, len, total, offset, count, rows `[{y,notes:[[pos,len,vel]]}]`. Kit rows use y = drum row index. A row can span pages.
+- `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. No undo.
+- `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.

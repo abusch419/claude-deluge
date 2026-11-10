@@ -1,6 +1,5 @@
-import json, sys, time
+import json, sys
 
-PORT = "Deluge Port 1"
 HDR = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x04]
 
 
@@ -18,24 +17,9 @@ def parse_reply(msg, key):
     return body.get("^" + key)
 
 
-def send(path, ch, timeout=5.0):
-    import rtmidi
-    o, i = rtmidi.MidiOut(), rtmidi.MidiIn()
-    i.ignore_types(sysex=False)
-    o.open_port(o.get_ports().index(PORT))
-    i.open_port(i.get_ports().index(PORT))
-    msg = frame(1, {"newClip": {"path": path, "ch": ch}})
-    for _ in range(2):
-        o.send_message(msg)
-        end = time.time() + timeout
-        while time.time() < end:
-            m = i.get_message()
-            if m:
-                r = parse_reply(m[0], "newClip")
-                if r is not None:
-                    return r
-            time.sleep(0.002)
-    raise TimeoutError("no reply to newClip")
+def send(path, ch):
+    import live
+    return live.call(live.connect(), {"newClip": {"path": path, "ch": ch}})
 
 
 def test():
