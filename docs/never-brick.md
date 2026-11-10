@@ -37,7 +37,7 @@ Researched 2026-11-10, read-only. Code paths are in `~/dev/deluge/DelugeFirmware
 ## Before every firmware install
 1. Full card copy to `~/DelugeBackups/sd-<date>`; check the file count matches the card.
 2. Known-good `.bin` files on the Mac, off the card: official 1.3.0 `~/dev/deluge/builds/deluge-c1_3_0-official.bin`, 1.1.1 `~/dev/deluge/card-backups/2026-11-09/deluge-c1_1_1.bin`.
-3. Check the new `.bin` is a normal size (about 1.1-1.2 MB like those two; never 0 bytes, never over 3 MB). [Update guide](https://github.com/SynthstromAudible/DelugeFirmware/wiki/Update-guide)
+3. Check the new `.bin` is a normal size (1.1.1 is 1.18 MB, 1.3.0 is 1.76 MB; never 0 bytes, never over 3 MB). [Update guide](https://github.com/SynthstromAudible/DelugeFirmware/wiki/Update-guide)
 4. For our own builds: `git diff v1.3.0..<branch>` has no flash writes and `ENABLE_SYSEX_LOAD` is OFF in `build/CMakeCache.txt`.
 5. Plugged into steady DC power, not a laptop that might sleep. [wiki](https://github.com/SynthstromAudible/DelugeFirmware/wiki/Bootloader-precautions-for-%22numeric%22-Deluge-developers) ("USB or 9-12V")
 6. SHIFT works (test mode above) and the logo animates at boot. [#3316](https://github.com/SynthstromAudible/DelugeFirmware/issues/3316), [Update guide](https://github.com/SynthstromAudible/DelugeFirmware/wiki/Update-guide)
