@@ -38,10 +38,24 @@ class Drone:
                 out.append([0xB0 | self.drone_ch, cc, v])
         return out
 
+    SHIFTS = [0, 5, -2, 7]
+
+    def chord(self):
+        k = self.SHIFTS[getattr(self, "pos", 0) % 4]
+        return [n + k for n in self.r["drone"]["notes"]]
+
     def toggle(self):
         self.on = not self.on
         st = 0x90 if self.on else 0x80
-        return [[st | self.drone_ch, n, self.r["drone"]["velocity"] if self.on else 0] for n in self.r["drone"]["notes"]]
+        return [[st | self.drone_ch, n, self.r["drone"]["velocity"] if self.on else 0] for n in self.chord()]
+
+    def snare_step(self):
+        self.snares = getattr(self, "snares", 0) + 1
+        if not self.on or self.snares % 4:
+            return []
+        out = [[0x80 | self.drone_ch, n, 0] for n in self.chord()]
+        self.pos = getattr(self, "pos", 0) + 1
+        return out + [[0x90 | self.drone_ch, n, self.r["drone"]["velocity"]] for n in self.chord()]
 
     def start_wobble(self, now, vel):
         w = self.r["wobble"]
@@ -89,6 +103,10 @@ class Drone:
             out += self.echo(now, self.hat_ch, vel, h, (h["cc"],)) + self.note(now, self.hat_ch, n, vel, self.r["note_length_s"]["hat"]) + self.brightness_ccs()
         elif ch != self.drum_ch:
             return out
+        elif n == 40:
+            out += self.toggle()
+        elif n == self.snare:
+            out += self.snare_step()
         elif n in (self.kick, self.floor):
             out += self.flush(now)
             self.pending = [p for p in self.pending if p[1] != n] + [(now, n, vel)]
