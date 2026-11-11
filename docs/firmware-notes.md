@@ -51,7 +51,7 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. One undo step per message (r3).
 - `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.
 
-## Remote control r3 (builds/deluge-v1.3.0-r3.bin, firmware branch claude/newclip 2df01c66, not flashed yet)
+## Remote control r3 (builds/deluge-v1.3.0-r3.bin, firmware branch claude/newclip 1592c020, not flashed yet)
 Replaces r2. Older builds (r2 and earlier) must not be used for press/pad/knob/loadSong: r2 let a remote X_ENC hold + BACK clear the arrangement or a clip.
 - **Off by default.** Settings > Community Features > USB Remote Control (7SEG `REMO`) must be On. Every command below (newClip, getSong, getNotes, writeNotes, rowSettings, saveSong, loadSong, press, pad, knob) answers `{"err":"remote off"}` when it is off and `{"err":"usb only"}` from anything but the Deluge's own USB device port (DIN and USB-hosted devices are refused). Turning the setting off drops queued knob steps and releases held inputs. Stock file commands are unchanged.
 - **Errors** stay strings in `err`; `ok:1` means accepted. `busy` = card access right now, try again in a moment. `loading` = a song load is queued or running. `ui mode active` = something is held or a mode is on (song commands and input alike). `not in session view`, `no memory`, `undo unavailable` (arranger is recording) mean what they say.
