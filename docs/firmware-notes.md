@@ -50,3 +50,12 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"getNotes":{"clip":i,"offset":N}}` → clip, kit, len, total, offset, count, rows `[{y,notes:[[pos,len,vel]]}]`. Kit rows use y = drum row index. A row can span pages.
 - `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. No undo.
 - `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.
+
+## Hands commands (branch claude/newclip, builds/deluge-v1.3.0-hands.bin, not flashed yet)
+- `{"press":{"button":"PLAY","hold":H}}`: H 0 = tap (50 ms), 1 = hold until `{"press":{"button":"PLAY","up":1}}`, N = hold N ms (max 10000). Unknown name replies `err` plus `valid` (comma list). Names: AFFECT_ENTIRE SONG/SESSION_VIEW CLIP/CLIP_VIEW SYNTH KIT MIDI CV KEYBOARD SCALE_MODE CROSS_SCREEN_EDIT BACK LOAD SAVE TAP_TEMPO SYNC_SCALING TRIPLETS PLAY RECORD SHIFT SELECT/SELECT_ENC TEMPO_ENC X_ENC Y_ENC MOD_ENCODER_0 MOD_ENCODER_1 MOD0..MOD7 (the 8 gold-knob function buttons).
+- `{"pad":{"x":0-17,"y":0-7,"hold":H}}`: same hold rules; x 16-17 are the sidebar columns.
+- `{"knob":{"name":"SELECT|TEMPO|X|Y|MOD0|MOD1","turn":N,"press":1}}`: N detents (±32) on black knobs, N cycles on gold knobs (MOD0 lower, MOD1 upper). There are only two gold encoders; MOD0..MOD7 under `press` are buttons.
+- `{"loadSong":{"path":"SONGS/..../NAME.XML"}}`: same load as the device's Load browser. Needs session view, no UI mode, nothing held.
+- `{"screen":{}}` or the stock HID request `F0 00 21 7B 01 02 00 00 F7`: reply `F0 00 21 7B 01 02 40 00 00 <768 bytes 7-bit packed> F7`; 6 pages x 128 columns, bit 0 = top row of the page. No text form exists.
+- Refused: LEARN, SELECT while SHIFT is held (opens settings), anything while in the settings menu or MIDI learn (leaving those writes flash), anything while the card routine runs.
+- `python3 deluge.py press|pad|knob|load|screen ... | --test`. `screen` writes ~/Desktop/claude-screenshots/deluge-screen.png.
