@@ -227,24 +227,14 @@ def run():
     outs.open_port(outs.get_ports().index(r["port"]))
     for m in d.brightness_ccs() + [[0xE0 | d.drone_ch, 0, 64]]:
         outs.send_message(m)
-    playing = False
+    playing = True
     try:
         while True:
             now = time.perf_counter()
             msgs = []
             while (msg := ins.get_message()):
                 b = msg[0]
-                if b[0] in (0xFA, 0xFB):
-                    print(f"{now:.3f} deluge play", flush=True)
-                    playing = True
-                    if not d.on:
-                        msgs += d.toggle()
-                elif b[0] == 0xFC:
-                    playing = False
-                    print(f"{now:.3f} deluge stop", flush=True)
-                    msgs += d.stop()
-                    d.on = False
-                elif playing and len(b) == 3 and b[0] & 0xF0 == 0x90 and b[2] > 0:
+                if len(b) == 3 and b[0] & 0xF0 == 0x90 and b[2] > 0:
                     print(f"{now:.3f} hit ch {(b[0] & 15) + 1} note {b[1]} vel {b[2]}", flush=True)
                     msgs += d.hit(now, b[0] & 15, b[1], b[2])
             if playing:
