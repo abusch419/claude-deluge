@@ -36,6 +36,7 @@ Order: tempo following + hit-reactive engine on the Mac first (no card writes), 
 1. Run `./jam.sh` in the background (stop it when Alex is done). It reconnects by itself if the Deluge restarts.
 2. Check drum hits reach the Mac: `hit 35` / `hit 38` lines in its output within a few seconds of Alex playing. If none, the cause has always been Deluge settings, not code:
    - Firmware 1.3.0 keeps Thru per port. Set **SHIFT+SELECT → MIDI → Devices → DIN ports → MIDI-Thru → On**. The main MIDI → Thru switch alone does nothing until a restart, and a saved per-port Off overrides it.
+   - For the Mac to start/stop the Deluge: **SHIFT+SELECT → MIDI → Clock → Input → On** (reset by firmware installs). Until then, ask Alex to press play.
    - **MIDI → MIDI Follow → Channel A = 1** ("Unassigned" means off; then the Deluge ignores the Mac's notes).
    - A firmware upgrade resets both. Re-check after any upgrade.
 3. Alex selects a synth track and starts on the kick. The bass comes in on the next 1.
