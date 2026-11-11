@@ -32,20 +32,36 @@ def flip(d, clips):
             print(f"  clip {c}: {err}", flush=True)
 
 
-def sections(name, n):
+def clip_info(name, n):
     try:
         xml = open(f"{BACKUP}/{name}.XML", errors="ignore").read()
     except OSError:
-        return {}
-    secs = re.findall(r'<(?:instrumentClip|audioClip)\b[^>]*?\bsection="(\d+)"', xml)
-    groups = {}
-    for i, sec in enumerate(secs[:n]):
-        groups.setdefault(int(sec), set()).add(i)
-    return groups
+        return []
+    out = []
+    for m in re.finditer(r"<(?:instrumentClip|audioClip)\b(.*?)>", xml, re.S):
+        sec = re.search(r'\bsection="(\d+)"', m.group(1))
+        path = re.search(r'\bfilePath="([^"]*)"', m.group(1))
+        out.append((int(sec.group(1)) if sec else 0, (path.group(1) if path else "").lower()))
+    return out[:n]
+
+
+def song_sections(info):
+    order, groups = [], {}
+    for i in reversed(range(len(info))):
+        sec = info[i][0]
+        if sec not in groups:
+            order.append(sec)
+        groups.setdefault(sec, set()).add(i)
+    return [groups[k] for k in order]
 
 
 def playing(d):
     return {c["i"] for c in get_song(d)["clips"] if c["play"]}
+
+
+def go(d, want, label):
+    flip(d, playing(d) ^ want)
+    print(f"  {label} {sorted(want)}", flush=True)
 
 
 def perform(d, name, tease=True):
@@ -57,36 +73,26 @@ def perform(d, name, tease=True):
     if not any(c["play"] for c in s["clips"]):
         send(d, press_msg("PLAY"))
     bar = 4 * 60 / max(s["bpm"], 40)
-    groups = sections(name, n)
-    chorus = max(groups.values(), key=len) if groups else set(range(0, n, 2))
-    tease_end = time.time() + (SONG_SECONDS * 0.45 if tease else 0)
-    while time.time() < tease_end:
-        on = playing(d)
-        off = set(range(n)) - on
-        want = max(1, round(n * random.choice([0.2, 0.3, 0.4, 0.5])))
-        if len(on) < want and off:
-            f = random.sample(sorted(off), min(len(off), random.choice([1, 2])))
-        elif len(on) > want:
-            f = random.sample(sorted(on), min(len(on) - 1, random.choice([1, 2])))
-        else:
-            f = [random.choice(sorted(on)), random.choice(sorted(off))] if on and off else []
-        flip(d, f)
-        print(f"  tease {f}", flush=True)
-        time.sleep(bar * random.choice([1, 2]))
-    keep = set(sorted(chorus)[:1])
-    flip(d, playing(d) ^ keep)
-    print(f"  breakdown {sorted(keep)}", flush=True)
+    info = clip_info(name, n)
+    vocal = {i for i, (_, p) in enumerate(info) if re.search(r"vox|vocal|voc\b|voice", p)}
+    secs = song_sections(info) or [set(range(n))]
+    *build, land = secs if len(secs) > 1 else [set(), secs[0]]
+    per = (SONG_SECONDS * 0.6) / max(1, len(build)) if tease else 0
+    for part in (build if tease else []):
+        go(d, part, "section")
+        end = time.time() + max(per, bar * 4)
+        while time.time() < end:
+            time.sleep(bar * random.choice([1, 2]))
+            loose = sorted(part - vocal)
+            if len(loose) > 1:
+                c = random.choice(loose)
+                flip(d, [c])
+                print(f"  vary {c}", flush=True)
+    keep = (land & vocal) or set(sorted(land)[:1])
+    go(d, keep, "breakdown")
     time.sleep(bar * 2)
-    flip(d, playing(d) ^ chorus)
-    print(f"  DROP chorus {sorted(chorus)}", flush=True)
-    time.sleep(max(bar * 8, SONG_SECONDS * 0.4))
-    for _ in range(3):
-        on = playing(d)
-        if len(on) > 1:
-            f = random.sample(sorted(on), max(1, len(on) // 3))
-            flip(d, f)
-            print(f"  outro {f}", flush=True)
-        time.sleep(bar * 2)
+    go(d, land, "DROP")
+    time.sleep(max(bar * 8, SONG_SECONDS * 0.35))
 
 
 if __name__ == "__main__":
