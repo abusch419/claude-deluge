@@ -40,3 +40,7 @@ What each drum can send, and what it can drive. "Live" = working today in tempo.
 
 ## Deluge targets reachable over MIDI today
 Any knob on the selected track via MIDI Follow CCs (filter, resonance, envelope, delay, reverb, volume, pan), note playing on any channel, start/stop/tempo, clip launch/mute via MIDI learn.
+
+## Overheads
+
+Overhead mics are QU-16 channels 3 and 4 (USB audio device "QU-16 Audio", 24 in). Reading them needs macOS microphone permission for Claude.
