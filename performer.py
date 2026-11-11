@@ -25,7 +25,7 @@ def toggle(d, clip, n):
 
 
 def target(frac, n):
-    curve = [0.25, 0.5, 0.75, 1.0, 0.4, 1.0, 0.6, 0.25]
+    curve = [0.2, 0.35, 0.5, 0.6, 0.3, 0.6, 0.4, 0.2]
     return max(1, round(n * curve[min(int(frac * len(curve)), len(curve) - 1)]))
 
 
