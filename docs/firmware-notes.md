@@ -51,7 +51,13 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. One undo step per message (r3).
 - `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.
 
-## Remote control r7 (builds/deluge-v1.3.0-r7.bin, 1781300 bytes, sha256 2858dda3..., firmware branch claude/newclip 5dc1f2e1, not flashed yet)
+## Remote control r8 (builds/deluge-v1.3.0-r8.bin, 1781644 bytes, sha256 20bc8759..., firmware branch claude/newclip 6c46b8d7, not flashed yet)
+Replaces r7. Same rules as r7 except:
+- Instrument clip grid pads are refused (`recording`) while the arrangement is recording.
+- `writeNotes` reply adds `failed`: notes not added for lack of memory, counted apart from overlap `skipped`.
+- If out of memory leaves a `writeNotes`/`rowSettings` edit changing nothing, the empty undo step is deleted. Redo history is still lost in that case.
+
+## Remote control r7 (builds/deluge-v1.3.0-r7.bin, 1781300 bytes, sha256 2858dda3..., firmware branch claude/newclip 5dc1f2e1, superseded by r8)
 Replaces r6. Same rules as r6 except:
 - **PLAY refused whenever record is armed** (`record armed`), playing or stopped. Stopping with record armed deletes clips waiting to become overdubs.
 - `writeNotes` with no notes and no clear → `no notes`; `clear:1` with no notes on an empty row → `nothing to clear` (live.py treats that as done). If every note overlaps an existing one and nothing is cleared, the reply is `added:0, skipped:n` with no undo step, so redo history stays.
