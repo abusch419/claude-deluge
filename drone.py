@@ -141,7 +141,7 @@ class Drone:
         return out + due
 
     def stop(self):
-        out = [[0xB0 | c, 123, 0] for c in (self.drone_ch, self.tom_ch, self.ride_ch, self.hat_ch)]
+        out = [[0x80 | c, n, 0] for c in (self.drone_ch, self.tom_ch, self.ride_ch, self.hat_ch) for n in range(128)]
         return out + [[0xE0 | self.drone_ch, 0, 64]]
 
 
