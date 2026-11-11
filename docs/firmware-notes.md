@@ -59,3 +59,9 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"screen":{}}` or the stock HID request `F0 00 21 7B 01 02 00 00 F7`: reply `F0 00 21 7B 01 02 40 00 00 <768 bytes 7-bit packed> F7`; 6 pages x 128 columns, bit 0 = top row of the page. No text form exists.
 - Refused: LEARN, SELECT while SHIFT is held (opens settings), anything while in the settings menu or MIDI learn (leaving those writes flash), anything while the card routine runs.
 - `python3 deluge.py press|pad|knob|load|screen ... | --test`. `screen` writes ~/Desktop/claude-screenshots/deluge-screen.png.
+
+## Reply semantics (builds/deluge-v1.3.0-hands3.bin, firmware b242908e, not flashed yet)
+- Reply means **done**: open, close, dir, read, write, delete, mkdir, rename, copy, move, utime, session, ping, newClip, getSong, getNotes, writeNotes, rowSettings, saveSong, screen. The work finished before the reply was sent.
+- Reply means **started**: `loadSong` (ok = queued; the load runs right after as its own task, and every other sysex waits until it ends; poll `getSong` or `screen` to see it land). `press`/`pad` with a hold (ok = pressed; the release comes later). `knob` turns (ok = queued; the firmware steps one detent per ~1 ms, one gold edge per ~1 ms, so a turn of 32 lands within ~130 ms).
+- `knob` turns are exact: N detents move exactly N steps, with no encoder acceleration and no gold-knob wiggle filter. Physical knobs still accelerate as before.
+- The handler copies and pops each message before running it and never runs two at once, so a command that waits on the card or the scheduler (an injected press that opens a load, grid clip creation, saving) can't be processed twice. Held presses still release on time while one runs.
