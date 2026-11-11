@@ -48,6 +48,13 @@ class Drone:
         k = self.SHIFTS[getattr(self, "pos", 0) % 4]
         return [n + k for n in self.r["drone"]["notes"]]
 
+    def pluck(self, now, vel):
+        ch = self.r["channels"]["sitar"] - 1
+        out = []
+        for n in self.chord():
+            out += self.note(now, ch, n + 12, max(70, vel * 2 if vel < 64 else vel), 1.5)
+        return out
+
     def toggle(self):
         self.on = not self.on
         st = 0x90 if self.on else 0x80
@@ -96,7 +103,7 @@ class Drone:
 
     def tom(self, now, n, vel):
         e = self.r["echo_cc"]
-        return self.echo(now, self.tom_ch, vel, e, (e["delay"], e["reverb"])) + self.note(now, self.tom_ch, self.toms[n], vel, self.r["note_length_s"]["toms"])
+        return self.echo(now, self.tom_ch, vel, e, (e["delay"], e["reverb"])) + self.note(now, self.tom_ch, self.toms[n], min(127, 60 + vel), self.r["note_length_s"]["toms"])
 
     def hit(self, now, ch, n, vel):
         out = []

@@ -19,9 +19,10 @@
   "port": "Deluge Port 1",
   "channels": {
     "drone": 7,
-    "toms": 8,
+    "toms": 3,
     "ride": 4,
-    "hat": 5
+    "hat": 5,
+    "sitar": 9
   },
   "drums": {
     "channel": 10,
@@ -61,12 +62,12 @@
     "update_hz": 80
   },
   "tom_notes": {
-    "low": 57,
-    "mid": 64,
-    "high": 67
+    "low": 45,
+    "mid": 52,
+    "high": 55
   },
   "note_length_s": {
-    "toms": 0.5,
+    "toms": 0.4,
     "ride": 0.1,
     "hat": 0.04
   },
