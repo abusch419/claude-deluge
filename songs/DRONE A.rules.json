@@ -50,7 +50,7 @@
     "velocity": 115
   },
   "combo": {
-    "window_ms": 120
+    "window_ms": 60
   },
   "wobble": {
     "rate_hz": 5.0,
