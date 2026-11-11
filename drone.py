@@ -1,4 +1,4 @@
-import json, math, os, sys, time
+import json, math, os, random, sys, time
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
 RULES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "songs", "DRONE A.rules.json")
@@ -55,6 +55,19 @@ class Drone:
             out += self.note(now, ch, n + 12, max(70, vel * 2 if vel < 64 else vel), 1.5)
         return out
 
+    OVERTONES = [73, 76, 80, 81, 83, 85, 88, 92, 93, 95]
+
+    def kick_hit(self, now, vel):
+        self.kicks = getattr(self, "kicks", 0) + 1
+        self.kmax = max(getattr(self, "kmax", 1), vel)
+        f = vel / self.kmax
+        out = []
+        if self.kicks % 25 == 0:
+            self.start_wobble(now, vel)
+        if self.on and self.kicks % 5 == 0:
+            out += self.note(now, self.drone_ch, random.choice(self.OVERTONES), round(50 + 50 * f), 2 + 3 * f)
+        return out
+
     def toggle(self):
         self.on = not self.on
         st = 0x90 if self.on else 0x80
@@ -95,7 +108,7 @@ class Drone:
         if self.pending and (force or now - self.pending[0][0] > self.window):
             for t, n, vel in self.pending:
                 if n == self.kick:
-                    self.start_wobble(t, vel)
+                    out += self.kick_hit(t, vel)
                 elif n == self.floor:
                     out += self.tom(t, n, vel)
             self.pending = []

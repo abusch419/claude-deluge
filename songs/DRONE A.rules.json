@@ -44,11 +44,10 @@
   },
   "drone": {
     "notes": [
-      45,
-      52,
-      57
+      57,
+      64
     ],
-    "velocity": 115
+    "velocity": 55
   },
   "combo": {
     "window_ms": 60
