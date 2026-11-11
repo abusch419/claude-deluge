@@ -36,7 +36,10 @@ class Deluge:
         while time.time() < end:
             m = self.i.get_message()
             if m and m[0][:5] == [0xF0, 0, 0x21, 0x7B, 1] and m[0][5] in (4, 5):
-                body = json.loads(bytes(m[0][7:-1]).split(b"\x00")[0])
+                try:
+                    body = json.loads(bytes(m[0][7:-1]).split(b"\x00")[0])
+                except ValueError:
+                    continue
                 if "^" + next(iter(cmd)) in body:
                     return body["^" + next(iter(cmd))]
             time.sleep(0.002)
