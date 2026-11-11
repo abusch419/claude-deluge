@@ -13,7 +13,7 @@ def phrase(motif):
         if pos >= LOOP:
             break
         if deg is not None:
-            rows[SCALE[deg]].append([pos * S, min(dur, LOOP - pos) * S, random.randint(45, 75)])
+            rows[SCALE[deg]].append([pos * S, min(dur, LOOP - pos) * S, random.randint(35, 60)])
         pos += dur
     return rows
 
