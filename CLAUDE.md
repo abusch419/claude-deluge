@@ -46,3 +46,11 @@ Tell Alex one fix at a time, the exact menu path, and never ask him to run comma
 ## Song names
 
 Name every new song `YYYY.MM.DD Name`, e.g. `2026.11.10 Funky lil thing`, and put it in `/SONGS/CLAUDE/` on the card. Never move or change his own songs.
+
+## Lessons (2026-11-10)
+
+- Before starting the Deluge playing, say what is already in the song's clips; anything written there plays along.
+- Sounds designed on paper come out wrong. Tune new patches with Alex by ear, not during a recording.
+- Leads up high get shrill and loud; start low, quiet and sparse.
+- Check the drum hits arriving (listen.py) before blaming the logic; his snare trigger sends very little.
+- Every script must release its notes when stopped.
