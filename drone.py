@@ -109,14 +109,10 @@ class Drone:
             out += self.echo(now, self.hat_ch, vel, h, (h["cc"],)) + self.note(now, self.hat_ch, n, vel, self.r["note_length_s"]["hat"]) + self.brightness_ccs()
         elif ch != self.drum_ch:
             return out
-        elif n == 40:
-            out += self.toggle()
-        elif n == self.snare:
-            out += self.snare_step()
-        elif n in (self.kick, self.floor):
+        elif n in (self.kick, self.snare, self.floor):
             out += self.flush(now)
             self.pending = [p for p in self.pending if p[1] != n] + [(now, n, vel)]
-            if {p[1] for p in self.pending} == {self.kick, self.floor}:
+            if {p[1] for p in self.pending} == {self.kick, self.snare, self.floor}:
                 self.pending = []
                 out += self.toggle()
         elif n in self.toms:
@@ -220,6 +216,7 @@ def run():
     d = Drone(r)
     ins, outs = rtmidi.MidiIn(), rtmidi.MidiOut()
     ins.open_port(ins.get_ports().index(r["port"]))
+    ins.ignore_types(timing=False)
     outs.open_port(outs.get_ports().index(r["port"]))
     for m in d.brightness_ccs() + [[0xE0 | d.drone_ch, 0, 64]]:
         outs.send_message(m)
@@ -229,7 +226,11 @@ def run():
             msgs = []
             while (msg := ins.get_message()):
                 b = msg[0]
-                if len(b) == 3 and b[0] & 0xF0 == 0x90 and b[2] > 0:
+                if b[0] == 0xFC:
+                    print(f"{now:.3f} deluge stop", flush=True)
+                    msgs += d.stop()
+                    d.on = False
+                elif len(b) == 3 and b[0] & 0xF0 == 0x90 and b[2] > 0:
                     print(f"{now:.3f} hit ch {(b[0] & 15) + 1} note {b[1]} vel {b[2]}", flush=True)
                     msgs += d.hit(now, b[0] & 15, b[1], b[2])
             msgs += d.tick(now)
