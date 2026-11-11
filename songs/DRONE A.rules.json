@@ -91,5 +91,10 @@
     "richness_min": 0,
     "richness_max": 90
   },
-  "notes": "Channels are 1-based here; the song file stores them 0-based (inputMidiChannel 1/2/3/4). Ride and hat notes come from the Simmons, accepted on any channel. Toms map: 43 low/floor, 45 mid, 48 high per GM; physical toms unconfirmed, swap the numbers here if they are wrong. Synth CCs reach the tracks through midiKnobs saved in the song, not MIDI Follow. cutoff_max is the 3-octave cap, set by ear on the device. One brightness step per ride hit is 1/(full_scale_bars*4) at a quarter-note ride."
+  "notes": "Channels are 1-based here; the song file stores them 0-based (inputMidiChannel 1/2/3/4). Ride and hat notes come from the Simmons, accepted on any channel. Toms map: 43 low/floor, 45 mid, 48 high per GM; physical toms unconfirmed, swap the numbers here if they are wrong. Synth CCs reach the tracks through midiKnobs saved in the song, not MIDI Follow. cutoff_max is the 3-octave cap, set by ear on the device. One brightness step per ride hit is 1/(full_scale_bars*4) at a quarter-note ride.",
+  "ghost": {
+    "channel": 11,
+    "preset": "SYNTHS/054 Ghostly Sines.XML",
+    "volume": 0.6
+  }
 }

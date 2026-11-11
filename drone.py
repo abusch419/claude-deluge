@@ -64,8 +64,12 @@ class Drone:
         out = []
         if self.kicks % 25 == 0:
             self.start_wobble(now, vel)
-        if self.on and self.kicks % 5 == 0:
-            out += self.note(now, self.drone_ch, random.choice(self.OVERTONES), round(50 + 50 * f), 2 + 3 * f)
+        self.next_ghost = getattr(self, "next_ghost", random.randint(5, 12)) - 1
+        if self.on and self.next_ghost <= 0:
+            self.next_ghost = random.randint(5, 12)
+            g = self.r["ghost"]
+            vel = round(self.r["drone"]["velocity"] * g["volume"])
+            out += self.note(now, g["channel"] - 1, random.choice(self.OVERTONES), vel, random.uniform(2, 10))
         return out
 
     def toggle(self):
