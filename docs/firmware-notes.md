@@ -51,7 +51,17 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. One undo step per message (r3).
 - `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.
 
-## Remote control r3 (builds/deluge-v1.3.0-r3.bin, firmware branch claude/newclip 1592c020, not flashed yet)
+## Remote control r4 (builds/deluge-v1.3.0-r4.bin, firmware branch claude/newclip 40a60dfe, not flashed yet)
+Replaces r3. Changes from r3:
+- **More refusals** (one input would delete content or wipe undo): every `pad` in arranger (`no pads in arranger`; a tap deletes a clip instance); a pad on an empty song view slot or an empty kit row (`pad would add a clip or row`); in clip, keyboard and automation views SELECT turns (`would change preset`), SYNTH/KIT/MIDI/CV (`would change instrument`) and SCALE_MODE (`would clear undo`); SYNC_SCALING everywhere (`would clear undo`). Arranger buttons still work.
+- **Releases** run from their own task, so a held remote input is always released (r3 could freeze the sysex channel on a grid pad tap).
+- **Undo** of `writeNotes`/`rowSettings` reverts the edited clip from any view (r3 could freeze with E177 or edit the current clip instead). `rowSettings` `dir` is now undoable too, in the same step as a length change. A call that changes nothing makes no undo step.
+- `newClip` needs `ch` 1-16 (`bad channel` otherwise). It clears undo only once the clip is in.
+- `^queueFull` now names the dropped command: `{"^queueFull":{"err":"queue full","cmd":"press"}}`.
+- After a successful `loadSong` the browser state matches a load by hand, so next-song works.
+- Stock file commands (`write`, `delete`, `rename`, `move`, `copy`, ...) are untouched and not covered by the remote rules; the install procedure uses stock `write`.
+
+## Remote control r3 (builds/deluge-v1.3.0-r3.bin, firmware branch claude/newclip 1592c020, superseded by r4)
 Replaces r2. Older builds (r2 and earlier) must not be used for press/pad/knob/loadSong: r2 let a remote X_ENC hold + BACK clear the arrangement or a clip.
 - **Off by default.** Settings > Community Features > USB Remote Control (7SEG `REMO`) must be On. Every command below (newClip, getSong, getNotes, writeNotes, rowSettings, saveSong, loadSong, press, pad, knob) answers `{"err":"remote off"}` when it is off and `{"err":"usb only"}` from anything but the Deluge's own USB device port (DIN and USB-hosted devices are refused). Turning the setting off drops queued knob steps and releases held inputs. Stock file commands are unchanged.
 - **Errors** stay strings in `err`; `ok:1` means accepted. `busy` = card access right now, try again in a moment. `loading` = a song load is queued or running. `ui mode active` = something is held or a mode is on (song commands and input alike). `not in session view`, `no memory`, `undo unavailable` (arranger is recording) mean what they say.
@@ -63,7 +73,7 @@ Replaces r2. Older builds (r2 and earlier) must not be used for press/pad/knob/l
 - `{"loadSong":{"path":"SONGS/.../NAME.XML"}}`: first reply `ok:1` (normal reply, request seq). When the load and any song swap finish, the Deluge sends its own message, type 04 seq 0: `{"^loadSong":{"done":1,"path":"..."}}` or `{"err":"load failed","path":"..."}`. Match it by path. Needs song view, no UI mode, nothing held. A LOAD button held by hand during the load does not hang it. `python3 deluge.py load ...` waits for it (120 s).
 - `{"saveSong":{"path":"SONGS/.../NAME.XML"}}` refuses an existing file (`exists`). `"overwrite":1` only works for the song that is loaded, at its own path (`overwrite only the loaded song`).
 - **Remote save and load never write SETTINGS/.** The device's Save also writes CommunityFeatures.XML (startup song "last saved") and MIDIDevices.XML; its Load writes CommunityFeatures.XML ("last opened"). The remote versions skip those on purpose: remote input must never write settings, and for the same reason browser LOAD/SELECT presses are refused in "last opened" mode. So after a remote save or load the startup song is not updated.
-- **Undo.** `writeNotes` (including `clear`) and a `rowSettings` length change are each one undo step on the device, like editing by hand; a trimmed row gets its notes back on undo. A direction change is not undoable (same as the menu). `newClip` still clears undo history, exactly like making a clip by hand (`SessionView::createNewInstrumentClip`). Loading a song clears it too (stock).
+- **Undo.** `writeNotes` (including `clear`) and a `rowSettings` length change are each one undo step on the device, like editing by hand; a trimmed row gets its notes back on undo. A direction change is not undoable in r3 (undoable in r4). `newClip` still clears undo history, exactly like making a clip by hand (`SessionView::createNewInstrumentClip`). Loading a song clears it too (stock).
 - **Queue.** At most 32 JSON sysex messages wait; more get `{"^queueFull":{"err":"queue full"}}` with the request seq.
 - `getSong` returns the song `name`. Names are escaped (`\"`, `\\`, `\u00XX`) and cut to 24 characters with a trailing `~` when cut. Paths with `"` are refused. Replies never pass 1024 bytes.
 - `screen` is gone: use `F0 00 21 7B 01 02 00 00 F7` (`python3 deluge.py screen`).
