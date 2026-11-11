@@ -225,7 +225,7 @@ def run():
     ins.open_port(ins.get_ports().index(r["port"]))
     ins.ignore_types(timing=False)
     outs.open_port(outs.get_ports().index(r["port"]))
-    for m in d.brightness_ccs() + [[0xE0 | d.drone_ch, 0, 64]]:
+    for m in d.brightness_ccs() + [[0xE0 | d.drone_ch, 0, 64]] + d.toggle():
         outs.send_message(m)
     playing = True
     try:
