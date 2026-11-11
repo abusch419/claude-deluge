@@ -168,6 +168,27 @@ def row(d, clip, y, length, direction):
     print(f"row {y} of clip {clip} set")
 
 
+def save_msg(path, overwrite):
+    p = path.upper()
+    name = path.rsplit("/", 1)[-1]
+    if not p.startswith("SONGS/") or not p.endswith(".XML") or ".." in path or "//" in path or "\\" in path \
+            or ":" in path or name.startswith(".") or len(name) <= 4 or len(path) > 200:
+        sys.exit(f"refusing path {path!r}: must be SONGS/.../NAME.XML")
+    args = {"path": path}
+    if overwrite:
+        args["overwrite"] = 1
+    return {"saveSong": args}
+
+
+def save(d, path, overwrite):
+    msg = save_msg(path, overwrite)
+    try:
+        check(d.call(msg))
+    except TimeoutError:
+        sys.exit("no reply in 5s; check the card before retrying")
+    print(f"saved {path}")
+
+
 def test():
     sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/tools")
     from upload import HDR
@@ -202,6 +223,15 @@ def test():
     assert m == [{"rowSettings": {"clip": 1, "y": 36, "length": 1536, "dir": "pingpong"}},
                  {"rowSettings": {"clip": 1, "y": 37, "length": 384, "dir": "none"}},
                  {"rowSettings": {"clip": 1, "y": 38, "length": 384, "dir": "reverse"}}]
+    assert save_msg("SONGS/CLAUDE/2026.11.10 Sitar Jam.XML", False) == \
+        {"saveSong": {"path": "SONGS/CLAUDE/2026.11.10 Sitar Jam.XML"}}
+    assert save_msg("SONGS/A.XML", True) == {"saveSong": {"path": "SONGS/A.XML", "overwrite": 1}}
+    for bad in ["SETTINGS/X.XML", "SONGS/../SETTINGS/X.XML", "SONGS/a.bin", "deluge.bin", "SONGS/.XML", "/SONGS/A.XML"]:
+        try:
+            save_msg(bad, False)
+            raise AssertionError(bad)
+        except SystemExit:
+            pass
     print("ok")
 
 
@@ -223,9 +253,11 @@ if __name__ == "__main__":
             sys.exit("usage: live.py row <clip> <y> [--length N] [--dir forward|reverse|pingpong|none]")
         length = opts.get("--length")
         row(connect(), int(a[1]), int(a[2]), int(length) if length else None, opts.get("--dir"))
+    elif a[:1] == ["save"] and len(a) in (2, 3) and a[2:] in ([], ["--overwrite"]):
+        save(connect(), a[1], len(a) == 3)
     elif a[:1] == ["write"] and len(a) >= 4:
         clear = "--clear" in a
         a = [x for x in a if x != "--clear"]
         write(connect(), int(a[1]), int(a[2]), [parse_note(x) for x in a[3:]], clear)
     else:
-        sys.exit("usage: live.py song | clear <clip> | undo | notes <clip> | write <clip> <pitch|drum row> pos:len:vel[:prob[:iter[:fill]]] ... [--clear] | row <clip> <y> [--length N] [--dir D] | --test")
+        sys.exit("usage: live.py song | clear <clip> | undo | notes <clip> | write <clip> <pitch|drum row> pos:len:vel[:prob[:iter[:fill]]] ... [--clear] | row <clip> <y> [--length N] [--dir D] | save <SONGS/...XML> [--overwrite] | --test")
