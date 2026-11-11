@@ -40,8 +40,11 @@ class Deluge:
                     body = json.loads(bytes(m[0][7:-1]).split(b"\x00")[0])
                 except ValueError:
                     continue
-                if "^" + next(iter(cmd)) in body:
-                    return body["^" + next(iter(cmd))]
+                key = "^" + next(iter(cmd))
+                if "^queueFull" in body:
+                    return body["^queueFull"]
+                if key in body and not (key == "^loadSong" and "path" in body[key]):
+                    return body[key]
             time.sleep(0.002)
         raise TimeoutError(cmd)
 

@@ -34,6 +34,8 @@ KNOB_ALIASES = {"MOD0": "MOD_ENCODER_0", "MOD1": "MOD_ENCODER_1"}
 
 
 def knob_msg(name, turn=0, press=False):
+    if press and turn:
+        sys.exit("knob takes a press or a turn, not both")
     args = {"name": KNOB_ALIASES.get(name.upper(), name.upper()), "turn": turn}
     if press:
         args["press"] = 1
@@ -43,7 +45,7 @@ def knob_msg(name, turn=0, press=False):
 def load_msg(path):
     p = path.upper()
     if not p.startswith("SONGS/") or not p.endswith(".XML") or ".." in path or "//" in path or "\\" in path \
-            or ":" in path or len(path) > 200 or len(path) <= 10:
+            or ":" in path or '"' in path or len(path) > 200 or len(path) <= 10:
         sys.exit(f"refusing path {path!r}: must be SONGS/.../NAME.XML")
     return {"loadSong": {"path": path}}
 
@@ -96,9 +98,9 @@ def run(d, msg):
     print("ok")
 
 
-def load_result(body):
+def load_result(body, path):
     r = body.get("^loadSong") if isinstance(body, dict) else None
-    if r and ("done" in r or "err" in r):
+    if r and ("done" in r or "err" in r) and r.get("path", "").upper() == path.upper():
         return r
     return None
 
@@ -108,9 +110,9 @@ def load(d, path, timeout=120):
     end = time.time() + timeout
     while time.time() < end:
         m = d.i.get_message()
-        if m and m[0][:5] == [0xF0, 0, 0x21, 0x7B, 1] and m[0][5] in (4, 5):
+        if m and m[0][:7] == [0xF0, 0, 0x21, 0x7B, 1, 4, 0]:
             try:
-                r = load_result(json.loads(bytes(m[0][7:-1]).split(b"\x00")[0]))
+                r = load_result(json.loads(bytes(m[0][7:-1]).split(b"\x00")[0]), path)
             except ValueError:
                 r = None
             if r:
@@ -131,16 +133,25 @@ def test():
     assert knob_msg("select", -3) == {"knob": {"name": "SELECT", "turn": -3}}
     assert knob_msg("tempo", 0, True) == {"knob": {"name": "TEMPO", "turn": 0, "press": 1}}
     assert knob_msg("mod1", 2) == {"knob": {"name": "MOD_ENCODER_1", "turn": 2}}
-    assert load_result({"^loadSong": {"ok": 1}}) is None
-    assert load_result({"^loadSong": {"done": 1}}) == {"done": 1}
-    assert load_result({"^loadSong": {"err": "load failed"}}) == {"err": "load failed"}
+    p = "SONGS/CLAUDE/DRONE A.XML"
+    assert load_result({"^loadSong": {"ok": 1}}, p) is None
+    assert load_result({"^loadSong": {"done": 1, "path": p}}, p) == {"done": 1, "path": p}
+    assert load_result({"^loadSong": {"done": 1, "path": "SONGS/OTHER.XML"}}, p) is None
+    assert load_result({"^loadSong": {"done": 1}}, p) is None
+    assert load_result({"^loadSong": {"err": "load failed", "path": p.lower()}}, p) == {"err": "load failed",
+                                                                                      "path": p.lower()}
     assert load_msg("SONGS/CLAUDE/DRONE A.XML") == {"loadSong": {"path": "SONGS/CLAUDE/DRONE A.XML"}}
-    for bad in ["SETTINGS/X.XML", "SONGS/../SETTINGS/X.XML", "deluge.bin", "/SONGS/A.XML"]:
+    for bad in ["SETTINGS/X.XML", "SONGS/../SETTINGS/X.XML", "deluge.bin", "/SONGS/A.XML", 'SONGS/A"B.XML']:
         try:
             load_msg(bad)
             raise AssertionError(bad)
         except SystemExit:
             pass
+    try:
+        knob_msg("x", 2, True)
+        raise AssertionError("press and turn")
+    except SystemExit:
+        pass
     for bad in [(18, 0), (0, 8), (-1, 0)]:
         try:
             pad_msg(*bad)
