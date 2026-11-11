@@ -51,7 +51,21 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. One undo step per message (r3).
 - `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.
 
-## Remote control r5 (builds/deluge-v1.3.0-r5.bin, firmware branch claude/newclip bf176509, not flashed yet)
+## Remote control r6 (builds/deluge-v1.3.0-r6.bin, 1780368 bytes, sha256 0f36268a..., firmware branch claude/newclip 8bdd62a1, not flashed yet)
+Replaces r5. Same rules as r5 except:
+- **BACK only in the song browser.** Outside it BACK is undo, and the next edit deletes the redo log, so a remote BACK could make a change permanent.
+- `writeNotes`/`rowSettings` check undo is possible before starting the undo step, so a refusal keeps redo history (only out-of-memory while creating the step can still lose it, then `undo unavailable`).
+- `writeNotes` `clear:1` clears notes only; the row's MPE expression stays. If the undo snapshot fails it refuses (`undo unavailable`) and leaves the row alone.
+- `rowSettings` with a shorter length trims the row's notes and automation past the new end (one undo step).
+- `getNotes`, `writeNotes`, `rowSettings` take `"name"`: the clip name exactly as `getSong` returned it (long names come back cut to 24 + `~`). Mismatch → `clip changed` (indices shift when clips are added/deleted/moved). live.py always sends it, fetching it from getSong first; `live.py undo` also refuses a snapshot taken of a differently named clip.
+- `getNotes` lists rows with no notes when they have their own rowLen or dir (such a row can repeat across pages).
+- `loadSong` refuses names starting with TEMP (any case, `temp file`) and 0-byte files (`empty file`); a file that does not open as a song fails before the current song is deleted. A remote load still drops unsaved edits, like a load by hand: save first.
+- An injected LOAD press in the browser arms the song swap at once, so the sysex channel can't hang waiting for the deferred release.
+- While record is armed or recording: TEMPO turns and status pads are refused (`recording`).
+- Gold knobs removed from `knob` (SELECT, TEMPO, X, Y only); deluge.py knob refuses the rest.
+- The 32-message queue cap (`queueFull`) also applies to stock file commands: wait for each reply.
+
+## Remote control r5 (builds/deluge-v1.3.0-r5.bin, firmware branch claude/newclip bf176509, superseded by r6)
 Replaces r4. Do not use r4 or older for press/pad/knob: r4 let a SELECT press in clip views open the sound editor (wipes undo) and KEYBOARD open performance view (wipes undo, can write SETTINGS/).
 - **Default deny.** An injected input lands only if its (view, input) pair is on this list; anything else gets `not allowed`. Song view: PLAY, BACK, SONG, CLIP, TAP_TEMPO presses; X, Y, TEMPO, SELECT turns; the status pad (x 16) of an existing clip that is not a pending overdub, rows layout only (launch/mute). Arranger: PLAY, BACK, SONG, TAP_TEMPO; X, Y, TEMPO turns. Instrument clip view: PLAY, BACK, SONG, TAP_TEMPO; X, Y, TEMPO turns; main-grid pads (x 0-15) on an existing row (one undoable note edit). Audio clip view: PLAY, BACK, SONG, TAP_TEMPO; X, TEMPO turns. Keyboard and automation (clip) view: PLAY, BACK, SONG, TAP_TEMPO; TEMPO turn. Load song browser: BACK, SELECT, LOAD presses, SELECT turns (old playing / last-opened rules). Automation over the arranger, performance view and every menu: nothing.
 - Refused now, allowed in r4: SELECT presses outside the browser, KEYBOARD, CLIP outside song view, SHIFT, RECORD, AFFECT_ENTIRE, TRIPLETS, CROSS_SCREEN_EDIT, every knob press, both gold knobs, song view main-grid and section pads, audition/mute pads.

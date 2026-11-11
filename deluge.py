@@ -22,13 +22,12 @@ def pad_msg(x, y):
     return {"pad": {"x": x, "y": y}}
 
 
-KNOB_ALIASES = {"MOD0": "MOD_ENCODER_0", "MOD1": "MOD_ENCODER_1"}
-
-
 def knob_msg(name, turn=0, press=False):
     if press and turn:
         sys.exit("knob takes a press or a turn, not both")
-    args = {"name": KNOB_ALIASES.get(name.upper(), name.upper()), "turn": turn}
+    if name.upper() not in ("SELECT", "TEMPO", "X", "Y"):
+        sys.exit("knob must be SELECT, TEMPO, X or Y")
+    args = {"name": name.upper(), "turn": turn}
     if press:
         args["press"] = 1
     return {"knob": args}
@@ -122,7 +121,6 @@ def test():
     assert pad_msg(16, 7) == {"pad": {"x": 16, "y": 7}}
     assert knob_msg("select", -3) == {"knob": {"name": "SELECT", "turn": -3}}
     assert knob_msg("tempo", 0, True) == {"knob": {"name": "TEMPO", "turn": 0, "press": 1}}
-    assert knob_msg("mod1", 2) == {"knob": {"name": "MOD_ENCODER_1", "turn": 2}}
     p = "SONGS/CLAUDE/DRONE A.XML"
     assert load_result({"^loadSong": {"ok": 1}}, p) is None
     assert load_result({"^loadSong": {"done": 1, "path": p}}, p) == {"done": 1, "path": p}
@@ -137,11 +135,12 @@ def test():
             raise AssertionError(bad)
         except SystemExit:
             pass
-    try:
-        knob_msg("x", 2, True)
-        raise AssertionError("press and turn")
-    except SystemExit:
-        pass
+    for args in [("x", 2, True), ("mod1", 2), ("MOD_ENCODER_0", 1)]:
+        try:
+            knob_msg(*args)
+            raise AssertionError(args)
+        except SystemExit:
+            pass
     for bad in [(18, 0), (0, 8), (-1, 0)]:
         try:
             pad_msg(*bad)
@@ -168,7 +167,7 @@ def test():
 
 USAGE = """usage: deluge.py press <BUTTON>
        deluge.py pad <x 0-17> <y 0-7>
-       deluge.py knob <SELECT|TEMPO|X|Y|MOD_ENCODER_0|MOD_ENCODER_1> <turn> [--press]
+       deluge.py knob <SELECT|TEMPO|X|Y> <turn> [--press]
        deluge.py load <SONGS/.../NAME.XML>
        deluge.py screen [out.png]
        deluge.py --test"""
