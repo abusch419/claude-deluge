@@ -75,7 +75,7 @@ def perform(d, name, tease=True):
     bar = 4 * 60 / max(s["bpm"], 40)
     info = clip_info(name, n)
     vocal = {i for i, (_, p) in enumerate(info) if re.search(r"vox|vocal|voc\b|voice", p)}
-    secs = song_sections(info) or [set(range(n))]
+    secs = [x for x in song_sections(info) if len(x) > 1] or [set(range(n))]
     *build, land = secs if len(secs) > 1 else [set(), secs[0]]
     per = (SONG_SECONDS * 0.6) / max(1, len(build)) if tease else 0
     for part in (build if tease else []):
