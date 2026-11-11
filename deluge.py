@@ -12,22 +12,14 @@ SCREEN_HDR = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x02, 0x40, 0x00, 0x00]
 W, H = 128, 48
 
 
-def hold_args(hold):
-    if hold == "up":
-        return {"up": 1}
-    if hold == "down":
-        return {"down": 1}
-    return {"hold": int(hold)} if hold else {}
+def press_msg(button):
+    return {"press": {"button": button.upper()}}
 
 
-def press_msg(button, hold=None):
-    return {"press": {"button": button.upper(), **hold_args(hold)}}
-
-
-def pad_msg(x, y, hold=None):
+def pad_msg(x, y):
     if not (0 <= x <= 17 and 0 <= y <= 7):
         sys.exit("pad x must be 0-17, y 0-7")
-    return {"pad": {"x": x, "y": y, **hold_args(hold)}}
+    return {"pad": {"x": x, "y": y}}
 
 
 KNOB_ALIASES = {"MOD0": "MOD_ENCODER_0", "MOD1": "MOD_ENCODER_1"}
@@ -126,10 +118,8 @@ def load(d, path, timeout=120):
 
 def test():
     assert press_msg("play") == {"press": {"button": "PLAY"}}
-    assert press_msg("shift", "down") == {"press": {"button": "SHIFT", "down": 1}}
-    assert press_msg("shift", "up") == {"press": {"button": "SHIFT", "up": 1}}
-    assert press_msg("back", "800") == {"press": {"button": "BACK", "hold": 800}}
-    assert pad_msg(17, 7, "200") == {"pad": {"x": 17, "y": 7, "hold": 200}}
+    assert press_msg("back") == {"press": {"button": "BACK"}}
+    assert pad_msg(16, 7) == {"pad": {"x": 16, "y": 7}}
     assert knob_msg("select", -3) == {"knob": {"name": "SELECT", "turn": -3}}
     assert knob_msg("tempo", 0, True) == {"knob": {"name": "TEMPO", "turn": 0, "press": 1}}
     assert knob_msg("mod1", 2) == {"knob": {"name": "MOD_ENCODER_1", "turn": 2}}
@@ -176,8 +166,8 @@ def test():
     print("ok")
 
 
-USAGE = """usage: deluge.py press <BUTTON> [ms|down|up]
-       deluge.py pad <x 0-17> <y 0-7> [ms|down|up]
+USAGE = """usage: deluge.py press <BUTTON>
+       deluge.py pad <x 0-17> <y 0-7>
        deluge.py knob <SELECT|TEMPO|X|Y|MOD_ENCODER_0|MOD_ENCODER_1> <turn> [--press]
        deluge.py load <SONGS/.../NAME.XML>
        deluge.py screen [out.png]
@@ -187,10 +177,10 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["--test"]:
         test()
-    elif a[:1] == ["press"] and len(a) in (2, 3):
-        run(Deluge(), press_msg(a[1], a[2] if len(a) == 3 else None))
-    elif a[:1] == ["pad"] and len(a) in (3, 4):
-        run(Deluge(), pad_msg(int(a[1]), int(a[2]), a[3] if len(a) == 4 else None))
+    elif a[:1] == ["press"] and len(a) == 2:
+        run(Deluge(), press_msg(a[1]))
+    elif a[:1] == ["pad"] and len(a) == 3:
+        run(Deluge(), pad_msg(int(a[1]), int(a[2])))
     elif a[:1] == ["knob"] and len(a) in (3, 4) and a[3:] in ([], ["--press"]):
         run(Deluge(), knob_msg(a[1], int(a[2]), len(a) == 4))
     elif a[:1] == ["load"] and len(a) == 2:

@@ -51,7 +51,15 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. One undo step per message (r3).
 - `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.
 
-## Remote control r4 (builds/deluge-v1.3.0-r4.bin, firmware branch claude/newclip 40a60dfe, not flashed yet)
+## Remote control r5 (builds/deluge-v1.3.0-r5.bin, firmware branch claude/newclip bf176509, not flashed yet)
+Replaces r4. Do not use r4 or older for press/pad/knob: r4 let a SELECT press in clip views open the sound editor (wipes undo) and KEYBOARD open performance view (wipes undo, can write SETTINGS/).
+- **Default deny.** An injected input lands only if its (view, input) pair is on this list; anything else gets `not allowed`. Song view: PLAY, BACK, SONG, CLIP, TAP_TEMPO presses; X, Y, TEMPO, SELECT turns; the status pad (x 16) of an existing clip that is not a pending overdub, rows layout only (launch/mute). Arranger: PLAY, BACK, SONG, TAP_TEMPO; X, Y, TEMPO turns. Instrument clip view: PLAY, BACK, SONG, TAP_TEMPO; X, Y, TEMPO turns; main-grid pads (x 0-15) on an existing row (one undoable note edit). Audio clip view: PLAY, BACK, SONG, TAP_TEMPO; X, TEMPO turns. Keyboard and automation (clip) view: PLAY, BACK, SONG, TAP_TEMPO; TEMPO turn. Load song browser: BACK, SELECT, LOAD presses, SELECT turns (old playing / last-opened rules). Automation over the arranger, performance view and every menu: nothing.
+- Refused now, allowed in r4: SELECT presses outside the browser, KEYBOARD, CLIP outside song view, SHIFT, RECORD, AFFECT_ENTIRE, TRIPLETS, CROSS_SCREEN_EDIT, every knob press, both gold knobs, song view main-grid and section pads, audition/mute pads.
+- **Taps only.** `hold`, `down` and `up` are gone (`taps only`); `deluge.py press <BUTTON>` and `pad <x> <y>` only tap (50 ms).
+- PLAY is refused while stopped with record armed (`record armed`).
+- `knob` turn range is checked before anything is multiplied (r4 could overflow on a huge `turn`).
+
+## Remote control r4 (builds/deluge-v1.3.0-r4.bin, firmware branch claude/newclip 40a60dfe, superseded by r5)
 Replaces r3. Changes from r3:
 - **More refusals** (one input would delete content or wipe undo): every `pad` in arranger (`no pads in arranger`; a tap deletes a clip instance); a pad on an empty song view slot or an empty kit row (`pad would add a clip or row`); in clip, keyboard and automation views SELECT turns (`would change preset`), SYNTH/KIT/MIDI/CV (`would change instrument`) and SCALE_MODE (`would clear undo`); SYNC_SCALING everywhere (`would clear undo`). Arranger buttons still work.
 - **Releases** run from their own task, so a held remote input is always released (r3 could freeze the sysex channel on a grid pad tap).
