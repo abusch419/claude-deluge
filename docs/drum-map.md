@@ -43,4 +43,4 @@ Any knob on the selected track via MIDI Follow CCs (filter, resonance, envelope,
 
 ## Overheads
 
-Overhead mics are QU-16 channels 3 and 4 (USB audio device "QU-16 Audio", 24 in). Reading them needs macOS microphone permission for Claude.
+Kick mic is QU-16 channel 1, snare mic channel 2, overheads channels 3 and 4 (USB audio device "QU-16 Audio", 24 in). Reading them needs macOS microphone permission for Claude.
