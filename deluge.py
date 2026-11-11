@@ -1,3 +1,4 @@
+import json
 import os
 import sys
 import time
@@ -15,7 +16,7 @@ def hold_args(hold):
     if hold == "up":
         return {"up": 1}
     if hold == "down":
-        return {"hold": 1}
+        return {"down": 1}
     return {"hold": int(hold)} if hold else {}
 
 
@@ -29,8 +30,11 @@ def pad_msg(x, y, hold=None):
     return {"pad": {"x": x, "y": y, **hold_args(hold)}}
 
 
+KNOB_ALIASES = {"MOD0": "MOD_ENCODER_0", "MOD1": "MOD_ENCODER_1"}
+
+
 def knob_msg(name, turn=0, press=False):
-    args = {"name": name.upper(), "turn": turn}
+    args = {"name": KNOB_ALIASES.get(name.upper(), name.upper()), "turn": turn}
     if press:
         args["press"] = 1
     return {"knob": args}
@@ -92,14 +96,44 @@ def run(d, msg):
     print("ok")
 
 
+def load_result(body):
+    r = body.get("^loadSong") if isinstance(body, dict) else None
+    if r and ("done" in r or "err" in r):
+        return r
+    return None
+
+
+def load(d, path, timeout=120):
+    run(d, load_msg(path))
+    end = time.time() + timeout
+    while time.time() < end:
+        m = d.i.get_message()
+        if m and m[0][:5] == [0xF0, 0, 0x21, 0x7B, 1] and m[0][5] in (4, 5):
+            try:
+                r = load_result(json.loads(bytes(m[0][7:-1]).split(b"\x00")[0]))
+            except ValueError:
+                r = None
+            if r:
+                if "err" in r:
+                    sys.exit(f"load failed: {r['err']}")
+                print("loaded")
+                return
+        time.sleep(0.002)
+    sys.exit(f"no load result in {timeout}s; check getSong")
+
+
 def test():
     assert press_msg("play") == {"press": {"button": "PLAY"}}
-    assert press_msg("shift", "down") == {"press": {"button": "SHIFT", "hold": 1}}
+    assert press_msg("shift", "down") == {"press": {"button": "SHIFT", "down": 1}}
     assert press_msg("shift", "up") == {"press": {"button": "SHIFT", "up": 1}}
     assert press_msg("back", "800") == {"press": {"button": "BACK", "hold": 800}}
     assert pad_msg(17, 7, "200") == {"pad": {"x": 17, "y": 7, "hold": 200}}
     assert knob_msg("select", -3) == {"knob": {"name": "SELECT", "turn": -3}}
     assert knob_msg("tempo", 0, True) == {"knob": {"name": "TEMPO", "turn": 0, "press": 1}}
+    assert knob_msg("mod1", 2) == {"knob": {"name": "MOD_ENCODER_1", "turn": 2}}
+    assert load_result({"^loadSong": {"ok": 1}}) is None
+    assert load_result({"^loadSong": {"done": 1}}) == {"done": 1}
+    assert load_result({"^loadSong": {"err": "load failed"}}) == {"err": "load failed"}
     assert load_msg("SONGS/CLAUDE/DRONE A.XML") == {"loadSong": {"path": "SONGS/CLAUDE/DRONE A.XML"}}
     for bad in ["SETTINGS/X.XML", "SONGS/../SETTINGS/X.XML", "deluge.bin", "/SONGS/A.XML"]:
         try:
@@ -133,7 +167,7 @@ def test():
 
 USAGE = """usage: deluge.py press <BUTTON> [ms|down|up]
        deluge.py pad <x 0-17> <y 0-7> [ms|down|up]
-       deluge.py knob <SELECT|TEMPO|X|Y|MOD0|MOD1> <turn> [--press]
+       deluge.py knob <SELECT|TEMPO|X|Y|MOD_ENCODER_0|MOD_ENCODER_1> <turn> [--press]
        deluge.py load <SONGS/.../NAME.XML>
        deluge.py screen [out.png]
        deluge.py --test"""
@@ -149,7 +183,7 @@ if __name__ == "__main__":
     elif a[:1] == ["knob"] and len(a) in (3, 4) and a[3:] in ([], ["--press"]):
         run(Deluge(), knob_msg(a[1], int(a[2]), len(a) == 4))
     elif a[:1] == ["load"] and len(a) == 2:
-        run(Deluge(), load_msg(a[1]))
+        load(Deluge(), a[1])
     elif a[:1] == ["screen"] and len(a) in (1, 2):
         screen(Deluge(), *a[1:])
     else:

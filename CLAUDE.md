@@ -54,5 +54,5 @@ Name every new song `YYYY.MM.DD Name`, e.g. `2026.11.10 Funky lil thing`, and pu
 - Leads up high get shrill and loud; start low, quiet and sparse.
 - Check the drum hits arriving (listen.py) before blaming the logic; his snare trigger sends very little.
 - Every script must release its notes when stopped.
-- Do NOT use press/pad/knob/loadSong on the installed "hands" build (b242908e and earlier): review found injected input can reach the Settings > Reset flash write and SETTINGS/ writes. Wait for the reviewed allowlist build.
+- Do NOT use press/pad/knob/loadSong on the "hands" builds (b242908e and earlier): injected input could reach the Settings > Reset flash write and SETTINGS/ writes. The r2 build (allowlist, off by default, USB only) replaces them once Alex has reviewed and flashed it; see docs/firmware-notes.md.
 - Community firmware PRs: per its CONTRIBUTING, agents must not open PRs and AI-sounding PRs get closed. Alex opens them and writes the descriptions; we help him understand each piece.
