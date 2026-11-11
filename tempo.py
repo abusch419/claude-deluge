@@ -1,4 +1,5 @@
 import math, sys, time, rtmidi
+import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
 DRUM_CH = 9
 TRIGGER_NOTES = {35, 38, 43, 45, 48}

@@ -1,4 +1,5 @@
 import json, math, os, sys, time
+import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
 RULES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "songs", "DRONE A.rules.json")
 
@@ -88,10 +89,10 @@ class Drone:
             out += self.echo(now, self.hat_ch, vel, h, (h["cc"],)) + self.note(now, self.hat_ch, n, vel, self.r["note_length_s"]["hat"]) + self.brightness_ccs()
         elif ch != self.drum_ch:
             return out
-        elif n in (self.kick, self.snare, self.floor):
+        elif n in (self.kick, self.floor):
             out += self.flush(now)
             self.pending = [p for p in self.pending if p[1] != n] + [(now, n, vel)]
-            if {p[1] for p in self.pending} == {self.kick, self.snare, self.floor}:
+            if {p[1] for p in self.pending} == {self.kick, self.floor}:
                 self.pending = []
                 out += self.toggle()
         elif n in self.toms:

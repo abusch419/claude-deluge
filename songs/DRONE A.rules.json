@@ -14,7 +14,7 @@
     "hats": {"closed": 42, "open": 46, "pedal": 44}
   },
   "drone": {"notes": [45, 52, 57], "velocity": 100},
-  "combo": {"window_ms": 50},
+  "combo": {"window_ms": 120},
   "wobble": {"rate_hz": 5.0, "min_depth": 600, "max_depth": 3000, "min_s": 2.0, "max_s": 5.0, "update_hz": 80},
   "tom_notes": {"low": 45, "mid": 52, "high": 55},
   "note_length_s": {"toms": 0.15, "ride": 0.1, "hat": 0.04},
