@@ -54,8 +54,8 @@
   },
   "wobble": {
     "rate_hz": 5.0,
-    "min_depth": 600,
-    "max_depth": 3000,
+    "min_depth": 1500,
+    "max_depth": 8191,
     "min_s": 2.0,
     "max_s": 5.0,
     "update_hz": 80

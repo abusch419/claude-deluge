@@ -36,6 +36,10 @@ class Drone:
             if self.sent.get(cc) != v:
                 self.sent[cc] = v
                 out.append([0xB0 | self.drone_ch, cc, v])
+        f = round(25 + 95 * x)
+        if self.sent.get("follow") != f:
+            self.sent["follow"] = f
+            out.append([0xB0, 74, f])
         return out
 
     SHIFTS = [0, 5, -2, 7]
@@ -51,15 +55,17 @@ class Drone:
 
     def snare_step(self):
         self.snares = getattr(self, "snares", 0) + 1
+        self.bright += 0.08
         if not self.on or self.snares % 4:
-            return []
+            return self.brightness_ccs()
         out = [[0x80 | self.drone_ch, n, 0] for n in self.chord()]
         self.pos = getattr(self, "pos", 0) + 1
         return out + [[0x90 | self.drone_ch, n, self.r["drone"]["velocity"]] for n in self.chord()]
 
     def start_wobble(self, now, vel):
         w = self.r["wobble"]
-        f = vel / 127
+        self.kmax = max(getattr(self, "kmax", 1), vel)
+        f = vel / self.kmax
         self.wobble = (now, w["min_depth"] + (w["max_depth"] - w["min_depth"]) * f, w["min_s"] + (w["max_s"] - w["min_s"]) * f)
 
     def bend_at(self, now):
@@ -126,6 +132,10 @@ class Drone:
             out.append([0xE0 | self.drone_ch, v & 0x7F, v >> 7])
             if v == 8192 and now - self.wobble[0] >= self.wobble[2]:
                 self.wobble = None
+        if now - getattr(self, "last_decay", 0) >= 0.1:
+            self.last_decay = now
+            self.bright = max(0.0, self.bright - 0.012)
+            out += self.brightness_ccs()
         due = [m for t, m in self.later if t <= now]
         self.later = [(t, m) for t, m in self.later if t > now]
         return out + due
