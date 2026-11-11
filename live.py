@@ -58,7 +58,7 @@ def parse_note(s):
 def write_msgs(clip, name, y, notes, clear):
     msgs = []
     for i in range(0, max(len(notes), 1), PER_MSG):
-        msgs.append({"writeNotes": {"clip": clip, "name": name, "y": y, "notes": notes[i:i + PER_MSG],
+        msgs.append({"writeNotes": {"clip": clip, **name, "y": y, "notes": notes[i:i + PER_MSG],
                                     "clear": 1 if clear and i == 0 else 0}})
     return msgs
 
@@ -70,7 +70,7 @@ def get_song(d):
 def clip_name(d, clip):
     for c in get_song(d)["clips"]:
         if c["i"] == clip:
-            return c["name"]
+            return {"name": c["name"], "clipName": c.get("clip", "")}
     sys.exit("bad clip")
 
 
@@ -84,8 +84,8 @@ def song(d):
 
 def notes(d, clip):
     name = clip_name(d, clip)
-    r = paged(lambda o: call(d, {"getNotes": {"clip": clip, "name": name, "offset": o}}), "rows")
-    print(f"clip {clip}  len {r['len']}  {r['total']} notes{'  (kit: y is drum row)' if r['kit'] else ''}")
+    r = paged(lambda o: call(d, {"getNotes": {"clip": clip, **name, "offset": o}}), "rows")
+    print(f"clip {clip}  len {r['len']}  {sum(map(len, merge_rows(r['rows']).values()))} notes{'  (kit: y is drum row)' if r['kit'] else ''}")
     settings = row_settings(r["rows"])
     for y, ns in sorted(merge_rows(r["rows"]).items()):
         st = settings.get(y)
@@ -97,7 +97,7 @@ SNAP_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".snapshots"
 
 
 def get_clip(d, clip, name):
-    r = paged(lambda o: call(d, {"getNotes": {"clip": clip, "name": name, "offset": o}}), "rows")
+    r = paged(lambda o: call(d, {"getNotes": {"clip": clip, **name, "offset": o}}), "rows")
     return r["len"], merge_rows(r["rows"]), row_settings(r["rows"])
 
 
@@ -118,7 +118,7 @@ def restore_msgs(clip, name, clip_len, current, old):
     msgs = []
     for y in sorted(set(current) | set(old), key=int):
         st = old.get(y, {"length": 0, "dir": "none"})
-        msgs.append({"rowSettings": {"clip": clip, "name": name, "y": int(y), "length": st["length"] or clip_len,
+        msgs.append({"rowSettings": {"clip": clip, **name, "y": int(y), "length": st["length"] or clip_len,
                                      "dir": st["dir"]}})
     return msgs
 
@@ -127,7 +127,7 @@ def put_rows(d, clip, name, rows):
     for y, ns in rows.items():
         for m in write_msgs(clip, name, int(y), ns, True):
             r = call(d, m)
-            if "err" in r:
+            if "err" in r and r["err"] != "nothing to clear":
                 sys.exit(r["err"])
 
 
@@ -175,7 +175,7 @@ def write(d, clip, y, notes, clear):
 def row(d, clip, y, length, direction):
     name = clip_name(d, clip)
     snapshot(d, clip, name)
-    args = {"clip": clip, "name": name, "y": y}
+    args = {"clip": clip, **name, "y": y}
     if length is not None:
         args["length"] = length
     if direction is not None:
@@ -208,17 +208,20 @@ def save(d, path, overwrite):
 def test():
     sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/tools")
     from upload import HDR
-    m = write_msgs(2, "Sitar", 60, [[0, 48, 100], [96, 48, 90], [192, 24, 80], [288, 24, 70], [384, 96, 127]], True)
+    sitar = {"name": "Sitar", "clipName": ""}
+    m = write_msgs(2, sitar, 60, [[0, 48, 100], [96, 48, 90], [192, 24, 80], [288, 24, 70], [384, 96, 127]], True)
     assert len(m) == 2
     assert m[0]["writeNotes"]["clear"] == 1 and m[1]["writeNotes"]["clear"] == 0
     assert m[1]["writeNotes"]["notes"] == [[384, 96, 127]]
     body = json.dumps(m[0], separators=(",", ":")).encode()
-    assert body == b'{"writeNotes":{"clip":2,"name":"Sitar","y":60,"notes":[[0,48,100],[96,48,90],[192,24,80],[288,24,70]],"clear":1}}'
+    assert body == b'{"writeNotes":{"clip":2,"name":"Sitar","clipName":"","y":60,"notes":[[0,48,100],[96,48,90],[192,24,80],[288,24,70]],"clear":1}}'
     frame = HDR + [9] + list(body) + [0xF7]
     assert len(frame) < 1024 and all(b < 0x80 for b in frame[1:-1])
-    assert write_msgs(0, "", 36, [], True) == [{"writeNotes": {"clip": 0, "name": "", "y": 36, "notes": [], "clear": 1}}]
+    blank = {"name": "", "clipName": ""}
+    assert write_msgs(0, blank, 36, [], True) == \
+        [{"writeNotes": {"clip": 0, "name": "", "clipName": "", "y": 36, "notes": [], "clear": 1}}]
     assert parse_note("96:48:100") == [96, 48, 100]
-    raw = b'{"^getSong": {\n"bpm": 120,\n"root": 0,\n"mode": 2741,\n"scale": "MAJOR",\n"bar": 384,\n"total": 3,\n"offset": 0,\n"clips": [{ "i": 0, "type": "synth", "name": "Sitar", "ch": 6, "len": 384, "play": 1},{ "i": 1, "type": "kit", "name": "000 TR-808", "ch": 0, "len": 768, "play": 0}]}}'
+    raw = b'{"^getSong": {\n"bpm": 120,\n"root": 0,\n"mode": 2741,\n"scale": "MAJOR",\n"bar": 384,\n"total": 3,\n"offset": 0,\n"clips": [{ "i": 0, "type": "synth", "name": "Sitar", "ch": 6, "len": 384, "play": 1},{ "i": 1, "type": "kit", "name": "000 TR-808", "clip": "Verse", "ch": 0, "len": 768, "play": 0}]}}'
     pages = [json.loads(raw)["^getSong"],
              {"bpm": 120, "total": 3, "offset": 2, "clips": [{"i": 2, "type": "audio", "name": "", "ch": 0, "len": 96, "play": 0}]}]
     seen = []
@@ -235,10 +238,11 @@ def test():
     st = row_settings(rows)
     assert st == {36: {"length": 1536, "dir": "pingpong"}, 38: {"length": 0, "dir": "reverse"}}
     snap = json.loads(json.dumps({"settings": st}))["settings"]
-    m = restore_msgs(1, "Kit", 384, {"37": {"length": 768, "dir": "forward"}}, snap)
-    assert m == [{"rowSettings": {"clip": 1, "name": "Kit", "y": 36, "length": 1536, "dir": "pingpong"}},
-                 {"rowSettings": {"clip": 1, "name": "Kit", "y": 37, "length": 384, "dir": "none"}},
-                 {"rowSettings": {"clip": 1, "name": "Kit", "y": 38, "length": 384, "dir": "reverse"}}]
+    kit = {"name": "Kit", "clipName": "A"}
+    m = restore_msgs(1, kit, 384, {"37": {"length": 768, "dir": "forward"}}, snap)
+    assert m == [{"rowSettings": {"clip": 1, "name": "Kit", "clipName": "A", "y": 36, "length": 1536, "dir": "pingpong"}},
+                 {"rowSettings": {"clip": 1, "name": "Kit", "clipName": "A", "y": 37, "length": 384, "dir": "none"}},
+                 {"rowSettings": {"clip": 1, "name": "Kit", "clipName": "A", "y": 38, "length": 384, "dir": "reverse"}}]
     assert save_msg("SONGS/CLAUDE/2026.11.10 Sitar Jam.XML", False) == \
         {"saveSong": {"path": "SONGS/CLAUDE/2026.11.10 Sitar Jam.XML"}}
     assert save_msg("SONGS/A.XML", True) == {"saveSong": {"path": "SONGS/A.XML", "overwrite": 1}}
@@ -251,7 +255,18 @@ def test():
     class Fake:
         def call(self, cmd):
             return pages[0] if cmd["getSong"]["offset"] == 0 else pages[1]
-    assert clip_name(Fake(), 1) == "000 TR-808" and clip_name(Fake(), 2) == ""
+    assert clip_name(Fake(), 1) == {"name": "000 TR-808", "clipName": "Verse"}
+    assert clip_name(Fake(), 2) == {"name": "", "clipName": ""}
+    class Dev:
+        def __init__(self):
+            self.sent = []
+        def call(self, cmd):
+            self.sent.append(cmd)
+            return {"err": "nothing to clear"} if cmd["writeNotes"]["y"] == 64 else {"added": 0, "skipped": 0}
+    dev = Dev()
+    put_rows(dev, 1, kit, {"60": [], "64": []})
+    assert [m["writeNotes"]["y"] for m in dev.sent] == [60, 64]
+    assert all(m["writeNotes"]["clipName"] == "A" for m in dev.sent)
     print("ok")
 
 

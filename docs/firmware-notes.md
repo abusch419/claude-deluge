@@ -51,7 +51,17 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. One undo step per message (r3).
 - `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.
 
-## Remote control r6 (builds/deluge-v1.3.0-r6.bin, 1780368 bytes, sha256 0f36268a..., firmware branch claude/newclip 8bdd62a1, not flashed yet)
+## Remote control r7 (builds/deluge-v1.3.0-r7.bin, 1781300 bytes, sha256 2858dda3..., firmware branch claude/newclip 5dc1f2e1, not flashed yet)
+Replaces r6. Same rules as r6 except:
+- **PLAY refused whenever record is armed** (`record armed`), playing or stopped. Stopping with record armed deletes clips waiting to become overdubs.
+- `writeNotes` with no notes and no clear → `no notes`; `clear:1` with no notes on an empty row → `nothing to clear` (live.py treats that as done). If every note overlaps an existing one and nothing is cleared, the reply is `added:0, skipped:n` with no undo step, so redo history stays.
+- `getNotes`: a row with no notes but its own rowLen/dir counts as one item in total/count/offset, so it shows on exactly one page and paging always advances (r6 could stall on many such rows).
+- `getSong` clips also carry `clip`: the clip's own name (often empty). Note commands take `clipName` next to `name`; either mismatch → `clip changed`. live.py sends both.
+- A `name`/`clipName` containing `\` is refused (`bad name`). Names with `"`, `\` or non-ASCII come back escaped from getSong and can never match, so guarding on them fails closed: rename the clip or instrument to plain ASCII.
+- Remote LOAD/SELECT presses in the song browser get the same TEMP/empty refusals and open-before-delete check as `loadSong` (refusal is a popup; the press reply is still ok). Manual loads are stock.
+- Undo exceptions (cleared on purpose, like by hand): `newClip`, and any song load (`loadSong` or a browser load).
+
+## Remote control r6 (builds/deluge-v1.3.0-r6.bin, 1780368 bytes, sha256 0f36268a..., firmware branch claude/newclip 8bdd62a1, superseded by r7)
 Replaces r5. Same rules as r5 except:
 - **BACK only in the song browser.** Outside it BACK is undo, and the next edit deletes the redo log, so a remote BACK could make a change permanent.
 - `writeNotes`/`rowSettings` check undo is possible before starting the undo step, so a refusal keeps redo history (only out-of-memory while creating the step can still lose it, then `undo unavailable`).
