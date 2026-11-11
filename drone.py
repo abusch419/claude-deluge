@@ -120,6 +120,9 @@ class Drone:
 
     def hit(self, now, ch, n, vel):
         out = []
+        if not getattr(self, "started", False) and ch == self.drum_ch:
+            self.started = True
+            out += self.toggle()
         if n in self.rides:
             self.bright += self.step
             out += self.note(now, self.ride_ch, n, vel, self.r["note_length_s"]["ride"]) + self.brightness_ccs()
@@ -238,7 +241,7 @@ def run():
     ins.open_port(ins.get_ports().index(r["port"]))
     ins.ignore_types(timing=False)
     outs.open_port(outs.get_ports().index(r["port"]))
-    for m in d.brightness_ccs() + [[0xE0 | d.drone_ch, 0, 64]] + d.toggle():
+    for m in d.brightness_ccs() + [[0xE0 | d.drone_ch, 0, 64]]:
         outs.send_message(m)
     playing = True
     try:
