@@ -8,7 +8,7 @@ DRUM_CH, KICK, SNARE, TOMS = 9, 35, 38, {43, 45, 48}
 TRIGGERS = {KICK, SNARE} | TOMS
 BASS_CH, SKANK_CH, ORGAN_CH = 13, 12, 14
 WINDOW, START_HITS = 10.0, 6
-ECHO_CC, VERB_CC, ECHO_BASE, ECHO_THROW, VERB = 14, 13, 8, 24, 40
+ECHO_CC, VERB_CC, ECHO_BASE, ECHO_THROW, VERB = 14, 13, 8, 24, 70
 PHASE_PULL = 0.3
 CHORDS = [[57, 60, 64], [57, 62, 65]]
 BASS = [{0: (33, 3), 6: (40, 2), 8: (33, 3), 12: (36, 1), 14: (38, 2)},
@@ -31,23 +31,24 @@ class Dub:
     def silence(self):
         out = [[0x80 | ch, n, 0] for _, ch, n in self.held]
         self.held = []
-        return out + [[0xB0 | ch, 123, 0] for ch in (BASS_CH, SKANK_CH, ORGAN_CH)]
+        return out + [[0xB0 | SKANK_CH, ECHO_CC, ECHO_BASE]] + [[0xB0 | ch, 123, 0] for ch in (BASS_CH, SKANK_CH, ORGAN_CH)]
 
     def hit(self, now, note):
         if note not in TRIGGERS:
             return []
         if not self.onsets or now - self.onsets[-1] > 0.03:
             self.onsets.append(now)
-        if self.first is None and note == KICK:
+        if note == KICK and not self.running:
             self.first = now
         if not self.running:
             return []
         if note == KICK and self.last_beat is not None and not self.aligned:
             self.aligned = True
             pos = round((now - self.next_step) / (60 / self.bpm / 4)) + self.step
-            if pos % 16 in (14, 15, 0, 1, 2):
-                self.step += 8
-                print("one-drop: kick moved to beat 3", flush=True)
+            shift = (8 - round(pos / 4) * 4) % 16
+            if shift:
+                self.step += shift
+                print(f"one-drop: moved bar by {shift} steps", flush=True)
         if note == KICK and self.last_beat is not None:
             q = 60 / self.bpm
             err = now - self.last_beat
@@ -79,7 +80,7 @@ class Dub:
             out.append([0xB0 | SKANK_CH, ECHO_CC, self.echo_cc.pop(0)[1]])
         if not self.running and self.bpm and len(self.onsets) >= START_HITS and self.first is not None:
             bar = 4 * 60 / self.bpm
-            self.next_step = self.first + int((now - self.first) / bar + 1) * bar
+            self.next_step = self.first + bar / 2 + int((now - self.first - bar / 2) / bar + 1) * bar
             self.running = True
             out += [[0xB0 | SKANK_CH, ECHO_CC, ECHO_BASE], [0xB0 | SKANK_CH, VERB_CC, VERB]]
             print(f"start {self.bpm:.1f} bpm", flush=True)
@@ -108,20 +109,20 @@ class Dub:
             print(f"bar {bar}", flush=True)
         if s in bass and self.drop_bar is None and move != 2:
             n, length = bass[s]
-            out += self.note(now, BASS_CH, n, 75, length * six * 0.9)
+            out += self.note(now, BASS_CH, n, 100, length * six * 0.9)
         if s in SKANK and move not in (0, 2):
-            if move == 1 and s == 12:
+            if s == 12 and (move == 1 or bar % 2 == 1):
                 out += self.throw_echo(now, 4)
             for n in chord:
-                out += self.note(now, SKANK_CH, n, 55, six * 0.6)
+                out += self.note(now, SKANK_CH, n, 75, six * 0.6)
         if s % 2 == 0 and self.throw:
             self.throw = False
-            out += self.throw_echo(now, 2)
+            out += self.throw_echo(now, 4)
             for n in chord:
                 out += self.note(now, SKANK_CH, n + 12, 70, six * 0.6)
         if s in BUBBLE and self.drop_bar is None and move is None:
             for n in chord[1:]:
-                out += self.note(now, ORGAN_CH, n, 35, six * 0.7)
+                out += self.note(now, ORGAN_CH, n, 50, six * 0.7)
         return out
 
 def demo():
@@ -146,11 +147,12 @@ def demo():
     assert any(m[0] & 15 == BASS_CH for _, m in ons)
     assert any(m[0] & 15 == SKANK_CH and m[2] == 70 for _, m in ons)
     ccs = [m[2] for _, m in sent if m[0] == 0xB0 | SKANK_CH and m[1] == ECHO_CC]
-    assert ECHO_THROW in ccs and ccs[-1] == ECHO_BASE, ccs
+    assert ECHO_THROW in ccs, ccs
     while t < 60 * q + 12:
         sent += [(t, m) for m in d.tick(t)]
         t += 0.01
     assert not d.running and not d.held
+    assert [m[2] for _, m in sent if m[0] == 0xB0 | SKANK_CH and m[1] == ECHO_CC][-1] == ECHO_BASE
     print("ok")
 
 
