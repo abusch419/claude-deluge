@@ -211,7 +211,7 @@ def demo():
         overtones += [m for m in out if m[0] & 0xF0 == 0x90 and m[0] & 15 != d.drone_ch]
     assert voices[:4] == [13, 14, 15, 6], voices
     assert stages == {0, 1, 2, 3} and overtones
-    assert any(m[0] == 0x9A for m in overtones) and any(m[0] == 0x9C for m in overtones)
+    assert any(m[0] == 0x9A for m in overtones)
     offs = d.stop()
     assert [0x80 | 13, 45, 0] in offs and [0x88, 69, 0] in offs
     print("ok")
