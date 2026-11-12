@@ -5,3 +5,9 @@ Play it: load the song, then `python3 drone.py`. Silent until the first drum hit
 - First hit: drone (Stars pad, A + E) comes in. Kick+snare+floor tom dead together toggles it.
 - Toms: FM bell on A / E / G.
 - Kick: every 25th wobbles the drone; every 5-12 kicks a ghost tone (A major 9, 2-10 s, 60% volume).
+
+# 2026.11.11 Brent Drone 2
+
+Card: /SONGS/CLAUDE/2026.11.11 Brent Drone 2.XML. Same rig, `python3 drone.py`.
+- Drone is an octave down (A1 + E2). Each wobble (every 25th kick) moves it to the next waveform: Stars pad, triangle (ch14), saw (ch15), square (ch16).
+- Overtones (every 5-12 kicks) follow a chord cycle that moves on every 25-50 kicks: A major 9 (Ghostly Sines + quiet Noise Lead sizzle), A7 (Detuned Saw Pad hit, ch12), A minor 6 (Laser Toms), A major (Sitar strummed like a tanpura, ch9).

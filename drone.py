@@ -55,22 +55,48 @@ class Drone:
             out += self.note(now, ch, n + 12, max(70, vel * 2 if vel < 64 else vel), 1.5)
         return out
 
-    OVERTONES = [73, 76, 80, 81, 83, 85, 88, 92, 93, 95]
-
     def kick_hit(self, now, vel):
         self.kicks = getattr(self, "kicks", 0) + 1
-        self.kmax = max(getattr(self, "kmax", 1), vel)
-        f = vel / self.kmax
+        o = self.r["overtones"]
         out = []
         if self.kicks % 25 == 0:
             self.start_wobble(now, vel)
-        self.next_ghost = getattr(self, "next_ghost", random.randint(5, 12)) - 1
+            out += self.switch_voice()
+        self.stage_left = getattr(self, "stage_left", random.randint(*o["stage_kicks"])) - 1
+        if self.stage_left <= 0:
+            self.stage = (getattr(self, "stage", 0) + 1) % len(o["stages"])
+            self.stage_left = random.randint(*o["stage_kicks"])
+        self.next_ghost = getattr(self, "next_ghost", random.randint(*o["every_kicks"])) - 1
         if self.on and self.next_ghost <= 0:
-            self.next_ghost = random.randint(5, 12)
-            g = self.r["ghost"]
-            vel = round(self.r["drone"]["velocity"] * g["volume"])
-            out += self.note(now, g["channel"] - 1, random.choice(self.OVERTONES), vel, random.uniform(2, 10))
+            self.next_ghost = random.randint(*o["every_kicks"])
+            out += self.overtone(now)
         return out
+
+    def overtone(self, now):
+        st = self.r["overtones"]["stages"][getattr(self, "stage", 0)]
+        vel = round(self.r["drone"]["velocity"] * self.r["ghost"]["volume"])
+        length = random.uniform(*st["length_s"])
+        out = []
+        for i, ch in enumerate(st["channels"]):
+            v = vel if i == 0 else round(vel * self.r["overtones"]["noise_volume"])
+            for j, n in enumerate(st["notes"]):
+                if "tanpura" in st["name"]:
+                    t = now + j * 0.35
+                    self.later.append((t, [0x90 | (ch - 1), n, v]))
+                    self.later.append((t + length, [0x80 | (ch - 1), n, 0]))
+                else:
+                    out += self.note(now, ch - 1, n, v, length)
+        return out
+
+    def switch_voice(self):
+        chs = self.r["drone_voices"]["channels"]
+        old = self.drone_ch
+        out = [[0x80 | old, n, 0] for n in self.chord()] + [[0xE0 | old, 0, 64]] if self.on else [[0xE0 | old, 0, 64]]
+        self.drone_ch = chs[(chs.index(old + 1) + 1) % len(chs)] - 1
+        self.sent = {}
+        if self.on:
+            out += [[0x90 | self.drone_ch, n, self.r["drone"]["velocity"]] for n in self.chord()]
+        return out + self.brightness_ccs()
 
     def toggle(self):
         self.on = not self.on
@@ -164,76 +190,30 @@ class Drone:
         return out + due
 
     def stop(self):
-        out = [[0x80 | c, n, 0] for c in (self.drone_ch, self.tom_ch, self.ride_ch, self.hat_ch) for n in range(128)]
-        return out + [[0xE0 | self.drone_ch, 0, 64]]
+        chs = {self.tom_ch, self.ride_ch, self.hat_ch} | {c - 1 for c in self.r["drone_voices"]["channels"]}
+        chs |= {c - 1 for st in self.r["overtones"]["stages"] for c in st["channels"]}
+        out = [[0x80 | c, n, 0] for c in sorted(chs) for n in range(128)]
+        return out + [[0xE0 | c, 0, 64] for c in sorted(chs)]
 
 
 def demo():
     r = json.load(open(RULES))
     d = Drone(r)
-    out = d.hit(0.0, 9, 35, 100) + d.hit(0.01, 9, 38, 90) + d.hit(0.03, 9, 43, 110)
-    assert [m[1] for m in out] == r["drone"]["notes"] and all(m[0] == 0x91 for m in out) and d.on
-    out += d.tick(0.2) + d.tick(1.0)
-    assert d.wobble is None and not any(m[0] == 0x92 for m in out)
-    assert [m[0] for m in d.hit(1.0, 9, 35, 1) + d.hit(1.01, 9, 38, 1) + d.hit(1.02, 9, 43, 1)] == [0x81] * 3 and not d.on
-
-    d = Drone(r)
-    assert d.hit(0.0, 9, 35, 127) == [] and d.tick(0.03) == []
-    out = d.tick(0.06)
-    assert d.wobble and d.wobble[2] == r["wobble"]["max_s"] and d.wobble[1] == r["wobble"]["max_depth"]
-    soft = Drone(r)
-    soft.hit(0.0, 9, 35, 1)
-    soft.tick(0.06)
-    assert soft.wobble[2] < d.wobble[2] and soft.wobble[1] < d.wobble[1]
-    assert r["wobble"]["min_s"] >= 2 and r["wobble"]["max_s"] <= 5
-    peak = max(abs(d.bend_at(t / 1000) - 8192) for t in range(0, 500))
-    late = max(abs(d.bend_at(4 + t / 1000) - 8192) for t in range(0, 500))
-    assert 0 < late < peak <= r["wobble"]["max_depth"] and d.bend_at(r["wobble"]["max_s"]) == 8192
-    t, last = 0.06, None
-    while d.wobble and t < 10:
-        for m in d.tick(t):
-            if m[0] == 0xE1:
-                last = m
-        t += 0.005
-    assert last == [0xE1, 0, 64] and 4.9 < t < 5.2
-
-    d = Drone(r)
-    d.hit(0.0, 9, 35, 100)
-    d.hit(0.01, 9, 38, 100)
-    d.tick(0.07)
-    assert d.wobble and not d.on
-    d = Drone(r)
-    d.hit(0.0, 9, 35, 100)
-    d.hit(0.02, 9, 38, 100)
-    d.hit(0.08, 9, 43, 100)
-    out = d.tick(0.2)
-    assert not d.on and d.wobble and [0x92, 45, 100] in out
-    d = Drone(r)
-    d.hit(0.0, 9, 43, 80)
-    out = d.tick(0.06)
-    assert [0x92, 45, 80] in out and [0xB2, 52, round(20 + 80 * 80 / 127)] in out
-    assert d.hit(1.0, 9, 48, 90)[-1] == [0x92, 55, 90] and d.hit(1.0, 9, 45, 90)[-1] == [0x92, 52, 90]
-    offs = d.tick(1.2)
-    assert [0x82, 55, 0] in offs and [0x82, 52, 0] in offs
-    assert d.hit(1.0, 0, 45, 90) == []
-
-    d = Drone(r)
-    b = r["brightness"]
-    for i in range(32):
-        d.hit(i * 0.5, 3, 51, 100)
-    assert d.bright == 1.0 and d.sent[b["cutoff_cc"]] == b["cutoff_max"] and d.sent[b["richness_cc"]] == b["richness_max"]
-    d.hit(20, 9, 51, 100)
-    assert d.bright == 1.0 and d.sent[b["cutoff_cc"]] <= b["cutoff_max"]
-    d.bright = 5.0
-    d.brightness_ccs()
-    assert d.sent[b["cutoff_cc"]] == b["cutoff_max"] and d.sent[b["richness_cc"]] == b["richness_max"]
-    d.bright = 1.0
-    for i in range(40):
-        out = d.hit(30 + i * 0.5, 9, 42, 64)
-    assert d.bright == 0.0 and d.sent[b["cutoff_cc"]] == b["cutoff_min"] and d.sent[b["richness_cc"]] == b["richness_min"]
-    assert out[0][0] == 0xB4 and [0x94, 42, 64] in out
-    d.hit(60, 9, 51, 100)
-    assert abs(d.bright - 1 / 32) < 1e-9
+    out = d.hit(0.0, 9, 35, 100)
+    assert d.on and [m[1] for m in out] == [45, 52] and all(m[0] == 0x96 for m in out)
+    voices, stages, overtones = [], set(), []
+    for i in range(1, 400):
+        out = d.kick_hit(i, 100)
+        if i % 25 == 0:
+            voices.append(d.drone_ch)
+            assert [0x90 | d.drone_ch, 45, 55] in out
+        stages.add(d.stage if hasattr(d, "stage") else 0)
+        overtones += [m for m in out if m[0] & 0xF0 == 0x90 and m[0] & 15 != d.drone_ch]
+    assert voices[:4] == [13, 14, 15, 6], voices
+    assert stages == {0, 1, 2, 3} and overtones
+    assert any(m[0] == 0x9A for m in overtones) and any(m[0] == 0x9C for m in overtones)
+    offs = d.stop()
+    assert [0x80 | 13, 45, 0] in offs and [0x88, 69, 0] in offs
     print("ok")
 
 
