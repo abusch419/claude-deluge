@@ -16,6 +16,8 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 
 - 2026-11-12 Dub Machine Play (2-bar Stalag bass, skank, organ bubble, 808 one-drop looping with no changes): "sounds boring as hell".
 
+- Untested by Alex (2026-11-12): Dub Machine Play 2 choices: loud Plucky Sync bass, skank and organ quieter, sparse FM Bell melody with echo, 8-bar dub moves.
+
 ## Liked
 
 - Moogsichord (bass and keys), "pretty and interesting".

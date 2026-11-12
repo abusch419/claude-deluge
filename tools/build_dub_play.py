@@ -6,18 +6,18 @@ BASS = [{0: (33, 3), 6: (40, 2), 8: (33, 3), 12: (36, 1), 14: (38, 2)},
         {0: (38, 3), 6: (33, 2), 8: (38, 4)}]
 
 
-def data(notes):
+def data(notes, limit=LEN):
     notes = sorted(notes)
     for (p, l, _), (p2, _, _) in zip(notes, notes[1:]):
         assert p + l <= p2, notes
-    assert all(0 <= p and p + l <= LEN for p, l, _ in notes)
+    assert all(0 <= p and p + l <= limit for p, l, _ in notes)
     return "0x" + "".join("%08X%08X%02X4014000000" % n for n in notes)
 
 
-def synth_rows(rows):
+def synth_rows(rows, limit=LEN):
     out = "<noteRows>\n"
     for y in sorted(rows):
-        out += '\t\t\t\t<noteRow\n\t\t\t\t\ty="%d"\n\t\t\t\t\tnoteDataWithSplitProb="%s" />\n' % (y, data(rows[y]))
+        out += '\t\t\t\t<noteRow\n\t\t\t\t\ty="%d"\n\t\t\t\t\tnoteDataWithSplitProb="%s" />\n' % (y, data(rows[y], limit))
     return out + "\t\t\t</noteRows>"
 
 
