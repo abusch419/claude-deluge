@@ -2,12 +2,12 @@ import sys, time, rtmidi
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 import tempo
 
-tempo.MIN_BPM, tempo.MAX_BPM, tempo.PREFERRED_BPM = 66, 86, 75
+tempo.MIN_BPM, tempo.MAX_BPM, tempo.PREFERRED_BPM = 62, 82, 72
 
 DRUM_CH, KICK, SNARE, TOMS = 9, 35, 38, {43, 45, 48}
 TRIGGERS = {KICK, SNARE} | TOMS
 BASS_CH, SKANK_CH, ORGAN_CH = 13, 12, 14
-WINDOW, START_HITS = 10.0, 6
+WINDOW, START_HITS, COMBO_S = 10.0, 4, 0.06
 ECHO_CC, VERB_CC, ECHO_BASE, ECHO_THROW, VERB = 14, 13, 8, 24, 70
 PHASE_PULL = 0.3
 CHORDS = [[57, 60, 64], [57, 62, 65]]
@@ -23,6 +23,7 @@ class Dub:
         self.running, self.step, self.next_step = False, 0, None
         self.held, self.throw, self.drop_bar = [], False, None
         self.last_beat, self.echo_cc, self.aligned = None, [], False
+        self.last_hit, self.cue = {}, None
 
     def note(self, now, ch, n, vel, dur):
         self.held.append((now + dur, ch, n))
@@ -38,8 +39,14 @@ class Dub:
             return []
         if not self.onsets or now - self.onsets[-1] > 0.03:
             self.onsets.append(now)
-        if note == KICK and not self.running:
-            self.first = now
+        self.last_hit[note] = now
+        if all(now - self.last_hit.get(n, -9) < COMBO_S for n in (KICK, SNARE, 43)):
+            self.last_hit = {}
+            if self.running:
+                self.cue = "stop"
+            elif self.bpm and len(self.onsets) >= START_HITS:
+                self.cue = now
+            return []
         if not self.running:
             return []
         if note == KICK and self.last_beat is not None and not self.aligned:
@@ -78,9 +85,13 @@ class Dub:
             self.bpm = est if self.bpm is None else self.bpm + (est - self.bpm) * 0.5
         while self.echo_cc and now >= self.echo_cc[0][0]:
             out.append([0xB0 | SKANK_CH, ECHO_CC, self.echo_cc.pop(0)[1]])
-        if not self.running and self.bpm and len(self.onsets) >= START_HITS and self.first is not None:
-            bar = 4 * 60 / self.bpm
-            self.next_step = self.first + bar / 2 + int((now - self.first - bar / 2) / bar + 1) * bar
+        if self.cue == "stop":
+            out += self.silence()
+            self.__init__()
+            print("stopped by cue", flush=True)
+            return out
+        if not self.running and self.cue is not None:
+            self.next_step, self.cue, self.aligned = self.cue, None, True
             self.running = True
             out += [[0xB0 | SKANK_CH, ECHO_CC, ECHO_BASE], [0xB0 | SKANK_CH, VERB_CC, VERB]]
             print(f"start {self.bpm:.1f} bpm", flush=True)
@@ -126,12 +137,17 @@ class Dub:
         return out
 
 def demo():
+    q = 60 / 70
     d, t, sent = Dub(), 0.0, []
-    q = 60 / 76
-    hits = [(b * q, KICK) for b in range(6)] + [(b * q + (0.01 if b % 8 == 2 else -0.01), KICK) for b in range(6, 60) if b % 4 == 2]
-    hits += [(b * q, SNARE) for b in range(6, 60) if b % 4 == 2] + [(30 * q, 45)]
+    hits = [(i * q / 4, SNARE) for i in range(4)]
+    hits += [(q + 4 * q * b + 2 * q, KICK) for b in range(2)] + [(q + 4 * q * b + 2 * q, SNARE) for b in range(2)]
+    cue = q + 8 * q
+    hits += [(cue, KICK), (cue + 0.01, SNARE), (cue + 0.02, 43)]
+    hits += [(cue + 4 * q * b + 2 * q + (0.008 if b % 2 else -0.008), n) for b in range(12) for n in (KICK, SNARE)]
+    stop = cue + 48 * q + q
+    hits += [(stop, KICK), (stop + 0.01, SNARE), (stop + 0.02, 43)]
     hits.sort()
-    started_bpm, kick_steps = None, []
+    kick_steps, started_bpm = [], None
     for now, n in hits:
         while t < now:
             sent += [(t, m) for m in d.tick(t)]
@@ -139,20 +155,21 @@ def demo():
             if d.running and started_bpm is None:
                 started_bpm = d.bpm
         d.hit(now, n)
-        if d.running and n == KICK:
-            kick_steps.append(round((now - d.next_step) / (q / 4)) + d.step)
-    assert started_bpm and abs(started_bpm - 76) < 2 and d.bpm == started_bpm, (started_bpm, d.bpm)
-    assert all(k % 16 == 8 for k in kick_steps[1:]), [k % 16 for k in kick_steps]
-    ons = [(t, m) for t, m in sent if m[0] >> 4 == 9]
-    assert any(m[0] & 15 == BASS_CH for _, m in ons)
-    assert any(m[0] & 15 == SKANK_CH and m[2] == 70 for _, m in ons)
-    ccs = [m[2] for _, m in sent if m[0] == 0xB0 | SKANK_CH and m[1] == ECHO_CC]
-    assert ECHO_THROW in ccs, ccs
-    while t < 60 * q + 12:
+        if d.running and n == KICK and cue + q < now < stop:
+            kick_steps.append((round((now - d.next_step) / (q / 4)) + d.step) % 16)
+    while t < stop + 1:
         sent += [(t, m) for m in d.tick(t)]
-        t += 0.01
+        t += 0.002
+    first_note = min(t0 for t0, m in sent if m[0] >> 4 == 9)
+    assert abs(first_note - cue) < 0.05, (first_note, cue)
+    assert started_bpm and abs(started_bpm - 70) < 2 and d.bpm is None, started_bpm
+    assert kick_steps and all(k == 8 for k in kick_steps), kick_steps
+    ons = [(t0, m) for t0, m in sent if m[0] >> 4 == 9]
+    assert any(m[0] & 15 == BASS_CH for _, m in ons) and any(m[0] & 15 == SKANK_CH and m[2] == 70 for _, m in ons)
+    ccs = [m[2] for _, m in sent if m[0] == 0xB0 | SKANK_CH and m[1] == ECHO_CC]
+    assert ECHO_THROW in ccs and ccs[-1] == ECHO_BASE, ccs
     assert not d.running and not d.held
-    assert [m[2] for _, m in sent if m[0] == 0xB0 | SKANK_CH and m[1] == ECHO_CC][-1] == ECHO_BASE
+    assert not [m for t0, m in sent if t0 > stop + 0.05 and m[0] >> 4 == 9]
     print("ok")
 
 
