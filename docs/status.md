@@ -1,0 +1,19 @@
+# Where things stand
+
+Read this at the start of every session, and update it before ending one. Newest first.
+
+## 2026-11-12
+
+- **Dub machine** (`dub.py`, song `/SONGS/CLAUDE/2026.11.12 Dub Machine.XML`). Built on the Benzi Box Cover tracks: Plucky Sync bass (MIDI ch14), clavichord skank (ch13, with live echo on CC14 and reverb on CC13), FM organ bubble (ch15). A minor / D minor, two bars each.
+  - Start: about 6 steady kicks; tempo locks after that and only phase-nudges on kicks. The first kick after start decides where the bar is; kicks on the 1 are shifted so they land on the one-drop (beat 3).
+  - Snare throws the skank into a longer echo for 2 beats. Toms drop bass and organ to the next bar. About 2 bars of silence stops it.
+  - Alex's notes so far: needs much more delay character (the main thing in dub), tempo drifted (fixed by locking), kick on 2 confused it (fixed by one-drop alignment). Next: rebuild the parts from `docs/dub-style.md` research (Sister Nancy, King Tubby and others).
+  - Run: load the song, then `python3 dub.py`. Self-test: `python3 dub.py --test`.
+- **Feedback guard** (`guard.py`). Always run it in the background during any jam: it listens to the Deluge on the QU-16 (avfoundation device :5, channels 7+8) and cuts every note and loads a safe song if the peak goes above -10 dB or a steady tone hangs for 4 s. Self-test: `python3 guard.py --test`.
+- **Deluge echo is on a knife edge.** Clavichord delay feedback via CC: 20 fades fast, 24 fades slowly (long dub tail), 27 runs away and keeps growing. Measure any new echo setting with a single chord before using it (see `tools/` sweep in this commit's notes), never guess.
+- **Listening models** (`tools/ears.py`, venv `../ears-venv`, models in `../ears-models`): Meta Audiobox Aesthetics + LAION-CLAP, CPU only (the GPU path crashes Python on this macOS). Not trustworthy yet: it scores all 22 mixer channels mixed together and CLAP warns about missing weights. Fix both and calibrate on known-good and known-bad recordings before relying on it.
+- **Brent drone**: `2026.11.12 Brent Drone 4` is the one sent to Brent. Known issue: the tanpura sample loops and keeps ringing after stop; loading another song cuts it. See `songs/brent-drone.md`.
+
+## Earlier
+
+See `CLAUDE.md` (rules, jam checklist, lessons) and `docs/firmware-notes.md` (custom firmware r9, remote commands).

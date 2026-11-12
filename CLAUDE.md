@@ -4,6 +4,10 @@ Let Claude jam with Alex on his Synthstrom Deluge: read his songs and samples, b
 
 Personal hobby project. Not related to centcom or Opendate work.
 
+## Memory
+
+This repo is the memory, not any one chat session. Start every session by reading `docs/status.md`; before ending one, update it and push. Anything learned that matters later goes in a file here.
+
 ## Pieces
 
 1. **Firmware fork** (`../DelugeFirmware`, community branch): add a "remote" command set over sysex so the computer can create a track, load a named synth/kit, write notes, set tempo and params. Firmware notes: `docs/firmware-notes.md`.
@@ -56,3 +60,10 @@ Name every new song `YYYY.MM.DD Name`, e.g. `2026.11.10 Funky lil thing`, and pu
 - Every script must release its notes when stopped.
 - Do NOT use press/pad/knob/loadSong on the "hands" builds (b242908e and earlier): injected input could reach the Settings > Reset flash write and SETTINGS/ writes. The r2 build (allowlist, off by default, USB only) replaces them once Alex has reviewed and flashed it; see docs/firmware-notes.md.
 - Community firmware PRs: per its CONTRIBUTING, agents must not open PRs and AI-sounding PRs get closed. Alex opens them and writes the descriptions; we help him understand each piece.
+
+## Lessons (2026-11-11 and 12)
+
+- Never ask Alex to play or listen until a recording off the mixer proves it works: record the Deluge (QU-16, avfoundation :5, channels 7+8) while sending simulated hits, and check level, silence after stop, and no runaway.
+- Run `guard.py` in the background for every jam and every test. Sample-based sounds and high delay feedback can ring forever after a stop; loading another song (stopped) is the reliable way to silence the Deluge.
+- Start from what Alex already liked and change one thing at a time. Sounds designed on paper keep coming out wrong.
+- Lock tempo once a part starts; re-estimating on every hit makes it drift.
