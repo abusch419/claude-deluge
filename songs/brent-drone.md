@@ -27,3 +27,4 @@ Card: /SONGS/CLAUDE/2026.11.12 Brent Drone 4.XML. Run: load it, `python3 drone.p
 - Overtones every 5-12 kicks at 60%, chord follows a 32-bar cycle: maj9 (sines + noise sizzle), 7 (saw pad fuzz hit with echo), m6 (laser), major (low tanpura sample + C# on sines).
 - Toms/ride/hats/combo toggle as last night.
 - Measured on the mixer with simulated hits: every element sounds; drone and overtones sit at the same level (mean about -46 dB on QU-16 ch7), toms about 6 dB louder, nothing near clipping.
+- 2026-11-12: Alex sent Brent Drone 4 to Brent. Known issue: tanpura sample loops and rings after stop; loading another song cuts it.
