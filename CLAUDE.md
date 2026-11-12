@@ -71,3 +71,9 @@ Name every new song `YYYY.MM.DD Name`, e.g. `2026.11.10 Funky lil thing`, and pu
 - Run `guard.py` in the background for every jam and every test. Sample-based sounds and high delay feedback can ring forever after a stop; loading another song (stopped) is the reliable way to silence the Deluge.
 - Start from what Alex already liked and change one thing at a time. Sounds designed on paper keep coming out wrong.
 - Lock tempo once a part starts; re-estimating on every hit makes it drift.
+
+## Lessons (2026-11-12, Deluge got stuck)
+
+- Use the Deluge like a human would. Never send remote load or press commands while it is playing; a load during playback hung on "SONG WILL BEGIN..." and needed a power cycle.
+- Test any changed song file as a new copy with a new name, never by overwriting and reloading the song Alex is using.
+- When a button press is needed mid-session, tell Alex which button instead of pressing it remotely.
