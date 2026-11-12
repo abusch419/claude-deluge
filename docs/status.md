@@ -4,6 +4,8 @@ Read this at the start of every session, and update it before ending one. Newest
 
 ## 2026-11-12
 
+- **Simulated drummer** (`sim_drums.py [bpm]`): plays a reggae part on the Dub Machine's TR-808 (kit learned as a whole to MIDI ch11 via kit-level `<MIDIInput channel="10" note="36" />`; per-drum `midiInput` did not work) and feeds the same hits into the dub machine, so Alex can hear a part before playing it. Kit notes: 36 kick, 37 snare, 38 closed hat, 41 rim, 46 low tom.
+
 - **Ideas queued:** a world-music percussion player that plays along with Alex's drumming and keeps it interesting. Dub machine start cue built: play anything (fills, pickups) so it learns the tempo, then hit kick+snare+floor tom together on the 1; it comes in on that hit. Same combo stops it. Song tempo now 70 BPM (K-JAH sits 64-74).
 
 - **Jam archive.** Bounces go in `~/Desktop/claude jam archive/` named `YYYY.MM.DD Name.wav` (Logic: select regions, Cmd+U, Cmd+B, PCM on, MP3 off, Include Audio Tail). Upload with Claude in Chrome (Alex approved; logged in as Deep Current): open https://soundcloud.com/upload, use the hidden file input on the /n/upload page with file_upload (10 MB limit per call), set Private, then add to the private playlist "live synth engine generation nov 2026" (https://soundcloud.com/deepcurrent/sets/live-synth-engine-generation). Alex shares the playlist's private link himself. Name each upload exactly like its Deluge song and add a row to `docs/archive.md`. The built-in browser cannot upload files.

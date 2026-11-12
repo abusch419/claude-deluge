@@ -791,6 +791,7 @@
 			lpfMode="24dB"
 			hpfMode="HPLadder"
 			filterRoute="H2L">
+			<MIDIInput channel="10" note="36" />
 			<delay
 				pingPong="1"
 				analog="0"
