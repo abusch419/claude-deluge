@@ -11,6 +11,9 @@ SINES, NOISE, SAWPAD, LASER, TANPURA = 6, 11, 10, 1, 12
 def parts():
     p = {}
     def add(clip, y, pos, ln, vel, prob=None):
+        if clip in DRONE:
+            return
+        vel = round(vel * 0.6)
         n = [pos, ln, vel] + ([prob, 0, 0] if prob else [])
         p.setdefault((clip, y), []).append(n)
     for k, clip in enumerate(DRONE):
@@ -41,7 +44,7 @@ def test():
         for a, b in zip(ns, ns[1:]):
             assert a[0] + a[1] <= b[0], (clip, y)
         assert all(n[0] + n[1] <= L for n in ns)
-    assert len([k for k in p if k[0] in DRONE]) == 8
+    assert not any(k[0] in DRONE for k in p)
     print("ok")
 
 

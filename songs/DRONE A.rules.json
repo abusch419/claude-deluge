@@ -18,7 +18,7 @@
   },
   "port": "Deluge Port 1",
   "channels": {
-    "drone": 7,
+    "drone": 14,
     "toms": 8,
     "ride": 4,
     "hat": 5,
@@ -44,10 +44,9 @@
   },
   "drone": {
     "notes": [
-      45,
-      52
+      45
     ],
-    "velocity": 95
+    "velocity": 100
   },
   "combo": {
     "window_ms": 60
@@ -99,16 +98,14 @@
   },
   "drone_voices": {
     "channels": [
-      7,
       14,
       15,
       16
     ],
     "presets": [
-      null,
-      "SYNTHS/Moogv. 1Triamgle.XML",
-      "SYNTHS/Moogv. 1Saw.XML",
-      "SYNTHS/Moogv. 1Square.XML"
+      "low tanpura, open",
+      "low tanpura, dark",
+      "low tanpura, chorus"
     ]
   },
   "overtones": {

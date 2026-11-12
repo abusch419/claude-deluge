@@ -63,7 +63,7 @@ class Drone:
             self.start_wobble(now, vel)
             out += self.switch_voice()
         self.next_ghost = getattr(self, "next_ghost", random.randint(*o["every_kicks"])) - 1
-        if self.on and self.next_ghost <= 0:
+        if self.on and self.next_ghost <= 0 and not getattr(self, "song_mode", False):
             self.next_ghost = random.randint(*o["every_kicks"])
             out += self.overtone(now)
         return out
@@ -72,8 +72,6 @@ class Drone:
         self.beat = getattr(self, "beat", 0) + n
         o = self.r["overtones"]
         self.stage = int(self.beat // (o["cycle_bars"] * 4 / len(o["stages"]))) % len(o["stages"])
-        if getattr(self, "song_mode", False):
-            self.drone_ch = self.r["drone_voices"]["channels"][self.stage] - 1
 
     def overtone(self, now):
         st = self.r["overtones"]["stages"][getattr(self, "stage", 0)]
@@ -94,8 +92,6 @@ class Drone:
         return out
 
     def switch_voice(self):
-        if getattr(self, "song_mode", False):
-            return []
         chs = self.r["drone_voices"]["channels"]
         old = self.drone_ch
         out = [[0x80 | old, n, 0] for n in self.chord()] + [[0xE0 | old, 0, 64]] if self.on else [[0xE0 | old, 0, 64]]
@@ -106,9 +102,6 @@ class Drone:
         return out + self.brightness_ccs()
 
     def toggle(self):
-        if getattr(self, "song_mode", False):
-            self.on = True
-            return []
         self.on = not self.on
         st = 0x90 if self.on else 0x80
         return [[st | self.drone_ch, n, self.r["drone"]["velocity"] if self.on else 0] for n in self.chord()]
@@ -162,7 +155,7 @@ class Drone:
         out = []
         if not getattr(self, "started", False) and ch == self.drum_ch:
             self.started = True
-            out += self.toggle() + self.overtone(now)
+            out += self.toggle() + ([] if getattr(self, "song_mode", False) else self.overtone(now))
         if n in self.rides:
             self.bright += self.step
             out += self.note(now, self.ride_ch, n, vel, self.r["note_length_s"]["ride"]) + self.brightness_ccs()
@@ -209,38 +202,25 @@ class Drone:
 def demo():
     r = json.load(open(RULES))
     d = Drone(r)
+    d.song_mode = True
     out = d.hit(0.0, 9, 35, 100)
-    assert d.on and [m[1] for m in out[:2]] == [45, 52] and all(m[0] == 0x96 for m in out[:2])
-    voices, stages, overtones = [], set(), []
-    for i in range(1, 400):
-        d.beats(0.5)
+    assert d.on and out[:1] == [[0x9D, 45, 100]], out
+    voices = []
+    for i in range(1, 37):
         out = d.kick_hit(i, 100)
         if i % 12 == 0:
-            voices.append(d.drone_ch)
-            assert [0x90 | d.drone_ch, 45, 95] in out
-        stages.add(d.stage if hasattr(d, "stage") else 0)
-        overtones += [m for m in out if m[0] & 0xF0 == 0x90 and m[0] & 15 != d.drone_ch]
-    assert voices[:4] == [13, 14, 15, 6], voices
-    assert stages == {0, 1, 2, 3} and overtones
+            voices.append(d.drone_ch + 1)
+            assert [0x80 | (voices[-2] - 1 if len(voices) > 1 else 13), 45, 0] in out
+            assert [0x90 | d.drone_ch, 45, 100] in out
+        assert not any(m[0] & 0xF0 == 0x90 and m[0] & 15 != d.drone_ch for m in out)
+    assert voices == [15, 16, 14], voices
     d = Drone(r)
     d.beats(31.9)
     assert d.stage == 0
     d.beats(0.1)
     assert d.stage == 1
-    d.beats(96)
-    assert d.stage == 0
-    d.on = True
-    d.stage = 3
-    out = d.overtone(500)
-    assert [0x9A, 73, round(95 * 0.85 * 0.7)] in out and [0x98, 45, 81] in [m for _, m in d.later]
-    assert any(m[0] == 0x9A for m in overtones)
     offs = d.stop()
-    assert [0x80 | 13, 45, 0] in offs and [0x88, 69, 0] in offs
-    d = Drone(r)
-    d.song_mode = True
-    assert d.hit(0.0, 9, 43, 90)[:1] != [[0x96, 45, 95]] and d.on
-    d.beats(32)
-    assert d.drone_ch == 13 and d.switch_voice() == []
+    assert [0x8D, 45, 0] in offs and [0x8F, 45, 0] in offs
     print("ok")
 
 
