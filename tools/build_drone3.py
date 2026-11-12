@@ -13,6 +13,10 @@ EDITS = {
     "139 Detuned Saw Pad": {"volume": "0xF0000000", "waveFold": "0xC0000000", "delayFeedback": "0x30000000",
                              "delayRate": "0x00000000", "reverbAmount": "0xC0000000",
                              "env1": {"attack": "0x80000000", "decay": "0xD0000000", "sustain": "0x80000000", "release": "0xD0000000"}},
+    "100 Noise Lead": {"oscAVolume": "0x80000000", "oscBVolume": "0x80000000", "noiseVolume": "0x7FFFFFFF",
+                       "volume": "0xD0000000", "lpfFrequency": "0x7FFFFFFF", "hpfFrequency": "0x40000000",
+                       "reverbAmount": "0xD0000000",
+                       "env1": {"attack": "0x20000000", "sustain": "0x7FFFFFFF", "release": "0x30000000"}},
     "170 Sitar": {"reverbAmount": "0xE0000000", "lpfFrequency": "0x7FFFFFFF",
                   "env1": {"attack": "0xC0000000", "decay": "0x7FFFFFFF", "sustain": "0x7FFFFFFF", "release": "0x20000000"}},
 }
@@ -68,7 +72,8 @@ def build(src, out):
         if e.get("osc"):
             s = re.search(r'<sound\n\t\t\tpresetName="%s".*?<osc1\n\t\t\t\ttype="[^"]*"' % re.escape(name), x, re.S)
             x = x[:s.start()] + re.sub(r'type="[^"]*"$', 'type="%s"' % e["osc"], s.group(0)) + x[s.end():]
-        x = re.sub(r'(<sound\n\t\t\tpresetName="%s"(?:(?!</sound>).)*?lpfMode=")24dBDrive"' % re.escape(name), r'\g<1>24dB"', x, flags=re.S)
+        if name.startswith("Moogv"):
+            x = re.sub(r'(<sound\n\t\t\tpresetName="%s"(?:(?!</sound>).)*?lpfMode=")24dBDrive"' % re.escape(name), r'\g<1>24dB"', x, flags=re.S)
     x = tanpura(x)
     x = x.replace("Brent Drone Success", "Brent Drone 3")
     open(out, "w", encoding="utf-8").write(x)

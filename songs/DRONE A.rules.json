@@ -120,7 +120,8 @@
       {
         "name": "major 9: sine with noise sizzle, slow fade",
         "channels": [
-          11
+          11,
+          13
         ],
         "notes": [
           69,
@@ -134,7 +135,8 @@
           8
         ],
         "presets": [
-          "SYNTHS/054 Ghostly Sines.XML (noise sizzle added in the song)"
+          "SYNTHS/054 Ghostly Sines.XML",
+          "Noise Lead track reshaped into pure noise sizzle"
         ]
       },
       {
