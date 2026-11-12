@@ -72,6 +72,8 @@ class Drone:
         self.beat = getattr(self, "beat", 0) + n
         o = self.r["overtones"]
         self.stage = int(self.beat // (o["cycle_bars"] * 4 / len(o["stages"]))) % len(o["stages"])
+        if getattr(self, "song_mode", False):
+            self.drone_ch = self.r["drone_voices"]["channels"][self.stage] - 1
 
     def overtone(self, now):
         st = self.r["overtones"]["stages"][getattr(self, "stage", 0)]
@@ -92,6 +94,8 @@ class Drone:
         return out
 
     def switch_voice(self):
+        if getattr(self, "song_mode", False):
+            return []
         chs = self.r["drone_voices"]["channels"]
         old = self.drone_ch
         out = [[0x80 | old, n, 0] for n in self.chord()] + [[0xE0 | old, 0, 64]] if self.on else [[0xE0 | old, 0, 64]]
@@ -102,6 +106,9 @@ class Drone:
         return out + self.brightness_ccs()
 
     def toggle(self):
+        if getattr(self, "song_mode", False):
+            self.on = True
+            return []
         self.on = not self.on
         st = 0x90 if self.on else 0x80
         return [[st | self.drone_ch, n, self.r["drone"]["velocity"] if self.on else 0] for n in self.chord()]
@@ -229,6 +236,11 @@ def demo():
     assert any(m[0] == 0x9A for m in overtones)
     offs = d.stop()
     assert [0x80 | 13, 45, 0] in offs and [0x88, 69, 0] in offs
+    d = Drone(r)
+    d.song_mode = True
+    assert d.hit(0.0, 9, 43, 90)[:1] != [[0x96, 45, 95]] and d.on
+    d.beats(32)
+    assert d.drone_ch == 13 and d.switch_voice() == []
     print("ok")
 
 
@@ -236,6 +248,7 @@ def run():
     import rtmidi
     r = json.load(open(RULES))
     d = Drone(r)
+    d.song_mode = "--song" in sys.argv
     ins, outs = rtmidi.MidiIn(), rtmidi.MidiOut()
     ins.open_port(ins.get_ports().index(r["port"]))
     ins.ignore_types(timing=False)
@@ -251,6 +264,10 @@ def run():
             msgs = []
             while (msg := ins.get_message()):
                 b = msg[0]
+                if b == [0xFA]:
+                    d.beat = 0
+                    d.beats(0)
+                    continue
                 if b == [0xF8]:
                     last_clock = now
                     d.beats(1 / 24)
