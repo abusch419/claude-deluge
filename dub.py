@@ -8,10 +8,11 @@ DRUM_CH, KICK, SNARE, TOMS = 9, 35, 38, {43, 45, 48}
 TRIGGERS = {KICK, SNARE} | TOMS
 BASS_CH, SKANK_CH, ORGAN_CH = 13, 12, 14
 WINDOW, START_HITS = 10.0, 6
-ECHO_CC, VERB_CC, ECHO_BASE, ECHO_THROW, VERB = 14, 13, 20, 24, 40
+ECHO_CC, VERB_CC, ECHO_BASE, ECHO_THROW, VERB = 14, 13, 8, 24, 40
 PHASE_PULL = 0.3
-CHORDS = [(33, [57, 60, 64]), (33, [57, 60, 64]), (38, [57, 62, 65]), (38, [57, 62, 65])]
-BASS = {0: (0, 3), 3: (0, 1), 6: (7, 2), 8: (10, 2), 10: (12, 2), 12: (7, 3)}
+CHORDS = [[57, 60, 64], [57, 62, 65]]
+BASS = [{0: (33, 3), 6: (40, 2), 8: (33, 3), 12: (36, 1), 14: (38, 2)},
+        {0: (38, 3), 6: (33, 2), 8: (38, 4)}]
 SKANK = {4, 12}
 BUBBLE = {2, 6, 10, 14}
 
@@ -21,7 +22,7 @@ class Dub:
         self.onsets, self.bpm, self.first = [], None, None
         self.running, self.step, self.next_step = False, 0, None
         self.held, self.throw, self.drop_bar = [], False, None
-        self.last_beat, self.echo_back, self.aligned = None, None, False
+        self.last_beat, self.echo_cc, self.aligned = None, [], False
 
     def note(self, now, ch, n, vel, dur):
         self.held.append((now + dur, ch, n))
@@ -74,9 +75,8 @@ class Dub:
         est = tempo.estimate(self.onsets) if not self.running and len(self.onsets) >= 4 else None
         if est:
             self.bpm = est if self.bpm is None else self.bpm + (est - self.bpm) * 0.5
-        if self.echo_back is not None and now >= self.echo_back:
-            self.echo_back = None
-            out.append([0xB0 | SKANK_CH, ECHO_CC, ECHO_BASE])
+        while self.echo_cc and now >= self.echo_cc[0][0]:
+            out.append([0xB0 | SKANK_CH, ECHO_CC, self.echo_cc.pop(0)[1]])
         if not self.running and self.bpm and len(self.onsets) >= START_HITS and self.first is not None:
             bar = 4 * 60 / self.bpm
             self.next_step = self.first + int((now - self.first) / bar + 1) * bar
@@ -91,30 +91,38 @@ class Dub:
             self.next_step += 60 / self.bpm / 4
         return out
 
+    def throw_echo(self, now, beats):
+        q = 60 / self.bpm
+        self.echo_cc = [(now + beats * q, 16), (now + (beats + 1) * q, ECHO_BASE)]
+        return [[0xB0 | SKANK_CH, ECHO_CC, ECHO_THROW]]
+
     def play(self, now):
         s, bar = self.step % 16, self.step // 16
-        root, chord = CHORDS[bar % 4]
+        chord, bass = CHORDS[bar % 2], BASS[bar % 2]
         six = 60 / self.bpm / 4
+        move = (bar // 8) % 3 if bar % 8 == 7 else None
         out = []
         if self.drop_bar is not None and bar > self.drop_bar:
             self.drop_bar = None
-        if s in BASS and self.drop_bar is None:
-            off, length = BASS[s]
-            out += self.note(now, BASS_CH, root + off, 75, length * six * 0.9)
-        if s in SKANK:
+        if s == 0 and bar % 8 == 0:
+            print(f"bar {bar}", flush=True)
+        if s in bass and self.drop_bar is None and move != 2:
+            n, length = bass[s]
+            out += self.note(now, BASS_CH, n, 75, length * six * 0.9)
+        if s in SKANK and move not in (0, 2):
+            if move == 1 and s == 12:
+                out += self.throw_echo(now, 4)
             for n in chord:
-                out += self.note(now, SKANK_CH, n, 55, six * 0.8)
+                out += self.note(now, SKANK_CH, n, 55, six * 0.6)
         if s % 2 == 0 and self.throw:
             self.throw = False
-            out.append([0xB0 | SKANK_CH, ECHO_CC, ECHO_THROW])
-            self.echo_back = now + 2 * 60 / self.bpm
+            out += self.throw_echo(now, 2)
             for n in chord:
-                out += self.note(now, SKANK_CH, n + 12, 85, six * 0.8)
-        if s in BUBBLE and self.drop_bar is None:
+                out += self.note(now, SKANK_CH, n + 12, 70, six * 0.6)
+        if s in BUBBLE and self.drop_bar is None and move is None:
             for n in chord[1:]:
-                out += self.note(now, ORGAN_CH, n, 45, six * 0.7)
+                out += self.note(now, ORGAN_CH, n, 35, six * 0.7)
         return out
-
 
 def demo():
     d, t, sent = Dub(), 0.0, []
@@ -136,7 +144,7 @@ def demo():
     assert all(k % 16 == 8 for k in kick_steps[1:]), [k % 16 for k in kick_steps]
     ons = [(t, m) for t, m in sent if m[0] >> 4 == 9]
     assert any(m[0] & 15 == BASS_CH for _, m in ons)
-    assert any(m[0] & 15 == SKANK_CH and m[2] == 85 for _, m in ons)
+    assert any(m[0] & 15 == SKANK_CH and m[2] == 70 for _, m in ons)
     ccs = [m[2] for _, m in sent if m[0] == 0xB0 | SKANK_CH and m[1] == ECHO_CC]
     assert ECHO_THROW in ccs and ccs[-1] == ECHO_BASE, ccs
     while t < 60 * q + 12:
