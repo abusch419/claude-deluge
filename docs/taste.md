@@ -14,6 +14,8 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-11-12 A part that drifts in tempo when he holds steady.
 - 2026-11-12 Dub that is quiet with too little delay: "not interesting or dubby enough".
 
+- 2026-11-12 Dub Machine Play (2-bar Stalag bass, skank, organ bubble, 808 one-drop looping with no changes): "sounds boring as hell".
+
 ## Liked
 
 - Moogsichord (bass and keys), "pretty and interesting".

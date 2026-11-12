@@ -38,7 +38,7 @@ def panic(why):
 def demo():
     j = Judge()
     assert all(j.feed(-30 + (i % 7) * 3, -20) is None for i in range(100))
-    assert j.feed(-40, -5).startswith("too loud")
+    assert j.feed(-40, -2).startswith("too loud")
     j = Judge()
     r = [j.feed(-44.6, -41) for _ in range(41)]
     assert r[-1] and r[-1].startswith("stuck"), r[-1]
