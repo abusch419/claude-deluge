@@ -185,19 +185,20 @@
           9
         ],
         "notes": [
-          57,
-          64,
-          69,
-          73,
-          76
+          45,
+          57
         ],
         "length_s": [
-          3,
-          6
+          4,
+          8
         ],
         "presets": [
-          "SYNTHS/170 Sitar.XML"
-        ]
+          "SAMPLES/CLAUDE/TANPURA_A.wav on the Sitar track"
+        ],
+        "third": {
+          "channel": 11,
+          "note": 73
+        }
       }
     ],
     "noise_volume": 0.35

@@ -13,8 +13,8 @@ EDITS = {
     "139 Detuned Saw Pad": {"volume": "0xF0000000", "waveFold": "0xC0000000", "delayFeedback": "0x30000000",
                              "delayRate": "0x00000000", "reverbAmount": "0xC0000000",
                              "env1": {"attack": "0x80000000", "decay": "0xD0000000", "sustain": "0x80000000", "release": "0xD0000000"}},
-    "170 Sitar": {"reverbAmount": "0xE0000000", "modFXDepth": "0xC0000000",
-                  "env1": {"release": "0x20000000"}},
+    "170 Sitar": {"reverbAmount": "0xE0000000", "lpfFrequency": "0x7FFFFFFF",
+                  "env1": {"attack": "0xC0000000", "decay": "0x7FFFFFFF", "sustain": "0x7FFFFFFF", "release": "0x20000000"}},
 }
 
 
@@ -33,6 +33,32 @@ def edit_clip(block, e):
     return block
 
 
+TANPURA = """<osc1
+				type="sample"
+				loopMode="2"
+				reversed="0"
+				timeStretchEnable="0"
+				timeStretchAmount="0">
+				<sampleRanges>
+					<sampleRange
+						rangeTopNote="127"
+						fileName="SAMPLES/CLAUDE/TANPURA_A.wav"
+						transpose="15">
+						<zone
+							startSamplePos="0"
+							endSamplePos="529200"
+							startLoopPos="0"
+							endLoopPos="529200" />
+					</sampleRange>
+				</sampleRanges>
+			</osc1>"""
+
+
+def tanpura(x):
+    m = re.search(r'<sound\n\t\t\tpresetName="170 Sitar".*?(<osc1\n.*?</osc1>)', x, re.S)
+    return x[:m.start(1)] + TANPURA + x[m.end(1):]
+
+
 def build(src, out):
     x = open(src, encoding="utf-8").read()
     for name, e in EDITS.items():
@@ -43,6 +69,7 @@ def build(src, out):
             s = re.search(r'<sound\n\t\t\tpresetName="%s".*?<osc1\n\t\t\t\ttype="[^"]*"' % re.escape(name), x, re.S)
             x = x[:s.start()] + re.sub(r'type="[^"]*"$', 'type="%s"' % e["osc"], s.group(0)) + x[s.end():]
         x = re.sub(r'(<sound\n\t\t\tpresetName="%s"(?:(?!</sound>).)*?lpfMode=")24dBDrive"' % re.escape(name), r'\g<1>24dB"', x, flags=re.S)
+    x = tanpura(x)
     x = x.replace("Brent Drone Success", "Brent Drone 3")
     open(out, "w", encoding="utf-8").write(x)
 

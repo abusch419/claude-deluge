@@ -86,6 +86,8 @@ class Drone:
                     self.later.append((t + length, [0x80 | (ch - 1), n, 0]))
                 else:
                     out += self.note(now, ch - 1, n, v, length)
+        if "third" in st:
+            out += self.note(now, st["third"]["channel"] - 1, st["third"]["note"], round(vel * 0.7), length)
         return out
 
     def switch_voice(self):
@@ -211,6 +213,9 @@ def demo():
         overtones += [m for m in out if m[0] & 0xF0 == 0x90 and m[0] & 15 != d.drone_ch]
     assert voices[:4] == [13, 14, 15, 6], voices
     assert stages == {0, 1, 2, 3} and overtones
+    d.stage = 3
+    out = d.overtone(500)
+    assert [0x9A, 73, round(55 * 0.6 * 0.7)] in out and [0x98, 45, 33] in [m for _, m in d.later]
     assert any(m[0] == 0x9A for m in overtones)
     offs = d.stop()
     assert [0x80 | 13, 45, 0] in offs and [0x88, 69, 0] in offs
