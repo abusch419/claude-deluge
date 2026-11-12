@@ -55,8 +55,8 @@ def build(src, out):
         c = re.sub(r'\n\t\t\tlength="\d+"', '\n\t\t\tlength="%d"' % LEN, c, count=1)
         c = re.sub(r"<noteRows>.*?</noteRows>", lambda _: synth_rows(rows), c, count=1, flags=re.S)
         if name == "190-CLAVICHORD2":
-            c = c.replace('delayFeedback="0xC0000000"', 'delayFeedback="0xA1C0E070"', 1)
-            assert "0xA1C0E070" in c
+            c = c.replace('delayFeedback="0xC0000000"', 'delayFeedback="0xAC000000"', 1)
+            assert "0xAC000000" in c
         x = x[:a] + c + x[b:]
     a, b, c = clip(x, "000 TR-808")
     c = re.sub(r'\n\t\t\tlength="\d+"', '\n\t\t\tlength="%d"' % LEN, c, count=1)

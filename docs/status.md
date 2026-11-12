@@ -4,6 +4,8 @@ Read this at the start of every session, and update it before ending one. Newest
 
 ## 2026-11-12
 
+- **Dub Machine Play** (`tools/build_dub_play.py`, song `/SONGS/CLAUDE/2026.11.12 Dub Machine Play.XML`, uploaded and byte-verified). The dub parts live in the song as 2-bar clips, no Mac needed: Stalag bass on Plucky Sync, clavichord skank on 2 and 4, quiet FM organ bubble, TR-808 one-drop (kick + rim on 3, 8th hats), 70 BPM. Skank delay feedback written as `0xAC000000` = CC 22 (firmware: value = (cc-64)<<25). The old file value `0xC0000000` is CC 32, past the CC 27 runaway point, so the original Dub Machine song only stayed safe because dub.py set echo by CC. Not yet recorded off the mixer (that needs a load, which Alex does by hand): run guard.py while he first plays it.
+  - Next: dub moves as session sections (full / drums+bass / echo-out), then the world-music percussion player.
 - **Simulated drummer** (`sim_drums.py [bpm]`): plays a reggae part on the Dub Machine's TR-808 (kit learned as a whole to MIDI ch11 via kit-level `<MIDIInput channel="10" note="36" />`; per-drum `midiInput` did not work) and feeds the same hits into the dub machine, so Alex can hear a part before playing it. Kit notes: 36 kick, 37 snare, 38 closed hat, 41 rim, 46 low tom.
 
 - **Ideas queued:** a world-music percussion player that plays along with Alex's drumming and keeps it interesting. Dub machine start cue built: play anything (fills, pickups) so it learns the tempo, then hit kick+snare+floor tom together on the 1; it comes in on that hit. Same combo stops it. Song tempo now 70 BPM (K-JAH sits 64-74).
