@@ -4,6 +4,8 @@ Read this at the start of every session, and update it before ending one. Newest
 
 ## 2026-11-12
 
+- **Ideas queued:** a world-music percussion player that plays along with Alex's drumming and keeps it interesting. Dub machine needs a start cue: kick+snare+floor tom together = the 1 (his fills and pickups made it come in wrong).
+
 - **Jam archive.** Bounces go in `~/Desktop/claude jam archive/` named `YYYY.MM.DD Name.wav` (Logic: select regions, Cmd+U, Cmd+B, PCM on, MP3 off, Include Audio Tail). Upload with Claude in Chrome (Alex approved; logged in as Deep Current): open https://soundcloud.com/upload, use the hidden file input on the /n/upload page with file_upload (10 MB limit per call), set Private, then add to the private playlist "live synth engine generation nov 2026" (https://soundcloud.com/deepcurrent/sets/live-synth-engine-generation). Alex shares the playlist's private link himself. Name each upload exactly like its Deluge song and add a row to `docs/archive.md`. The built-in browser cannot upload files.
 
 - **Dub machine** (`dub.py`, song `/SONGS/CLAUDE/2026.11.12 Dub Machine.XML`). Built on the Benzi Box Cover tracks: Plucky Sync bass (MIDI ch14), clavichord skank (ch13, with live echo on CC14 and reverb on CC13), FM organ bubble (ch15). A minor / D minor, two bars each.

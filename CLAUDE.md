@@ -8,6 +8,10 @@ Personal hobby project. Not related to centcom or Opendate work.
 
 This repo is the memory, not any one chat session. Start every session by reading `docs/status.md`; before ending one, update it and push. Anything learned that matters later goes in a file here.
 
+## Taste
+
+`docs/taste.md` is Alex's own filter: read it before choosing or shaping any sound, and add to it the moment he reacts to something. His ear decides, not any model's score.
+
 ## Pieces
 
 1. **Firmware fork** (`../DelugeFirmware`, community branch): add a "remote" command set over sysex so the computer can create a track, load a named synth/kit, write notes, set tempo and params. Firmware notes: `docs/firmware-notes.md`.

@@ -1,0 +1,24 @@
+# Alex's taste (the shittiness filter)
+
+Read this before choosing or shaping any sound, part or arrangement. When Alex reacts to something ("ugly", "hurts my head", "love it"), add a line here right away, with the date, what it was and his words. Never reuse anything on the "never again" list without asking him first. This is his ear, not a general measure of what people like.
+
+## Never again
+
+- 2026-11-10 Rich Saw Bass and FM Basic Bass as a bass: "ugly", "thats ugly too".
+- 2026-11-10 Anything clipping or near clipping: "something is clipping", "still clipping".
+- 2026-11-10 A hi-hat that skips or flams: "that skippy hi hat thing is bothering me".
+- 2026-11-11 Synth waveforms (saw, square, driven filters) standing in for a drone: "farting loudly", "terrible".
+- 2026-11-11 Leads up high: shrill and loud.
+- 2026-11-12 Runaway echo or feedback: "I was about to have my head explode".
+- 2026-11-12 A part that comes in on the wrong beat after his fill: "I hated that".
+- 2026-11-12 A part that drifts in tempo when he holds steady.
+- 2026-11-12 Dub that is quiet with too little delay: "not interesting or dubby enough".
+
+## Liked
+
+- Moogsichord (bass and keys), "pretty and interesting".
+- Brent Drone Success (Stars of the Bin pad drone, laser toms) and Brent Drone 4.
+- Night Loom Drums and the Work Drift pad and bells.
+- Quiet, sparse parts with slow parameter movement: "love it".
+- Dub at about 75 BPM with plenty of room for delay.
+- Inspiration for dub: GTA3 K-JAH radio (Scientist-era dub), https://www.youtube.com/watch?v=NUOeHoLCisw. Measured: 64-74 BPM, sits around 68-70, bass very loud, keys change per track.
