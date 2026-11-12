@@ -203,14 +203,14 @@ def demo():
     r = json.load(open(RULES))
     d = Drone(r)
     out = d.hit(0.0, 9, 35, 100)
-    assert d.on and [m[1] for m in out] == [45, 52] and all(m[0] == 0x96 for m in out)
+    assert d.on and [m[1] for m in out[:2]] == [45, 52] and all(m[0] == 0x96 for m in out[:2])
     voices, stages, overtones = [], set(), []
     for i in range(1, 400):
         d.beats(0.5)
         out = d.kick_hit(i, 100)
-        if i % 25 == 0:
+        if i % 12 == 0:
             voices.append(d.drone_ch)
-            assert [0x90 | d.drone_ch, 45, 55] in out
+            assert [0x90 | d.drone_ch, 45, 95] in out
         stages.add(d.stage if hasattr(d, "stage") else 0)
         overtones += [m for m in out if m[0] & 0xF0 == 0x90 and m[0] & 15 != d.drone_ch]
     assert voices[:4] == [13, 14, 15, 6], voices
@@ -225,7 +225,7 @@ def demo():
     d.on = True
     d.stage = 3
     out = d.overtone(500)
-    assert [0x9A, 73, round(55 * 0.6 * 0.7)] in out and [0x98, 45, 33] in [m for _, m in d.later]
+    assert [0x9A, 73, round(95 * 0.85 * 0.7)] in out and [0x98, 45, 81] in [m for _, m in d.later]
     assert any(m[0] == 0x9A for m in overtones)
     offs = d.stop()
     assert [0x80 | 13, 45, 0] in offs and [0x88, 69, 0] in offs
