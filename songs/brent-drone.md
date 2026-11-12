@@ -10,4 +10,4 @@ Play it: load the song, then `python3 drone.py`. Silent until the first drum hit
 
 Card: /SONGS/CLAUDE/2026.11.11 Brent Drone 2.XML. Same rig, `python3 drone.py`.
 - Drone is an octave down (A1 + E2). Each wobble (every 25th kick) moves it to the next waveform: Stars pad, triangle (ch14), saw (ch15), square (ch16).
-- Overtones (every 5-12 kicks) follow a chord cycle that moves on every 25-50 kicks: A major 9 (Ghostly Sines + quiet Noise Lead sizzle), A7 (Detuned Saw Pad hit, ch12), A minor 6 (Laser Toms), A major (real tanpura sample SAMPLES/CLAUDE/TANPURA_A.wav on ch9, from ragajunglism.org, plus C# on Ghostly Sines). Song: 2026.11.11 Brent Drone 3.
+- Overtones (every 5-12 kicks) follow a chord cycle that restarts every 32 bars (8 bars per chord, Deluge clock or 100 BPM if no clock): A major 9 (Ghostly Sines + quiet Noise Lead sizzle), A7 (Detuned Saw Pad hit, ch12), A minor 6 (Laser Toms), A major (real tanpura sample SAMPLES/CLAUDE/TANPURA_A.wav on ch9, from ragajunglism.org, plus C# on Ghostly Sines). Song: 2026.11.11 Brent Drone 3.

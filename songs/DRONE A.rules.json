@@ -116,10 +116,6 @@
       5,
       12
     ],
-    "stage_kicks": [
-      25,
-      50
-    ],
     "stages": [
       {
         "name": "major 9: sine with noise sizzle, slow fade",
@@ -201,6 +197,7 @@
         }
       }
     ],
-    "noise_volume": 0.35
+    "noise_volume": 0.35,
+    "cycle_bars": 32
   }
 }

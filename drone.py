@@ -62,15 +62,16 @@ class Drone:
         if self.kicks % 25 == 0:
             self.start_wobble(now, vel)
             out += self.switch_voice()
-        self.stage_left = getattr(self, "stage_left", random.randint(*o["stage_kicks"])) - 1
-        if self.stage_left <= 0:
-            self.stage = (getattr(self, "stage", 0) + 1) % len(o["stages"])
-            self.stage_left = random.randint(*o["stage_kicks"])
         self.next_ghost = getattr(self, "next_ghost", random.randint(*o["every_kicks"])) - 1
         if self.on and self.next_ghost <= 0:
             self.next_ghost = random.randint(*o["every_kicks"])
             out += self.overtone(now)
         return out
+
+    def beats(self, n):
+        self.beat = getattr(self, "beat", 0) + n
+        o = self.r["overtones"]
+        self.stage = int(self.beat // (o["cycle_bars"] * 4 / len(o["stages"]))) % len(o["stages"])
 
     def overtone(self, now):
         st = self.r["overtones"]["stages"][getattr(self, "stage", 0)]
@@ -205,6 +206,7 @@ def demo():
     assert d.on and [m[1] for m in out] == [45, 52] and all(m[0] == 0x96 for m in out)
     voices, stages, overtones = [], set(), []
     for i in range(1, 400):
+        d.beats(0.5)
         out = d.kick_hit(i, 100)
         if i % 25 == 0:
             voices.append(d.drone_ch)
@@ -213,6 +215,14 @@ def demo():
         overtones += [m for m in out if m[0] & 0xF0 == 0x90 and m[0] & 15 != d.drone_ch]
     assert voices[:4] == [13, 14, 15, 6], voices
     assert stages == {0, 1, 2, 3} and overtones
+    d = Drone(r)
+    d.beats(31.9)
+    assert d.stage == 0
+    d.beats(0.1)
+    assert d.stage == 1
+    d.beats(96)
+    assert d.stage == 0
+    d.on = True
     d.stage = 3
     out = d.overtone(500)
     assert [0x9A, 73, round(55 * 0.6 * 0.7)] in out and [0x98, 45, 33] in [m for _, m in d.later]
@@ -229,6 +239,8 @@ def run():
     ins, outs = rtmidi.MidiIn(), rtmidi.MidiOut()
     ins.open_port(ins.get_ports().index(r["port"]))
     ins.ignore_types(timing=False)
+    last_clock = 0
+    last_tick = time.perf_counter()
     outs.open_port(outs.get_ports().index(r["port"]))
     for m in d.brightness_ccs() + [[0xE0 | d.drone_ch, 0, 64]]:
         outs.send_message(m)
@@ -239,9 +251,16 @@ def run():
             msgs = []
             while (msg := ins.get_message()):
                 b = msg[0]
+                if b == [0xF8]:
+                    last_clock = now
+                    d.beats(1 / 24)
+                    continue
                 if len(b) == 3 and b[0] & 0xF0 == 0x90 and b[2] > 0:
                     print(f"{now:.3f} hit ch {(b[0] & 15) + 1} note {b[1]} vel {b[2]}", flush=True)
                     msgs += d.hit(now, b[0] & 15, b[1], b[2])
+            if now - last_clock > 1:
+                d.beats((now - last_tick) * r["bpm"] / 60)
+            last_tick = now
             if playing:
                 msgs += d.tick(now)
             for m in msgs:
