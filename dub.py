@@ -2,7 +2,7 @@ import sys, time, rtmidi
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 import tempo
 
-tempo.MIN_BPM, tempo.MAX_BPM, tempo.PREFERRED_BPM = 60, 140, 76
+tempo.MIN_BPM, tempo.MAX_BPM, tempo.PREFERRED_BPM = 66, 86, 75
 
 DRUM_CH, KICK, SNARE, TOMS = 9, 35, 38, {43, 45, 48}
 TRIGGERS = {KICK, SNARE} | TOMS
