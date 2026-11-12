@@ -2,7 +2,7 @@ import math, subprocess, sys, time, rtmidi
 import numpy as np
 
 RATE, BLOCK = 8000, 800
-LOUD_DB, STUCK_DB, STUCK_S, FLAT_DB = -10.0, -50.0, 4.0, 1.5
+LOUD_DB, STUCK_DB, STUCK_S, FLAT_DB = -4.0, -50.0, 4.0, 1.5
 
 
 def db(x):
