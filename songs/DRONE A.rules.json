@@ -47,7 +47,7 @@
       45,
       52
     ],
-    "velocity": 55
+    "velocity": 95
   },
   "combo": {
     "window_ms": 60
@@ -95,7 +95,7 @@
   "ghost": {
     "channel": 11,
     "preset": "SYNTHS/054 Ghostly Sines.XML",
-    "volume": 0.6
+    "volume": 0.85
   },
   "drone_voices": {
     "channels": [
@@ -113,8 +113,8 @@
   },
   "overtones": {
     "every_kicks": [
-      5,
-      12
+      3,
+      6
     ],
     "stages": [
       {
@@ -201,5 +201,6 @@
     ],
     "noise_volume": 0.35,
     "cycle_bars": 32
-  }
+  },
+  "wobble_every_kicks": 12
 }

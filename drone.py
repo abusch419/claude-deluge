@@ -59,7 +59,7 @@ class Drone:
         self.kicks = getattr(self, "kicks", 0) + 1
         o = self.r["overtones"]
         out = []
-        if self.kicks % 25 == 0:
+        if self.kicks % self.r["wobble_every_kicks"] == 0:
             self.start_wobble(now, vel)
             out += self.switch_voice()
         self.next_ghost = getattr(self, "next_ghost", random.randint(*o["every_kicks"])) - 1
@@ -149,13 +149,13 @@ class Drone:
 
     def tom(self, now, n, vel):
         e = self.r["echo_cc"]
-        return self.echo(now, self.tom_ch, vel, e, (e["delay"], e["reverb"])) + self.note(now, self.tom_ch, self.toms[n], min(127, 60 + vel), self.r["note_length_s"]["toms"])
+        return self.echo(now, self.tom_ch, vel, e, (e["delay"], e["reverb"])) + self.note(now, self.tom_ch, self.toms[n], min(70, 20 + vel // 2), self.r["note_length_s"]["toms"])
 
     def hit(self, now, ch, n, vel):
         out = []
         if not getattr(self, "started", False) and ch == self.drum_ch:
             self.started = True
-            out += self.toggle()
+            out += self.toggle() + self.overtone(now)
         if n in self.rides:
             self.bright += self.step
             out += self.note(now, self.ride_ch, n, vel, self.r["note_length_s"]["ride"]) + self.brightness_ccs()
