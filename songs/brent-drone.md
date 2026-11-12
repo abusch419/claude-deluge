@@ -18,3 +18,12 @@ Card: /SONGS/CLAUDE/2026.11.11 Brent Drone Deluge.XML (copy in songs/). Run: loa
 - Song plays the 32-bar chord cycle (maj9 sines+noise, 7 saw hit, m6 laser, tanpura+third), softly.
 - Drums: first hit brings in a low tanpura drone (SAMPLES/CLAUDE/TANPURA_LOW.wav); every 12th kick wobbles it and moves it to the next tanpura colour (open ch14, dark ch15, chorus ch16).
 - Lesson: user samples loaded fine; they were just far too quiet (volume param). Measure via QU-16 Audio ch7/8 (Deluge) before asking Alex to play.
+
+# 2026.11.12 Brent Drone 4 (use this one)
+
+Built from Brent Drone Success (the one Alex liked) plus Brent's prompts, using only sounds that already worked.
+Card: /SONGS/CLAUDE/2026.11.12 Brent Drone 4.XML. Run: load it, `python3 drone.py` (no --song). Silent until the first hit, like last night.
+- Drone: Stars pad, one octave down (A2+E3), velocity 55. Every 25th kick wobbles it and swaps the waveform: Stars pad <-> sine (Ghostly Sines).
+- Overtones every 5-12 kicks at 60%, chord follows a 32-bar cycle: maj9 (sines + noise sizzle), 7 (saw pad fuzz hit with echo), m6 (laser), major (low tanpura sample + C# on sines).
+- Toms/ride/hats/combo toggle as last night.
+- Measured on the mixer with simulated hits: every element sounds; drone and overtones sit at the same level (mean about -46 dB on QU-16 ch7), toms about 6 dB louder, nothing near clipping.

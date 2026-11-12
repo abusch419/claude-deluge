@@ -18,7 +18,7 @@
   },
   "port": "Deluge Port 1",
   "channels": {
-    "drone": 14,
+    "drone": 7,
     "toms": 8,
     "ride": 4,
     "hat": 5,
@@ -44,9 +44,10 @@
   },
   "drone": {
     "notes": [
-      45
+      45,
+      52
     ],
-    "velocity": 100
+    "velocity": 55
   },
   "combo": {
     "window_ms": 60
@@ -94,24 +95,26 @@
   "ghost": {
     "channel": 11,
     "preset": "SYNTHS/054 Ghostly Sines.XML",
-    "volume": 0.85
+    "volume": 0.6
   },
   "drone_voices": {
     "channels": [
-      14,
-      15,
-      16
+      7,
+      11
+    ],
+    "shift": [
+      0,
+      -12
     ],
     "presets": [
-      "low tanpura, open",
-      "low tanpura, dark",
-      "low tanpura, chorus"
+      "Stars pad",
+      "Ghostly Sines (sine)"
     ]
   },
   "overtones": {
     "every_kicks": [
-      3,
-      6
+      5,
+      12
     ],
     "stages": [
       {
@@ -199,5 +202,5 @@
     "noise_volume": 0.35,
     "cycle_bars": 32
   },
-  "wobble_every_kicks": 12
+  "wobble_every_kicks": 25
 }

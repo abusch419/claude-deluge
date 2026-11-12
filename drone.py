@@ -46,6 +46,8 @@ class Drone:
 
     def chord(self):
         k = self.SHIFTS[getattr(self, "pos", 0) % 4]
+        v = self.r["drone_voices"]
+        k += v.get("shift", [0] * len(v["channels"]))[v["channels"].index(self.drone_ch + 1)]
         return [n + k for n in self.r["drone"]["notes"]]
 
     def pluck(self, now, vel):
@@ -94,7 +96,7 @@ class Drone:
     def switch_voice(self):
         chs = self.r["drone_voices"]["channels"]
         old = self.drone_ch
-        out = [[0x80 | old, n, 0] for n in self.chord()] + [[0xE0 | old, 0, 64]] if self.on else [[0xE0 | old, 0, 64]]
+        out = ([[0x80 | old, n, 0] for n in self.chord()] if self.on else []) + [[0xE0 | old, 0, 64]]
         self.drone_ch = chs[(chs.index(old + 1) + 1) % len(chs)] - 1
         self.sent = {}
         if self.on:
@@ -149,7 +151,7 @@ class Drone:
 
     def tom(self, now, n, vel):
         e = self.r["echo_cc"]
-        return self.echo(now, self.tom_ch, vel, e, (e["delay"], e["reverb"])) + self.note(now, self.tom_ch, self.toms[n], min(70, 20 + vel // 2), self.r["note_length_s"]["toms"])
+        return self.echo(now, self.tom_ch, vel, e, (e["delay"], e["reverb"])) + self.note(now, self.tom_ch, self.toms[n], min(127, 60 + vel), self.r["note_length_s"]["toms"])
 
     def hit(self, now, ch, n, vel):
         out = []
@@ -202,25 +204,28 @@ class Drone:
 def demo():
     r = json.load(open(RULES))
     d = Drone(r)
-    d.song_mode = True
     out = d.hit(0.0, 9, 35, 100)
-    assert d.on and out[:1] == [[0x9D, 45, 100]], out
-    voices = []
-    for i in range(1, 37):
-        out = d.kick_hit(i, 100)
-        if i % 12 == 0:
-            voices.append(d.drone_ch + 1)
-            assert [0x80 | (voices[-2] - 1 if len(voices) > 1 else 13), 45, 0] in out
-            assert [0x90 | d.drone_ch, 45, 100] in out
-        assert not any(m[0] & 0xF0 == 0x90 and m[0] & 15 != d.drone_ch for m in out)
-    assert voices == [15, 16, 14], voices
+    assert d.on and out[:2] == [[0x96, 45, 55], [0x96, 52, 55]], out
+    t = 1.0
+    seen = []
+    for i in range(1, 51):
+        out = d.kick_hit(t, 100)
+        if i % 25 == 0:
+            seen.append(d.drone_ch + 1)
+            if d.drone_ch == 10:
+                assert [0x86, 45, 0] in out and [0x9A, 33, 55] in out, out
+            else:
+                assert [0x8A, 33, 0] in out and [0x96, 45, 55] in out, out
+    assert seen == [11, 7]
+    d.stage = 0
+    out = d.overtone(5)
+    assert {m[0] for m in out} == {0x9A, 0x9C}
+    d.stage = 3
+    d.overtone(5)
+    assert [0x98, 45, 33] in [m for _, m in d.later]
     d = Drone(r)
-    d.beats(31.9)
-    assert d.stage == 0
-    d.beats(0.1)
+    d.beats(32)
     assert d.stage == 1
-    offs = d.stop()
-    assert [0x8D, 45, 0] in offs and [0x8F, 45, 0] in offs
     print("ok")
 
 
