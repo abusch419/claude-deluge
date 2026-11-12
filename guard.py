@@ -3,7 +3,6 @@ import numpy as np
 
 RATE, BLOCK = 8000, 800
 LOUD_DB, STUCK_DB, STUCK_S, FLAT_DB = -10.0, -50.0, 4.0, 1.5
-SAFE_SONG = "SONGS/CLAUDE/2026.11.11 Benzi Box Cover.XML"
 
 
 def db(x):
@@ -27,11 +26,13 @@ def panic(why):
     print(f"GUARD: {why} -> cutting sound", flush=True)
     subprocess.run(["pkill", "-f", "dub.py|drone.py|tempo.py|dubprobe.py"])
     o = rtmidi.MidiOut()
+    if "Deluge Port 1" not in o.get_ports():
+        print("GUARD: Deluge not connected, nothing to cut", flush=True)
+        return
     o.open_port(o.get_ports().index("Deluge Port 1"))
     for c in range(16):
         o.send_message([0xB0 | c, 120, 0])
         o.send_message([0xB0 | c, 123, 0])
-    subprocess.run([sys.executable, __file__.replace("guard.py", "deluge.py"), "load", SAFE_SONG])
 
 
 def demo():
