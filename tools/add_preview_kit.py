@@ -7,6 +7,7 @@ DONOR = __file__.rsplit("/", 2)[0] + "/songs/2026.11.12 Dub Machine Play 6.XML"
 VD = "SAMPLES/Dry Drums/VD_Late_%s.wav"
 SWAP = {"808 Kick": "Kick", "808 Snare": "Snare", "808 Closed hihat": "HH", "808 Open hihat": "HH Open",
         "808 Cymbal": "Cym Medium", "808 Tom low": "Tom 3", "808 Tom medium": "Tom 2", "808 Tom high": "Tom 1"}
+KNOBS = [(7, "lpfFrequency"), (8, "volumePostFX"), (13, "reverbAmount"), (14, "delayFeedback")]
 KICK, SNARE, HAT, RIM, CYM, TOML, TOMM, TOMH = 0, 1, 2, 5, 8, 10, 11, 12
 
 
@@ -48,6 +49,12 @@ def add_kit(x, bars):
     c = re.sub(r"<noteRow\n.*?drumIndex=\"\d+\"", row, c, flags=re.S)
     kit = kit.replace('filterRoute="H2L">', 'filterRoute="H2L">\n\t\t\t<MIDIInput channel="10" note="36" />', 1)
     assert "<kit\n" not in x
+    i = x.find('presetName="170 Sitar"'); j = x.find("</modKnobs>", i) + len("</modKnobs>")
+    knobs = "".join('\n\t\t\t\t<midiKnob channel="8" ccNumber="%d"\n\t\t\t\t\trelative="0"\n\t\t\t\t\tcontrolsParam="%s" />' % kv for kv in KNOBS)
+    x = x[:j] + "\n\t\t\t<midiKnobs>" + knobs + "\n\t\t\t</midiKnobs>" + x[j:]
+    a, b, t = clip(x, "170 Sitar")
+    assert t.count('lpfFrequency="0x7FFFFFFF"') == 1
+    x = x[:a] + t.replace('lpfFrequency="0x7FFFFFFF"', 'lpfFrequency="0x20000000"') + x[b:]
     x = x.replace("\t</instruments>", "\t\t" + kit + "\n\t</instruments>", 1)
     x = x.replace("\t</sessionClips>", "\t\t" + c + "\n\t</sessionClips>", 1)
     return x

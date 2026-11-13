@@ -1,0 +1,86 @@
+import sys, time, threading, rtmidi
+import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
+
+CH = 8
+LPF, VOL, VERB, ECHO = 7, 8, 13, 14
+BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0}
+ECHO_MAX = 24
+KICK, SNARE, TOMS = 35, (38, 40), (43, 45, 48)
+SPB = 60 / 70
+
+MODES = {
+    "echo": "snare throws the tanpura into echo; toms soak it in reverb",
+    "bloom": "toms open the tanpura bright; kick swells it",
+    "bend": "kick sags the tanpura's pitch like a loosened string; snare nudges it up",
+    "all": "echo + bloom + bend",
+}
+
+
+class React:
+    def __init__(self, mode):
+        self.mode, self.lock = mode, threading.Lock()
+        self.o = rtmidi.MidiOut(); self.o.open_port(self.o.get_ports().index("Deluge Port 1"))
+        self.now = dict(BASE)
+        self.gen = {}
+
+    def send(self, m):
+        with self.lock:
+            self.o.send_message(m); time.sleep(0.003)
+
+    def glide(self, cc, top, up, down):
+        g = self.gen[cc] = self.gen.get(cc, 0) + 1
+        def run():
+            for steps, a, b, dur in ((8, self.now[cc], top, up), (24, top, BASE[cc], down)):
+                for i in range(1, steps + 1):
+                    if self.gen[cc] != g: return
+                    v = round(a + (b - a) * i / steps)
+                    if v != self.now[cc]:
+                        self.now[cc] = v; self.send([0xB0 | CH, cc, v])
+                    time.sleep(dur / steps)
+        threading.Thread(target=run, daemon=True).start()
+
+    def bend(self, cents, up, down):
+        def run():
+            for steps, a, b, dur in ((6, 0, cents, up), (20, cents, 0, down)):
+                for i in range(1, steps + 1):
+                    v = 8192 + round((a + (b - a) * i / steps) / 200 * 8191)
+                    self.send([0xE0 | CH, v & 127, v >> 7]); time.sleep(dur / steps)
+        threading.Thread(target=run, daemon=True).start()
+
+    def hit(self, n, v):
+        m, loud = self.mode, v / 127
+        if m in ("echo", "all") and n in SNARE:
+            self.glide(ECHO, round(12 + 12 * loud), 0.05, SPB * 3)
+        if m in ("echo", "all") and n in TOMS:
+            self.glide(VERB, 110, SPB * 0.5, SPB * 6)
+        if m in ("bloom", "all") and n in TOMS:
+            self.glide(LPF, 127, SPB * 0.25, SPB * 4)
+        if m in ("bloom", "all") and n == KICK:
+            self.glide(VOL, min(118, 104 + round(14 * loud)), 0.1, SPB * 2)
+        if m in ("bend", "all") and n == KICK:
+            self.bend(-round(15 + 25 * loud), 0.04, SPB * 1.5)
+        if m in ("bend", "all") and n in SNARE:
+            self.bend(round(10 * loud), 0.03, SPB)
+
+
+def main(mode):
+    r = React(mode)
+    for cc, v in BASE.items():
+        r.send([0xB0 | CH, cc, v])
+    ins = []
+    for name in rtmidi.MidiIn().get_ports():
+        if name.startswith("Deluge Port 1") or name.startswith("Preview Kit"):
+            x = rtmidi.MidiIn(); x.open_port(rtmidi.MidiIn().get_ports().index(name)); ins.append(x)
+    print("raga_react %s: %s (listening on %d ports)" % (mode, MODES[mode], len(ins)), flush=True)
+    while True:
+        m = next((y for y in (x.get_message() for x in ins) if y), None)
+        if not m:
+            time.sleep(0.0005); continue
+        s, n, v = (m[0] + [0, 0])[:3]
+        if s == 0x99 and v > 0:
+            print("hit", n, v, flush=True); r.hit(n, v)
+
+
+if __name__ == "__main__":
+    assert BASE[ECHO] <= ECHO_MAX and round(12 + 12) <= ECHO_MAX
+    main(sys.argv[1] if len(sys.argv) > 1 else "all")

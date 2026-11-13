@@ -3,7 +3,7 @@ import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(Sy
 sys.path.insert(0, __file__.rsplit("/", 1)[0] + "/tools")
 from add_preview_kit import part, S16, BAR
 
-ALEX = {0: 35, 1: 38, 12: 43, 11: 45, 10: 48}
+ALEX = {0: 35, 1: 38, 5: 38, 12: 43, 11: 45, 10: 48}
 SOUND_CH = 10
 
 
@@ -41,5 +41,5 @@ def main():
 
 
 if __name__ == "__main__":
-    assert set(ALEX.values()) == {35, 38, 43, 45, 48}
+    assert set(ALEX.values()) == {35, 38, 43, 45, 48} and ALEX[5] == 38
     main()
