@@ -27,6 +27,6 @@ Alex's setup (2026-11-12): snare on input 2, kit inputs 1-4 (inferred from Logic
 - USB sends to the Mac: 1-16 inputs, 17-18 and 19-20 carry stereo (which is LR vs ST is unconfirmed). Prove the FX2 return shows up on one of them with a source playing before claiming it works.
 
 ## Working setup (proven by ear 2026-11-12)
-- Alex's headphones = Mix 1 via PAFL (never the main LR: speakers, wife asleep). Mix 1 holds kit 1-4, Deluge 7-8 and the FX2 return, all pre-fader at 0x58.
-- `snare_throw.py` setup() builds that every start: FX2 assign + pre on kit, FX2 master/return at 0 dB and unmuted, ST1 PAFL off, Mix 1 PAFL on. It never raises LR.
+- Alex's headphones = Mix 1 via PAFL (never the main LR: speakers, wife asleep). Mix 5-6 (stereo) holds kit 1-4, Deluge 7-8 and the FX2 return, all pre-fader at 0x58.
+- `snare_throw.py` setup() builds that every start: FX2 assign + pre on kit, FX2 master/return at 0 dB and unmuted, ST1 PAFL off, Mix 5-6 PAFL on. It never raises LR.
 - Ear test that proved it: Deluge FX2 send 127 for 4 s bursts -> "sick, yes it's working".
