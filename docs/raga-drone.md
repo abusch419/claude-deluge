@@ -8,3 +8,4 @@ From Brent's "raga machine" email (2026-11-13, tanpura.zip): his own tanpura eng
 - His .exe files were never run; only his C++ source was compiled.
 - Proven on the mixer 2026-11-13: playing mean -25 dB, max -13 dB; silent within about a second of stop.
 - Open: exact tuning on the Deluge is unconfirmed. FFT peaks on the mixer don't line up cleanly with the render (buzz partials move). Trust Alex's ear; tune with `transpose`/`cents` in the builder.
+- Preview drummer: `songs/2026.11.13 Raga Drone 1 Drums.XML` adds a DRUMS kit (VD Late acoustic samples, learned to MIDI ch 11 from note 36, so Alex's ch 10 kit can't fire it). `preview_kit.py` follows the Deluge clock: plays the groove on that kit and sends Alex's own kit notes (ch 10: kick 35, snare 38, toms 43/45/48) on a virtual port "Preview Kit", so anything listening to his drums reacts the same. His turn: `pkill -f preview_kit.py`. Hats/cymbals sound only (his don't send MIDI).
