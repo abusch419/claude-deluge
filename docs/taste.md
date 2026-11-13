@@ -30,6 +30,8 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 
 - Never (2026-11-12): raising the main LR fader at night (speakers wake his wife). Headphones run on Mix 1 with PAFL; LR stays down unless he asks.
 
+- Never (2026-11-12): dropping the whole band out for a bar under his drumming (he loses the beat). Keep the groove; echo throws only, not too much.
+
 ## Liked
 
 - Moogsichord (bass and keys), "pretty and interesting".

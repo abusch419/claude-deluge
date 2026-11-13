@@ -4,7 +4,7 @@ CH2_FX2 = (0x21, 0x20, 0x11)
 KIT = [(0x20 + c, 0x20, 0x11) for c in range(4)]
 DELUGE = [(0x20 + c, 0x20, 0x11) for c in (6, 7)]
 MIX = KIT + DELUGE
-BED = 35
+BED = 20
 FX2_MASTER = (0x01, 0x17, 0x07)
 FX2_RET = (0x09, 0x17, 0x07)
 UNITY = 0x62
@@ -93,13 +93,11 @@ if __name__ == "__main__":
             ticks = 0
         elif s == 0xF8:
             ticks += 1
-            if ticks % (24 * 16) == 24 * 15:
-                threading.Thread(target=throw, args=(115, 0.6, 3.5, MIX), daemon=True).start()
-            if ticks % (24 * 32) == 24 * 28:
-                threading.Thread(target=drop, daemon=True).start()
+            if ticks % (24 * 32) == 24 * 31:
+                threading.Thread(target=throw, args=(85, 0.5, 3.0, MIX), daemon=True).start()
         if s & 0xF0 == 0x90 and v > 0:
             print("hit", s & 15, n, v, flush=True)
         if s == 0x99 and n in (38, 40) and v >= 6 and time.time() - last > 1.0:
             last = time.time()
             big = v >= 25
-            threading.Thread(target=throw, args=(120 if big else 95, 0.5 if big else 0.25, 4.0 if big else 2.0, MIX if big else (CH2_FX2,)), daemon=True).start()
+            threading.Thread(target=throw, args=(95 if big else 70, 0.4 if big else 0.25, 3.0 if big else 1.8, MIX if big else (CH2_FX2,)), daemon=True).start()
