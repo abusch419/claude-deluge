@@ -5,7 +5,7 @@ DRUM_CH, KICK, SNARE, TOMS, SOAKERS = 9, 35, 38, {45, 48}, {40, 43}
 SKANK, ORGAN, BELL, BASS = 12, 14, 7, 13
 VOL, ECHO, VERB, LPF = 8, 14, 13, 7
 BASE = {(BASS, VOL): 104, (BASS, LPF): 80, (BASS, VERB): 0,
-        (SKANK, VOL): 84, (SKANK, ECHO): 8, (SKANK, VERB): 24,
+        (SKANK, VOL): 84, (SKANK, ECHO): 16, (SKANK, VERB): 24,
         (ORGAN, VOL): 44, (ORGAN, ECHO): 0, (ORGAN, VERB): 16}
 THROW = 24
 SOAK = {(SKANK, ECHO): THROW, (SKANK, VERB): 110, (ORGAN, VERB): 110, (ORGAN, ECHO): 16}
@@ -83,7 +83,7 @@ class Hands:
         if note == SNARE:
             pos = self.tick % BAR
             self.snares += 1
-            if abs(pos - 2 * BEAT) > 6 or self.snares % 4 == 0:
+            if abs(pos - 2 * BEAT) > 6 or self.snares % 2 == 0:
                 self.throw(SKANK, self.tick, 2)
         if note in TOMS:
             self.drop(BASS, self.tick, self.next_bar())
@@ -117,6 +117,8 @@ class Hands:
             return out
         if self.tick % BAR == 0:
             bar = self.tick // BAR
+            if bar % 4 == 3 and bar % 8 != 7:
+                self.throw(SKANK, self.tick + 3 * BEAT - 1, 4)
             if bar % 8 == 7:
                 self.move(bar)
             idle = self.last_hit is None or self.tick - self.last_hit >= LAYOUT
@@ -145,7 +147,7 @@ def demo():
     ccs = lambda ch, n: sorted({t: m[2] for t, m in sent if m[0] == 0xB0 | ch and m[1] == n}.items())
     throws = [t for t, v in ccs(SKANK, ECHO) if v == THROW]
     assert BAR * 5 + 3 * BEAT in throws, throws
-    assert BAR * 1 + 2 * BEAT not in throws and BAR * 4 + 2 * BEAT in throws, throws
+    assert BAR * 1 + 2 * BEAT not in throws and BAR * 2 + 2 * BEAT in throws, throws
     bvol = ccs(BASS, VOL)
     assert (BAR * 7, 0) in bvol and (BAR * 8, 104) in bvol, bvol
     assert (BAR * 10 + 3 * BEAT, 0) in bvol and (BAR * 11, 104) in bvol, bvol
@@ -162,7 +164,7 @@ def demo():
             h.hit(40)
         sent += [(t, m) for m in h.clock()]
     verb = ccs(SKANK, VERB)
-    assert (BAR * 2, SOAK[(SKANK, VERB)]) in verb and any(v == BASE[(SKANK, VERB)] for t, v in verb if BAR * 2 < t < BAR * 4), verb
+    assert (BAR * 2, SOAK[(SKANK, VERB)]) in verb and any(v == BASE[(SKANK, VERB)] for t, v in verb if BAR * 2 < t < BAR * 6), verb
     assert (BAR * 39, 0) in ccs(ORGAN, VOL) and (BAR * 44, BASE[(ORGAN, VOL)]) in ccs(ORGAN, VOL)
     assert all(v <= THROW for ch in (SKANK, ORGAN) for _, v in ccs(ch, ECHO))
     print("ok")
