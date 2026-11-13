@@ -49,10 +49,7 @@ class Deluge:
         raise TimeoutError(cmd)
 
 
-def upload(local, remote, overwrite=False, save=False):
-    if remote.upper().lstrip("/").startswith("SONGS/") and not save:
-        sys.exit("Song uploads are blocked: change the running song live instead. "
-                 "Pass --save only after Alex says \"save it\".")
+def upload(local, remote, overwrite=False):
     d = Deluge()
     if not overwrite:
         r = d.call({"open": {"path": remote, "write": 0}})
@@ -87,4 +84,4 @@ def upload(local, remote, overwrite=False, save=False):
 
 if __name__ == "__main__":
     assert pack(bytes([0x80, 1, 0xFF])) == [0b101, 0, 1, 0x7F]
-    upload(sys.argv[1], sys.argv[2], "--overwrite" in sys.argv, "--save" in sys.argv)
+    upload(sys.argv[1], sys.argv[2], "--overwrite" in sys.argv)

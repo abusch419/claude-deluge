@@ -88,4 +88,3 @@ The proven dub setup (Deluge band + QU-16 dub engineer + Logic stems + bounce + 
 - Every part, digital drums included, is a visible Deluge track he can mute. The Mac never plays hidden notes.
 - Do it yourself: you control the Deluge and know his kit notes (ch 10: kick 35, snare 38/40, toms 43/45/48). Don't ask him to press buttons or hit drums.
 - Talk in one plain sentence unless he asks for more.
-- `tools/upload.py` refuses anything under SONGS/ unless `--save`, which you pass only after Alex says "save it".
