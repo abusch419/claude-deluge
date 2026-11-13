@@ -22,6 +22,10 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Swelly bells or pad-like swells in reggae (2026-11-12).
 - Bass out of key: always measure the sample's real pitch against its zone root before using it.
 
+- Play 4 song delay at cc24 alone was inaudible in a jam; per-sound delay even at feedback 34 sits 6-16 dB under the dry hit. Echo you can hear needs written echo repeats (notes) plus the delay.
+
+- Liked (2026-11-12): "finally some legit echo" once headphones heard the main mix (ST1 PAFL off) with mixer FX2 throws on the Deluge channels.
+
 ## Liked
 
 - Moogsichord (bass and keys), "pretty and interesting".
