@@ -63,7 +63,11 @@ def upload(local, remote, overwrite=False):
     for addr in range(0, len(data), CHUNK):
         part = data[addr:addr + CHUNK]
         for _ in range(8):
-            w = d.call({"write": {"fid": fid, "addr": addr, "size": len(part)}}, part)
+            try:
+                w = d.call({"write": {"fid": fid, "addr": addr, "size": len(part)}}, part)
+            except TimeoutError as e:
+                w = {"err": str(e)}
+                continue
             if w["err"] == 0 and w["size"] == len(part):
                 break
         else:

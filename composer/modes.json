@@ -1,6 +1,47 @@
 [
- {"id":"brent-drone","name":"Brent Drone","song":"SONGS/CLAUDE/2026.11.12 Brent Drone 4","bpm":100,"behaviour":"drone.py: kicks wobble/swap drone, overtones cycle maj9 > dom7 > min6 > major every 32 bars","qu16_scene":null,"colour":"#7b6cd9"},
- {"id":"dub","name":"Dub","song":"SONGS/CLAUDE/2026.11.12 Dub Machine Play 6","bpm":70,"behaviour":"dub.sh: guard.py + snare_throw.py, QU-16 FX2 echo throws on snare, varied 4-bar throws, no drop-outs","qu16_scene":7,"colour":"#2f9e6b"},
- {"id":"black-moth","name":"Black Moth","song":"SONGS/CLAUDE/2026.11.13 Black Moth 1.XML","bpm":92,"behaviour":"Deluge clips only (no Mac script); mixer echo optional","qu16_scene":7,"colour":"#d96ca8"},
- {"id":"latin","name":"Latin (empty)","song":null,"bpm":null,"behaviour":null,"qu16_scene":null,"colour":"#d9a03c"}
+ {
+  "id": "brent-drone",
+  "name": "Brent Drone",
+  "song": "SONGS/CLAUDE/2026.11.12 Brent Drone 4",
+  "bpm": 100,
+  "behaviour": "drone.py: kicks wobble/swap drone, overtones cycle maj9 > dom7 > min6 > major every 32 bars",
+  "qu16_scene": null,
+  "colour": "#7b6cd9"
+ },
+ {
+  "id": "raga-drone",
+  "name": "Raga Drone",
+  "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 1.XML",
+  "bpm": 70,
+  "behaviour": "Deluge clips only: Brent's tanpura engine rendered in A (Sa A2, Pa first) + low sine Sa",
+  "qu16_scene": null,
+  "colour": "#c9733a"
+ },
+ {
+  "id": "dub",
+  "name": "Dub",
+  "song": "SONGS/CLAUDE/2026.11.12 Dub Machine Play 6",
+  "bpm": 70,
+  "behaviour": "dub.sh: guard.py + snare_throw.py, QU-16 FX2 echo throws on snare, varied 4-bar throws, no drop-outs",
+  "qu16_scene": 7,
+  "colour": "#2f9e6b"
+ },
+ {
+  "id": "black-moth",
+  "name": "Black Moth",
+  "song": "SONGS/CLAUDE/2026.11.13 Black Moth 1.XML",
+  "bpm": 92,
+  "behaviour": "Deluge clips only (no Mac script); mixer echo optional",
+  "qu16_scene": 7,
+  "colour": "#d96ca8"
+ },
+ {
+  "id": "latin",
+  "name": "Latin (empty)",
+  "song": null,
+  "bpm": null,
+  "behaviour": null,
+  "qu16_scene": null,
+  "colour": "#d9a03c"
+ }
 ]

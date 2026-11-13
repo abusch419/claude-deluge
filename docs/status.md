@@ -54,3 +54,5 @@ Read this at the start of every session, and update it before ending one. Newest
 See `CLAUDE.md` (rules, jam checklist, lessons) and `docs/firmware-notes.md` (custom firmware r9, remote commands).
 - **Mode composer v1** (`composer/`): `cd composer && python3 server.py`, open http://localhost:8765. Arranging board for talking arrangements with Claude (no triggering). Live arrangement autosaves to composer/songs/current.json; see composer/README.md. Self-check: `node composer/selfcheck.mjs`.
 - 2026-11-13: Black Moth 1 song built (file only, untested); see docs/black-moth.md.
+
+- 2026-11-13: Raga Drone mode from Brent's tanpura.zip (his engine rendered in A). Song SONGS/CLAUDE/2026.11.13 Raga Drone 1.XML, sample SAMPLES/CLAUDE/BRENT_TANPURA_A.wav. See docs/raga-drone.md. upload.py now retries a timed-out chunk.
