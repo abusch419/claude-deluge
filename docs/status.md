@@ -4,6 +4,8 @@ Read this at the start of every session, and update it before ending one. Newest
 
 ## 2026-11-12
 
+- **WORKING DUB RIG (Alex: "so fucking sick").** Deluge plays Dub Machine Play 5; `snare_throw.py` is the dub engineer on the QU-16 (snare/kit/Deluge FX2 echo throws, varied 4-bar throws, no drop-outs). Headphones = stereo Mix 5-6 via PAFL (never raise LR at night). Logic track "dub mix" records USB 23-24 = Mix 5-6, echo included. Film the engineer: press FX2, faders 7-8 (Deluge) and 1-4 (kit) move. Next: Play 6 without the clip drop-outs; live add/take-away of Deluge parts while he plays.
+
 - Deluge MIDI clock IN set to Off by Alex (2026-11-12) so Logic's spacebar no longer starts/stops the Deluge. Clock OUT is unaffected (fine for clocking the Moogs). dub_hands follows the Deluge's own clock, so it still works.
 
 - **Dub Machine Play 5** (`tools/build_dub_play5.py`, from Play 4; card `SONGS/CLAUDE/2026.11.12 Dub Machine Play 5.XML`). The dub lives in the clips, no Mac needed: skank clip is 32 bars with written echo repeats (dotted-8th, velocity x0.62 each) after every throw chord, plus delayFeedback/reverbAmount automation (dry cc8 base, throws to cc34 for half a beat to a beat on the bar's beat 4, every other bar; 6 repeats and a 1-beat hold every 8th bar); organ delay automated the same, capped lower; bass volume drops for the last half of bars 8/16/24; kit (PERC) volume out bars 25-28 and kit delay throws a beat after the skank. Song-wide delay back to 0 so dry stretches are dry.
