@@ -5,8 +5,9 @@ KIT = [(0x20 + c, 0x20, 0x11) for c in range(4)]
 DELUGE = [(0x20 + c, 0x20, 0x11) for c in (6, 7)]
 MIX = KIT + DELUGE
 BED = 35
-FX2_RET = (0x01, 0x17, 0x07)
-RET_LEVEL = 85
+FX2_MASTER = (0x01, 0x17, 0x07)
+FX2_RET = (0x09, 0x17, 0x07)
+UNITY = 0x62
 out = rtmidi.MidiOut(); out.open_port(out.get_ports().index("QU-16 MIDI In"))
 lock = threading.Lock()
 
@@ -28,7 +29,11 @@ def throw(top=100, hold=0.25, fall=1.6, chans=(CH2_FX2,)):
 
 
 if __name__ == "__main__":
-    send(RET_LEVEL, FX2_RET)
+    send(UNITY, FX2_MASTER)
+    send(UNITY, FX2_RET)
+    with lock:
+        for note in (0x01, 0x09):
+            out.send_message([0x90, note, 0x3F]); out.send_message([0x90, note, 0x00])
     for p in KIT: send(0, p)
     for p in DELUGE: send(0 if sys.argv[1:] == ['zero'] else BED, p)
     if sys.argv[1:] == ["zero"]:

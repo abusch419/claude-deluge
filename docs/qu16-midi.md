@@ -1,0 +1,16 @@
+# Driving Alex's QU-16 from the Mac
+
+Ports: send on `QU-16 MIDI In`, listen on `QU-16 MIDI Out` (USB). MIDI channel 1 (B0/90).
+Full official doc text: `docs/qu-midi-protocol-v1.9.txt` (source: https://www.allen-heath.com/content/uploads/2023/06/Qu_MIDI_Protocol_V1.9.pdf).
+
+CH numbers: FX send master 1-2 = 00-01, FX return 1-4 = 08-0B, input 1-16 = 20-2F, Main LR = 67.
+
+- Fader: `B0 63 CH, B0 62 17, B0 06 VA, B0 26 07`, VA 00 = -inf, 62 = 0 dB, 7F = +10 dB.
+- Input send to FX1/FX2: `B0 63 CH, B0 62 20, B0 06 VA, B0 26 10|11`.
+- Mute on: `90 CH 7F, 90 CH 00`. Mute off: `90 CH 3F, 90 CH 00`.
+- Delay FX time is settable (ID 48/49, taps VX 05/07); feedback and other FX params are NOT controllable over MIDI.
+- NEVER send `B0 63 00, B0 62 5F` (Remote Shutdown: needs a hard power reset).
+
+The mixer does not report state when asked; it only reports controls a person moves. So set what you need (levels, mutes) explicitly at start instead of assuming.
+
+Alex's setup (2026-11-12): snare on input 2, kit inputs 1-4 (inferred from Logic), Deluge on inputs 7-8. FX2 = "2 tap delay". `snare_throw.py` is the mixer dub engineer.
