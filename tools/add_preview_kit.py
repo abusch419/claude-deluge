@@ -7,7 +7,7 @@ DONOR = __file__.rsplit("/", 2)[0] + "/songs/2026.11.12 Dub Machine Play 6.XML"
 VD = "SAMPLES/Dry Drums/VD_Late_%s.wav"
 SWAP = {"808 Kick": "Kick", "808 Snare": "Snare", "808 Closed hihat": "HH", "808 Open hihat": "HH Open",
         "808 Cymbal": "Cym Medium", "808 Tom low": "Tom 3", "808 Tom medium": "Tom 2", "808 Tom high": "Tom 1"}
-KNOBS = [(7, "lpfFrequency"), (8, "volumePostFX"), (13, "reverbAmount"), (14, "delayFeedback")]
+KNOBS = [(15, "oscAVolume"), (7, "lpfFrequency"), (8, "volumePostFX"), (13, "reverbAmount"), (14, "delayFeedback")]
 KICK, SNARE, HAT, RIM, CYM, TOML, TOMM, TOMH = 0, 1, 2, 5, 8, 10, 11, 12
 
 
@@ -37,6 +37,8 @@ def add_kit(x, bars):
     kit = re.sub(r'(fileName="SAMPLES/Dry Drums/VD_Late_(?!Rim)[^"]*">\s*<zone\s*startSamplePos="0"\s*endSamplePos=")\d+', r"\g<1>65536", kit)
     _, _, c = clip(d, "000 TR-808")
     c = c.replace('clipName="PERC"', 'clipName="DRUMS"', 1)
+    assert c.count('volume="0x3504F334"') == 1
+    c = c.replace('volume="0x3504F334"', 'volume="0x48000000"')
     c = re.sub(r'\n\t\t\tlength="\d+"', '\n\t\t\tlength="%d"' % (bars * BAR), c, count=1)
     hits = {}
 

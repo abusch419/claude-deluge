@@ -2,14 +2,14 @@ import sys, time, threading, rtmidi
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
 CH = 8
-LPF, VOL, VERB, ECHO = 7, 8, 13, 14
-BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0}
+LPF, VOL, VERB, ECHO, DRY = 7, 8, 13, 14, 15
+BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0, DRY: 127}
 ECHO_MAX = 24
 KICK, SNARE, TOMS = 35, (38, 40), (43, 45, 48)
 SPB = 60 / 70
 
 MODES = {
-    "echo": "snare throws the tanpura into echo; toms soak it in reverb",
+    "echo": "snare drops the dry tanpura for a beat and leaves its echo ringing; toms soak it in reverb",
     "bloom": "toms open the tanpura bright; kick swells it",
     "bend": "kick sags the tanpura's pitch like a loosened string; snare nudges it up",
     "all": "echo + bloom + bend",
@@ -50,7 +50,8 @@ class React:
     def hit(self, n, v):
         m, loud = self.mode, v / 127
         if m in ("echo", "all") and n in SNARE:
-            self.glide(ECHO, round(12 + 12 * loud), 0.05, SPB * 3)
+            self.glide(ECHO, round(16 + 8 * loud), 0.03, SPB * 4)
+            self.glide(DRY, 0, 0.03, SPB * 1.5)
         if m in ("echo", "all") and n in TOMS:
             self.glide(VERB, 110, SPB * 0.5, SPB * 6)
         if m in ("bloom", "all") and n in TOMS:

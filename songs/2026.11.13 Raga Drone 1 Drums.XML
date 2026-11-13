@@ -183,6 +183,9 @@
 				<modKnob controlsParam="sampleRateReduction" />
 			</modKnobs>
 			<midiKnobs>
+				<midiKnob channel="8" ccNumber="15"
+					relative="0"
+					controlsParam="oscAVolume" />
 				<midiKnob channel="8" ccNumber="7"
 					relative="0"
 					controlsParam="lpfFrequency" />
@@ -4575,7 +4578,7 @@
 				notePattern="00000001020505020205070408000E09" />
 			<kitParams
 				reverbAmount="0x0C000000"
-				volume="0x3504F334"
+				volume="0x48000000"
 				pan="0x00000000"
 				sidechainCompressorShape="0xDC28F5B2"
 				modFXDepth="0x00000000"
