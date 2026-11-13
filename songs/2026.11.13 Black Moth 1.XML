@@ -2266,7 +2266,7 @@
 				modFXRate="0x00000000"
 				modFXDepth="0x00000000"
 				delayRate="0x00000000"
-				delayFeedback="0x30000000"
+				delayFeedback="0xD2000000"
 				reverbAmount="0xC0000000"
 				arpeggiatorRate="0x00000000"
 				stutterRate="0x00000000"

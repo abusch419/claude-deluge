@@ -45,6 +45,9 @@ def build(src, out):
         a, b, c = clip(x, name)
         assert "<noteRows>" not in c
         c = re.sub(r'\n\t\t\tlength="\d+"', '\n\t\t\tlength="%d"' % ln, c, count=1)
+        if label == "LEAD":
+            assert 'delayFeedback="0x30000000"' in c
+            c = c.replace('delayFeedback="0x30000000"', 'delayFeedback="0xD2000000"', 1)
         c = c.replace('clipName=""', 'clipName="%s"' % label, 1)
         c = c.replace("</columnControls>", "</columnControls>\n\t\t\t" + synth_rows(rows, ln), 1)
         x = x[:a] + c + x[b:]
