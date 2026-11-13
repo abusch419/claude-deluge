@@ -84,7 +84,7 @@ The proven dub setup (Deluge band + QU-16 dub engineer + Logic stems + bounce + 
 
 ## How Alex wants to work (2026-11-13, hard rules)
 
-- Change the song live on the running Deluge (sysex `writeNotes`, knobs). Never make him reload a song to hear a change.
+- Change the song live on the running Deluge (`live.py write`, knobs), then right away `live.py save <loaded song path> --overwrite` so the card always matches. Never make him reload a song to hear a change, and never ask before saving.
 - Every part, digital drums included, is a visible Deluge track he can mute. The Mac never plays hidden notes.
 - Do it yourself: you control the Deluge and know his kit notes (ch 10: kick 35, snare 38/40, toms 43/45/48). Don't ask him to press buttons or hit drums.
 - Talk in one plain sentence unless he asks for more.
