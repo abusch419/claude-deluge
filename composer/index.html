@@ -1,31 +1,81 @@
 <!doctype html>
-<html><head><meta charset="utf-8"><title>Mode Composer</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mode Composer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-body{margin:0;font:15px system-ui;background:#141418;color:#eee;display:grid;grid-template-columns:1fr 300px;height:100vh}
-@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:420px auto;height:auto}}
-#map{position:relative;overflow:hidden}
+/* Patch bay: a dark instrument panel. Modes are glowing modules on a gridded bed, cables carry transitions, the live strip sits along the bottom like a transport. */
+:root{
+  --bed:#0b0c10; --panel:#13151b; --line:#232631; --grid:#171a22;
+  --ink:#e7e9f0; --dim:#8a90a3; --cable:#e8c26a;
+  --display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bed);color:var(--ink);font:14px/1.4 var(--display);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+header{display:flex;align-items:center;gap:16px;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--panel)}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand span{font:500 11px var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-left:10px}
+.songbar{margin-left:auto;display:flex;align-items:center;gap:8px}
+#name{background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:500 13px var(--mono);width:16ch;padding:4px 2px}
+#name:focus{outline:none;border-color:var(--cable)}
+.btn,select{background:var(--bed);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:500 12px var(--mono);padding:6px 10px;cursor:pointer}
+.btn:hover,select:hover{border-color:var(--dim)}
+.btn:focus-visible,select:focus-visible,#next:focus-visible{outline:2px solid var(--cable);outline-offset:2px}
+#map{position:relative;overflow:hidden;
+  background-image:radial-gradient(circle,var(--grid) 1.2px,transparent 1.3px);background-size:24px 24px}
 svg{position:absolute;inset:0;width:100%;height:100%}
-.tile{position:absolute;width:150px;padding:12px;border-radius:12px;cursor:grab;user-select:none;box-shadow:0 2px 8px #0008}
-.tile b{display:block;font-size:16px}.tile small{opacity:.8}
-.tile.cur{outline:4px solid #fff}.tile.cued{outline:4px dashed #fff}
-.tile.linking{outline:3px solid #ffd54a}
-aside{background:#1e1e24;padding:16px;display:flex;flex-direction:column;gap:12px}
-button,select,input{font:inherit;padding:6px 10px;border-radius:8px;border:0}
-#next{font-size:28px;padding:24px;background:#ffd54a;color:#000;font-weight:700}
-#log{font:12px ui-monospace;white-space:pre-wrap;opacity:.8;overflow:auto;flex:1}
-.hint{opacity:.6;font-size:13px}
+.tile{--c:#888;position:absolute;width:190px;padding:14px 16px 12px;border-radius:14px;cursor:grab;user-select:none;touch-action:none;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,var(--panel)),var(--panel) 70%);
+  border:1px solid color-mix(in srgb,var(--c) 45%,transparent);
+  box-shadow:0 0 0 1px #0006,0 10px 30px -12px color-mix(in srgb,var(--c) 60%,transparent)}
+.tile:active{cursor:grabbing}
+.tile .jack{position:absolute;top:14px;right:14px;width:10px;height:10px;border-radius:50%;background:var(--bed);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--c) 70%,transparent)}
+.tile b{display:block;font-size:17px;font-weight:600;margin-right:18px}
+.tile .meta{display:flex;gap:10px;margin-top:8px;font:500 11px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
+.tile .meta i{font-style:normal;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.tile.empty{opacity:.55;border-style:dashed}
+.tile.cur{border-color:var(--c);animation:pulse 2s ease-in-out infinite}
+.tile.cur .jack{background:var(--c)}
+.tile.cued{outline:2px dashed var(--c);outline-offset:5px}
+.tile.linking{outline:2px solid var(--cable);outline-offset:5px}
+@keyframes pulse{50%{box-shadow:0 0 0 1px #0006,0 0 36px 2px color-mix(in srgb,var(--c) 55%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tile.cur{animation:none;box-shadow:0 0 30px color-mix(in srgb,var(--c) 50%,transparent)}}
+.cable{fill:none;stroke:var(--cable);stroke-width:3;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 0 4px #e8c26a55)}
+.pill{cursor:pointer}
+.pill rect{fill:var(--panel);stroke:var(--cable);stroke-width:1}
+.pill text{fill:var(--cable);font:500 11px var(--mono);letter-spacing:.04em}
+.pill:hover rect{fill:#1c1f28}
+.hint{position:absolute;left:16px;bottom:12px;font:12px var(--mono);color:var(--dim)}
+footer{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:center;border-top:1px solid var(--line);background:var(--panel);
+  padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
+.slot small{display:block;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.slot b{font-size:20px;font-weight:600}
+.slot em{font:12px var(--mono);font-style:normal;color:var(--cable);margin-left:8px}
+#next{font:700 18px var(--display);letter-spacing:.12em;padding:18px 44px;border-radius:12px;border:0;cursor:pointer;color:#1a1306;
+  background:linear-gradient(180deg,#f2d27e,#d9ab45);box-shadow:0 4px 0 #8a6a22,0 10px 24px -8px #e8c26a88}
+#next:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6a22}
+#log{grid-column:1/-1;font:11px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:640px){footer{grid-template-columns:1fr 1fr}#next{grid-column:1/-1}.brand span{display:none}}
 </style></head><body>
-<div id="map"><svg id="arrows"></svg></div>
-<aside>
-  <div class="hint">Drag tiles. Shift-click one tile then another to draw an arrow. Click an arrow label to change its transition.</div>
-  <div><input id="name" value="untitled" size="14"> <button id="save">Save</button></div>
-  <div><select id="load"></select> <button id="loadBtn">Load</button></div>
-  <h3 style="margin:8px 0 0">Live</h3>
-  <div>Now: <b id="now">-</b></div>
-  <div>Cued: <b id="cued">-</b> <small id="via"></small></div>
+<header>
+  <div class="brand">Mode Composer<span>Deluge · QU-16</span></div>
+  <div class="songbar">
+    <input id="name" value="untitled" aria-label="Song name">
+    <button class="btn" id="save">Save</button>
+    <select id="load" aria-label="Saved songs"></select>
+    <button class="btn" id="loadBtn">Open</button>
+  </div>
+</header>
+<div id="map"><svg id="arrows"></svg><div class="hint">drag modules · shift-click two to patch a cable · click a cable's label to change the transition</div></div>
+<footer>
+  <div class="slot"><small>Now playing</small><b id="now">Stopped</b></div>
+  <div class="slot"><small>Cued</small><b id="cued">–</b><em id="via"></em></div>
   <button id="next">NEXT</button>
-  <div id="log"></div>
-</aside>
+  <div id="log">Press NEXT to start the song.</div>
+</footer>
 <script type="module">
 import { TRANSITIONS, nextStep } from "./path.js";
 const modes = await (await fetch("modes.json")).json();
@@ -33,16 +83,16 @@ const byId = Object.fromEntries(modes.map(m => [m.id, m]));
 let song = { pos: {}, links: [], start: modes[0].id };
 let current = null, linkFrom = null;
 const map = document.getElementById("map"), svg = document.getElementById("arrows");
-const layout = () => modes.forEach((m, i) => song.pos[m.id] ??= { x: 40 + (i % 2) * 230, y: 40 + Math.floor(i / 2) * 150 });
+const layout = () => modes.forEach((m, i) => song.pos[m.id] ??= { x: 60 + (i % 2) * 320, y: 50 + Math.floor(i / 2) * 170 });
 layout();
 
-function log(t) { const l = document.getElementById("log"); l.textContent = t + "\n" + l.textContent; }
+function log(t) { document.getElementById("log").textContent = t; }
 
 // The real switch goes here: load m.song on the Deluge (only while stopped / on bar 1),
 // recall QU-16 m.qu16_scene, start m.behaviour, run the transition. Stub: logs only, no MIDI.
 async function switchMode(from, to, transition) {
   const m = byId[to];
-  log(`switch ${from ?? "start"} -> ${to} via ${transition ?? "start"}: song=${m.song}, bpm=${m.bpm}, scene=${m.qu16_scene}`);
+  log(`would switch ${from ?? "start"} → ${to} via ${transition ?? "start"} · song ${m.song} · ${m.bpm} BPM · scene ${m.qu16_scene ?? "–"}`);
   await fetch("/api/switch", { method: "POST", body: JSON.stringify({ from, to, transition }) });
 }
 
@@ -51,32 +101,37 @@ function render() {
   const cue = current && nextStep(song, current);
   for (const m of modes) {
     const t = document.createElement("div");
-    t.className = "tile" + (m.id === current ? " cur" : "") + (cue && cue.to === m.id ? " cued" : "") + (m.id === linkFrom ? " linking" : "");
-    t.style.background = m.colour; t.style.left = song.pos[m.id].x + "px"; t.style.top = song.pos[m.id].y + "px";
-    t.innerHTML = `<b>${m.name}</b><small>${m.bpm ? m.bpm + " BPM" : "not built yet"}${m.qu16_scene ? " · scene " + m.qu16_scene : ""}</small>`;
+    t.className = "tile" + (m.song ? "" : " empty") + (m.id === current ? " cur" : "") + (cue && cue.to === m.id ? " cued" : "") + (m.id === linkFrom ? " linking" : "");
+    t.style.setProperty("--c", m.colour);
+    t.style.left = song.pos[m.id].x + "px"; t.style.top = song.pos[m.id].y + "px";
+    t.innerHTML = `<span class="jack"></span><b>${m.name.replace(" (empty)", "")}</b><div class="meta">${m.bpm ? `<span><i>${m.bpm}</i> bpm</span>` : "<span>not built</span>"}${m.qu16_scene ? `<span>scene <i>${m.qu16_scene}</i></span>` : ""}</div>`;
     t.onpointerdown = e => drag(e, m.id, t);
     map.appendChild(t);
   }
-  svg.innerHTML = `<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd54a"/></marker></defs>`;
+  svg.querySelectorAll("g,path").forEach(n => n.remove());
   song.links.forEach((l, i) => {
-    const a = song.pos[l.from], b = song.pos[l.to], x1 = a.x + 87, y1 = a.y + 30, x2 = b.x + 87, y2 = b.y + 30;
-    const mx = (x1 + x2) / 2 + (y2 - y1) * .15, my = (y1 + y2) / 2 - (x2 - x1) * .15;
-    svg.insertAdjacentHTML("beforeend", `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="#ffd54a" stroke-width="3" fill="none" marker-end="url(#a)"/>
-      <text x="${mx}" y="${my}" fill="#ffd54a" text-anchor="middle" style="cursor:pointer;pointer-events:all" data-i="${i}">${l.transition}</text>`);
+    const a = song.pos[l.from], b = song.pos[l.to];
+    const x1 = a.x + 176, y1 = a.y + 19, x2 = b.x + 176, y2 = b.y + 19;
+    const sag = 60 + Math.abs(x2 - x1) * .15, mx = (x1 + x2) / 2, my = Math.max(y1, y2) + sag + i * 45;
+    const label = l.transition, w = label.length * 7 + 18;
+    svg.insertAdjacentHTML("beforeend",
+      `<path class="cable" d="M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}"/>
+       <g class="pill" data-i="${i}" transform="translate(${mx - w / 2} ${(y1 + y2) / 2 + (my - (y1 + y2) / 2) * .75 - 11})">
+         <rect width="${w}" height="22" rx="11"/><text x="${w / 2}" y="15" text-anchor="middle">${label}</text></g>`);
   });
-  svg.querySelectorAll("text").forEach(t => t.onclick = () => {
-    const l = song.links[t.dataset.i]; l.transition = TRANSITIONS[(TRANSITIONS.indexOf(l.transition) + 1) % TRANSITIONS.length]; render();
+  svg.querySelectorAll(".pill").forEach(p => p.onclick = () => {
+    const l = song.links[p.dataset.i]; l.transition = TRANSITIONS[(TRANSITIONS.indexOf(l.transition) + 1) % TRANSITIONS.length]; render();
   });
-  document.getElementById("now").textContent = current ? byId[current].name : "-";
-  document.getElementById("cued").textContent = cue ? byId[cue.to].name : "-";
-  document.getElementById("via").textContent = cue ? "via " + cue.transition : "";
+  document.getElementById("now").textContent = current ? byId[current].name : "Stopped";
+  document.getElementById("cued").textContent = cue ? byId[cue.to].name : "–";
+  document.getElementById("via").textContent = cue ? cue.transition : "";
 }
 
 function drag(e, id, el) {
   if (e.shiftKey) {
     if (!linkFrom) linkFrom = id;
     else if (linkFrom !== id) {
-      song.links = song.links.filter(l => l.from !== linkFrom); // ponytail: one outgoing arrow per mode; branching later
+      song.links = song.links.filter(l => l.from !== linkFrom); // ponytail: one outgoing cable per mode; branching later
       song.links.push({ from: linkFrom, to: id, transition: TRANSITIONS[0] }); linkFrom = null;
     }
     return render();
@@ -89,7 +144,7 @@ function drag(e, id, el) {
 
 document.getElementById("next").onclick = async () => {
   if (!current) { current = song.start; await switchMode(null, current); }
-  else { const l = nextStep(song, current); if (!l) return log("no arrow out of " + current); await switchMode(current, l.to, l.transition); current = l.to; }
+  else { const l = nextStep(song, current); if (!l) return log(`No cable out of ${byId[current].name}. Patch one to continue.`); await switchMode(current, l.to, l.transition); current = l.to; }
   render();
 };
 async function refreshList() {
@@ -99,12 +154,12 @@ async function refreshList() {
 document.getElementById("save").onclick = async () => {
   const n = document.getElementById("name").value;
   await fetch("/api/songs/" + encodeURIComponent(n), { method: "POST", body: JSON.stringify(song) });
-  log("saved " + n); refreshList();
+  log(`Saved "${n}".`); refreshList();
 };
 document.getElementById("loadBtn").onclick = async () => {
   const n = document.getElementById("load").value; if (!n) return;
   song = await (await fetch("songs/" + encodeURIComponent(n) + ".json")).json(); song.pos ??= {}; layout();
-  document.getElementById("name").value = n; current = null; render(); log("loaded " + n);
+  document.getElementById("name").value = n; current = null; render(); log(`Opened "${n}".`);
 };
 refreshList(); render();
 </script></body></html>
