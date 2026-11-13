@@ -6,7 +6,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k): super().__init__(*a, directory=HERE, **k)
     def do_GET(self):
         if self.path == "/api/songs":
-            return self.send_json(sorted(f[:-5] for f in os.listdir(SONGS) if f.endswith(".json")))
+            return self.send_json(sorted(f[:-5] for f in os.listdir(SONGS) if f.endswith(".json") and f != "current.json"))
         super().do_GET()
     def do_POST(self):
         m = re.fullmatch(r"/api/songs/([\w .-]{1,80})", urllib.parse.unquote(self.path))
@@ -14,9 +14,6 @@ class H(http.server.SimpleHTTPRequestHandler):
             data = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             with open(os.path.join(SONGS, m[1] + ".json"), "w") as f: json.dump(data, f, indent=1)
             return self.send_json({"saved": m[1]})
-        if self.path == "/api/switch":
-            print("SWITCH (stub, no MIDI):", self.rfile.read(int(self.headers["Content-Length"])).decode(), flush=True)
-            return self.send_json({"ok": True, "stub": True})
         self.send_error(404)
     def send_json(self, o):
         b = json.dumps(o).encode()

@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bed);color:var(--ink);font:14px/1.4 var(--display);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+body{background:var(--bed);color:var(--ink);font:14px/1.4 var(--display);display:grid;grid-template-rows:auto 1fr;overflow:hidden}
 header{display:flex;align-items:center;gap:16px;padding:12px max(16px,env(safe-area-inset-left,0px)) 12px max(16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);background:var(--panel)}
 .brand{font-weight:700;letter-spacing:.02em}
 .brand span{font:500 11px var(--mono);color:var(--dim);letter-spacing:.12em;text-transform:uppercase;margin-left:10px}
@@ -23,8 +23,7 @@ header{display:flex;align-items:center;gap:16px;padding:12px max(16px,env(safe-a
 #name:focus{outline:none;border-color:var(--cable)}
 .btn,select{background:var(--bed);color:var(--ink);border:1px solid var(--line);border-radius:6px;font:500 12px var(--mono);padding:6px 10px;cursor:pointer}
 .btn:hover,select:hover{border-color:var(--dim)}
-.btn:focus-visible,select:focus-visible,#next:focus-visible{outline:2px solid var(--cable);outline-offset:2px}
-#map{position:relative;overflow:hidden;
+.btn:focus-visible,select:focus-visible,#map{position:relative;overflow:hidden;
   background-image:radial-gradient(circle,var(--grid) 1.2px,transparent 1.3px);background-size:24px 24px}
 svg{position:absolute;inset:0;width:100%;height:100%}
 .tile{--c:#888;position:absolute;width:190px;padding:14px 16px 12px;border-radius:14px;cursor:grab;user-select:none;touch-action:none;
@@ -37,116 +36,116 @@ svg{position:absolute;inset:0;width:100%;height:100%}
 .tile .meta{display:flex;gap:10px;margin-top:8px;font:500 11px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
 .tile .meta i{font-style:normal;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 .tile.empty{opacity:.55;border-style:dashed}
-.tile.cur{border-color:var(--c);animation:pulse 2s ease-in-out infinite}
-.tile.cur .jack{background:var(--c)}
-.tile.cued{outline:2px dashed var(--c);outline-offset:5px}
 .tile.linking{outline:2px solid var(--cable);outline-offset:5px}
-@keyframes pulse{50%{box-shadow:0 0 0 1px #0006,0 0 36px 2px color-mix(in srgb,var(--c) 55%,transparent)}}
-@media (prefers-reduced-motion:reduce){.tile.cur{animation:none;box-shadow:0 0 30px color-mix(in srgb,var(--c) 50%,transparent)}}
 .cable{fill:none;stroke:var(--cable);stroke-width:3;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 0 4px #e8c26a55)}
 .pill{cursor:pointer}
 .pill rect{fill:var(--panel);stroke:var(--cable);stroke-width:1}
 .pill text{fill:var(--cable);font:500 11px var(--mono);letter-spacing:.04em}
 .pill:hover rect{fill:#1c1f28}
 .hint{position:absolute;left:16px;bottom:12px;font:12px var(--mono);color:var(--dim)}
-footer{display:grid;grid-template-columns:1fr 1fr auto;gap:16px;align-items:center;border-top:1px solid var(--line);background:var(--panel);
-  padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px))}
-.slot small{display:block;font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.slot b{font-size:20px;font-weight:600}
-.slot em{font:12px var(--mono);font-style:normal;color:var(--cable);margin-left:8px}
-#next{font:700 18px var(--display);letter-spacing:.12em;padding:18px 44px;border-radius:12px;border:0;cursor:pointer;color:#1a1306;
-  background:linear-gradient(180deg,#f2d27e,#d9ab45);box-shadow:0 4px 0 #8a6a22,0 10px 24px -8px #e8c26a88}
-#next:active{transform:translateY(3px);box-shadow:0 1px 0 #8a6a22}
-#log{grid-column:1/-1;font:11px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:640px){footer{grid-template-columns:1fr 1fr}#next{grid-column:1/-1}.brand span{display:none}}
+@media (max-width:640px){.brand span{display:none}}
+.tile .note,.cnote{display:block;margin-top:8px;font:12px/1.35 var(--display);color:var(--ink);opacity:.85;min-height:1.2em;outline:none;cursor:text;border-radius:4px}
+.tile .note:empty::before,.cnote:empty::before{content:"add a note";color:var(--dim);opacity:.6}
+.tile .note:focus,.cnote:focus{opacity:1;box-shadow:0 0 0 1px var(--line);background:var(--bed);padding:2px 4px}
+.tile{padding-bottom:22px}
+.tile .x{position:absolute;bottom:6px;right:12px;font:11px var(--mono);color:var(--dim);cursor:pointer;opacity:0}
+.tile:hover .x{opacity:1}
+.cnote{position:absolute;width:150px;text-align:center;font-size:11px;color:var(--cable);margin:0}
+.palette{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.palette small{font:500 10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.add{--c:#888;border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.add::before{content:"+ ";color:var(--c)}
+#status{font:11px var(--mono);color:var(--dim)}
 </style></head><body>
 <header>
-  <div class="brand">Mode Composer<span>Deluge · QU-16</span></div>
+  <div class="brand">Mode Composer<span>arranging board</span></div>
+  <div class="palette" id="palette"><small>Add</small></div>
   <div class="songbar">
-    <input id="name" value="untitled" aria-label="Song name">
-    <button class="btn" id="save">Save</button>
-    <select id="load" aria-label="Saved songs"></select>
+    <span id="status">autosaved</span>
+    <input id="name" value="untitled" aria-label="Arrangement name">
+    <button class="btn" id="save">Save as</button>
+    <select id="load" aria-label="Saved arrangements"></select>
     <button class="btn" id="loadBtn">Open</button>
   </div>
 </header>
-<div id="map"><svg id="arrows"></svg><div class="hint">drag modules · shift-click two to patch a cable · click a cable's label to change the transition</div></div>
-<footer>
-  <div class="slot"><small>Now playing</small><b id="now">Stopped</b></div>
-  <div class="slot"><small>Cued</small><b id="cued">–</b><em id="via"></em></div>
-  <button id="next">NEXT</button>
-  <div id="log">Press NEXT to start the song.</div>
-</footer>
+<div id="map"><svg id="arrows"></svg><div class="hint">drag modules · shift-click two to patch a cable (several per module is fine) · click a cable label to change the transition, alt-click to remove · click any note to edit</div></div>
 <script type="module">
-import { TRANSITIONS, nextStep } from "./path.js";
+import { TRANSITIONS } from "./path.js";
 const modes = await (await fetch("modes.json")).json();
 const byId = Object.fromEntries(modes.map(m => [m.id, m]));
-let song = { pos: {}, links: [], start: modes[0].id };
-let current = null, linkFrom = null;
 const map = document.getElementById("map"), svg = document.getElementById("arrows");
-const layout = () => modes.forEach((m, i) => song.pos[m.id] ??= { x: 60 + (i % 2) * 320, y: 50 + Math.floor(i / 2) * 170 });
-layout();
+let song = await fetch("songs/current.json").then(r => r.ok ? r.json() : null).catch(() => null)
+  ?? { nodes: modes.map((m, i) => ({ id: "n" + i, mode: m.id, x: 60 + (i % 2) * 320, y: 50 + Math.floor(i / 2) * 190, note: "" })), links: [] };
+let linkFrom = null, timer;
+const uid = () => "n" + Math.random().toString(36).slice(2, 7);
 
-function log(t) { document.getElementById("log").textContent = t; }
-
-// The real switch goes here: load m.song on the Deluge (only while stopped / on bar 1),
-// recall QU-16 m.qu16_scene, start m.behaviour, run the transition. Stub: logs only, no MIDI.
-async function switchMode(from, to, transition) {
-  const m = byId[to];
-  log(`would switch ${from ?? "start"} → ${to} via ${transition ?? "start"} · song ${m.song} · ${m.bpm} BPM · scene ${m.qu16_scene ?? "–"}`);
-  await fetch("/api/switch", { method: "POST", body: JSON.stringify({ from, to, transition }) });
+function autosave() {
+  document.getElementById("status").textContent = "saving…";
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    await fetch("/api/songs/current", { method: "POST", body: JSON.stringify(song) });
+    document.getElementById("status").textContent = "autosaved";
+  }, 300);
+}
+function editable(el, obj) {
+  el.contentEditable = "plaintext-only"; el.textContent = obj.note || "";
+  el.onpointerdown = e => e.stopPropagation();
+  el.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); el.blur(); } };
+  el.onblur = () => { const v = el.textContent.trim(); if (v !== (obj.note || "")) { obj.note = v; autosave(); } };
 }
 
 function render() {
-  map.querySelectorAll(".tile").forEach(t => t.remove());
-  const cue = current && nextStep(song, current);
-  for (const m of modes) {
-    const t = document.createElement("div");
-    t.className = "tile" + (m.song ? "" : " empty") + (m.id === current ? " cur" : "") + (cue && cue.to === m.id ? " cued" : "") + (m.id === linkFrom ? " linking" : "");
-    t.style.setProperty("--c", m.colour);
-    t.style.left = song.pos[m.id].x + "px"; t.style.top = song.pos[m.id].y + "px";
-    t.innerHTML = `<span class="jack"></span><b>${m.name.replace(" (empty)", "")}</b><div class="meta">${m.bpm ? `<span><i>${m.bpm}</i> bpm</span>` : "<span>not built</span>"}${m.qu16_scene ? `<span>scene <i>${m.qu16_scene}</i></span>` : ""}</div>`;
-    t.onpointerdown = e => drag(e, m.id, t);
+  map.querySelectorAll(".tile,.cnote").forEach(t => t.remove());
+  const at = Object.fromEntries(song.nodes.map(n => [n.id, n]));
+  for (const n of song.nodes) {
+    const m = byId[n.mode], t = document.createElement("div");
+    t.className = "tile" + (m.song ? "" : " empty") + (n.id === linkFrom ? " linking" : "");
+    t.style.setProperty("--c", m.colour); t.style.left = n.x + "px"; t.style.top = n.y + "px";
+    t.innerHTML = `<span class="jack"></span><b>${m.name.replace(" (empty)", "")}</b><div class="meta">${m.bpm ? `<span><i>${m.bpm}</i> bpm</span>` : "<span>not built</span>"}${m.qu16_scene ? `<span>scene <i>${m.qu16_scene}</i></span>` : ""}</div><span class="note"></span><span class="x" title="Remove">remove</span>`;
+    editable(t.querySelector(".note"), n);
+    t.querySelector(".x").onpointerdown = e => { e.stopPropagation(); song.nodes = song.nodes.filter(o => o !== n); song.links = song.links.filter(l => l.from !== n.id && l.to !== n.id); autosave(); render(); };
+    t.onpointerdown = e => drag(e, n, t);
     map.appendChild(t);
   }
-  svg.querySelectorAll("g,path").forEach(n => n.remove());
+  svg.querySelectorAll("g,path").forEach(x => x.remove());
   song.links.forEach((l, i) => {
-    const a = song.pos[l.from], b = song.pos[l.to];
+    const a = at[l.from], b = at[l.to];
     const x1 = a.x + 176, y1 = a.y + 19, x2 = b.x + 176, y2 = b.y + 19;
-    const sag = 60 + Math.abs(x2 - x1) * .15, mx = (x1 + x2) / 2, my = Math.max(y1, y2) + sag + i * 45;
-    const label = l.transition, w = label.length * 7 + 18;
+    const my = Math.max(y1, y2) + 60 + Math.abs(x2 - x1) * .15 + i * 45;
+    const w = l.transition.length * 7 + 18, cx = (x1 + x2) / 2, cy = (y1 + y2) / 2 + (my - (y1 + y2) / 2) * .75;
     svg.insertAdjacentHTML("beforeend",
       `<path class="cable" d="M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}"/>
-       <g class="pill" data-i="${i}" transform="translate(${mx - w / 2} ${(y1 + y2) / 2 + (my - (y1 + y2) / 2) * .75 - 11})">
-         <rect width="${w}" height="22" rx="11"/><text x="${w / 2}" y="15" text-anchor="middle">${label}</text></g>`);
+       <g class="pill" data-i="${i}" transform="translate(${cx - w / 2} ${cy - 11})"><rect width="${w}" height="22" rx="11"/><text x="${w / 2}" y="15" text-anchor="middle">${l.transition}</text></g>`);
+    const note = document.createElement("p");
+    note.className = "cnote"; note.style.left = cx - 75 + "px"; note.style.top = cy + 14 + "px";
+    editable(note, l); map.appendChild(note);
   });
-  svg.querySelectorAll(".pill").forEach(p => p.onclick = () => {
-    const l = song.links[p.dataset.i]; l.transition = TRANSITIONS[(TRANSITIONS.indexOf(l.transition) + 1) % TRANSITIONS.length]; render();
+  svg.querySelectorAll(".pill").forEach(p => p.onclick = e => {
+    const i = +p.dataset.i;
+    if (e.altKey) song.links.splice(i, 1);
+    else { const l = song.links[i]; l.transition = TRANSITIONS[(TRANSITIONS.indexOf(l.transition) + 1) % TRANSITIONS.length]; }
+    autosave(); render();
   });
-  document.getElementById("now").textContent = current ? byId[current].name : "Stopped";
-  document.getElementById("cued").textContent = cue ? byId[cue.to].name : "–";
-  document.getElementById("via").textContent = cue ? cue.transition : "";
 }
 
-function drag(e, id, el) {
+function drag(e, n, el) {
   if (e.shiftKey) {
-    if (!linkFrom) linkFrom = id;
-    else if (linkFrom !== id) {
-      song.links = song.links.filter(l => l.from !== linkFrom); // ponytail: one outgoing cable per mode; branching later
-      song.links.push({ from: linkFrom, to: id, transition: TRANSITIONS[0] }); linkFrom = null;
-    }
+    if (!linkFrom) linkFrom = n.id;
+    else if (linkFrom !== n.id) { song.links.push({ from: linkFrom, to: n.id, transition: TRANSITIONS[0], note: "" }); linkFrom = null; autosave(); }
     return render();
   }
-  const dx = e.clientX - song.pos[id].x, dy = e.clientY - song.pos[id].y;
-  const move = ev => { song.pos[id] = { x: ev.clientX - dx, y: ev.clientY - dy }; el.style.left = song.pos[id].x + "px"; el.style.top = song.pos[id].y + "px"; };
-  const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); render(); };
+  const dx = e.clientX - n.x, dy = e.clientY - n.y;
+  const move = ev => { n.x = ev.clientX - dx; n.y = ev.clientY - dy; el.style.left = n.x + "px"; el.style.top = n.y + "px"; };
+  const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); autosave(); render(); };
   addEventListener("pointermove", move); addEventListener("pointerup", up);
 }
 
-document.getElementById("next").onclick = async () => {
-  if (!current) { current = song.start; await switchMode(null, current); }
-  else { const l = nextStep(song, current); if (!l) return log(`No cable out of ${byId[current].name}. Patch one to continue.`); await switchMode(current, l.to, l.transition); current = l.to; }
-  render();
-};
+for (const m of modes) {
+  const b = document.createElement("button");
+  b.className = "btn add"; b.style.setProperty("--c", m.colour); b.textContent = m.name.replace(" (empty)", "");
+  b.onclick = () => { song.nodes.push({ id: uid(), mode: m.id, x: 80 + Math.random() * 300, y: 80 + Math.random() * 200, note: "" }); autosave(); render(); };
+  document.getElementById("palette").appendChild(b);
+}
 async function refreshList() {
   const names = await (await fetch("/api/songs")).json();
   document.getElementById("load").innerHTML = names.map(n => `<option>${n}</option>`).join("");
@@ -154,12 +153,12 @@ async function refreshList() {
 document.getElementById("save").onclick = async () => {
   const n = document.getElementById("name").value;
   await fetch("/api/songs/" + encodeURIComponent(n), { method: "POST", body: JSON.stringify(song) });
-  log(`Saved "${n}".`); refreshList();
+  document.getElementById("status").textContent = `saved as "${n}"`; refreshList();
 };
 document.getElementById("loadBtn").onclick = async () => {
   const n = document.getElementById("load").value; if (!n) return;
-  song = await (await fetch("songs/" + encodeURIComponent(n) + ".json")).json(); song.pos ??= {}; layout();
-  document.getElementById("name").value = n; current = null; render(); log(`Opened "${n}".`);
+  song = await (await fetch("songs/" + encodeURIComponent(n) + ".json")).json();
+  document.getElementById("name").value = n; autosave(); render();
 };
 refreshList(); render();
 </script></body></html>
