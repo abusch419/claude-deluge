@@ -1,4 +1,4 @@
-import rtmidi, time, threading, sys
+import rtmidi, time, threading, sys, random
 
 CH2_FX2 = (0x21, 0x20, 0x11)
 KIT = [(0x20 + c, 0x20, 0x11) for c in range(4)]
@@ -93,8 +93,10 @@ if __name__ == "__main__":
             ticks = 0
         elif s == 0xF8:
             ticks += 1
-            if ticks % (24 * 32) == 24 * 31:
-                threading.Thread(target=throw, args=(85, 0.5, 3.0, MIX), daemon=True).start()
+            if ticks % (24 * 16) == 24 * 15:
+                group = random.choice([DELUGE, DELUGE, KIT, [CH2_FX2] + DELUGE, MIX])
+                top = random.choice([65, 75, 85])
+                threading.Thread(target=throw, args=(top, 0.4, random.choice([1.8, 2.6, 3.4]), group), daemon=True).start()
         if s & 0xF0 == 0x90 and v > 0:
             print("hit", s & 15, n, v, flush=True)
         if s == 0x99 and n in (38, 40) and v >= 6 and time.time() - last > 1.0:
