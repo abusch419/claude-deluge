@@ -14,3 +14,7 @@ CH numbers: FX send master 1-2 = 00-01, FX return 1-4 = 08-0B, input 1-16 = 20-2
 The mixer does not report state when asked; it only reports controls a person moves. So set what you need (levels, mutes) explicitly at start instead of assuming.
 
 Alex's setup (2026-11-12): snare on input 2, kit inputs 1-4 (inferred from Logic), Deluge on inputs 7-8. FX2 = "2 tap delay". `snare_throw.py` is the mixer dub engineer.
+
+## Open (2026-11-12 evening)
+- Alex monitors on headphones with ST1 PAFL on (ST1 = Logic playback over USB). PAFL solos ST1, so the live board's FX2 return never reaches his ears: that alone explains "no echo" on the snare tonight. Fix: make the main LR mix (live kit + Deluge + FX returns) what he hears, not a PAFL of Logic.
+- USB sends to the Mac: 1-16 inputs, 17-18 and 19-20 carry stereo (which is LR vs ST is unconfirmed). Prove the FX2 return shows up on one of them with a source playing before claiming it works.
