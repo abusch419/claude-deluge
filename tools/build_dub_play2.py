@@ -75,6 +75,7 @@ def set_clip(x, name, rows, length, _=None):
 
 def build(src, bell_src, out):
     x = open(src, encoding="utf-8").read()
+    x = re.sub(r'yScrollSongView="-?\d+"', 'yScrollSongView="0"', x)
     y = open(bell_src, encoding="utf-8").read()
     snd = re.search(r'\t\t<sound\n\t\t\tpresetName="%s".*?\n\t\t</sound>\n' % re.escape(BELL), y, re.S).group(0)
     clp = re.search(r'\t\t<instrumentClip\n(?:(?!</instrumentClip>).)*?instrumentPresetName="%s".*?\n\t\t</instrumentClip>\n' % re.escape(BELL), y, re.S).group(0)

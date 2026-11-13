@@ -121,6 +121,7 @@ def set_params(c, ch):
 
 def build(src, out):
     x = open(src, encoding="utf-8").read()
+    x = re.sub(r'yScrollSongView="-?\d+"', 'yScrollSongView="0"', x)
     tele = re.search(r"<osc1\n.*?</osc1>", open(sys.argv[3], encoding="utf-8").read(), re.S).group(0)
     tele = "\n".join("\t\t" + l if i else l for i, l in enumerate(tele.split("\n")))
 

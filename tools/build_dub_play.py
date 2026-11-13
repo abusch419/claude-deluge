@@ -49,6 +49,7 @@ def clip(x, name):
 
 def build(src, out):
     x = open(src, encoding="utf-8").read()
+    x = re.sub(r'yScrollSongView="-?\d+"', 'yScrollSongView="0"', x)
     bass, skank, organ, drums = parts()
     for name, rows in (("Moogv. Plucky Sync", bass), ("190-CLAVICHORD2", skank), ("090 FM Organ", organ)):
         a, b, c = clip(x, name)
