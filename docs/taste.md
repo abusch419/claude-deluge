@@ -26,6 +26,8 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 
 - Liked (2026-11-12): "finally some legit echo" once headphones heard the main mix (ST1 PAFL off) with mixer FX2 throws on the Deluge channels.
 
+- Liked (2026-11-12): the QU-16 FX2 tape-style echo throws on the Deluge channels are "awesome"; the Deluge's own per-sound echo gets buried in the full mix. Dub echo = mixer throws (snare_throw.py), not Deluge delay.
+
 ## Liked
 
 - Moogsichord (bass and keys), "pretty and interesting".
