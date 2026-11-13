@@ -15,6 +15,13 @@ The mixer does not report state when asked; it only reports controls a person mo
 
 Alex's setup (2026-11-12): snare on input 2, kit inputs 1-4 (inferred from Logic), Deluge on inputs 7-8. FX2 = "2 tap delay". `snare_throw.py` is the mixer dub engineer.
 
+## Send setup (from the manual, applied by snare_throw.py on start)
+- Mix Assign: `63 CH, 62 55, 06 01, 26 11` turns an input's FX2 send on.
+- Pre/Post: `63 CH, 62 50, 06 01|00, 26 11` = pre|post fader for FX2. Kit inputs are set PRE so the echo works even with drum faders down (he hears the acoustic kit in the room).
+- LR Assign: `63 CH, 62 18, 06 01, 26 07` (used on FX2 return, CH 09).
+- PAFL select: `63 CH, 62 51, 06 00|01, 26 07` (so the Mac can turn PAFL off).
+- Confirmed in Logic's mixer: kick = in 1, snare = in 2, OH R = in 3, OH L = in 4, Deluge = in 7/8.
+
 ## Open (2026-11-12 evening)
 - Alex monitors on headphones with ST1 PAFL on (ST1 = Logic playback over USB). PAFL solos ST1, so the live board's FX2 return never reaches his ears: that alone explains "no echo" on the snare tonight. Fix: make the main LR mix (live kit + Deluge + FX returns) what he hears, not a PAFL of Logic.
 - USB sends to the Mac: 1-16 inputs, 17-18 and 19-20 carry stereo (which is LR vs ST is unconfirmed). Prove the FX2 return shows up on one of them with a source playing before claiming it works.

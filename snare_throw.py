@@ -18,6 +18,20 @@ def send(v, p=CH2_FX2):
             out.send_message([0xB0, cc, b])
 
 
+def nrpn(ch, pid, va, vx):
+    with lock:
+        for cc, b in ((0x63, ch), (0x62, pid), (0x06, va), (0x26, vx)):
+            out.send_message([0xB0, cc, b])
+
+
+def setup():
+    for c in range(0x20, 0x28):
+        nrpn(c, 0x55, 0x01, 0x11)
+    for c in range(0x20, 0x26):
+        nrpn(c, 0x50, 0x01, 0x11)
+    nrpn(0x09, 0x18, 0x01, 0x07)
+
+
 def throw(top=100, hold=0.25, fall=1.6, chans=(CH2_FX2,)):
     print('send', top, len(chans), flush=True)
     for p in chans: send(top, p)
@@ -42,6 +56,7 @@ def drop():
 
 
 if __name__ == "__main__":
+    setup()
     send(UNITY, FX2_MASTER)
     send(UNITY, FX2_RET)
     with lock:
