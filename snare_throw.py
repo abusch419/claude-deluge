@@ -28,6 +28,19 @@ def throw(top=100, hold=0.25, fall=1.6, chans=(CH2_FX2,)):
         time.sleep(fall / steps)
 
 
+def drop():
+    print('drop', flush=True)
+    for p in DELUGE: send(120, p)
+    with lock:
+        for n in (0x26, 0x27):
+            out.send_message([0x90, n, 0x7F]); out.send_message([0x90, n, 0x00])
+    time.sleep(60 / 70 * 4)
+    with lock:
+        for n in (0x26, 0x27):
+            out.send_message([0x90, n, 0x3F]); out.send_message([0x90, n, 0x00])
+    for p in DELUGE: send(BED, p)
+
+
 if __name__ == "__main__":
     send(UNITY, FX2_MASTER)
     send(UNITY, FX2_RET)
@@ -36,6 +49,9 @@ if __name__ == "__main__":
             out.send_message([0x90, note, 0x3F]); out.send_message([0x90, note, 0x00])
     for p in KIT: send(0, p)
     for p in DELUGE: send(0 if sys.argv[1:] == ['zero'] else BED, p)
+    with lock:
+        for n in (0x26, 0x27):
+            out.send_message([0x90, n, 0x3F]); out.send_message([0x90, n, 0x00])
     if sys.argv[1:] == ["zero"]:
         sys.exit()
     ins = []
@@ -56,9 +72,11 @@ if __name__ == "__main__":
             ticks += 1
             if ticks % (24 * 16) == 24 * 15:
                 threading.Thread(target=throw, args=(115, 0.6, 3.5, MIX), daemon=True).start()
+            if ticks % (24 * 32) == 24 * 28:
+                threading.Thread(target=drop, daemon=True).start()
         if s & 0xF0 == 0x90 and v > 0:
             print("hit", s & 15, n, v, flush=True)
-        if s == 0x99 and n in (38, 40) and v >= 25 and time.time() - last > 1.0:
+        if s == 0x99 and n in (38, 40) and v >= 6 and time.time() - last > 1.0:
             last = time.time()
-            big = v >= 45
+            big = v >= 25
             threading.Thread(target=throw, args=(120 if big else 95, 0.5 if big else 0.25, 4.0 if big else 2.0, MIX if big else (CH2_FX2,)), daemon=True).start()
