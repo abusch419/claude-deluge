@@ -7,3 +7,4 @@ Playlist (private): live synth engine generation nov 2026, https://soundcloud.co
 | SoundCloud track | Deluge song | Repo commit | Script | Notes |
 |---|---|---|---|---|
 | 2026.11.12 Brent Drone 4 | /SONGS/CLAUDE/2026.11.12 Brent Drone 4.XML | ba7bdab | drone.py | Brent's drone idea; bounced from Logic "Claude Jams?" light green regions, 44 s |
+- 2026-11-12 | SoundCloud (private): "2026.11.12 Dub Machine Play 6 take 1 (warm drums)" https://soundcloud.com/deepcurrent/2026-11-12-dub-machine-play-6 | Deluge song: SONGS/CLAUDE/2026.11.12 Dub Machine Play 6 | engine: snare_throw.py (QU-16 FX2) | commit ea59979 | mix: stems from Logic take #45, drums 40% darkened + tape
