@@ -1,0 +1,56 @@
+import rtmidi, time, threading, sys
+
+CH2_FX2 = (0x21, 0x20, 0x11)
+KIT = [(0x20 + c, 0x20, 0x11) for c in range(4)]
+DELUGE = [(0x20 + c, 0x20, 0x11) for c in (6, 7)]
+MIX = KIT + DELUGE
+BED = 35
+out = rtmidi.MidiOut(); out.open_port(out.get_ports().index("QU-16 MIDI In"))
+lock = threading.Lock()
+
+
+def send(v, p=CH2_FX2):
+    with lock:
+        for cc, b in ((0x63, p[0]), (0x62, p[1]), (0x06, v), (0x26, p[2])):
+            out.send_message([0xB0, cc, b])
+
+
+def throw(top=100, hold=0.25, fall=1.6, chans=(CH2_FX2,)):
+    print('send', top, len(chans), flush=True)
+    for p in chans: send(top, p)
+    time.sleep(hold)
+    steps = 16
+    for k in range(steps, -1, -1):
+        for p in chans: send(max(int(top * k / steps), BED if p in DELUGE else 0), p)
+        time.sleep(fall / steps)
+
+
+if __name__ == "__main__":
+    for p in KIT: send(0, p)
+    for p in DELUGE: send(0 if sys.argv[1:] == ['zero'] else BED, p)
+    if sys.argv[1:] == ["zero"]:
+        sys.exit()
+    ins = []
+    for name in rtmidi.MidiIn().get_ports():
+        if 'Logic' in name: continue
+        x = rtmidi.MidiIn(); x.open_port(rtmidi.MidiIn().get_ports().index(name)); x.ignore_types(timing=(name != 'Deluge Port 1')); ins.append(x)
+    last = 0
+    ticks = 0
+    print("listening", flush=True)
+    while True:
+        m = next((y for y in (x.get_message() for x in ins) if y), None)
+        if not m:
+            time.sleep(0.001); continue
+        s, n, v = (m[0] + [0, 0])[:3]
+        if s == 0xFA:
+            ticks = 0
+        elif s == 0xF8:
+            ticks += 1
+            if ticks % (24 * 16) == 24 * 15:
+                threading.Thread(target=throw, args=(115, 0.6, 3.5, MIX), daemon=True).start()
+        if s & 0xF0 == 0x90 and v > 0:
+            print("hit", s & 15, n, v, flush=True)
+        if s == 0x99 and n in (38, 40) and v >= 25 and time.time() - last > 1.0:
+            last = time.time()
+            big = v >= 45
+            threading.Thread(target=throw, args=(120 if big else 95, 0.5 if big else 0.25, 4.0 if big else 2.0, MIX if big else (CH2_FX2,)), daemon=True).start()
