@@ -28,6 +28,8 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 
 - Liked (2026-11-12): the QU-16 FX2 tape-style echo throws on the Deluge channels are "awesome"; the Deluge's own per-sound echo gets buried in the full mix. Dub echo = mixer throws (snare_throw.py), not Deluge delay.
 
+- Never (2026-11-12): raising the main LR fader at night (speakers wake his wife). Headphones run on Mix 1 with PAFL; LR stays down unless he asks.
+
 ## Liked
 
 - Moogsichord (bass and keys), "pretty and interesting".
