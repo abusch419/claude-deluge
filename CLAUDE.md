@@ -77,3 +77,7 @@ Name every new song `YYYY.MM.DD Name`, e.g. `2026.11.10 Funky lil thing`, and pu
 - Use the Deluge like a human would. Never send remote load or press commands while it is playing; a load during playback hung on "SONG WILL BEGIN..." and needed a power cycle.
 - Test any changed song file as a new copy with a new name, never by overwriting and reloading the song Alex is using.
 - When a button press is needed mid-session, tell Alex which button instead of pressing it remotely.
+
+
+## Dub jam
+The proven dub setup (Deluge band + QU-16 dub engineer + Logic stems + bounce + SoundCloud) is in `docs/dub-recipe.md`; start it with `./dub.sh`. Use `/qu16` for mixer control.

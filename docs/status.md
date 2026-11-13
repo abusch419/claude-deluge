@@ -4,6 +4,8 @@ Read this at the start of every session, and update it before ending one. Newest
 
 ## 2026-11-12
 
+- **THE RECIPE IS SAVED: docs/dub-recipe.md + ./dub.sh.** Read it before any dub/jam work.
+
 - **WORKING DUB RIG (Alex: "so fucking sick").** Deluge plays Dub Machine Play 5; `snare_throw.py` is the dub engineer on the QU-16 (snare/kit/Deluge FX2 echo throws, varied 4-bar throws, no drop-outs). Headphones = stereo Mix 5-6 via PAFL (never raise LR at night). Logic track "dub mix" records USB 23-24 = Mix 5-6, echo included. Film the engineer: press FX2, faders 7-8 (Deluge) and 1-4 (kit) move. Next: Play 6 without the clip drop-outs; live add/take-away of Deluge parts while he plays.
 
 - Deluge MIDI clock IN set to Off by Alex (2026-11-12) so Logic's spacebar no longer starts/stops the Deluge. Clock OUT is unaffected (fine for clocking the Moogs). dub_hands follows the Deluge's own clock, so it still works.
