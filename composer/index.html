@@ -1,0 +1,110 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mode Composer</title>
+<style>
+body{margin:0;font:15px system-ui;background:#141418;color:#eee;display:grid;grid-template-columns:1fr 300px;height:100vh}
+@media(max-width:700px){body{grid-template-columns:1fr;grid-template-rows:420px auto;height:auto}}
+#map{position:relative;overflow:hidden}
+svg{position:absolute;inset:0;width:100%;height:100%}
+.tile{position:absolute;width:150px;padding:12px;border-radius:12px;cursor:grab;user-select:none;box-shadow:0 2px 8px #0008}
+.tile b{display:block;font-size:16px}.tile small{opacity:.8}
+.tile.cur{outline:4px solid #fff}.tile.cued{outline:4px dashed #fff}
+.tile.linking{outline:3px solid #ffd54a}
+aside{background:#1e1e24;padding:16px;display:flex;flex-direction:column;gap:12px}
+button,select,input{font:inherit;padding:6px 10px;border-radius:8px;border:0}
+#next{font-size:28px;padding:24px;background:#ffd54a;color:#000;font-weight:700}
+#log{font:12px ui-monospace;white-space:pre-wrap;opacity:.8;overflow:auto;flex:1}
+.hint{opacity:.6;font-size:13px}
+</style></head><body>
+<div id="map"><svg id="arrows"></svg></div>
+<aside>
+  <div class="hint">Drag tiles. Shift-click one tile then another to draw an arrow. Click an arrow label to change its transition.</div>
+  <div><input id="name" value="untitled" size="14"> <button id="save">Save</button></div>
+  <div><select id="load"></select> <button id="loadBtn">Load</button></div>
+  <h3 style="margin:8px 0 0">Live</h3>
+  <div>Now: <b id="now">-</b></div>
+  <div>Cued: <b id="cued">-</b> <small id="via"></small></div>
+  <button id="next">NEXT</button>
+  <div id="log"></div>
+</aside>
+<script type="module">
+import { TRANSITIONS, nextStep } from "./path.js";
+const modes = await (await fetch("modes.json")).json();
+const byId = Object.fromEntries(modes.map(m => [m.id, m]));
+let song = { pos: {}, links: [], start: modes[0].id };
+let current = null, linkFrom = null;
+const map = document.getElementById("map"), svg = document.getElementById("arrows");
+const layout = () => modes.forEach((m, i) => song.pos[m.id] ??= { x: 40 + (i % 2) * 230, y: 40 + Math.floor(i / 2) * 150 });
+layout();
+
+function log(t) { const l = document.getElementById("log"); l.textContent = t + "\n" + l.textContent; }
+
+// The real switch goes here: load m.song on the Deluge (only while stopped / on bar 1),
+// recall QU-16 m.qu16_scene, start m.behaviour, run the transition. Stub: logs only, no MIDI.
+async function switchMode(from, to, transition) {
+  const m = byId[to];
+  log(`switch ${from ?? "start"} -> ${to} via ${transition ?? "start"}: song=${m.song}, bpm=${m.bpm}, scene=${m.qu16_scene}`);
+  await fetch("/api/switch", { method: "POST", body: JSON.stringify({ from, to, transition }) });
+}
+
+function render() {
+  map.querySelectorAll(".tile").forEach(t => t.remove());
+  const cue = current && nextStep(song, current);
+  for (const m of modes) {
+    const t = document.createElement("div");
+    t.className = "tile" + (m.id === current ? " cur" : "") + (cue && cue.to === m.id ? " cued" : "") + (m.id === linkFrom ? " linking" : "");
+    t.style.background = m.colour; t.style.left = song.pos[m.id].x + "px"; t.style.top = song.pos[m.id].y + "px";
+    t.innerHTML = `<b>${m.name}</b><small>${m.bpm ? m.bpm + " BPM" : "not built yet"}${m.qu16_scene ? " · scene " + m.qu16_scene : ""}</small>`;
+    t.onpointerdown = e => drag(e, m.id, t);
+    map.appendChild(t);
+  }
+  svg.innerHTML = `<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffd54a"/></marker></defs>`;
+  song.links.forEach((l, i) => {
+    const a = song.pos[l.from], b = song.pos[l.to], x1 = a.x + 87, y1 = a.y + 30, x2 = b.x + 87, y2 = b.y + 30;
+    const mx = (x1 + x2) / 2 + (y2 - y1) * .15, my = (y1 + y2) / 2 - (x2 - x1) * .15;
+    svg.insertAdjacentHTML("beforeend", `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" stroke="#ffd54a" stroke-width="3" fill="none" marker-end="url(#a)"/>
+      <text x="${mx}" y="${my}" fill="#ffd54a" text-anchor="middle" style="cursor:pointer;pointer-events:all" data-i="${i}">${l.transition}</text>`);
+  });
+  svg.querySelectorAll("text").forEach(t => t.onclick = () => {
+    const l = song.links[t.dataset.i]; l.transition = TRANSITIONS[(TRANSITIONS.indexOf(l.transition) + 1) % TRANSITIONS.length]; render();
+  });
+  document.getElementById("now").textContent = current ? byId[current].name : "-";
+  document.getElementById("cued").textContent = cue ? byId[cue.to].name : "-";
+  document.getElementById("via").textContent = cue ? "via " + cue.transition : "";
+}
+
+function drag(e, id, el) {
+  if (e.shiftKey) {
+    if (!linkFrom) linkFrom = id;
+    else if (linkFrom !== id) {
+      song.links = song.links.filter(l => l.from !== linkFrom); // ponytail: one outgoing arrow per mode; branching later
+      song.links.push({ from: linkFrom, to: id, transition: TRANSITIONS[0] }); linkFrom = null;
+    }
+    return render();
+  }
+  const dx = e.clientX - song.pos[id].x, dy = e.clientY - song.pos[id].y;
+  const move = ev => { song.pos[id] = { x: ev.clientX - dx, y: ev.clientY - dy }; el.style.left = song.pos[id].x + "px"; el.style.top = song.pos[id].y + "px"; };
+  const up = () => { removeEventListener("pointermove", move); removeEventListener("pointerup", up); render(); };
+  addEventListener("pointermove", move); addEventListener("pointerup", up);
+}
+
+document.getElementById("next").onclick = async () => {
+  if (!current) { current = song.start; await switchMode(null, current); }
+  else { const l = nextStep(song, current); if (!l) return log("no arrow out of " + current); await switchMode(current, l.to, l.transition); current = l.to; }
+  render();
+};
+async function refreshList() {
+  const names = await (await fetch("/api/songs")).json();
+  document.getElementById("load").innerHTML = names.map(n => `<option>${n}</option>`).join("");
+}
+document.getElementById("save").onclick = async () => {
+  const n = document.getElementById("name").value;
+  await fetch("/api/songs/" + encodeURIComponent(n), { method: "POST", body: JSON.stringify(song) });
+  log("saved " + n); refreshList();
+};
+document.getElementById("loadBtn").onclick = async () => {
+  const n = document.getElementById("load").value; if (!n) return;
+  song = await (await fetch("songs/" + encodeURIComponent(n) + ".json")).json(); song.pos ??= {}; layout();
+  document.getElementById("name").value = n; current = null; render(); log("loaded " + n);
+};
+refreshList(); render();
+</script></body></html>

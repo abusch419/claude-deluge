@@ -52,3 +52,4 @@ Read this at the start of every session, and update it before ending one. Newest
 ## Earlier
 
 See `CLAUDE.md` (rules, jam checklist, lessons) and `docs/firmware-notes.md` (custom firmware r9, remote commands).
+- **Mode composer v1** (`composer/`): `cd composer && python3 server.py`, open http://localhost:8765. Mode map (modes.json), drag tiles, shift-click two tiles for an arrow, click arrow label to cycle transition, save/load songs in composer/songs/, NEXT button walks the path. Switching is a stub (`switchMode` in index.html logs only, no MIDI). Self-check: `node composer/selfcheck.mjs`.
