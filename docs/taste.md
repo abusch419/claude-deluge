@@ -32,6 +32,8 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 
 - Never (2026-11-12): dropping the whole band out for a bar under his drumming (he loses the beat). Keep the groove; echo throws only, not too much.
 
+- LOVED (2026-11-12): jamming for hours while Claude adds and takes away parts and throws things into the QU-16 echo, live, with the groove never dropping out. This is the target experience.
+
 ## Liked
 
 - Moogsichord (bass and keys), "pretty and interesting".
