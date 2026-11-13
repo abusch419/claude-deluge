@@ -30,3 +30,5 @@ Alex's setup (2026-11-12): snare on input 2, kit inputs 1-4 (inferred from Logic
 - Alex's headphones = Mix 1 via PAFL (never the main LR: speakers, wife asleep). Mix 5-6 (stereo) holds kit 1-4, Deluge 7-8 and the FX2 return, all pre-fader at 0x58.
 - `snare_throw.py` setup() builds that every start: FX2 assign + pre on kit, FX2 master/return at 0 dB and unmuted, ST1 PAFL off, Mix 5-6 PAFL on. It never raises LR.
 - Ear test that proved it: Deluge FX2 send 127 for 4 s bursts -> "sick, yes it's working".
+
+- Scene recall: `B0 00 00, B0 20 00, C0 SS` (SS = scene-1). Scene 7 = "Dub" (saved 2026-11-12). Scenes can be recalled but not stored over MIDI.

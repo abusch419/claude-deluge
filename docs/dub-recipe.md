@@ -3,6 +3,7 @@
 Alex drums live; the Deluge plays the band; Claude is the dub engineer on the QU-16. Result on SoundCloud: "2026.11.12 Dub Machine Play 6 take 1 (warm drums)".
 
 ## Start it
+0. QU-16 scene 7 "Dub" holds the whole board setup (incl. the hand-made USB patch: 21-22 = Mix 7-8 echo, 23-24 = Mix 5-6 headphones). `./dub.sh` recalls it first (Bank 1: `B0 00 00, B0 20 00`, then `C0 06`).
 1. Deluge: load `SONGS/CLAUDE/2026.11.12 Dub Machine Play 6` (only while stopped). Clock IN is off on the Deluge (so Logic's spacebar doesn't start it).
 2. `./dub.sh` (starts guard.py + snare_throw.py). Check the Deluge clock before pressing PLAY; Alex often starts it himself.
 3. Logic project `~/Desktop/Claude Jams?.logicx`: all 8 tracks armed (kick in1, snare in2, OH R in3, OH L in4, deluge in7/8, "dub mix" in23-24, echo "Audio 8" in21-22). Never type into Logic via computer-use: letters fire key commands.
