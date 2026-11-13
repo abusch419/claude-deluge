@@ -81,3 +81,10 @@ Name every new song `YYYY.MM.DD Name`, e.g. `2026.11.10 Funky lil thing`, and pu
 
 ## Dub jam
 The proven dub setup (Deluge band + QU-16 dub engineer + Logic stems + bounce + SoundCloud) is in `docs/dub-recipe.md`; start it with `./dub.sh`. Use `/qu16` for mixer control.
+
+## How Alex wants to work (2026-11-13, hard rules)
+
+- Change the song live on the running Deluge (sysex `writeNotes`, knobs). Never make him reload a song to hear a change.
+- Every part, digital drums included, is a visible Deluge track he can mute. The Mac never plays hidden notes.
+- Do it yourself: you control the Deluge and know his kit notes (ch 10: kick 35, snare 38/40, toms 43/45/48). Don't ask him to press buttons or hit drums.
+- Talk in one plain sentence unless he asks for more.
