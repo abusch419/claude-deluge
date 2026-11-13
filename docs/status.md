@@ -4,6 +4,10 @@ Read this at the start of every session, and update it before ending one. Newest
 
 ## 2026-11-12
 
+- **Next session (Alex, morning of 2026-11-13):**
+  1. Card cleanup he asked for: "if it's not on SoundCloud we don't need it". On SoundCloud: Brent Drone 4, Dub Machine Play 6. Proposed deletes from SONGS/CLAUDE on the card (all have repo copies): Mixolydian Vamp, Saw Bass Groove, Brent Drone Deluge, Brent Drone 2/3, Dub Machine, Dub Machine Play 1-5, Night Loom, Night Loom Drums, Work Drift 1/2, Sitar Jam, Remote Test, Benzi Box Cover, zz skank test, zz P5 readback, plus stray /x and unused SAMPLES/CLAUDE/UPRIGHT_A1.wav. KEEP Claude-Control (his hook song) and anything outside SONGS/CLAUDE. List the card (firmware sysex "dir"/"delete" exist in smsysex.cpp) and get his OK on the exact list before deleting.
+  2. He's choosing the next style: Latin "world magical" music vs Black Moth Super Rainbow style. Suggest which fits the rig and start there.
+
 - **THE RECIPE IS SAVED: docs/dub-recipe.md + ./dub.sh.** Read it before any dub/jam work.
 
 - **WORKING DUB RIG (Alex: "so fucking sick").** Deluge plays Dub Machine Play 5; `snare_throw.py` is the dub engineer on the QU-16 (snare/kit/Deluge FX2 echo throws, varied 4-bar throws, no drop-outs). Headphones = stereo Mix 5-6 via PAFL (never raise LR at night). Logic track "dub mix" records USB 23-24 = Mix 5-6, echo included. Film the engineer: press FX2, faders 7-8 (Deluge) and 1-4 (kit) move. Next: Play 6 without the clip drop-outs; live add/take-away of Deluge parts while he plays.
