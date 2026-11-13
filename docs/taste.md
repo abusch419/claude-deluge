@@ -18,6 +18,10 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 
 - Untested by Alex (2026-11-12): Dub Machine Play 2 choices: loud Plucky Sync bass, skank and organ quieter, sparse FM Bell melody with echo, 8-bar dub moves.
 
+- Upright/acoustic bass for reggae (2026-11-12: "nobody plays standup in reggae"). Use fingered electric, round, low mids, tone rolled off.
+- Swelly bells or pad-like swells in reggae (2026-11-12).
+- Bass out of key: always measure the sample's real pitch against its zone root before using it.
+
 ## Liked
 
 - Moogsichord (bass and keys), "pretty and interesting".
@@ -26,3 +30,8 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Quiet, sparse parts with slow parameter movement: "love it".
 - Dub at about 75 BPM with plenty of room for delay.
 - Inspiration for dub: GTA3 K-JAH radio (Scientist-era dub), https://www.youtube.com/watch?v=NUOeHoLCisw. Measured: 64-74 BPM, sits around 68-70, bass very loud, keys change per track.
+
+## Principles
+
+- Authentic first, weird later (2026-11-12): build the real roots/dub band (his drums, electric bass, guitar skank, organ bubble, percussion) before any odd sounds.
+- Untested by Alex (2026-11-12, Dub Machine Play 3): FreePats CC0 fingered electric bass (Yamaha RBX), Telecaster Clean multisample skank, Linndrum congas + cabasa, VD late rim in heavy reverb, violent dry/soaked dub moves.

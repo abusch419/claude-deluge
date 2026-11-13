@@ -1,13 +1,15 @@
 import sys, time, rtmidi
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
-DRUM_CH, KICK, SNARE, TOMS = 9, 35, 38, {43, 45, 48}
+DRUM_CH, KICK, SNARE, TOMS, SOAKERS = 9, 35, 38, {45, 48}, {40, 43}
 SKANK, ORGAN, BELL, BASS = 12, 14, 7, 13
 VOL, ECHO, VERB, LPF = 8, 14, 13, 7
-BASE = {(BASS, VOL): 104, (SKANK, VOL): 102, (ORGAN, VOL): 44, (BASS, LPF): 127,
-        (SKANK, ECHO): 18, (SKANK, VERB): 70, (ORGAN, ECHO): 12, (ORGAN, VERB): 60, (BELL, ECHO): 20, (BELL, VERB): 80}
+BASE = {(BASS, VOL): 104, (BASS, LPF): 80, (BASS, VERB): 0,
+        (SKANK, VOL): 84, (SKANK, ECHO): 8, (SKANK, VERB): 24,
+        (ORGAN, VOL): 44, (ORGAN, ECHO): 0, (ORGAN, VERB): 16}
 THROW = 24
-SONG = {**BASE, (SKANK, ECHO): 22, (SKANK, VERB): 64, (ORGAN, ECHO): 0, (ORGAN, VERB): 0, (BELL, ECHO): 0, (BELL, VERB): 0}
+SOAK = {(SKANK, ECHO): THROW, (SKANK, VERB): 110, (ORGAN, VERB): 110, (ORGAN, ECHO): 16}
+SONG = BASE
 BAR, BEAT = 96, 24
 LAYOUT = 2 * BAR
 
@@ -43,10 +45,15 @@ class Hands:
         return (self.tick // BAR + 1) * BAR
 
     def throw(self, ch, start, beats):
-        self.cancel(ch, ECHO)
-        self.at(start, self.cc(ch, ECHO, THROW))
-        self.at(start + beats * BEAT, self.cc(ch, ECHO, (THROW + BASE[(ch, ECHO)]) // 2))
-        self.at(start + (beats + 1) * BEAT, self.cc(ch, ECHO, BASE[(ch, ECHO)]))
+        self.soak(start, beats, [k for k in SOAK if k[0] == ch])
+
+    def soak(self, start, beats, keys=SOAK):
+        for ch, n in keys:
+            self.cancel(ch, n)
+            wet, dry = SOAK[(ch, n)], BASE[(ch, n)]
+            self.at(start, self.cc(ch, n, wet))
+            self.at(start + beats * BEAT, self.cc(ch, n, (wet + dry) // 2))
+            self.at(start + (beats + 2) * BEAT, self.cc(ch, n, dry))
 
     def drop(self, ch, start, until):
         self.cancel(ch, VOL)
@@ -80,23 +87,29 @@ class Hands:
                 self.throw(SKANK, self.tick, 2)
         if note in TOMS:
             self.drop(BASS, self.tick, self.next_bar())
+        if note in SOAKERS:
+            self.soak(self.tick, 2)
         return out
 
     def move(self, bar):
         start = bar * BAR
-        kind = (bar // 8) % 4
+        kind = (bar // 8) % 5
         if kind == 0:
             self.drop(BASS, start, start + BAR)
+            self.soak(start, 2)
         elif kind == 1:
             self.cancel(BASS, LPF)
-            for i, v in enumerate((90, 60, 40, 30, 45, 70, 100, 127)):
+            for i, v in enumerate((64, 48, 36, 30, 40, 54, 68, 80)):
                 self.at(start + i * BAR // 8, self.cc(BASS, LPF, v))
         elif kind == 2:
-            self.throw(SKANK, start + 3 * BEAT - 1, 6)
-            self.throw(BELL, start, 6)
+            self.throw(SKANK, start + 3 * BEAT - 1, 4)
+        elif kind == 3:
+            self.soak(start, 3)
+            for ch in (BASS, SKANK, ORGAN):
+                self.drop(ch, start + 2 * BEAT, start + BAR)
         else:
-            self.drop(ORGAN, start, start + BAR)
-            self.drop(SKANK, start + 2 * BEAT, start + BAR)
+            for ch in (SKANK, ORGAN):
+                self.drop(ch, start, start + 5 * BAR)
 
     def clock(self):
         out = []
@@ -140,7 +153,18 @@ def demo():
     svol = ccs(SKANK, VOL)
     assert any(v == 0 for t, v in svol if t >= BAR * 21), svol
     assert all(m in sent[-1:] or True for m in h.stop())
-    assert all(v <= THROW for ch in (SKANK, BELL, ORGAN) for _, v in ccs(ch, ECHO))
+    assert all(v <= THROW for ch in (SKANK, ORGAN) for _, v in ccs(ch, ECHO))
+    h = Hands(); sent = [(0, m) for m in h.start()]
+    for t in range(BAR * 48):
+        if t % BAR == 0:
+            h.hit(KICK)
+        if t == BAR * 2:
+            h.hit(40)
+        sent += [(t, m) for m in h.clock()]
+    verb = ccs(SKANK, VERB)
+    assert (BAR * 2, SOAK[(SKANK, VERB)]) in verb and any(v == BASE[(SKANK, VERB)] for t, v in verb if BAR * 2 < t < BAR * 4), verb
+    assert (BAR * 39, 0) in ccs(ORGAN, VOL) and (BAR * 44, BASE[(ORGAN, VOL)]) in ccs(ORGAN, VOL)
+    assert all(v <= THROW for ch in (SKANK, ORGAN) for _, v in ccs(ch, ECHO))
     print("ok")
 
 
@@ -168,6 +192,7 @@ def run():
                 elif m[0] == 0xF8:
                     out = h.clock()
                 elif len(m) == 3 and m[0] == 0x90 | DRUM_CH and m[2] > 0:
+                    print("hit", m[1], m[2], flush=True)
                     out = h.hit(m[1])
                 box += out
             time.sleep(0.0005)
