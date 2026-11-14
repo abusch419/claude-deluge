@@ -11,7 +11,7 @@
  {
   "id": "raga-drone",
   "name": "Raga Drone",
-  "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 2.XML",
+  "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 3.XML",
   "bpm": 70,
   "behaviour": "Deluge clips only: Brent's tanpura engine rendered in A (Sa A2, Pa first) + low sine Sa",
   "qu16_scene": null,

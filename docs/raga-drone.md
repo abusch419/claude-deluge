@@ -16,3 +16,4 @@ From Brent's "raga machine" email (2026-11-13, tanpura.zip): his own tanpura eng
 - Live `writeNotes` can't remove a note outside the song's scale (firmware `rowTargetError`), so that one change went through a new song file.
 - guard.py was summing L+R (+6 dB) and fired "too loud" constantly, killing drone.py and cutting sound. Now averages; pkill pattern only matches python processes.
 - Feedback runaway 2026-11-13: tom echo CC 52 went up to 100 on hard hits (runaway starts ~CC 69). Capped at 55 (toms) / 50 (hat). Song reload was the only thing that silenced it.
+- Raga Drone 3: the Detuned Saw Pad (dominant-7 overtone) had delayFeedback 0x30000000 (CC 88), same self-oscillation as Black Moth's lead. Set to 0xD2000000 (CC 41); tested: echo gone 5 s after the notes. Drums cleared.
