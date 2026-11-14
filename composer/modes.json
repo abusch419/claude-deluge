@@ -49,7 +49,7 @@
   "name": "Black Moth",
   "song": "SONGS/CLAUDE/2026.11.13 Black Moth 2.XML",
   "bpm": 92,
-  "behaviour": "Deluge clips only (no Mac script); mixer echo optional",
+  "behaviour": "Black Moth 2: hazy A loop at 92, bass on DRONE PAD, rough shekere (HAT NOISE, swung half-time); Raga kit on Alex's drums (snare cabasa, rim clave, kick tick, toms tanpura plucks); raga_react.py moth; snare_throw.py wetdrums with FX2 delay synced to 92",
   "qu16_scene": 7,
   "colour": "#d96ca8"
  },
