@@ -47,7 +47,7 @@
  {
   "id": "black-moth",
   "name": "Black Moth",
-  "song": "SONGS/CLAUDE/2026.11.13 Black Moth 1.XML",
+  "song": "SONGS/CLAUDE/2026.11.13 Black Moth 2.XML",
   "bpm": 92,
   "behaviour": "Deluge clips only (no Mac script); mixer echo optional",
   "qu16_scene": 7,
