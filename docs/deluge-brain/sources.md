@@ -163,6 +163,10 @@ Second-pass searches (yt-dlp ytsearch15/20): "deluge arp 2.0", "deluge 1.3 kit a
 - **Covered in the first pass in detail, not re-read**: 7n1SutbgmCc (the one Alex watched), Z9s4UsW9vpo (Simon's synth-from-scratch).
 - Thin yield from the scan (few action sentences): XfGUyXBSFZM (Q&A about firmware, first 6 KB read), IZ2tYS0CDfo, pmDlRK_uzLE, vH12J-K8T9k.
 
+### Pass 4 searches and PRs
+- YouTube (2026-11-14, yt-dlp ytsearch8): "deluge 1.3 arpégiateur", "deluge firmware 1.3 deutsch", "deluge 1.3 español", "deluge 1.3 日本語", "synthstrom deluge kit arpeggiator 1.3", "deluge note row editor iterance", "deluge 1.3 dimension chorus warbler", "deluge midi follow track channels 1.3", "deluge 1.3 threshold record", "deluge c1.3 tutorial". New and pulled: MyReasonToPlay "Новый Интерфейс Deluge" (AsiUoHD9Lzk, Russian, 2026-03-26: horizontal menus, double press for LFO3/4 and ENV3/4, MIDI device catalog, USB screen mirror and web preset editor apps) `AsiUoHD9Lzk.ru.txt`; Easy Tiger "Sync Scaling" (KECtG_niIA8) `KECtG_niIA8.txt`. Still no deep dive for kit arp, Dimension, Warbler, Digital reverb, threshold recording or per-track Follow.
+- PRs read (description): #1467 arp rhythms, #2712 warble, #2751 custom iterance, #2808 threshold recording, #2815 grain rework, #2823 device definitions, #2873 stereo warble, #2882 dimension, #2985 kit-row chord type, #3277 digital reverb, #3279 ENV3/4, #3352 patterns, #3388 kit arp, #3760 second-layer mod-source shortcuts, #4131/#4178 row editor, #4526 per-track Follow, #4844 first/last iterance. All checked with `git tag --contains` to be in v1.3.0-rc. Post-release (main only): #5229 threshold OLED UI, #5296 envelope curves.
+
 ## Coverage table: release x headline feature x source found
 D = community doc/changelog, S = firmware source checked, V = video transcript.
 | Release | Feature | Docs/source | Videos |

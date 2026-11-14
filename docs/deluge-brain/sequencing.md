@@ -126,3 +126,36 @@ For Alex: riding arp **note probability** down and up is a one-knob "sparser/den
 - c1.1: keyboard views retrigger a held note when pressed again; converting a non-empty synth/MIDI/CV clip to a kit (or back) is blocked; changing preset in song or arranger view changes every clip of that instrument, in clip view only that clip [video: k_PtJMUhgh0].
 - c1.1 added scales incl. melodic minor, Hungarian minor, Marva, Indian, Arabian, Hirajoshi, blues, pentatonic minor, plus 5- and 6-note scales [video: k_PtJMUhgh0].
 - Chord keyboard row mode intervals were "still in development" in c1.2 [video: lBg1vCwBG0o]; check `chord_keyboard.mdx` for 1.3.
+
+## Pass 4: Arp 2.0, kit arp, randomizer, note/row editors from the v1.3.0 source
+Source root `~/dev/deluge/fw-v1.3.0/src/deluge/`. Values are on the usual 0-50 menu scale unless noted.
+
+**Arp menu tree** (Sound menu > Arpeggiator; Shift + ARP pad) [src: gui/ui/menus.cpp:375-449]:
+- MODE (on/off) [src: definitions_cxx.hpp:518-521 `ArpMode {OFF, ARP}`].
+- BASIC page: PRESET, GATE, SYNC, RATE (kits use a separate unpatched kit rate) [src: gui/ui/menus.cpp:376-380].
+- PATTERN page: OCTAVES 1-8 (default 2), STEP REPEAT 1-8 (default 1), OCTAVE MODE, NOTE MODE (kit rows: NOTE MODE FOR DRUMS + CHORD TYPE), RHYTHM, SEQUENCE LENGTH [src: menus.cpp:387-394; gui/menu_item/arpeggiator/octaves.h:53-54, step_repeat.h:53-54; modulation/arpeggiator.h:83-86].
+- MPE > VELOCITY source: OFF / AFTERTOUCH / MPE Y [src: definitions_cxx.hpp:553-557].
+- INCLUDE IN KIT ARP (kit rows only, default ON) [src: menus.cpp:289; gui/menu_item/arpeggiator/include_in_kit_arp.h:72-82; arpeggiator.h:76].
+- Kit Arpeggiator (AFFECT ENTIRE menu) = MODE, BASIC, PATTERN, RANDOMIZER [src: menus.cpp:436-447].
+
+**PRESET** (default OFF) sets octave mode + note mode in one go [src: modulation/arpeggiator.cpp:1990-2027]:
+| Preset | Octave mode | Note mode |
+|---|---|---|
+| UP | Up | Up |
+| DOWN | Down | Down |
+| BOTH | Alternate | Up |
+| RANDOM | Random | Random |
+| WALK | Alternate | Walk 2 |
+| CUSTOM | starts Up/Up, then free | free |
+Octave modes: Up, Down, Up-Down, Alternate, Random [src: definitions_cxx.hpp:545-551]. Note modes: Up, Down, Up-Down, Random, Walk1, Walk2, Walk3, As Played, Pattern [src: definitions_cxx.hpp:533-543]; kit rows get Up..Walk3 only [src: gui/menu_item/arpeggiator/note_mode_for_drums.h:69-76].
+**CHORD TYPE** (kit rows, c1.3): None, Fifth, Sus2, Minor, Major, Sus4, Minor7, Dominant7, Major7: the row arpeggiates as if that chord were held [src: gui/menu_item/arpeggiator/chord_type.h:72-81; PR #2985].
+**RHYTHM**: 0-50, 51 preset rhythms (0 = no rests) [src: gui/menu_item/arpeggiator/rhythm.h:33-34; modulation/arpeggiator_rhythms.h:28; PR #1467].
+**Defaults on a new sound** [src: model/mod_controllable/mod_controllable_audio.cpp:113-127; processing/sound/sound.cpp:155]: gate middle (25), arp rate middle (25), note probability 100%, every other randomizer amount (bass, swap, glide, reverse, chord prob, ratchet prob/amount, chord polyphony, sequence length, rhythm, velocity/gate/octave spread) at 0.
+
+**Kit arpeggiator rules** [PR #3388, author soymonitus]: the kit arp decides which rows get note-ons; rows can run their own arps on top. Rows holding a ONCE sample are skipped automatically; only synth rows or samples in CUT/LOOP mode take part. Opt a row out with INCLUDE IN KIT ARP.
+
+**Randomizer page** (kit arp menu and Sound > Randomizer): LOCK, SPREAD gate / octave (synth only) / velocity, RATCHETS amount and probability, CHORD polyphony and probability (non-kit sounds), NOTE probability, SWAP, BASS, GLIDE, REVERSE probability [src: gui/ui/menus.cpp:292-373]. LOCK freezes the current random draws so the variation repeats [src: arpeggiator.h:96-123].
+
+**Note editor** (hold a note + press SELECT): VELOCITY, PROBABILITY, ITERANCE, FILL [src: gui/ui/menus.cpp:1617-1630]. **Row editor** (hold audition + press SELECT): SEQUENCE DIRECTION, PROBABILITY, ITERANCE, FILL [src: menus.cpp:1664-1677]. Audition + the sequence-direction pad opens the row editor focused on direction (horizontal menus only) [PR #4178]. Since PR #4131 you no longer hold Shift to edit notes inside the row editor.
+**Custom iterance**: pick CUSTOM in ITERANCE and press SELECT: DIVISOR plus STEP 1-8 toggles (e.g. divisor 8, steps 1 and 8 = play only the first and last of 8 loops) [src: menus.cpp:1583-1612; PR #2751]. FIRST and LAST presets (play only on the first loop, or only on the final loop when the clip is queued to stop) [PR #4844, in v1.3.0-rc and v1.3.0]. Older songs' iterance values are migrated on load [src: model/iterance/iterance_migration.cpp].
+PR numbers above were checked as contained in tag v1.3.0-rc (`git tag --contains`).

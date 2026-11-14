@@ -120,3 +120,11 @@ For Alex: stems of a backing track in one kit, one row per stem, give an agent p
 - Correct way to modulate an LFO's rate: Shift + LFO2 RATE, then Shift + LFO1 pad (slow blink). Pressing SELECT and picking LFO1 inside a cable instead modulates that cable's depth [video: oSLIhBLWnJM]
 - Wavefold (c1.0): Shift + the unlabelled pad between SATURATION and LPF FREQUENCY; works on sine/triangle, little on square; patch it to ENV2 for more [video: fk2l-3OTRi4]
 - Grain c1.0 "feedback" picks grain type by range 0-10 / 11-20 / 21-30 (default) / 31-40 / 41-50; CPU heavy, one track only, resample [video: fk2l-3OTRi4] (1.3 changed Grain, see pass 4)
+
+## Pass 4: LFO 3/4, ENV 3/4, Warble LFO from the v1.3.0 source
+- **LFO 3 is global** (one shared phase, like LFO1), **LFO 4 is per voice** (retriggers per note, like LFO2) [src: definitions_cxx.hpp:386-393 `LFO3_ID = 2 // global`, `LFO4_ID = 3 // local`]. In the patch-source list they are LFO_GLOBAL_2 and LFO_LOCAL_2 [src: definitions_cxx.hpp:298-314].
+- Reach: press the LFO1 pad twice for LFO3, LFO2 twice for LFO4; ENV1 twice for ENV3, ENV2 twice for ENV4 (second-layer shortcuts) [PR #3760; video: AsiUoHD9Lzk (Russian) demos the double press]. Also Sound menu (ENV3/ENV4 were menu-only when added, PR #3279).
+- Shapes for every LFO: sine, triangle (default), square, saw, S&H, random walk, **warble** [src: definitions_cxx.hpp:397-405; modulation/lfo.h:28]. Warble = second-order filtered sample-and-hold, a smooth random drift [PR #2712]. Its display range and scale were widened in PR #3430.
+- Defaults on a new synth: LFO1 and LFO3 rate 30, LFO2 and LFO4 rate 0 [src: processing/sound/sound.cpp:173-178]. ENV1 A0 D20 S50 R0; ENV2 A20 D20 S25 R20 [src: sound.cpp:165-172, 200-207]. ENV3/ENV4 have no explicit defaults in that block [inferred from the same lines].
+- Patch-cable polarity (c1.3): each cable can be unipolar or bipolar; the Russian demo sets "bipolar" right from the horizontal menu buttons when patching LFO1 to wavetable position [video: AsiUoHD9Lzk].
+- Upcoming, not in 1.3.0: envelope curve shapes (PR #5296, merged 2026-11-13 to main, not in any release tag).
