@@ -63,7 +63,8 @@ class Drone:
         out = []
         if self.kicks % self.r["wobble_every_kicks"] == 0:
             self.start_wobble(now, vel)
-            out += self.switch_voice()
+            if len(self.r["drone_voices"]["channels"]) > 1:
+                out += self.switch_voice()
         self.next_ghost = getattr(self, "next_ghost", random.randint(*o["every_kicks"])) - 1
         if self.on and self.next_ghost <= 0 and not getattr(self, "song_mode", False):
             self.next_ghost = random.randint(*o["every_kicks"])

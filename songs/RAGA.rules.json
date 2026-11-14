@@ -98,16 +98,13 @@
   },
   "drone_voices": {
     "channels": [
-      9,
-      11
+      9
     ],
     "shift": [
-      0,
-      -15
+      0
     ],
     "presets": [
-      "Brent's tanpura (Sitar track)",
-      "Ghostly Sines an octave down"
+      "Brent's tanpura (Sitar track)"
     ]
   },
   "overtones": {
@@ -197,5 +194,5 @@
     "noise_volume": 0.35,
     "cycle_bars": 32
   },
-  "wobble_every_kicks": 25
+  "wobble_every_kicks": 1
 }
