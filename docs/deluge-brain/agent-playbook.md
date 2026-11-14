@@ -78,4 +78,4 @@ Buckets: **CC** = stock 1.3.0 over MIDI Follow / notes / clock; **R** = needs th
 | Screen read, file read (views, file-formats) | CC-level stock SysEx | `deluge.py screen`; JSON `dir`/`read` |
 
 ## 4. Show-day checklist
-No firmware or settings changes; songs saved; guard running; delay feedback checked; looping-sample songs noted; Alex knows the one gesture to kill sound (stop, then load the safe song).
+No firmware or settings changes; songs saved; guard running; delay feedback checked; looping-sample songs noted; Alex knows the one gesture to kill sound: stop, then load any other song while stopped.

@@ -115,9 +115,7 @@ For Alex: stems of a backing track in one kit, one row per stem, give an agent p
 - FM 8 "algorithms" built by hand: C1 alone; M1->C1; M1+M2->C1; M2->M1->C1 (Shift+DESTINATION over FM MOD 2 -> MOD 1); same four with carrier 2 up. DESTINATION over FM MOD 1 says SOON. No filter in FM on official fw (c1.2 adds optional FM filters) [video: BykNmbJ6nG8]
 - FM drums in kits: audition pad + SYNTH opens the row's synth; FM kick = transpose patched to ENV2; FM cymbal = feedback + carrier 2 up an octave + decay patched to RANDOM, mono polyphony so hits cut each other [video: BykNmbJ6nG8]
 - Ring mod output = sum and difference of the two osc frequencies: both osc on the same note sound an octave up; osc 1 +12 gives a fifth-above tone plus the root. PW works as a waveshaper in ring mod. Use: risers/FX, then resample them into a kit row [video: -pujFVANOxY]
-- Sample load options (long-press SELECT in the browser): MULTISAMPLE (folder), basic/single-cycle WAVEFORM, WAVETABLE [video: oSLIhBLWnJM]
-- Wavetable auto-mapping: loading a wavetable sets the gold strip to CUSTOM 2/3: upper = wavetable position, lower = LFO2 depth on position. With wavetables on both oscs, lower gold = osc 2 position. Wavetables can go through ring mod [video: oSLIhBLWnJM]
-- Correct way to modulate an LFO's rate: Shift + LFO2 RATE, then Shift + LFO1 pad (slow blink). Pressing SELECT and picking LFO1 inside a cable instead modulates that cable's depth [video: oSLIhBLWnJM]
+- Wavetable (adds to the second-pass notes): the lower CUSTOM 3 gold is LFO2 depth on position; with wavetables on both oscs, the lower gold becomes osc 2 position instead. Wavetables can go through ring mod [video: oSLIhBLWnJM]
 - Wavefold (c1.0): Shift + the unlabelled pad between SATURATION and LPF FREQUENCY; works on sine/triangle, little on square; patch it to ENV2 for more [video: fk2l-3OTRi4]
 - Grain c1.0 "feedback" picks grain type by range 0-10 / 11-20 / 21-30 (default) / 31-40 / 41-50; CPU heavy, one track only, resample [video: fk2l-3OTRi4] (1.3 changed Grain, see pass 4)
 
