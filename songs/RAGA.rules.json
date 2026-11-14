@@ -19,7 +19,7 @@
   "port": "Deluge Port 1",
   "channels": {
     "drone": 9,
-    "toms": 3,
+    "toms": 9,
     "ride": 4,
     "hat": 5,
     "sitar": 9
@@ -52,20 +52,20 @@
     "window_ms": 60
   },
   "wobble": {
-    "rate_hz": 3.0,
-    "min_depth": 400,
-    "max_depth": 1800,
+    "rate_hz": 4.0,
+    "min_depth": 900,
+    "max_depth": 3000,
     "min_s": 1.5,
-    "max_s": 3.0,
+    "max_s": 3.5,
     "update_hz": 80
   },
   "tom_notes": {
-    "low": 57,
-    "mid": 64,
-    "high": 67
+    "low": 72,
+    "mid": 79,
+    "high": 82
   },
   "note_length_s": {
-    "toms": 0.4,
+    "toms": 1.2,
     "ride": 0.1,
     "hat": 0.04
   },
@@ -81,14 +81,14 @@
     "max": 50
   },
   "brightness": {
-    "start": 0.2,
+    "start": 0.3,
     "full_scale_bars": 8,
-    "cutoff_cc": 74,
-    "cutoff_min": 30,
-    "cutoff_max": 96,
-    "richness_cc": 26,
-    "richness_min": 0,
-    "richness_max": 90
+    "cutoff_cc": 7,
+    "cutoff_min": 45,
+    "cutoff_max": 110,
+    "richness_cc": 13,
+    "richness_min": 15,
+    "richness_max": 70
   },
   "notes": "Raga Drone: Brent's tanpura (Sitar track, ch 9, note 60 = A) is the drone voice; wobble swaps it with Ghostly Sines. Laser toms on ch 3.",
   "ghost": {
@@ -194,5 +194,12 @@
     "noise_volume": 0.35,
     "cycle_bars": 32
   },
-  "wobble_every_kicks": 1
+  "wobble_every_kicks": 1,
+  "tanpura_throw": {
+    "cc": 14,
+    "base": 20,
+    "max": 45,
+    "hold_s": 1.5
+  },
+  "hold_root": true
 }

@@ -111,8 +111,8 @@ class Drone:
 
     def snare_step(self):
         self.snares = getattr(self, "snares", 0) + 1
-        self.bright += 0.08
-        if not self.on or self.snares % 4:
+        self.bright += 0.03 + 0.12 * min(1.0, getattr(self, "snare_vel", 40) / 50)
+        if not self.on or self.snares % 4 or self.r.get("hold_root"):
             return self.brightness_ccs()
         out = [[0x80 | self.drone_ch, n, 0] for n in self.chord()]
         self.pos = getattr(self, "pos", 0) + 1
@@ -152,13 +152,19 @@ class Drone:
 
     def tom(self, now, n, vel):
         e = self.r["echo_cc"]
+        t = self.r.get("tanpura_throw")
+        if t:
+            ch = self.r["channels"]["sitar"] - 1
+            v = round(t["base"] + (t["max"] - t["base"]) * min(1.0, vel / 60))
+            self.later.append((now + t["hold_s"], [0xB0 | ch, t["cc"], t["base"]]))
+            return [[0xB0 | ch, t["cc"], v], [0xB0 | ch, 13, 70]] + self.echo(now, self.tom_ch, vel, e, (e["delay"], e["reverb"])) + self.note(now, self.tom_ch, self.toms[n], min(127, 60 + vel), self.r["note_length_s"]["toms"])
         return self.echo(now, self.tom_ch, vel, e, (e["delay"], e["reverb"])) + self.note(now, self.tom_ch, self.toms[n], min(127, 60 + vel), self.r["note_length_s"]["toms"])
 
     def hit(self, now, ch, n, vel):
         out = []
         if not getattr(self, "started", False) and ch == self.drum_ch:
             self.started = True
-            out += self.toggle() + ([] if getattr(self, "song_mode", False) else self.overtone(now))
+            out += self.toggle()
         if n in self.rides:
             self.bright += self.step
             out += self.note(now, self.ride_ch, n, vel, self.r["note_length_s"]["ride"]) + self.brightness_ccs()
@@ -168,7 +174,15 @@ class Drone:
             out += self.echo(now, self.hat_ch, vel, h, (h["cc"],)) + self.note(now, self.hat_ch, n, vel, self.r["note_length_s"]["hat"]) + self.brightness_ccs()
         elif ch != self.drum_ch:
             return out
-        elif n in (self.kick, self.snare, self.floor):
+        elif n in (self.snare, 40):
+            self.snare_vel = vel
+            out += self.snare_step()
+            if n == self.snare:
+                self.pending = [p for p in self.pending if p[1] != n] + [(now, n, vel)]
+                if {p[1] for p in self.pending} == {self.kick, self.snare, self.floor}:
+                    self.pending = []
+                    out += self.toggle()
+        elif n in (self.kick, self.floor):
             out += self.flush(now)
             self.pending = [p for p in self.pending if p[1] != n] + [(now, n, vel)]
             if {p[1] for p in self.pending} == {self.kick, self.snare, self.floor}:
