@@ -49,3 +49,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Untested by Alex (2026-11-12, Dub Machine Play 3): FreePats CC0 fingered electric bass (Yamaha RBX), Telecaster Clean multisample skank, Linndrum congas + cabasa, VD late rim in heavy reverb, violent dry/soaked dub moves.
 - 2026-11-13: Alex liked toms plucking the tanpura sample high (A/E/G) as sympathetic strings: 'nice, that tracks'. Rule: reactive voices should come from the drone's own timbre, not new instruments (no tablas, no hang drums).
 - 2026-11-13: Black Moth 2 blessed as a mode (hazy A synths, rough shekere on HAT NOISE swung half-time, wet drums with synced echo, Raga kit, drums buried with sub kick kept). Next ask: same kind of thing, more energetic.
+- 2026-11-13: Alex hates the TR-808 clave/woodblock ('awful'). Never use 808 Claves.
