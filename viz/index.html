@@ -88,7 +88,7 @@ async function tick() {
     document.getElementById("file").textContent = s.file || "—";
     document.getElementById("status").textContent = s.err ? `Deluge: ${s.err}` : s.t ? `updated ${Math.round(Date.now() / 1000 - s.t)}s ago` : "connecting…";
     const main = document.getElementById("tracks");
-    main.innerHTML = s.clips.map((c, i) => {
+    main.innerHTML = s.clips.map((c, i) => [c, i]).reverse().map(([c, i]) => {
       const n = Object.values(c.notes || {}).reduce((a, r) => a + r.length, 0);
       return `<div class="track ${c.play ? "play" : ""} ${n ? "" : "off"}">
         <div><div class="name"><span class="dot"></span>${c.name}</div>

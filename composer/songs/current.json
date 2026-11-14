@@ -17,8 +17,8 @@
   {
    "id": "c",
    "mode": "black-moth",
-   "x": 420,
-   "y": 330,
+   "x": 466.8046875,
+   "y": 338.609375,
    "note": "maybe instead"
   },
   {
@@ -27,6 +27,13 @@
    "x": 800,
    "y": 60,
    "note": "reprise, drums only"
+  },
+  {
+   "id": "no2vyl",
+   "mode": "latin",
+   "x": 746.6292319383955,
+   "y": 310.3660732277674,
+   "note": ""
   }
  ],
  "links": [
@@ -39,7 +46,7 @@
   {
    "from": "a",
    "to": "c",
-   "transition": "hard cut on bar 1",
+   "transition": "echo-wash",
    "note": "alt"
   },
   {
