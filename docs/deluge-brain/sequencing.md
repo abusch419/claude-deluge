@@ -6,10 +6,10 @@ For Alex: backing parts that vary a little each bar (probability, iterance, fill
 
 ## Step editing (official)
 In clip view [doc: reference/shortcuts.mdx]:
-- Tap pad = add/remove note. Hold start + tap end (same row) = length. Hold first column + tap last = full-screen drone.
-- Hold note + turn HORIZONTAL = velocity. Hold note + press-turn HORIZONTAL = nudge. Hold note + turn VERTICAL = note repeat (ratchet-like).
+- Tap pad = add/remove note. Hold start + tap end (same row) = length. Hold first column + tap last = full-screen drone. [guide: sequencing chapter p.33+]
+- Hold note + turn HORIZONTAL = velocity. Hold note + press-turn HORIZONTAL = nudge. Hold note + turn VERTICAL = note repeat (ratchet-like). [src: gui/views/instrument_clip_view.cpp:6730-6744 velocity/nudge; 6422-6425 note repeat]
 - Hold note + gold knob = per-note parameter lock (automation on that step) [video: aBeeDwukpTs].
-- Shift + turn HORIZONTAL = clip length; Shift + press HORIZONTAL = double clip and copy content; VERTICAL + turn HORIZONTAL = shift whole clip; HORIZONTAL + BACK = clear clip.
+- Shift + turn HORIZONTAL = clip length; Shift + press HORIZONTAL = double clip and copy content; VERTICAL + turn HORIZONTAL = shift whole clip; HORIZONTAL + BACK = clear clip. [doc: reference/shortcuts.mdx; src: gui/views/instrument_clip_view.cpp:735-748 Shift + press HORIZONTAL doubles]
 - Copy notes LEARN + HORIZONTAL; paste Shift + LEARN + HORIZONTAL; paste gently (keep existing) Shift + CROSSSCREEN + HORIZONTAL (c1.1); copy a single row (c1.1) [cf §4.5.4-4.5.5].
 - Zoom: press-turn HORIZONTAL; deeper zoom in c1.2 [cl].
 - TRIPLETS view and CROSSSCREEN (edit all screens at once) [video: aBeeDwukpTs].
@@ -64,9 +64,9 @@ For Alex: a bass pedal or pad on his kit sending notes on the transpose channel 
 
 ## Save / load patterns (c1.3)
 Pattern files keep notes with velocity, probability, lift, iterance, fill [doc: save_load_patterns.mdx].
-- Melodic: SAVE + HORIZONTAL / LOAD + HORIZONTAL; LOAD + CROSSSCREEN + HORIZONTAL = add without overwrite; LOAD + SCALE + HORIZONTAL = no stretch. Hold PLAY in the load menu to preview.
-- Kit: same with AFFECT ENTIRE on; single drum row: AFFECT ENTIRE off, select the row first.
-- Folders: `PATTERNS/MELODIC`, `PATTERNS/RHYTHMIC/KIT`, `PATTERNS/RHYTHMIC/DRUM`. MIDI files convert via `contrib/midi2deluge` (web app + python).
+- Melodic: SAVE + HORIZONTAL / LOAD + HORIZONTAL; LOAD + CROSSSCREEN + HORIZONTAL = add without overwrite; LOAD + SCALE + HORIZONTAL = no stretch. Hold PLAY in the load menu to preview. [doc: save_load_patterns.mdx:53-70]
+- Kit: same with AFFECT ENTIRE on; single drum row: AFFECT ENTIRE off, select the row first. [doc: save_load_patterns.mdx:72-117]
+- Folders: `PATTERNS/MELODIC`, `PATTERNS/RHYTHMIC/KIT`, `PATTERNS/RHYTHMIC/DRUM`. MIDI files convert via `contrib/midi2deluge` (web app + python). [src: gui/ui/save/save_pattern_ui.cpp:40-42; doc: save_load_patterns.mdx:43]
 For Alex: an agent could build a library of backing grooves as pattern XML on the Mac; loading them onto the card needs his explicit yes per file (card write) [inferred].
 
 ## Song macros (c1.2)
@@ -149,7 +149,7 @@ Source root `~/dev/deluge/fw-v1.3.0/src/deluge/`. Values are on the usual 0-50 m
 | CUSTOM | starts Up/Up, then free | free |
 Octave modes: Up, Down, Up-Down, Alternate, Random [src: definitions_cxx.hpp:545-551]. Note modes: Up, Down, Up-Down, Random, Walk1, Walk2, Walk3, As Played, Pattern [src: definitions_cxx.hpp:533-543]; kit rows get Up..Walk3 only [src: gui/menu_item/arpeggiator/note_mode_for_drums.h:69-76].
 **CHORD TYPE** (kit rows, c1.3): None, Fifth, Sus2, Minor, Major, Sus4, Minor7, Dominant7, Major7: the row arpeggiates as if that chord were held [src: gui/menu_item/arpeggiator/chord_type.h:72-81; PR #2985].
-**RHYTHM**: 0-50, 51 preset rhythms (0 = no rests) [src: gui/menu_item/arpeggiator/rhythm.h:33-34; modulation/arpeggiator_rhythms.h:28; PR #1467].
+**RHYTHM**: 0-50, 51 preset rhythms; 0 plays every step, 1 is the first 3-step pattern with rests [src: gui/menu_item/arpeggiator/rhythm.h:33-34; modulation/arpeggiator_rhythms.h:28, 82-86; PR #1467].
 **Defaults on a new sound** [src: model/mod_controllable/mod_controllable_audio.cpp:113-127; processing/sound/sound.cpp:155]: gate middle (25), arp rate middle (25), note probability 100%, every other randomizer amount (bass, swap, glide, reverse, chord prob, ratchet prob/amount, chord polyphony, sequence length, rhythm, velocity/gate/octave spread) at 0.
 
 **Kit arpeggiator rules** [PR #3388, author soymonitus]: the kit arp decides which rows get note-ons; rows can run their own arps on top. Rows holding a ONCE sample are skipped automatically; only synth rows or samples in CUT/LOOP mode take part. Opt a row out with INCLUDE IN KIT ARP.
@@ -157,5 +157,5 @@ Octave modes: Up, Down, Up-Down, Alternate, Random [src: definitions_cxx.hpp:545
 **Randomizer page** (kit arp menu and Sound > Randomizer): LOCK, SPREAD gate / octave (synth only) / velocity, RATCHETS amount and probability, CHORD polyphony and probability (non-kit sounds), NOTE probability, SWAP, BASS, GLIDE, REVERSE probability [src: gui/ui/menus.cpp:292-373]. LOCK freezes the current random draws so the variation repeats [src: arpeggiator.h:96-123].
 
 **Note editor** (hold a note + press SELECT): VELOCITY, PROBABILITY, ITERANCE, FILL [src: gui/ui/menus.cpp:1617-1630]. **Row editor** (hold audition + press SELECT): SEQUENCE DIRECTION, PROBABILITY, ITERANCE, FILL [src: menus.cpp:1664-1677]. Audition + the sequence-direction pad opens the row editor focused on direction (horizontal menus only) [PR #4178]. Since PR #4131 you no longer hold Shift to edit notes inside the row editor.
-**Custom iterance**: pick CUSTOM in ITERANCE and press SELECT: DIVISOR plus STEP 1-8 toggles (e.g. divisor 8, steps 1 and 8 = play only the first and last of 8 loops) [src: menus.cpp:1583-1612; PR #2751]. FIRST and LAST presets (play only on the first loop, or only on the final loop when the clip is queued to stop) [PR #4844, in v1.3.0-rc and v1.3.0]. Older songs' iterance values are migrated on load [src: model/iterance/iterance_migration.cpp].
+**Custom iterance**: pick CUSTOM in ITERANCE and press SELECT: DIVISOR plus STEP 1-8 toggles (e.g. divisor 8, steps 1 and 8 = play only the first and last of 8 loops) [src: menus.cpp:1583-1612; PR #2751]. FIRST and LAST presets (play only on the first loop, or only on the final loop when the clip is queued to stop) [PR #4844; src: model/iterance/iterance.cpp:29, 124]. Older songs' iterance values are migrated on load [src: model/iterance/iterance_migration.cpp].
 PR numbers above were checked as contained in tag v1.3.0-rc (`git tag --contains`).

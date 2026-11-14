@@ -6,7 +6,7 @@ Deep reference (file:line level, SysEx bytes, XML encodings, CC tables) stays in
 ## Which firmware Alex runs
 - Device: **community firmware 1.3.0 "Derbyshire"** (stock release, tag `v1.3.0`, released 2026-11-04 per `gh release list`). Upgraded 2026-11-09; identity request answers 1.3.0 (`docs/firmware-notes.md:38-39`).
 - Custom builds: Claude-built remote-control firmware on branch `claude/newclip` in `~/dev/deluge/DelugeFirmware` (v1.3.0 + 31 commits, HEAD `581a684c`, 2026-11-11). `docs/status.md:54` calls the current one "r9": `~/dev/deluge/builds/deluge-v1.3.0-r9.bin` (1781580 bytes, sha256 b51743c3e4ca941d..., built 2026-11-11 11:13, matching HEAD 581a684c at 11:14 [inferred match by time]). `docs/firmware-notes.md` documents only r3 to r8, each marked "not flashed yet"; r9 adds 3e032c92 (docs) and 581a684c (loadSong keeps the song browser as current UI while the old song is gone) on top of r8. **Whether r9 is on the device is unverified**: check with Alex or an identity/remote ping before using any r-build command. See [midi-cv-and-remote.md](midi-cv-and-remote.md).
-- Display: inferred OLED (his card holds `Deluge-Guidebook-4p1-OLED.pdf`, backup `~/DelugeBackups/sd-2026-11-08`). Not confirmed on the device.
+- Display: OLED, confirmed 2026-11-14 (remote `screen` returns a 128x48 image; see "Checked on the device" below).
 - KB correction: `docs/firmware/README.md` "Alex's device right now: Firmware 1.1.1" is stale; it has been 1.3.0 since 2026-11-09 (`docs/firmware-notes.md:38`).
 
 ## Files
@@ -34,6 +34,10 @@ Second pass (2026-11-14): sections marked "(second pass)" at the end of each top
 - `[video: id]` YouTube transcript (see sources.md); `[forum: ...]` forum post
 - `[guide p.N]` official Deluge Guidebook 4.1 OLED, printed page N (PDF page N+6)
 - `[unverified]` not confirmed in source or docs; `[inferred]` reasoned, not read
+- `[PR #n]` a merged pull request on SynthstromAudible/DelugeFirmware (description read; inclusion in v1.3.0 checked with `git tag --contains`)
+- `(docs/...)`, `(CLAUDE.md:n)` Alex's own KB or repo files
+
+Evidence levels (pass 5): **verified-in-source** = `[src: file:line]` (all 72+ citations exist and their line ranges were re-checked against fw-v1.3.0 on 2026-11-14, cited lines printed and compared to the claim); **from-docs** = `[cl]`, `[cf]`, `[doc:]`, `[guide]`, `[PR]`; **from-video** = `[video:]` (official-firmware-era videos may be out of date on 1.3); **inferred** = `[inferred]`. A tag on a section heading covers every bullet under it.
 
 ## Top rules for agents (carry these everywhere)
 - Read only toward the device unless Alex says yes to the exact action. Never write/move/delete on the SD card or the backup.

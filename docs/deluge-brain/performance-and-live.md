@@ -20,9 +20,9 @@ For Alex: macros let him (or an agent watching) switch backing sections while st
 
 ## Performance view (c1.1; entry moved to KEYBOARD in c1.2)
 Reach: KEYBOARD from song or arranger view [doc: performance_view.mdx].
-- 16 columns = one song-level FX each, 8 pads = 8 values. Short tap (< hold time, default 100 ms) latches; long press is momentary, snaps back on release. HORIZONTAL + BACK clears all held values.
-- Default columns: 1-2 LPF cutoff/res, 3-4 HPF cutoff/res, 5-6 bass/treble EQ, 7 reverb amount, 8-9 delay amount/rate, 10-13 mod FX rate/depth/feedback/offset, 14 decimation, 15 bitcrush, 16 stutter rate + trigger. Unassigned extras: LPF/HPF morph, bass/treble frequency (c1.1.1).
-- Edit values: Shift + KEYBOARD (value mode); press again for param mode (hold a param shortcut pad + tap columns to assign). SAVE + KEYBOARD saves layout to `SETTINGS/PerformanceView.XML`; LOAD + KEYBOARD reloads. Undo/redo supported. BACK exits edit mode (c1.2).
+- 16 columns = one song-level FX each, 8 pads = 8 values. Short tap (< hold time, default 100 ms) latches; long press is momentary, snaps back on release. HORIZONTAL + BACK clears all held values. [doc: performance_view.mdx; src: storage/flash_storage.cpp:376-377 default hold 2/20 s = 100 ms]
+- Default columns: 1-2 LPF cutoff/res, 3-4 HPF cutoff/res, 5-6 bass/treble EQ, 7 reverb amount, 8-9 delay amount/rate, 10-13 mod FX rate/depth/feedback/offset, 14 decimation, 15 bitcrush, 16 stutter rate + trigger. Unassigned extras: LPF/HPF morph, bass/treble frequency (c1.1.1). [doc: performance_view.mdx]
+- Edit values [src: gui/views/performance_view.cpp:849-858 SAVE/LOAD + KEYBOARD, 904-925 Shift + KEYBOARD toggles value/param editing]: Shift + KEYBOARD (value mode); press again for param mode (hold a param shortcut pad + tap columns to assign). SAVE + KEYBOARD saves layout to `SETTINGS/PerformanceView.XML`; LOAD + KEYBOARD reloads. Undo/redo supported. BACK exits edit mode (c1.2). [doc: performance_view.mdx]
 - Master transpose and VU meter work here too [cf §4.1.7-4.1.8].
 Videos [video: YykJfzpjMIM, pmDlRK_uzLE; gxnK2XJthYo title].
 For Alex: performance view is the "dub mixer": momentary delay-amount and HPF pads for throws while he drums. Saving a layout writes SETTINGS/ on the card: needs his yes [rule].

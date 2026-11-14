@@ -29,8 +29,8 @@ Reach: tap SONG while in song view; tap SONG again to go back [src: gui/views/se
 - Cross-screen auto-scroll follows the playhead (CROSSSCREEN button) [doc: manual/device_overview/controls.mdx].
 
 ## Clip view (instrument clip timeline)
-Reach: tap a clip (row view: the clip pad; grid: blue mode or pad+CLIP in green with "select in green mode") or press CLIP.
-- Synth/MIDI/CV: rows = pitches (scale mode shows only scale notes; SCALE toggles). Kit: rows = drum sounds. Columns = steps at current zoom.
+Reach: tap a clip (row view: the clip pad; grid: blue mode or pad+CLIP in green with "select in green mode") or press CLIP. [doc: reference/shortcuts.mdx; cl c1.3]
+- Synth/MIDI/CV: rows = pitches (scale mode shows only scale notes; SCALE toggles). Kit: rows = drum sounds. Columns = steps at current zoom. [guide p.33+]
 - c1.3: note brightness = velocity (head stands out from tail in proportion) [cl c1.3]. Notes with changed prob/iter/fill turn yellow in the note editor [cl].
 - TRIPLETS view button, CROSSSCREEN edits both screens at once [video: aBeeDwukpTs].
 - Clip name shown with section prefix ("3: CHORUS"), unnamed = "SECTION N" (c1.3) [cl].
