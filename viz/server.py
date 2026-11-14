@@ -3,6 +3,7 @@ import glob, http.server, json, os, re, sys, threading, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO)
+sys.path.insert(0, os.path.join(REPO, "tools"))
 import live
 import deluge
 
@@ -60,11 +61,21 @@ def newest_song():
     return max(files, key=os.path.getmtime) if files else None
 
 
+def busy_connect():
+    from upload import Deluge
+    try:
+        return Deluge(wait=False)
+    except BlockingIOError:
+        return None
+
+
 def poll():
-    d = None
     while True:
+        d = busy_connect()
+        if not d:
+            time.sleep(1)
+            continue
         try:
-            d = d or live.connect()
             s = live.get_song(d)
             f = os.environ.get("VIZ_SONG") or newest_song()
             params = song_params(f) if f else {}
@@ -82,15 +93,18 @@ def poll():
         except Exception as e:
             with LOCK:
                 STATE.update(err=str(e))
-            d = None
-        time.sleep(2)
+        finally:
+            d.close()
+        time.sleep(6)
 
 
 def poll_screen():
-    d = None
     while True:
+        d = busy_connect()
+        if not d:
+            time.sleep(1)
+            continue
         try:
-            d = d or live.connect()
             while d.i.get_message():
                 pass
             d.o.send_message(deluge.SCREEN_REQ)
@@ -103,8 +117,10 @@ def poll_screen():
                     break
                 time.sleep(0.003)
         except Exception:
-            d = None
-        time.sleep(0.4)
+            pass
+        finally:
+            d.close()
+        time.sleep(1.5)
 
 
 class H(http.server.SimpleHTTPRequestHandler):

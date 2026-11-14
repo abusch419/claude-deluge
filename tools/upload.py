@@ -1,4 +1,6 @@
-import json, sys, time, rtmidi
+import fcntl, json, sys, time, rtmidi
+
+LOCK = "/tmp/deluge-usb.lock"
 
 PORT = "Deluge Port 1"
 HDR = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x04]
@@ -15,7 +17,9 @@ def pack(data):
 
 
 class Deluge:
-    def __init__(self):
+    def __init__(self, wait=True):
+        self.lock = open(LOCK, "w")
+        fcntl.flock(self.lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
         self.o, self.i = rtmidi.MidiOut(), rtmidi.MidiIn()
         self.i.ignore_types(sysex=False)
         self.o.open_port(self.o.get_ports().index(PORT))
@@ -23,6 +27,11 @@ class Deluge:
         self.seq = 1
         self.seq = self.call({"session": {"tag": "upload"}})["midMin"]
         self.lo, self.hi = self.seq, self.seq + 6
+
+    def close(self):
+        self.i.close_port()
+        self.o.close_port()
+        self.lock.close()
 
     def call(self, cmd, data=None):
         seq = self.seq
