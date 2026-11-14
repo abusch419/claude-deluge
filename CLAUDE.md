@@ -89,3 +89,4 @@ The proven dub setup (Deluge band + QU-16 dub engineer + Logic stems + bounce + 
 - Do it yourself: you control the Deluge and know his kit notes (ch 10: kick 35, snare 38/40, toms 43/45/48). Don't ask him to press buttons or hit drums.
 - Talk in one plain sentence unless he asks for more.
 - Bounces: never open them in QuickTime; just save to ~/Desktop/claude jam archive/ and say the file name (Alex previews in Finder). (2026-11-13)
+- Bounces: Alex's headphone mix (Logic track 'dub mix' = QU Mix 5-6) is the balance he hears and likes ('what I'm hearing in Logic is perfect'). Default bounce = that file, loudness-normalised. Let him hear a bounce before uploading to SoundCloud. (2026-11-13)
