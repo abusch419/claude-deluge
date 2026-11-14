@@ -18,6 +18,15 @@
   "colour": "#c9733a"
  },
  {
+  "id": "raga-dub",
+  "name": "Raga Dub",
+  "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 6.XML",
+  "bpm": 70,
+  "behaviour": "Brent's tanpura on the Deluge; kit (ch10): snare shaker, rim clave, kick woody tick, toms tanpura plucks; shaker pulse clip; raga_react.py brent (kick bends, snare opens tone, toms echo); dub.sh mixer echo throws",
+  "qu16_scene": 7,
+  "colour": "#b5552e"
+ },
+ {
   "id": "dub",
   "name": "Dub",
   "song": "SONGS/CLAUDE/2026.11.12 Dub Machine Play 6",

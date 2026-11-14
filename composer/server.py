@@ -10,8 +10,10 @@ def queue(mode_id):
         return {"error": "mode not built"}
     for s in SCRIPTS:
         subprocess.run(["pkill", "-f", s])
-    if mode_id == "dub":
+    if mode_id in ("dub", "raga-dub"):
         subprocess.run(["./dub.sh"], cwd=REPO)
+    if mode_id == "raga-dub":
+        subprocess.Popen(["python3", "raga_react.py", "brent"], cwd=REPO, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     path = m["song"] if m["song"].upper().endswith(".XML") else m["song"] + ".XML"
     r = subprocess.run(["python3", "deluge.py", "load", path], cwd=REPO, capture_output=True, text=True)
     return {"queued": m["name"], "deluge": r.stdout.strip() or r.stderr.strip()}
