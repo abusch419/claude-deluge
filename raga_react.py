@@ -69,6 +69,10 @@ def main(mode):
     for cc, v in BASE.items():
         r.send([0xB0 | CH, cc, v])
     ins = []
+    for _ in range(20):
+        if any(n.startswith("Preview Kit") for n in rtmidi.MidiIn().get_ports()):
+            break
+        time.sleep(0.25)
     for name in rtmidi.MidiIn().get_ports():
         if name.startswith("Deluge Port 1") or name.startswith("Preview Kit"):
             x = rtmidi.MidiIn(); x.open_port(rtmidi.MidiIn().get_ports().index(name)); ins.append(x)
