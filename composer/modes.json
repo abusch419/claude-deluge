@@ -1,74 +1,92 @@
 [
- {
-  "id": "brent-drone",
-  "name": "Brent Drone",
-  "song": "SONGS/CLAUDE/2026.11.12 Brent Drone 4",
-  "bpm": 100,
-  "behaviour": "drone.py: kicks wobble/swap drone, overtones cycle maj9 > dom7 > min6 > major every 32 bars",
-  "qu16_scene": null,
-  "colour": "#7b6cd9"
- },
- {
-  "id": "raga-drone",
-  "name": "Raga Drone",
-  "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 3.XML",
-  "bpm": 70,
-  "behaviour": "Deluge clips only: Brent's tanpura engine rendered in A (Sa A2, Pa first) + low sine Sa",
-  "qu16_scene": null,
-  "colour": "#c9733a"
- },
- {
-  "id": "steady-drone",
-  "name": "Steady Drone",
-  "song": "SONGS/CLAUDE/2026.11.13 Steady Drone 1.XML",
-  "bpm": 70,
-  "behaviour": "Brent's tanpura held steady; toms pluck it high; raga_react.py subtle (kick leans pitch a hair, snares warm the tone, toms open space)",
-  "qu16_scene": null,
-  "colour": "#8a6d3b"
- },
- {
-  "id": "raga-dub",
-  "name": "Raga Dub",
-  "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 6.XML",
-  "bpm": 70,
-  "behaviour": "Brent's tanpura on the Deluge; kit (ch10): snare shaker, rim clave, kick woody tick, toms tanpura plucks; shaker pulse clip; raga_react.py brent (kick bends, snare opens tone, toms echo); dub.sh mixer echo throws",
-  "qu16_scene": 7,
-  "colour": "#b5552e"
- },
- {
-  "id": "moth-run",
-  "name": "Moth Run",
-  "song": "SONGS/CLAUDE/2026.11.13 Moth Run 1.XML",
-  "bpm": 116,
-  "behaviour": "Black Moth 2 palette at 116, tight: staccato 8th bass with octave pops, one-chord A bell arp, straight 16th shekere, clave on the kit; raga_react moth; light dub (snare_throw.py plain), FX2 on quarter/half",
-  "qu16_scene": 7,
-  "colour": "#e0559a"
- },
- {
-  "id": "dub",
-  "name": "Dub",
-  "song": "SONGS/CLAUDE/2026.11.12 Dub Machine Play 6",
-  "bpm": 70,
-  "behaviour": "dub.sh: guard.py + snare_throw.py, QU-16 FX2 echo throws on snare, varied 4-bar throws, no drop-outs",
-  "qu16_scene": 7,
-  "colour": "#2f9e6b"
- },
- {
-  "id": "black-moth",
-  "name": "Black Moth",
-  "song": "SONGS/CLAUDE/2026.11.13 Black Moth 2.XML",
-  "bpm": 92,
-  "behaviour": "Black Moth 2: hazy A loop at 92, bass on DRONE PAD, rough shekere (HAT NOISE, swung half-time); Raga kit on Alex's drums (snare cabasa, rim clave, kick tick, toms tanpura plucks); raga_react.py moth; snare_throw.py wetdrums with FX2 delay synced to 92",
-  "qu16_scene": 7,
-  "colour": "#d96ca8"
- },
- {
-  "id": "latin",
-  "name": "Latin World",
-  "song": "SONGS/CLAUDE/2026.11.13 Latin World 3.XML",
-  "bpm": 116,
-  "behaviour": "A Dorian at 116, one-chord Am9 vamp (refs: Trilok Gurtu 'Shobharock' ~117 dark modal, Cochemea 'Maso Ye'eme', Masekela 'Stimela': percussion-heavy, hypnotic). Bass ostinato on DRONE PAD, Am7 bell guajeo, Am9 pad, Linndrum congas tumbao with 16th ghosts + cabasa on the kit clip; NO dub echo (Alex couldn't play to it); raga_react moth",
-  "qu16_scene": null,
-  "colour": "#d9a03c"
- }
+  {
+    "id": "brent-drone",
+    "name": "Brent Drone",
+    "song": "SONGS/CLAUDE/2026.11.12 Brent Drone 4",
+    "bpm": 100,
+    "behaviour": "drone.py: kicks wobble/swap drone, overtones cycle maj9 > dom7 > min6 > major every 32 bars",
+    "qu16_scene": null,
+    "colour": "#7b6cd9"
+  },
+  {
+    "id": "raga-drone",
+    "name": "Raga Drone",
+    "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 3.XML",
+    "bpm": 70,
+    "behaviour": "Deluge clips only: Brent's tanpura engine rendered in A (Sa A2, Pa first) + low sine Sa",
+    "qu16_scene": null,
+    "colour": "#c9733a"
+  },
+  {
+    "id": "steady-drone",
+    "name": "Steady Drone",
+    "song": "SONGS/CLAUDE/2026.11.13 Steady Drone 1.XML",
+    "bpm": 70,
+    "behaviour": "Brent's tanpura held steady; toms pluck it high; raga_react.py subtle (kick leans pitch a hair, snares warm the tone, toms open space)",
+    "qu16_scene": null,
+    "colour": "#8a6d3b"
+  },
+  {
+    "id": "raga-dub",
+    "name": "Raga Dub",
+    "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 6.XML",
+    "bpm": 70,
+    "behaviour": "Brent's tanpura on the Deluge; kit (ch10): snare shaker, rim clave, kick woody tick, toms tanpura plucks; shaker pulse clip; raga_react.py brent (kick bends, snare opens tone, toms echo); dub.sh mixer echo throws",
+    "qu16_scene": 7,
+    "colour": "#b5552e"
+  },
+  {
+    "id": "moth-run",
+    "name": "Moth Run",
+    "song": "SONGS/CLAUDE/2026.11.13 Moth Run 1.XML",
+    "bpm": 116,
+    "behaviour": "Black Moth 2 palette at 116, tight: staccato 8th bass with octave pops, one-chord A bell arp, straight 16th shekere, clave on the kit; raga_react moth; light dub (snare_throw.py plain), FX2 on quarter/half",
+    "qu16_scene": 7,
+    "colour": "#e0559a"
+  },
+  {
+    "id": "dub",
+    "name": "Dub",
+    "song": "SONGS/CLAUDE/2026.11.12 Dub Machine Play 6",
+    "bpm": 70,
+    "behaviour": "dub.sh: guard.py + snare_throw.py, QU-16 FX2 echo throws on snare, varied 4-bar throws, no drop-outs",
+    "qu16_scene": 7,
+    "colour": "#2f9e6b"
+  },
+  {
+    "id": "black-moth",
+    "name": "Black Moth",
+    "song": "SONGS/CLAUDE/2026.11.13 Black Moth 2.XML",
+    "bpm": 92,
+    "behaviour": "Black Moth 2: hazy A loop at 92, bass on DRONE PAD, rough shekere (HAT NOISE, swung half-time); Raga kit on Alex's drums (snare cabasa, rim clave, kick tick, toms tanpura plucks); raga_react.py moth; snare_throw.py wetdrums with FX2 delay synced to 92",
+    "qu16_scene": 7,
+    "colour": "#d96ca8"
+  },
+  {
+    "id": "latin",
+    "name": "Latin World",
+    "song": "SONGS/CLAUDE/2026.11.13 Latin World 3.XML",
+    "bpm": 116,
+    "behaviour": "A Dorian at 116, one-chord Am9 vamp (refs: Trilok Gurtu 'Shobharock' ~117 dark modal, Cochemea 'Maso Ye'eme', Masekela 'Stimela': percussion-heavy, hypnotic). Bass ostinato on DRONE PAD, Am7 bell guajeo, Am9 pad, Linndrum congas tumbao with 16th ghosts + cabasa on the kit clip; NO dub echo (Alex couldn't play to it); raga_react moth",
+    "qu16_scene": null,
+    "colour": "#d9a03c"
+  },
+  {
+    "id": "latin-fusion",
+    "name": "Latin Fusion",
+    "song": "SONGS/CLAUDE/2026.11.14 Latin Live 3.XML",
+    "bpm": 138,
+    "behaviour": "E-flat Dorian at 138: syncopated double-bass fusion line over real Latin percussion (jam block, woodblock, ganza, agogo, cowbell).",
+    "qu16_scene": null,
+    "colour": "#c47a3a"
+  },
+  {
+    "id": "latin-chromatic",
+    "name": "Latin Chromatic",
+    "song": "SONGS/CLAUDE/2026.11.14 Latin Live 4.XML",
+    "bpm": 138,
+    "behaviour": "Chromatic at 138: double bass in 3-against-4 groupings through Ebm9, A7, Ab7, D7alt over the same Latin percussion.",
+    "qu16_scene": null,
+    "colour": "#c47a3a"
+  }
 ]
