@@ -45,3 +45,9 @@ Second pass (2026-11-14): sections marked "(second pass)" at the end of each top
 
 ## Hardware in one paragraph [video: aBeeDwukpTs, baNWSA69ock]
 16x8 RGB pads (not velocity sensitive; velocity comes from settings, sidebar controls or external MIDI) plus two side columns; 2 gold knobs with a parameter-pair strip; SELECT, TEMPO, HORIZONTAL (X), VERTICAL (Y) encoders; 7-seg or OLED screen; stereo 1/4" outs, headphones, line in, mic in with gain, built-in mic and emergency speaker; MIDI DIN in/out; USB (MIDI device, power, and USB host for keyboards with an adapter when powered); clock in; 2 CV + 4 gate outs; SD card; internal battery. Clip types: synth, kit, MIDI, CV, audio.
+
+## Checked on the device (2026-11-14)
+- Screen: OLED (remote `screen` returns a 128x48 image).
+- Firmware: a custom remote-control build is running (live `writeNotes` and `load` worked on 2026-11-13; stock 1.3.0 has neither). Exact rN not readable remotely.
+- MIDI Follow map: card copy is `MIDIFollow-on-card.XML` (default map: CC74 LPF cutoff, CC52 delay feedback, CC53 delay rate, CC7 volume).
+- Still unverified: whether MIDI Follow CCs record as automation while RECORD is on. Test only with Alex present.
