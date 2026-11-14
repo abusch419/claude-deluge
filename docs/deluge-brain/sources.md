@@ -199,13 +199,13 @@ D = community doc/changelog, S = firmware source checked, V = video transcript.
 | 1.3 | Horizontal menus, layered shortcuts, overlay, favourites | D cl, cf §2 | V 7n1SutbgmCc |
 | 1.3 | Voice usage, screensaver | S menus.cpp (not in changelog) | V 7n1SutbgmCc |
 | 1.3 | Grid loop/layer pads with modes | D looping_in_grid_view.mdx | V 2Q_xrdaLnWQ |
-| 1.3 | LFO3/4, ENV3/4, warble, patch polarity | D cl, cf §4.2.6 | V 7n1SutbgmCc, U5nsEM77vLI (narration only); no deep-dive exists (searched twice) |
-| 1.3 | Arp 2.0, kit arp, randomizer | D arpeggiator.mdx, cl | V xvmyK0y9FMk (arp + randomizer demo), U5nsEM77vLI; kit arp: none |
+| 1.3 | LFO3/4, ENV3/4, warble, patch polarity | D cl, cf §4.2.6; S definitions_cxx.hpp:386-405, sound.cpp:165-207; PR #2712 #3279 #3760 | V 7n1SutbgmCc, U5nsEM77vLI (narration only); no deep-dive exists (searched twice) |
+| 1.3 | Arp 2.0, kit arp, randomizer | D arpeggiator.mdx, cl; S gui/ui/menus.cpp:248-449, arpeggiator.cpp:1990-2027; PR #3388 #2985 #1467 | V xvmyK0y9FMk (arp + randomizer demo), U5nsEM77vLI; kit arp: none |
 | 1.3 | Warbler, Dimension, Digital reverb, new Grain | D cl, cf §4.2.3-4.2.5; S dsp/reverb/digital.hpp, gui/menu_item/reverb/*.h, mod_fx/*.h, l10n/english.json:648-653 | V U5nsEM77vLI (narration only); no demo video exists |
-| 1.3 | Note/row editors, custom iterance | D note_noterow_editor.mdx, cl | V U5nsEM77vLI (narration), xvmyK0y9FMk (iterance/probability use); no editor demo |
+| 1.3 | Note/row editors, custom iterance | D note_noterow_editor.mdx, cl; S menus.cpp:1583-1677, iterance.cpp; PR #2751 #4131 #4178 #4844 | V U5nsEM77vLI (narration), xvmyK0y9FMk (iterance/probability use); no editor demo |
 | 1.3 | Save/load patterns | D save_load_patterns.mdx | V U5nsEM77vLI (narration only); no demo |
-| 1.3 | MIDI device definitions, per-track MIDI Follow | D midi_device_definition_files.mdx, cl | V U5nsEM77vLI (narration incl. CC 89/90); G424fN_hcsQ for c1.2 Follow basics; no 1.3 demo |
-| 1.3 | Threshold recording, tempo automation in arranger | D cl | V U5nsEM77vLI (narration only); no demo |
+| 1.3 | MIDI device definitions, per-track MIDI Follow | D midi_device_definition_files.mdx, cl; S midi_follow.cpp:74-503, menus.cpp:1066-1145; PR #2823 #4526; V AsiUoHD9Lzk (ru, device catalog) | V U5nsEM77vLI (narration incl. CC 89/90); G424fN_hcsQ for c1.2 Follow basics; no 1.3 demo |
+| 1.3 | Threshold recording, tempo automation in arranger | D cl; S menus.cpp:1015-1041, sample_recorder.cpp:321-336; PR #2808 | V U5nsEM77vLI (narration only); no demo |
 | 1.3 | Overview | gh release v1.3.0 | V 7n1SutbgmCc, U5nsEM77vLI, UrrIAe4feRI (OLED), pFkQP6SuMaM (live-audio rig on 1.3 beta); SOr12Bh4tYg no subs |
 | Official | Song/arranger/sequencer/sampling/synth/FX/MIDI/CV basics | D manual/* | V RSKT 01-14, aBeeDwukpTs, MZtHX1dEgwg, MrWiggly, Rezzonator (titles), Free Beat |
 | Official | Wavetable (4.0) | D docs/menus/oscillator | V 3tYMxQtrEic, oSLIhBLWnJM, Q3MSScjkkj0, 3M_LwDUKYt8, rGBRG9TUTWk |
@@ -216,3 +216,11 @@ D = community doc/changelog, S = firmware source checked, V = video transcript.
 
 ## Cited by title only (found in search, no transcript pulled or available)
 73e2O0QBbSU RSKT live looping performance · 76h5l1jcfp8 Ron Cavagnaro Multisamples (2.1) · C8DuDL4wPg0 Simon Jakobsson voice drum slicing · YDSA1AobDA4 Oakland Ghosts Synths for Dummies · bNX4QzWAwSE The Free Radikal DX7 presets · ba7aql0c4Wk euclidean melodies · ko5woAo1xkM Sean Good Vibes row-view looping c1.3 (still no subtitles) · siogBb_KIbw Nicholas Darde live looping 1.2 · tccByO_vTW4 Bay Mud mix via Reaper · xiBfueT6Xcs Ron Cavagnaro fat synth. Facts attributed to these are only what the title says; treat as pointers.
+
+## Final gaps (after pass 9, 2026-11-14)
+- **Transcripts**: 6 of the 63 "scanned" videos were read word for word in pass 3 (RSKT 09-12, 14, 15); the other 57 got a novelty pass (chunks with a control word and words not yet in the brain). A full word-for-word read of those 57 is still open.
+- **Guidebook**: read cover to cover only Song view, Effects, System; ten chapters only by procedure heading (pass 2).
+- **Videos**: no demo exists (searched in English, French, German, Spanish, Japanese, Russian) for kit arp, Warbler, Dimension, Digital reverb, threshold recording, per-track MIDI Follow, pattern save/load. ihuawIIQ2mY, SOr12Bh4tYg, Z7xnkfJrVwY still have no subtitles.
+- **Community**: Reddit JSON endpoints 403; no 1.3-specific Reddit or Synthstrom-forum threads found; Discord not reachable.
+- **On the device (needs Alex present)**: exact r-build number; whether MIDI Follow CCs record as automation; whether CC 120/123 silence looping samples; per-track MIDI Follow track numbering with clips that have no active clip; whether 1.3 still blocks saturation at kit level.
+- **KB corrections outside this folder** (not edited here, only docs/deluge-brain/ is committed by these passes): `docs/status.md:47` says guard.py loads a safe song, but guard.py:25-35 only kills scripts and sends CC 120/123; `docs/firmware/README.md` still says firmware 1.1.1 (device is 1.3.0 since 2026-11-09).

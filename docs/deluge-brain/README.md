@@ -5,7 +5,7 @@ Deep reference (file:line level, SysEx bytes, XML encodings, CC tables) stays in
 
 ## Which firmware Alex runs
 - Device: **community firmware 1.3.0 "Derbyshire"** (stock release, tag `v1.3.0`, released 2026-11-04 per `gh release list`). Upgraded 2026-11-09; identity request answers 1.3.0 (`docs/firmware-notes.md:38-39`).
-- Custom builds: Claude-built remote-control firmware on branch `claude/newclip` in `~/dev/deluge/DelugeFirmware` (v1.3.0 + 31 commits, HEAD `581a684c`, 2026-11-11). `docs/status.md:54` calls the current one "r9": `~/dev/deluge/builds/deluge-v1.3.0-r9.bin` (1781580 bytes, sha256 b51743c3e4ca941d..., built 2026-11-11 11:13, matching HEAD 581a684c at 11:14 [inferred match by time]). `docs/firmware-notes.md` documents only r3 to r8, each marked "not flashed yet"; r9 adds 3e032c92 (docs) and 581a684c (loadSong keeps the song browser as current UI while the old song is gone) on top of r8. **Whether r9 is on the device is unverified**: check with Alex or an identity/remote ping before using any r-build command. See [midi-cv-and-remote.md](midi-cv-and-remote.md).
+- Custom builds: Claude-built remote-control firmware on branch `claude/newclip` in `~/dev/deluge/DelugeFirmware` (v1.3.0 + 31 commits at r9, HEAD `581a684c`, 2026-11-11; on 2026-11-14 the branch gained 21a06279 "allow RECORD press", not built into any .bin yet). `docs/status.md:54` calls the current one "r9": `~/dev/deluge/builds/deluge-v1.3.0-r9.bin` (1781580 bytes, sha256 b51743c3e4ca941d..., built 2026-11-11 11:13, matching HEAD 581a684c at 11:14 [inferred match by time]). `docs/firmware-notes.md` documents only r3 to r8, each marked "not flashed yet"; r9 adds 3e032c92 (docs) and 581a684c (loadSong keeps the song browser as current UI while the old song is gone) on top of r8. **Whether r9 is on the device is unverified**: check with Alex or an identity/remote ping before using any r-build command. See [midi-cv-and-remote.md](midi-cv-and-remote.md).
 - Display: OLED, confirmed 2026-11-14 (remote `screen` returns a 128x48 image; see "Checked on the device" below).
 - KB correction: `docs/firmware/README.md` "Alex's device right now: Firmware 1.1.1" is stale; it has been 1.3.0 since 2026-11-09 (`docs/firmware-notes.md:38`).
 
@@ -21,9 +21,11 @@ Deep reference (file:line level, SysEx bytes, XML encodings, CC tables) stays in
 | [performance-and-live.md](performance-and-live.md) | Launching, sections, fill/once clips, macros, performance view, live looping, record to arranger, recipes for Alex's drum jams |
 | [file-formats.md](file-formats.md) | Card folders, what each file is, pattern files, settings files, version compatibility |
 | [settings-and-shortcuts.md](settings-and-shortcuts.md) | Settings tree, community features menu, full button-combo cheat sheet |
-| [version-history.md](version-history.md) | What each community release added (1.0 to 1.3), plus what only official firmware had |
+| [version-history.md](version-history.md) | What each community release added (1.0 to 1.3), what only official firmware had, **known 1.3.0 bugs, fixes queued for 1.3.x and what is coming** |
 | [agent-playbook.md](agent-playbook.md) | **For agents driving the Deluge over USB**: safety lessons, exact commands, what each feature can be reached by remotely |
 | [sources.md](sources.md) | Every URL and video, tiered, with a release x feature coverage table |
+
+Passes 3-9 (2026-11-14): each topic file ends with "Third pass" (transcript details), "Pass 4" (1.3 features read from the v1.3.0 source and PRs: arp/kit arp/randomizer/editors, LFO3/4, mod FX, grain, per-track MIDI Follow, device definitions, threshold recording), "Pass 6" (guidebook chapters) sections; pass 5 re-checked every `[src:]` citation; pass 7 added known issues to version-history.md; pass 8 wrote agent-playbook.md. Final gaps: sources.md "Final gaps".
 
 Second pass (2026-11-14): sections marked "(second pass)" at the end of each topic file add techniques from a full read of the RSKT Video Manual, loopop, Simon Jakobsson, Ron Cavagnaro (Alex's playlist) and others, the official Guidebook 4.1 (`[guide p.N]`, printed page), and source-backed detail for the 1.3 mod FX and Digital reverb. Read status per video: sources.md.
 
@@ -41,6 +43,7 @@ Second pass (2026-11-14): sections marked "(second pass)" at the end of each top
 Evidence levels (pass 5): **verified-in-source** = `[src: file:line]` (all 72+ citations exist and their line ranges were re-checked against fw-v1.3.0 on 2026-11-14, cited lines printed and compared to the claim); **from-docs** = `[cl]`, `[cf]`, `[doc:]`, `[guide]`, `[PR]`; **from-video** = `[video:]` (official-firmware-era videos may be out of date on 1.3); **inferred** = `[inferred]`. A tag on a section heading covers every bullet under it.
 
 ## Top rules for agents (carry these everywhere)
+- Driving the Deluge from the Mac: follow [agent-playbook.md](agent-playbook.md).
 - Read only toward the device unless Alex says yes to the exact action. Never write/move/delete on the SD card or the backup.
 - Never send firmware-load, debug or other dangerous SysEx: list in `../firmware/midi-usb-sysex.md` §8.
 - No autosave; Load Song gives no unsaved-changes warning (`../firmware/README.md`).

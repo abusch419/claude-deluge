@@ -2,7 +2,7 @@
 
 Plain English: FX live at three levels: per sound (each synth/kit row), per clip/kit/audio track ("affect entire"), and per song (master bus, reached with AFFECT ENTIRE on in song/arranger view) [video: aBeeDwukpTs]. Chain order and every param: `../firmware/sound-engine.md` §4.
 
-For Alex: song-level FX are the fastest live moves over his drums: master LPF/HPF sweeps, stutter, reverb throws, and they sit on performance view pads. Delay feedback on his clavichord is a knife edge (CC 20 fades, 24 long tail, 27 runs away) (`docs/status.md`), so measure before using it live.
+For Alex: song-level FX are the fastest live moves over his drums: master LPF/HPF sweeps, stutter, reverb throws, and they sit on performance view pads. Delay feedback on his clavichord is a knife edge (delay feedback (CC 52 on his map) at value 20 fades, 24 long tail, 27 runs away; keep it at 24 or below (tools/safe_check.py, agent-playbook.md)) (`docs/status.md`), so measure before using it live.
 
 ## Per-sound FX (all official unless noted)
 - Distortion: saturation, bitcrush, decimation (sample-rate reduction), **wavefold** (c1.0, pre-filter, own pad between SATURATION and LPF) [cl c1.0].
