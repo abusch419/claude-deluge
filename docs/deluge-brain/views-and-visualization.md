@@ -90,3 +90,27 @@ For Alex: a quick check that the backing isn't clipping into the QU-16 before a 
 - Settings > Battery level (c1.3, setting BATT) [cl].
 - Long-press SCALE shows root and scale without toggling (c1.3) [cl].
 - Press HORIZONTAL shows zoom level; hold TAP TEMPO + press TEMPO shows swing interval [doc: reference/shortcuts.mdx, cf §3.4].
+
+## Arranger workflow from RSKT Video Manual 06 (second pass) [video: X0cVBUjX0c4]
+- Arranger rows follow track creation order, not song-view order; hold an audition pad and turn VERTICAL to reorder.
+- An instance's first pad colour = the song-view section it came from. Tap the **tail** of an instance to enter that clip. Editing a coloured instance edits the song clip everywhere it's used; for a one-off (fill, automation for one passage) make it white first: Shift + tap the instance.
+- While placing an instance, keep holding and turn SELECT to cycle that track's clips (by section colour) or a blank white clip.
+- Clones of a clip in song view collapse onto one arranger row (same instrument).
+- Move a clip between views: in song view hold a clip row and press SONG, then (still holding) slide it to a time position; in the arranger hold an instance's tail and press SONG to make it a song-view clip with a new section colour.
+- Insert/delete time: scroll to the spot, Shift + turn HORIZONTAL right (insert) or left (delete).
+- **Jam in the middle of an arrangement**: while the arrangement plays, press SONG to drop into song view and launch clips live; then return to the arranger, scroll to where you want to resume, HORIZONTAL (press) + PLAY, and it picks up once the current song-view loops finish [video: X0cVBUjX0c4].
+- Shift-launched (instant) clips during record-to-arranger land wherever you hit them; nudge the instance afterwards (hold + turn HORIZONTAL).
+For Alex: an arrangement for the fixed parts of a song plus a song-view jam for the open section is a strong live shape for drums + backing; the resume-at-a-point move keeps it on the bar [inferred from video].
+
+## Automation editor extras (second pass) [video: fk2l-3OTRi4, RSKT on c1.0]
+- In the automation editor, tapping one pad then another draws an interpolated ramp; press SELECT in the editor to toggle interpolation off/on before drawing.
+- Hold a column and turn the upper gold knob to set an exact value; Shift + gold knob deletes that param's automation; HORIZONTAL + BACK still clears notes.
+- Shift + CLIP returns to the overview, where automated params are lit; works per kit row (select the row, then CLIP).
+- In song view, hold Shift + hold a clip and turn VERTICAL to recolour without entering it (c1.0).
+
+## Recording audio into the arranger with stop points (second pass) [video: TR84StdwRrM, IBIPGdaVrDs, Ron Cavagnaro, c1.2]
+- Turn on community setting Alt playback start (STAR): PLAY starts from the first column on screen; HORIZONTAL + PLAY then starts from the top of the song.
+- Arranger audio take: hold an empty track's pad + press SELECT (audio), LEARN + pad for input with monitoring, hold RECORD and tap the track to arm it. Place an empty white "dummy" instance where the take should end; recording stops automatically when the playhead reaches it. Without a dummy, record until a reverb tail dies.
+- Hold the new instance and press SONG twice to make it a song-view clip with a section colour (reusable, loopable); Shift + tap an instance makes a white one-off variation.
+- Grid template for live instruments (IBIPGdaVrDs): one kit beat copied down every section row; one audio clip per column set up once (input, level, sidechain, pan L25 / centre / R25), then copied down all rows; save as a template song. Each row is then a section to fill with takes.
+For Alex: the dummy-clip stop point lets an agent or bandmate punch in a fixed-length take without anyone touching the Deluge at the end [inferred].

@@ -69,3 +69,37 @@ Musical CC recipes (build, drop, breakdown, warmth, grit): `../firmware/sound-en
 
 ## Videos for deeper synthesis
 RSKT Video Manual 09 Subtractive, 10 FM, 11 Ring Mod, 12 Wavetable [video: pd1KYLvXVuE, BykNmbJ6nG8, -pujFVANOxY, oSLIhBLWnJM]; MrWiggly synthesiser basics [video: -ObZ4nY6agc]; Oakland Ghosts Synths for Dummies [video: YDSA1AobDA4]; loopop sound design [video: KQm-OxjSt5Y]; Ron Cavagnaro fat synth [video: xiBfueT6Xcs].
+
+## Synthesis details from RSKT Video Manual 09-12 (second pass) [video: pd1KYLvXVuE, BykNmbJ6nG8, -pujFVANOxY, oSLIhBLWnJM; official firmware era]
+- Any sound shortcut also opens with audition pad + shortcut pad (no Shift needed); Shift + SYNTH resets to the init patch, a quick "start over".
+- **Retrigger phase** (Shift + RETRIG PHASE per osc): two identical oscillators can cancel each other (some notes silent); setting a retrigger phase fixes it, and also removes the click at the start of FM sines with zero attack.
+- Osc 1 + sample: a sample on osc 1 and a square/saw on osc 2 keeps sounding after a ONCE sample ends; bring osc 2 level up deliberately.
+- Master TRANSPOSE (master column) shifts both oscillators keeping their interval; master LEVEL is the sound's volume.
+- Polyphony options: auto (mono until you need poly), poly, mono, legato (later notes stay under the first note's envelope; good for wind/brass), choke (kits). PORTA = portamento.
+- **FM**: 2 carriers + 2 modulators; FEEDBACK (FM only, "CAN'T" in subtractive) makes a modulator modulate itself, moving sine toward saw. Modulator TRANSPOSE sets the ratio. "Algorithms" come from Shift + DESTINATION over FM mod 2: carriers or mod 1 (mod 1 always goes to the carriers).
+- **Ring mod**: osc levels are fixed at max by design; character comes from osc 1 vs osc 2 transpose and wave types.
+- **Wavetable**: fastest load = Shift + BROWSE over sample 1, pick the file, long-press SELECT and choose WAVE (vs a sample); wavetable mode is subtractive under the hood. CUSTOM 2 defaults to wavetable position (also Shift + WAVE INDEX); modulate it from ENV2 for a slow evolving pad, or record knob moves as automation. Two wavetables: load the second on sample 2 / osc 2.
+- LFO2 retriggers per note; patching LFO1 into LFO2 rate (Shift + LFO2 RATE, then Shift + LFO1) gives evolving per-note wobble.
+- **Synth-engine drums in a kit**: Shift + KIT, BACK out of the browser, Shift + TYPE -> sine; kick = sine transposed down with ENV2 -> pitch and short decay; hat = noise oscillator patched to RANDOM, sustain 0, very short decay. LEARN a gold knob to the hat's decay and record its movement.
+- Arp rate can be patched to an LFO (Shift + ARP RATE, Shift + LFO1); then LEARN the LFO rate to a custom gold knob.
+
+## Sound design notes from loopop (second pass) [video: KQm-OxjSt5Y, MZtHX1dEgwg, eJ0k9gYtznw, aBeeDwukpTs]
+- **Layer two samples in one synth**: a sample on osc 1 and another on osc 2 (e.g. piano + pan flute), balance with each osc volume: a new instrument with no extra track [video: KQm-OxjSt5Y].
+- **Bass without mud**: HPF to remove sub rumble plus LPF on the gold knobs, then EQ bass/treble in the FX menu to taste [video: KQm-OxjSt5Y].
+- **Random pitch per note**: Shift + TRANSPOSE, Shift + RANDOM, small depth: slight detune per note, analog-ish [video: KQm-OxjSt5Y].
+- **Two sources on one destination**: the second cable is added in the menu: select the destination, press SELECT, pick another source and set its depth (or Sound > Mod Matrix) [video: KQm-OxjSt5Y].
+- **Filter envelope**: ENV2 slow attack, short decay, sustain up; Shift + FREQUENCY, Shift + ENV2, raise depth; negative depth closes instead [video: KQm-OxjSt5Y].
+- Delay: past the halfway mark on the lower delay knob the delay starts to feed back on itself [video: KQm-OxjSt5Y]. Same danger RSKT warns about.
+- Learn presets by reading them: open a factory patch and tap destinations to see which sources light up [video: KQm-OxjSt5Y; also fk2l-3OTRi4 recommends the c1.0 mod matrix menu for this].
+- **Line input as an oscillator** (official 1.2+): osc type input L/R/stereo puts live audio through the synth's filter, envelopes and FX; untransposed it keeps full fidelity, transposed it can make chords from one input at some quality loss [video: eJ0k9gYtznw].
+- **Samples stream from the card** (official 1.2+): no RAM limit on sample length, so a kit can hold a whole song's stems, one row each, with per-row FX and mutes [video: eJ0k9gYtznw].
+- Custom gold slots: LEARN while a param is selected assigns it to the selected gold knob; loopop uses custom 3 for vibrato and custom 2 for an oscillator's pitch [video: MZtHX1dEgwg].
+For Alex: stems of a backing track in one kit, one row per stem, give an agent per-stem mutes and filters through MIDI Follow on the kit (kit rows selectable by note with Select Kit Row) [inferred]. The line-in oscillator could put his drum mic through a synth filter envelope for effect hits [inferred; watch feedback].
+
+## From the official Guidebook 4.1, modulation and controls (second pass)
+- **Any gold-knob pair can be reassigned**, not just CUSTOM: press the pair button (e.g. LEVEL/PAN), press SELECT and navigate to the param (e.g. Oscillator 1 > Level), hold LEARN + turn the upper or lower gold knob; display LEARNED. Re-assign to undo [guide p.132].
+- **Gold knob on a patch-cable depth**: select the pair (e.g. CUSTOM 1), Shift + destination pad, press SELECT down to the cable's depth, hold LEARN + turn the knob [guide p.133]. Same gesture with a MIDI controller knob maps it to the depth.
+- Sidechain: upper gold press on SIDECHAIN toggles sync FAST (32nd) / SLOW (8th); SHAPE sets release curve (punchy vs soft); SEND (kit rows only) is how hard that row triggers everyone's sidechain [guide p.129].
+- Multisample key ranges: in a multisampled synth Shift + BROWSE shows ranges like "A2-D2" (BOT/TOP = open-ended); HORIZONTAL picks the lower/upper bound, SELECT moves it, Shift + turn SELECT inserts a range above/below, Shift + SAVE deletes one [guide p.187].
+- Line input as oscillator: C3 plays the input at its own pitch; other notes pitch-shift it [guide p.195].
+- Preset folders: SAVE + SYNTH/KIT, type a folder name, hold SAVE until CREATE FOLDER, SAVE [guide p.25]. Moving a preset to another card = its XML plus a sample sub-folder of the same name [guide p.26] (card writes: Alex's yes).

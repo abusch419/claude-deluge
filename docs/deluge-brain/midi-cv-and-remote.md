@@ -74,3 +74,45 @@ Adds JSON SysEx commands (`docs/firmware-notes.md:48-125`):
 - Do not use press/pad/knob on "hands" builds b242908e and earlier (`CLAUDE.md:65`).
 - CLI: `python3 live.py song | notes <clip> | write ...`, `python3 deluge.py load|screen|press|pad|knob`.
 For Alex: with an r-build an agent can rewrite the bass line between phrases (`writeNotes`, undoable), launch/mute clips via status pads in row layout, and nudge tempo, all without touching the card; on stock 1.3.0 use MIDI Follow CCs, notes, and learned commands only.
+
+## CV details from RSKT Video Manual 14 (second pass) [video: Cf509wo2GWg]
+- Volts per octave per output: Shift + SELECT > CV > CV output 1/2 (1 V/oct default, Hz/V option [src: gui/menu_item/cv/volts.h:45]); also per-output transpose [src: gui/menu_item/cv/transpose.h]. Gate outputs: Shift + SELECT > Gate: mode and minimum off-time per gate [src: gui/menu_item/gate/mode.h, off_time.h].
+- Every CV output is taken once; a new CV clip says "no unused channels". Gate-only parts: a kit row set to CV (audition + CV) picks gate channel 3, 4...
+- Sample-and-hold style CV: a CV clip with the arp in random mode.
+
+## MIDI with external gear, from RSKT Video Manual 13 (second pass) [video: J6wCv4PXKNo, official firmware era]
+- **USB host** (class-compliant keyboard into the Deluge's USB via an OTG adapter) needs the Deluge on its power adapter.
+- Learn a keyboard to a sound: in clip view hold LEARN + hold an audition pad, press a key (pads flash white). From song view: hold LEARN + press the clip row, press a key. Same gesture again unlearns. One channel per sound: put each synth/kit on its own controller channel, then switching the controller's channel switches which Deluge part you play.
+- Learn a knob: select the param (Shift + its pad), hold LEARN, turn the controller knob (LEARN shows). Unlearn: select the param, hold Shift + LEARN, turn the knob (UNL shows). Mappings are per sound and per channel.
+- Kit rows to drum pads: hold LEARN + hold the row's audition pad, hit the controller pad. Launch/mute pads and section pads learn the same way (hold LEARN + hold the pad, send a note).
+- With a keyboard, velocity (and aftertouch/MPE X/Y if the controller sends them) become mod sources: e.g. Shift + LFO2 RATE, Shift + VELOCITY pad, set depth (negative inverts).
+- Learn transport for a full controller-only workflow: Settings > MIDI > Commands > PLAY / RECORD / ..., select, hold LEARN, press the controller pad.
+- **External synth through the Deluge**: MIDI clip on the synth's channel + an audio clip with monitoring on fed by the synth's audio into line in; the audio clip's FX (sidechain, reverb, decimation) apply live, and you can record takes into it. MIDI clip gold knobs send CCs: hold the gold knob, turn SELECT to pick the CC number; record or step-lock them like any automation. MIDI clips have no mod matrix.
+- **External FX on one part**: the Deluge has one stereo out, so pan the part to process hard left and everything else hard right, and send only the left side through the pedal [video].
+- **Clock to external sequencers**: the Deluge sends MIDI clock on DIN and USB; use the receiver's start/reset so its sequence restarts with the Deluge; the external sequencer can still be parameter-locked by silent notes in a Deluge MIDI clip carrying CC automation.
+- iPad/DAW over USB: the Deluge appears as a class-compliant MIDI device (name "Deluge"); map its gold-knob CCs in the DAW's MIDI-learn mode.
+- In scale mode a MIDI drum clip may hide the note a DAW drum rack needs (e.g. closed hat): turn scale mode off for that clip (the official "hold audition, press-turn SELECT" semitone nudge may open the row editor on 1.3.0 [src: gui/views/instrument_clip_view.cpp:3873-3875]).
+For Alex: the "one channel per part" learn trick is how a second controller (or an agent over USB) could play a chosen Deluge part without touching the selected clip; MIDI Follow per-track channels (c1.3) do the same for CCs [inferred].
+
+## MIDI Follow in practice (second pass) [video: G424fN_hcsQ, Bay Mud, c1.2]
+- Set channel A by learning: Settings > MIDI > MIDI-Follow > Channel > A, press LEARN and play a note on the controller (it picks the controller's channel).
+- The **active clip** is the last one you entered or tapped in song view; tapping a clip row in song view makes it active without entering it.
+- Kits: notes start at the **kit root note** (default 48 = C3) and go up one row per semitone (lowest row first). Velocity-sensitive controller pads play kit rows with velocity.
+- Default CC map follows common conventions (e.g. **CC 74 = LPF cutoff**), so many controllers work out of the box; otherwise remap the controller or edit `SETTINGS/MIDIFollow.XML` (Alex: read-only unless he says yes). With AFFECT ENTIRE on in a kit, Follow CCs hit the whole kit.
+- **Follow and learn coexist**: a param learned the classic way (e.g. Song menu > FX > Reverb amount, hold LEARN, turn a knob) stays on that knob whatever clip Follow is on.
+- **Learning two sounds to the same channel stacks them** (both play): useful for layering, a trap when you meant to swap; unlearn in song view (hold LEARN, learned rows blink, press one) [video: G424fN_hcsQ].
+- Takeover **Scale** avoids jumps when Follow moves a knob between tracks with different values (he prefers it over Jump/Pickup).
+- MIDI Follow plus per-device MIDI Thru lets a controller play an external synth through the Deluge's MIDI clip on that synth's channel.
+For Alex: an agent sending Follow CCs should assume Jump unless the takeover setting says otherwise; with Scale, a sudden CC from the Mac moves proportionally, not absolutely [inferred from video; check his Takeover setting before relying on exact values].
+
+## From the official Guidebook 4.1, MIDI chapter (second pass) [guide pages are printed numbers; PDF = +6]
+- **Clock follower** (Settings > MIDI > Clock > IN on): tempo comes from the leader and can't be changed on the Deluge while playing; external start/stop drive transport, Deluge transport still works when the leader is idle [guide p.242]. **Leader**: Clock > OUTPUT on; following takes precedence over sending [guide p.242].
+- **Nudge sync**: HORIZONTAL + turn TEMPO = one MIDI clock (1/96 note) per click, display NUDGE; as follower it shifts the Deluge, as leader it shifts the clock it sends [guide p.243]. For Alex: the fix when the Deluge drifts a hair against the Mac or a looper.
+- **Tempo magnitude matching** (Clock menu): auto-corrects an incoming clock near double/half the song tempo; manual double/half: hold LEARN + turn TEMPO [guide p.250].
+- **Sync scaling** (official meaning of the SYNC-SCALING button): squeezes the chosen clip's length into 1 (or 2/4/8) bars of incoming clock, e.g. a 7/8 clip against a 4/4 leader or a loop pedal that assumes 4/4. Button off = unlit, flashing blue = on for this clip, solid blue = on for another clip [guide p.251-252]. On 1.3.0 the community setting SCAL can make this button FILL instead; then the original is Shift + SYNC-SCALING [cf §5].
+- **Differentiate inputs** (Settings > MIDI): tells devices apart even on the same channel; advised on for MPE [guide p.238].
+- MPE: hold a note + turn HORIZONTAL moves it with its expression data; hold a note on the Deluge while pressing the same note harder on the MPE controller to rewrite its recorded expression [guide p.262].
+- **USB host needs DC power** (not battery), and **a reboot is required before connecting a computer again** after using host mode [guide p.290]. For Alex: if anyone plugs a USB keyboard into the Deluge at a gig, the Mac link (SysEx/remote, MIDI Follow) won't come back until a power cycle [inferred from guide].
+- Reverb sidechain (sound menu FX > Reverb > Reverb sidechain > Volume ducking): AUTO (takes the sidechain of the sound with the most reverb) or 0-50 [guide p.228].
+- **Incoming controller moves are recorded as automation** whenever RECORD is on and the clip is playing (learned params; velocity too). A param with automation shows a dot after its name when assigning a knob. Erase recorded CC automation: record again while holding Shift and moving the controller [guide p.246]. For Alex: if the Deluge is recording (record-to-arranger or a live take) while an agent sends MIDI Follow CCs, those moves likely land in the clip as automation [inferred: Follow CCs take the same param path; verify before relying on it either way].
+- MIDI clip channel from song view: hold the clip row + turn SELECT (1-16; MIDI button flashes) [guide p.257].

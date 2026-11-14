@@ -74,3 +74,45 @@ See performance-and-live.md.
 
 ## Seq transpose and velocity mode videos
 Ron Cavagnaro covers 1.2 velocity view sequencing and seq transpose [video: VKbAr3fZe5I], chord memory [video: lBg1vCwBG0o, WRPPImHKUEI], alt playback on long clips [video: hUF1IV93PvA], user scales [video: hRVOVK1HCqc].
+
+## Generative drum tricks (second pass) [video: EWOhHb9-OlA, Bay Mud]
+- Euclidean start, then nudge: hold audition + press-turn VERTICAL adds evenly spaced hits; hold audition + press-turn HORIZONTAL rotates the row so two euclidean rows don't line up.
+- Pitch movement without automation: Shift + TRANSPOSE on a kit row, then Shift + LFO1 pad, depth about -20; sync LFO1 slow (e.g. 2 bars) for a melodic drift; unsynced for a never-repeating one.
+- Per-row lengths: hold audition + turn HORIZONTAL one step shorter/longer so rows phase against each other.
+- Per-row play direction: AFFECT ENTIRE off, select a row, Shift + DIRECTION pad -> ping-pong only that row (AFFECT ENTIRE on changes the whole kit).
+- Chord phasing: record one chord into a synth clip, then shorten individual note rows (the three chord notes become three independent rhythms).
+- Keep a copy of the starting clip (clone in song view) so a "wild" and a "plain" variation sit side by side as sections.
+For Alex: the plain/wild clip pair is an easy section switch under his drums; per-row length phasing on a shaker row keeps the backing from sounding looped [inferred].
+
+## Official 1.3-era basics still worth knowing (second pass) [video: sxB4jr1tGLs, Ron Cavagnaro, official firmware 1.3 (2017), not community 1.3]
+- Pressing HORIZONTAL shows "screen x of y".
+- Undo works in layers: notes pressed together undo together; while recording, each record on/off sets an undo boundary, and you can undo while playing.
+- Recording quantize is a setting (Settings > Recording > Quantize: 16th, 32nd, 64th, zoom, off) and is not tied to zoom.
+- MIDI clip program change: SELECT > PGM in a MIDI clip; a clone of the clip in another section with a different PGM switches the external synth's patch when that section launches.
+
+## Clip-view tricks from RSKT Video Manual 02-03 (second pass) [video: p3giyVHjiIw, aNBUDid9FiU]
+- Play from a bar: zoom so the bar fills the screen, hold HORIZONTAL (press) + PLAY.
+- Copy/paste works across clips: LEARN + press HORIZONTAL in one clip, open another clip (even another synth), Shift + LEARN + press HORIZONTAL.
+- A white note pad means more notes are hidden at this zoom; zoom in to see them.
+- Two notes at the same step both at 50% probability: usually one or the other plays, rarely both (dependence) [video: p3giyVHjiIw].
+- Hold Shift while generating euclidean hits or rotating so the auditioned row stays silent.
+- Per-row play direction on a synth clip: RSKT's old workaround (convert to KIT, set row directions, convert back) no longer works, since c1.1 blocks converting a non-empty synth/MIDI/CV clip to a kit [video: k_PtJMUhgh0]. Use the c1.1 row direction instead: hold the row's audition pad while entering PLAY DIRECTION (see Euclidean / row length above) [video: p3giyVHjiIw for the old trick].
+- Triplets view takes the grid resolution active when you turn it on: zoom first, then press TRIPLETS.
+- Recording: with a fixed clip length, live recording loops and overdubs; on an empty clip it extends until stopped. Quantize applies only to new recording.
+
+## Scales detail from RSKT Video Manual 05 (second pass) [video: SQRtzz7EKJY]
+- Alter one scale degree (official gesture): in scale mode hold that row's audition pad, press and turn SELECT; the display shows e.g. "G." (sharpened); it refuses to move into the next degree. **On 1.3.0, audition + press SELECT opens the row editor** when one row is held [src: gui/views/instrument_clip_view.cpp:3873-3875], so this gesture may not reach the old nudge; verify on the device, or use LEARN + SCALE (user scale) instead.
+- Playing an out-of-scale note while recording (keyboard view) adds it; toggling scale mode then shows OTHER (a learned custom scale), and Shift + SCALE says CAN'T because the notes don't fit a built-in scale.
+- Recording counter on keyboard view: red = unlimited length; white = fixed clip length, recording loops.
+- A song-view clip row shown as a rainbow = an empty synth clip ready for keyboard play; leaving one ready makes live jamming instant.
+- Scale changes re-map existing notes to the nearest notes of the new scale; turning scale mode off keeps the pitches.
+
+## Arp 2.0 and randomizer in practice (second pass) [video: xvmyK0y9FMk, Route749, v1.3; the only 1.3 arp video with subtitles found]
+- Build a chord shape, then split it across bars with iterance instead of drawing more bars: hold note + turn SELECT right once = iterance (1 of 2 / 2 of 2 alternating); left = probability. Probability can be "latching" (shown differently from plain 60%) so linked notes fall together.
+- Arp setup he uses: Arpeggiator > enable, sync 8th, rate ~35, octaves 2, note mode **Walk 1** (three Walk variants = fixed step routes through the notes), a long custom rhythm; then the randomizer pages: velocity spread up, gate/octave spread left alone, **ratchet probability** up, **chord probability** with 4-voice chord polyphony, note probability down live to thin the part out (makes FX like delay stand out), reverse probability unused.
+- Gotcha: the community "Deluge display" screen-mirror app froze whenever he opened the arp/randomizer menus [video: xvmyK0y9FMk]. For Alex: if a screen-mirror reader stalls on arp pages, that may be the same issue [inferred].
+For Alex: riding arp **note probability** down and up is a one-knob "sparser/denser" control for backing under drums; MIDI Follow covers arp params per doc: arpeggiator.mdx (check the CC in MIDIFollow.XML) [inferred].
+
+## From the official Guidebook 4.1, sequencing (second pass)
+- **Scale detection**: with notes already in a chromatic clip, turning SCALE on picks the best-fit scale and root from those notes and flashes its name [guide p.51].
+- **Copy automation between params**: select the source pair (e.g. LEVEL/PAN), LEARN + press the gold knob for that param ("AUTOMATION COPIED"); select the destination pair, Shift + LEARN + press its gold knob ("AUTOMATION PASTED"); one param at a time, undoable. Stutter can't be automated (official) [guide p.69].

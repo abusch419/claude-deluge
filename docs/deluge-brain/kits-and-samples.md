@@ -49,3 +49,56 @@ Deep how-tos: Sean Good Vibes grid and row looping on 1.3 [video: 2Q_xrdaLnWQ; k
 ## Grid looping without a controller (c1.2)
 Community setting LOOP lights a red (LOOP) and magenta (LAYERING LOOP) pad in grid view sidebar. Red: starts a new recording, press again to stop. Magenta: uses the selected clip as a template (length and FX) and keeps auto-creating fixed-length takes in new clips. Same commands are learnable as MIDI global commands (footswitch) [doc: looping_in_grid_view.mdx; video: 2Q_xrdaLnWQ].
 For Alex: learn LOOP/LAYER to a kick-drum-side footswitch or a spare trigger pad so he can loop a drum phrase hands-free, then keep playing over it [inferred].
+
+## Live-audio template song (second pass) [video: pFkQP6SuMaM, Chromatic Farmer, 1.3 beta]
+He sets the startup song (Settings > Defaults > Startup Song = template) to a template with one audio clip per live instrument, each with its own colour, filters, EQ and reverb already set, plus a time-stretched percussion loop as a metronome. He uses **Sampler** mode for almost everything: monitoring is on until the take is recorded, then off, so instrument noise doesn't keep bleeding through.
+For Alex: a template song with drum-mic audio clips pre-set to Sampler mode (HPF on, reverb off) would make "loop my groove" a one-pad action at a show [inferred].
+
+## Looper details: arming, overdubs, footswitch (second pass) [Guidebook 4.1 p.176, 201-208; video: JoLCEb-pv-A]
+- **Arm status**: hold RECORD in song view; launch pads show: flashing section colour (e.g. magenta) = empty, armed; **flashing red** = armed, keeps looping but **mutes when a new overdub records**; solid/dim = not armed. RECORD + launch pad toggles arming (guide p.176, 202). RSKT: cycling the state picks whether overdubs play together (purple) or replace (red) [video: JoLCEb-pv-A].
+- **First loop**: RECORD on, PLAY, play; press the clip's launch pad to close the loop. With no other clip playing and the metronome off, the Deluge **sets the tempo from the loop length** ("pedal style", guide p.204); with metronome or other clips running it keeps the tempo and stops at the end of the next bar [video: JoLCEb-pv-A].
+- **Regular overdub**: RECORD + main pad of the row below the playing loop: starts when the original loop restarts, stops on launch pad. **Continuous layering**: RECORD + section/audition pad of the row below: keeps creating fixed-length takes in new rows until you press the armed (all-red) row [guide p.203-205].
+- Each overdub is its own audio clip: mute, delete, FX and undo per take [guide p.205].
+- **Global LOOP / LAYERING LOOP commands** (footswitch): if stopped, start playback and record; if recording, close the take (or the tempo-setting first loop); if playing, start an overdub below the last take; hold a clip's main pad while sending LOOP to choose the source clip; sending LOOP while an overdub is pending (all-red row) deletes it. Map in Settings > MIDI > Commands: select the command, hold LEARN, press the footswitch; display shows SET [guide p.206-208].
+- **Trim the end of an audio clip without stretching**: in clip view press the last column you want to keep (end marker). Changing clip length with Shift + HORIZONTAL or moving the end in waveform view **time-stretches** the audio [video: JoLCEb-pv-A]. (Trim start: c1.3 TRIM setting; the old trick was reverse, move the end, un-reverse.)
+- Input **Mix** records all tracks pre-FX at unity level (clean bounce); **Output** records post-FX (= resample) [video: JoLCEb-pv-A].
+- Recording into the arranger: hold RECORD and tap a track's audition/launch pad until it flashes red (armed), then RECORD + PLAY [video: JoLCEb-pv-A].
+- **Live input through Deluge FX without recording**: an empty audio clip with monitoring on passes the input through that clip's FX (reverb, sidechain, saturation). RSKT uses it to hear an external synth played by a Deluge MIDI clip [video: JoLCEb-pv-A]. On c1.3 use Looper mode (always monitors) or Sampler (monitors until a take exists) [cl c1.3].
+- Kit rows play samples at the row velocity (default 64), so a resample sounds quieter in a kit row than in an audio clip; raise velocity (about 100) to match [video: JoLCEb-pv-A].
+- Quick found-sound kit: Shift + KIT, BACK out of the browser, then audition + RECORD (built-in mic if nothing is in line in). A new empty row needs a sound first (audition + LOAD, BACK) before audition + RECORD works; set repeat to ONCE so one tap = one hit [video: JoLCEb-pv-A].
+- Metronome: RSKT says its volume can't be changed (official era); 1.3.0 has Settings > Defaults > Metronome volume [src: gui/ui/menus.cpp:1403,1451]. A hi-hat clip on quarters is his quieter alternative.
+For Alex: (1) a Looper-mode audio clip on his drum mic channel puts his live kit through Deluge reverb/delay with no recording, [inferred, watch latency and feedback]; (2) LOOP on one footswitch and UNDO on another is the minimum hands-free looper; (3) metronome off + nothing playing lets his first recorded drum loop set the song tempo.
+
+## Sampling engine details from RSKT Video Manual 07 (second pass) [video: 8LKPtX4o210]
+- **Repeat modes**: CUT stops at note end; ONCE plays the whole sample whatever the note length; LOOP repeats while the note is held; STRETCH time-stretches the sample to the note length (so a 3-bar loop drawn over 4 bars plays slower and stays in sync with tempo).
+- **Pitch/speed**: LINKED = classic sampler (stretch lowers pitch, fewer artefacts, tighter snares); INDEPENDENT = pitch stays, can flam. In CUT mode the speed param changes playback speed directly.
+- **Interpolation**: SINC (highest quality, default, more CPU) or LINEAR (lo-fi, cheaper) per sample.
+- **Choke group for hats**: Shift + POLYPHONY on both the open and closed hat rows -> CHOKE; they cut each other off. Options: auto, poly, mono, legato, choke.
+- **Save a kit preset**: hold SAVE + press KIT, name it. New presets are at the end of the list: scroll SELECT backwards from the first preset to reach them.
+- **Slice on load**: in the kit sample browser long-press SELECT, choose SLICE (vs ALL), press again, set count (default 16) and confirm.
+- With AFFECT ENTIRE on in a kit, CUSTOM 1 defaults to pitch for every row (quick whole-kit tuning). Exact tuning of one row: Shift + TRANSPOSE (osc section), turn SELECT for semitones, scroll right for cents.
+- **Sustain loop**: in waveform view (Shift + WAVEFORM) hold the red end marker and tap = purple loop end; hold the green start marker and tap = blue loop start. In ONCE mode the note loops between them while held, then plays on after release.
+- **Multisample**: in a synth, audition + LOAD ("bottom to top"), then hold a folder until MULTI shows and press again. Velocity-layer libraries ship as separate folders; pick one.
+- Portamento works on sample synths too.
+- **Resample variants**: Shift + RECORD = start now, RECORD to stop (includes silence). RECORD + PLAY = starts with playback; RECORD + PLAY again stops at the loop end (cuts tails). To keep a reverb/delay tail, mute the clips and press RECORD after the tail. Files go to `SAMPLES/RESAMPLE`; the browser opens there next time.
+- **Recording length**: RECORD then PLAY (with count-in) on a clip extends it while you play (red marker); PLAY first, then RECORD, records inside the current length (white marker).
+- Re-resampling with more reverb each pass stacks effects beyond their maximum.
+- Tempo from a loop: put it in an audio clip, then hold TEMPO + press the clip row; BPM snaps to the loop.
+
+## Live-instrument habits from Simon Jakobsson (second pass) [video: e0uYA5MLdp0, thhT8aZT7eQ, 3tYMxQtrEic, sJAac73T3Pc]
+- Before each take, hold RECORD and check that only the target clip is flashing (armed); other clips solid, or they record too [video: e0uYA5MLdp0, 3tYMxQtrEic].
+- Turn monitoring off after recording (input without the dot, or Sampler mode on 1.3.0) so the input doesn't keep bleeding; with nothing in line in, the built-in mic takes over and can feed back [video: thhT8aZT7eQ].
+- A quiet line-in source: a little Shift + SATURATION on the audio clip is a clean-ish boost; more distorts. HPF every recorded track to clean the low end [video: e0uYA5MLdp0].
+- **Reuse an audio clip's FX for a new take**: in the audio clip, HORIZONTAL (press) + BACK clears the audio but keeps the FX chain [video: thhT8aZT7eQ, 3tYMxQtrEic].
+- Retune an audio clip with Shift + TRANSPOSE (e.g. -7) [video: 3tYMxQtrEic].
+- Found-sound kit from a live instrument: Shift + KIT, BACK, audition + RECORD, hit the drum, RECORD; Shift + WAVEFORM to set start/end (press-turn HORIZONTAL to zoom) [video: thhT8aZT7eQ].
+- Resample a hum/clap jam (Shift + RECORD, PLAY, RECORD), then Shift + KIT (opens on the last resample), long-press SELECT -> SLICE x16 [video: thhT8aZT7eQ].
+- Humanise without velocity pads: Shift + master LEVEL, Shift + RANDOM, depth ~6-11 (random velocity-like level per note); also patch RANDOM to pan, release and pulse width for per-note variation [video: e0uYA5MLdp0, sJAac73T3Pc].
+- Limitation (Simon's wishlist, official 4.0): audio clips have no LFO/mod matrix, so filter or pan movement on a recorded guitar is automation only [video: tP4tRwe8tew; still true on 1.3.0 inferred, audio clips have no patch cables in the menu].
+
+## Grid loop pads, exact behaviour on 1.3 (second pass) [video: 2Q_xrdaLnWQ, Sean Good Vibes, c1.3; he wrote MIDI Follow and the loop pads]
+- From stopped with an empty first audio clip, one press of the **red LOOP pad** arms, starts playback and records; the second press closes it and the song tempo is detected from the take ("tempoless" first track).
+- **Magenta LAYERING LOOP** uses the selected clip as a template: same length and **same FX settings** (e.g. a clip filtered to 25% makes every new take filtered to 25%), creating fixed-length takes in new clips one after another until stopped; the screen counts bars/beats left.
+- In **Looper** mode the red pad overdubs into the same clip (pedal-style sound-on-sound); in **Player**/**Sampler** each take goes to a new clip.
+- Select a different clip first to change the template; new takes land in the first unused clip of that column.
+For Alex: set a template audio clip with his drum-bus FX once, then each LAYERING LOOP press stacks a new fixed-length drum layer he can mute per take [inferred from video].

@@ -1,6 +1,6 @@
 # Sources
 
-Everything in this folder came from the sources below. Raw transcripts (87 videos, cleaned text) are in the scratchpad: `/private/tmp/claude-501/-Users-alexandereversbusch-dev-centcom/149d2ac8-52e0-45a8-a1ee-eeb8a0e3b7a2/scratchpad/clean/<id>.txt` (VTTs in `.../scratchpad/transcripts/`). Scratchpad is session-temporary: re-pull with yt-dlp if needed.
+Everything in this folder came from the sources below. Raw transcripts (97 videos, cleaned text, one line each) are in `docs/deluge-brain/transcripts/<id>.txt`. Re-pull with `~/dev/Crescendo/venv/bin/yt-dlp --skip-download --write-auto-subs --sub-langs en-orig` if needed (plain `en` often returns HTTP 429; `en-orig` works).
 
 ## Primary (highest trust)
 | Source | Used for |
@@ -10,7 +10,7 @@ Everything in this folder came from the sources below. Raw transcripts (87 video
 | GitHub releases, `gh release list/view -R SynthstromAudible/DelugeFirmware` (https://github.com/SynthstromAudible/DelugeFirmware/releases) | release dates; v1.3.0 headline notes |
 | Repo history `~/dev/deluge/DelugeFirmware` (branch claude/newclip = v1.3.0 + 31 commits, HEAD 581a684c) | Alex's r-builds |
 | Alex's KB: `../firmware/*.md`, `../firmware-notes.md`, `../../CLAUDE.md`, `../status.md` | device state, r-build commands, never-send list, MIDI thru fix, live lessons |
-| Official Synthstrom guidebook 4.1 OLED PDF: on the card backup root `~/DelugeBackups/sd-2026-11-08/Deluge-Guidebook-4p1-OLED.pdf`; product/downloads https://synthstrom.com/product/deluge/ ; https://synthstrom.com/product/official-manual-oled-edition | text extracted read-only with pypdf (338 pages) to the scratchpad `manual/guide.txt`; contents page read and record-to-arranger cross-checked (guide p.167, PDF p.173). Most official-manual facts still come from the community port under website/.../manual/ [gap: guide not read in depth] |
+| Official Synthstrom guidebook 4.1 OLED PDF: on the card backup root `~/DelugeBackups/sd-2026-11-08/Deluge-Guidebook-4p1-OLED.pdf`; product/downloads https://synthstrom.com/product/deluge/ ; https://synthstrom.com/product/official-manual-oled-edition | text extracted read-only with pypdf (338 pages, spaces lost in extraction) to a session scratchpad. Second pass: all 232 procedure headings listed and the ones not already covered read in full (looping p.201-208, audio arming p.176, arranger/song sync p.165, multisample ranges p.187, line-in oscillator p.195, modulation/custom controls p.129-133, MIDI clock/nudge/magnitude/sync scaling/differentiation/MPE p.238-262, reverb sidechain p.228, automation copy p.69, scale detection p.51, refresh rate/pads p.281, USB host p.290). Cited as `[guide p.N]` with the printed page number. |
 | `~/DelugeBackups/sd-2026-11-08/The_Unofficial_Deluge_Video_Manual.txt` | points to RSKT's series playlist https://www.youtube.com/watch?v=RfDnbN5VDdI&list=PLrIHpKJ98bAit7QCezdDLIGzmLJ1eYDRr |
 
 ## Guidebook 4.1 page map (printed page; PDF page = printed + 6)
@@ -26,11 +26,11 @@ Overview 1 · Basic operation 11 · Sequencing 33 · Synthesizers 73 · Kits 107
 | https://ask.audio/articles/synthstrom-releases-deluge-13-update-whats-new-video | 403, not used |
 | Synthstrom forum https://forums.synthstrom.com, r/synthstrom, r/DelugeUsers, Discord | searched; nothing 1.3-specific surfaced; not used (gap) |
 
-## Videos (87 transcripts, 24 creators)
+## Videos (97 transcripts, 26 creators)
 Special flags:
-- **"The one Alex watched"**: [New Deluge 1.3 Community Firmware! My Favourite UI Features](https://www.youtube.com/watch?v=7n1SutbgmCc) (Bay Mud). Every feature in it is covered: audio clip player/sampler/looper modes (kits-and-samples.md), trim audio clip start + scrub (views, kits), horizontal menus + page buttons (views, synth-engine), layered shortcuts incl. compressor and stutter pads (synth-engine, settings-and-shortcuts), shortcut overlay (views), favourites + banks + colours + KEYBOARD pin (views), arranger play from held pad (views, shortcuts), voice usage (views, synth-engine), battery level (views, performance), screensaver (views, version-history), randomizer and MIDI device definitions mentioned (sequencing, midi). Also flagged by Alex: [loopop DELUGE 3 full walkthrough](https://www.youtube.com/watch?v=aBeeDwukpTs), [Simon Jakobsson making synths from scratch](https://www.youtube.com/watch?v=Z9s4UsW9vpo) (covered step by step in synth-engine.md), the RSKT Video Manual series (all 15 episodes pulled), [SynthDad CV and gates](https://www.youtube.com/watch?v=baNWSA69ock) (midi-cv-and-remote.md), [Alex's playlist](https://www.youtube.com/playlist?list=PLQvVnhG7o2yTabzBZM0Uz2pU4ep5aF31i) (10 of 11 Ron Cavagnaro 1.2 videos pulled; KnMBQccIP24 has no subtitles).
+- **"The one Alex watched"**: [New Deluge 1.3 Community Firmware! My Favourite UI Features](https://www.youtube.com/watch?v=7n1SutbgmCc) (Bay Mud). Every feature in it is covered: audio clip player/sampler/looper modes (kits-and-samples.md), trim audio clip start + scrub (views, kits), horizontal menus + page buttons (views, synth-engine), layered shortcuts incl. compressor and stutter pads (synth-engine, settings-and-shortcuts), shortcut overlay (views), favourites + banks + colours + KEYBOARD pin (views), arranger play from held pad (views, shortcuts), voice usage (views, synth-engine), battery level (views, performance), screensaver (views, version-history), randomizer and MIDI device definitions mentioned (sequencing, midi). Also flagged by Alex: [loopop DELUGE 3 full walkthrough](https://www.youtube.com/watch?v=aBeeDwukpTs), [Simon Jakobsson making synths from scratch](https://www.youtube.com/watch?v=Z9s4UsW9vpo) (covered step by step in synth-engine.md), the RSKT Video Manual series (all 15 episodes pulled), [SynthDad CV and gates](https://www.youtube.com/watch?v=baNWSA69ock) (midi-cv-and-remote.md), [Alex's playlist](https://www.youtube.com/playlist?list=PLQvVnhG7o2yTabzBZM0Uz2pU4ep5aF31i) (all 11 Ron Cavagnaro videos now pulled: KnMBQccIP24, IBIPGdaVrDs and TR84StdwRrM came through via en-orig subtitles in the second pass).
 - Searches used (yt-dlp ytsearch): "deluge community firmware", "synthstrom deluge 1.3/1.2/1.1 firmware", "deluge community firmware 1.0 amadeus", "deluge 1.3 derbyshire", "deluge performance view", "deluge grid view", "deluge arranger automation", "deluge midi follow", "deluge stem export", "deluge keyboard chord mode", "deluge tutorial", "deluge dx7", "deluge arpeggiator community", "deluge 1.3 arpeggiator", "deluge 1.3 lfo envelope", "deluge automation view", "deluge midi device definition", "deluge threshold recording", "deluge favourites browser" (no hits), "deluge wavetable tutorial", "deluge sampling tutorial", "deluge looping live", "rskt deluge video manual", "loopop synthstrom deluge", "Simon Jakobsson deluge"; RSKT channel uploads listed via its channel URL.
-- No transcript available (no subtitles), used by title only: Bay Mud "Deluge 1.3 Community Firmware Makes the OLED Display a Must-Have" (UrrIAe4feRI), Ron Cavagnaro "Reading the c1.3 changelist" (U5nsEM77vLI) and "c1.2 changelist" (KnMBQccIP24), Synthstrom "Deluge - 1.3.0 Firmware Update" (SOr12Bh4tYg), Sean Good Vibes "Audio Looping in Row View c1.3.0" (ko5woAo1xkM), Bay Mud "1.3 Beta Jam" (Z7xnkfJrVwY), Oakland Ghosts "Arranger Mode for Dummies" (7GyAUC9v6Gs), "Chords for Dummies" (U1duqjGFOpg), Easy Tiger "Arpeggio Tips" (P9e9Ftzu3_k), RSKT "Making complex beats" (jSXGYWC41tc).
+- No transcript available (no subtitles), used by title only: Synthstrom "Deluge - 1.3.0 Firmware Update" (SOr12Bh4tYg), Route749 "Deluge 1.3 synth patch from scratch" (ihuawIIQ2mY), The Free Radikal "Derbyshire CV2 Expression" (K6bhdCaG_nI), MyReasonToPlay Russian 1.3.0 review (kWG_KYLUsD8, skipped), Sean Good Vibes "Audio Looping in Row View c1.3.0" (ko5woAo1xkM), Bay Mud "1.3 Beta Jam" (Z7xnkfJrVwY), Oakland Ghosts "Arranger Mode for Dummies" (7GyAUC9v6Gs), "Chords for Dummies" (U1duqjGFOpg), Easy Tiger "Arpeggio Tips" (P9e9Ftzu3_k), RSKT "Making complex beats" (jSXGYWC41tc).
 
 ### Tier 1: basics (how the Deluge works) (17)
 
@@ -41,7 +41,7 @@ Special flags:
 | [The Synthstrom Deluge Isomorphic Keyboard is Awesome!](https://www.youtube.com/watch?v=xnxtueSoPOQ) | Free Beat | `xnxtueSoPOQ.txt` |
 | [SYNTHESISER BASICS ON THE SYNTHSTROM DELUGE](https://www.youtube.com/watch?v=-ObZ4nY6agc) | MrWiggly | `-ObZ4nY6agc.txt` |
 | [SYNTHSTROM DELUGE - SAMPLING BASICS](https://www.youtube.com/watch?v=7HK8_cKsAOY) | MrWiggly | `7HK8_cKsAOY.txt` |
-| [Let's make some music with the Synthstrom Deluge - RSKT](https://www.youtube.com/watch?v=61_IFFxCJic) | RSKT - The Capable Musician | `61_IFFxCJic.txt` |
+| [Let's make some music with the Synthstrom Deluge - RSKT](https://www.youtube.com/watch?v=61_IFFxCJic) | RSKT - The Capable Musician | `61_IFFxCJic.txt` (music only, no speech) |
 | [The Deluge Video Manual 01 - Overview](https://www.youtube.com/watch?v=RfDnbN5VDdI) | RSKT - The Capable Musician | `RfDnbN5VDdI.txt` |
 | [The Deluge Video Manual 02 - Sequencer](https://www.youtube.com/watch?v=p3giyVHjiIw) | RSKT - The Capable Musician | `p3giyVHjiIw.txt` |
 | [The Deluge Video Manual 03 - Song View](https://www.youtube.com/watch?v=aNBUDid9FiU) | RSKT - The Capable Musician | `aNBUDid9FiU.txt` |
@@ -116,7 +116,7 @@ Special flags:
 
 | Video | Creator | Transcript |
 |---|---|---|
-| [Grain FX / Deluge Firmware](https://www.youtube.com/watch?v=9W70SZYMKXo) | Alt | `9W70SZYMKXo.txt` |
+| [Grain FX / Deluge Firmware](https://www.youtube.com/watch?v=9W70SZYMKXo) | Alt | `9W70SZYMKXo.txt` (music only, no speech: covers nothing) |
 | [MIDI Follow on the Synthstrom Deluge Is Your Best Friend When Working with External Synth Gear](https://www.youtube.com/watch?v=G424fN_hcsQ) | Bay Mud | `G424fN_hcsQ.txt` |
 | [My First Sound from Scratch / Deluge Automation View](https://www.youtube.com/watch?v=IZ2tYS0CDfo) | DesDoesEverything | `IZ2tYS0CDfo.txt` |
 | [Finally Checking out the Deluge Community Firmware Grid Mode](https://www.youtube.com/watch?v=8AePh07zH_c) | Free Beat | `8AePh07zH_c.txt` |
@@ -139,13 +139,36 @@ Special flags:
 | [Workflow 1.2 Grid Mode Audio Clips and Tempo Automation // 1.2 Chopin Firmware Deluge Tutorial](https://www.youtube.com/watch?v=wBb4Eganhpg) | Ron Cavagnaro | `wBb4Eganhpg.txt` |
 | [Audio Looping in Grid View on Synthstrom Deluge Community Firmware c1.3.0 Derbyshire](https://www.youtube.com/watch?v=2Q_xrdaLnWQ) | Sean Good Vibes | `2Q_xrdaLnWQ.txt` |
 
+### Tier 5: added in the second pass (10)
+
+| Video | Creator | Transcript |
+|---|---|---|
+| [So I'm Reading the c1.3 Deluge Firmware Changelist so You Don't Have to](https://www.youtube.com/watch?v=U5nsEM77vLI) | Ron Cavagnaro | `U5nsEM77vLI.txt` |
+| [So I'm Reading the c1.2 Deluge Firmware Changelist](https://www.youtube.com/watch?v=KnMBQccIP24) | Ron Cavagnaro | `KnMBQccIP24.txt` |
+| [Route749 - Deluge v1.3 probability/arpeggiator/randomizer](https://www.youtube.com/watch?v=xvmyK0y9FMk) | Route749 | `xvmyK0y9FMk.txt` |
+| [Live Performance - Synthstrom Deluge. 1.3 Firmware sneak peak](https://www.youtube.com/watch?v=pFkQP6SuMaM) | Chromatic Farmer | `pFkQP6SuMaM.txt` |
+| [Deluge 1.3 Community Firmware Makes the OLED Display a Must-Have](https://www.youtube.com/watch?v=UrrIAe4feRI) | Bay Mud | `UrrIAe4feRI.txt` |
+| [All the Gain Staging Options To Get Loud Volume Levels](https://www.youtube.com/watch?v=Bj8W_7SSB5c) | Bay Mud | `Bj8W_7SSB5c.txt` |
+| [Sequencing tricks on the Synthstrom Deluge (Euclidean, different lengths, etc.)](https://www.youtube.com/watch?v=EWOhHb9-OlA) | Bay Mud | `EWOhHb9-OlA.txt` |
+| [Firmware Updates (1.3) // Synthstrom Deluge Tutorial](https://www.youtube.com/watch?v=sxB4jr1tGLs) (official 1.3 from 2017, not community) | Ron Cavagnaro | `sxB4jr1tGLs.txt` |
+| [How Turn Deluge to Your Dream Guitar Audio Loop Songwriting Box (1.2)](https://www.youtube.com/watch?v=IBIPGdaVrDs) | Ron Cavagnaro | `IBIPGdaVrDs.txt` (auto-subs stop when the music starts) |
+| [Record Entire Songs Dawlike Audio (1.2)](https://www.youtube.com/watch?v=TR84StdwRrM) | Ron Cavagnaro | `TR84StdwRrM.txt` |
+
+Second-pass searches (yt-dlp ytsearch15/20): "deluge arp 2.0", "deluge 1.3 kit arpeggiator", "deluge warbler", "deluge dimension effect", "deluge digital reverb", "deluge 1.3 grain", "deluge lfo 3 lfo 4", "deluge note editor row editor", "deluge save pattern", "deluge midi device definition", "deluge threshold recording", "deluge midi follow per track", "deluge 1.3 derbyshire tutorial", "deluge community 1.3 new features", "deluge 1.3 arpeggiator rhythm", "synthstrom deluge 1.3", "deluge c1.3", "deluge derbyshire", "deluge community firmware 1.3 arp", "deluge 1.3 new reverb", "deluge 1.3 lfo", "Route749 deluge", "deluge randomizer 1.3", "deluge kit arp", "deluge 1.3 beta". Result: no dedicated deep-dive video exists (as of 2026-11-14) for Warbler, Dimension, Digital reverb, new Grain, LFO3/4/ENV3/4, note/row editors, pattern save/load, MIDI device definitions, threshold recording or per-track MIDI Follow. Those stay covered from docs and source (fx-and-mixing.md "The 1.3 mod FX and reverb in detail" is source-backed). Only Route749 (xvmyK0y9FMk) demos Arp 2.0/randomizer; Ron's c1.3 changelist reading (U5nsEM77vLI) narrates every 1.3 item.
+
+### Second-pass read status
+- **Read end to end**: U5nsEM77vLI, KnMBQccIP24 (skimmed, it is the changelog read aloud), xvmyK0y9FMk, pFkQP6SuMaM, UrrIAe4feRI, Bj8W_7SSB5c, EWOhHb9-OlA, sxB4jr1tGLs, IBIPGdaVrDs, TR84StdwRrM, RSKT 01-08 and 13 (RfDnbN5VDdI, p3giyVHjiIw, aNBUDid9FiU, UHJwmLQbf0E, SQRtzz7EKJY, X0cVBUjX0c4, 8LKPtX4o210, JoLCEb-pv-A, J6wCv4PXKNo), Simon Jakobsson 8nixFhgpAZ4 and nfrIi6TLys0, loopop eJ0k9gYtznw, Bay Mud G424fN_hcsQ, Sean Good Vibes 2Q_xrdaLnWQ, 61_IFFxCJic and 9W70SZYMKXo (music only).
+- **Scanned for every sentence with a control action** (hold/press/shift/tap + a button or view name; script in the session scratchpad): RSKT 09-12, 14, 15; loopop aBeeDwukpTs, KQm-OxjSt5Y, MZtHX1dEgwg; Simon e0uYA5MLdp0, sJAac73T3Pc, tP4tRwe8tew, thhT8aZT7eQ, 3tYMxQtrEic; all Ron Cavagnaro tutorials; Free Beat, MrWiggly, Easy Tiger, Josh, Michael Forrest, Mike Z, Olivier Ozoux, Ollie Loops, Red Means Recording, SynthDad, The Perfect Workflow, Bay Mud 1.0/1.1/1.2 overviews, Mark Young, Will's Witchcraft, DesDoesEverything, Oakland Ghosts, Trusty Patches, Synthstrom k_xzvAN6Qzg, RSKT P1XtP77zClA / jAkylGafFqo / y9dxRvYyF48 / o1Qd8JCBEJ8.
+- **Covered in the first pass in detail, not re-read**: 7n1SutbgmCc (the one Alex watched), Z9s4UsW9vpo (Simon's synth-from-scratch).
+- Thin yield from the scan (few action sentences): XfGUyXBSFZM (Q&A about firmware, first 6 KB read), IZ2tYS0CDfo, pmDlRK_uzLE, vH12J-K8T9k.
+
 ## Coverage table: release x headline feature x source found
 D = community doc/changelog, S = firmware source checked, V = video transcript.
 | Release | Feature | Docs/source | Videos |
 |---|---|---|---|
 | 1.0 | Grid view | D cf §4.1.5 | V WU07jmudBVQ, 3LgkCNt-AhE, 8AePh07zH_c |
 | 1.0 | Automation view | D automation_view.mdx | V k_xzvAN6Qzg, IZ2tYS0CDfo, RGRlln8OW1s, KR3xTCeQj0Y |
-| 1.0 | New filters, wavefold, stereo chorus, grain | D cl | V 9W70SZYMKXo (grain), w7V77KJp5VE |
+| 1.0 | New filters, wavefold, stereo chorus, grain | D cl | V w7V77KJp5VE, fk2l-3OTRi4 (old grain ranges); 9W70SZYMKXo is music only |
 | 1.0 | Drum keyboard, in-key layout | D cl | V xnxtueSoPOQ, vH12J-K8T9k, SQRtzz7EKJY |
 | 1.0 | Master compressor | D cf §4.1.1 | none transcribed (aL5b1ApofH8 found, title only) |
 | 1.0 | Overview | D cl | V fk2l-3OTRi4 (RSKT 15 Amadeus), P6d6wghIYNA, w7V77KJp5VE |
@@ -161,24 +184,27 @@ D = community doc/changelog, S = firmware source checked, V = video transcript.
 | 1.2 | Chord keyboard / library | D chord_keyboard.mdx | V lBg1vCwBG0o, WRPPImHKUEI |
 | 1.2 | Song macros | D cf §4.1.9 | V JxBpF0DBMiE |
 | 1.2 | User scales | D cl | V hRVOVK1HCqc |
-| 1.2 | Track recording, grid overdub, tempo automation | D cl | V wBb4Eganhpg, IBIPGdaVrDs (title), TR84StdwRrM (title) |
+| 1.2 | Track recording, grid overdub, tempo automation | D cl | V wBb4Eganhpg, IBIPGdaVrDs, TR84StdwRrM |
 | 1.2 | Alt playback start | D cf §5 | V hUF1IV93PvA |
-| 1.2 | Overview | D cl, gh | V eJ0k9gYtznw, Jc2ntpQP1mc, IiwvwLqUmq4 (KnMBQccIP24 no subs) |
-| 1.3 | Audio clip modes, trim start | D cl, S audio_output.h:32 | V 7n1SutbgmCc, 2Q_xrdaLnWQ |
+| 1.2 | Overview | D cl, gh | V Jc2ntpQP1mc, IiwvwLqUmq4, KnMBQccIP24 (eJ0k9gYtznw is official 1.2 from 2018) |
+| 1.3 | Audio clip modes, trim start | D cl, S audio_output.h:32 | V 7n1SutbgmCc, 2Q_xrdaLnWQ, pFkQP6SuMaM |
 | 1.3 | Horizontal menus, layered shortcuts, overlay, favourites | D cl, cf §2 | V 7n1SutbgmCc |
 | 1.3 | Voice usage, screensaver | S menus.cpp (not in changelog) | V 7n1SutbgmCc |
 | 1.3 | Grid loop/layer pads with modes | D looping_in_grid_view.mdx | V 2Q_xrdaLnWQ |
-| 1.3 | LFO3/4, ENV3/4, warble, patch polarity | D cl | V 7n1SutbgmCc (mention only); no deep-dive found |
-| 1.3 | Arp 2.0, kit arp, randomizer | D arpeggiator.mdx, cl | none transcribed (gap) |
-| 1.3 | Warbler, Dimension, Digital reverb, new Grain | D cl | none (gap) |
-| 1.3 | Note/row editors, custom iterance | D note_noterow_editor.mdx, cl | forum p186 only (gap) |
-| 1.3 | Save/load patterns | D save_load_patterns.mdx | none (gap) |
-| 1.3 | MIDI device definitions, per-track MIDI Follow | D midi_device_definition_files.mdx, cl | none (gap) |
-| 1.3 | Threshold recording, tempo automation in arranger | D cl | none (gap) |
-| 1.3 | Overview | gh release v1.3.0 | V 7n1SutbgmCc (U5nsEM77vLI, SOr12Bh4tYg no subs) |
+| 1.3 | LFO3/4, ENV3/4, warble, patch polarity | D cl, cf §4.2.6 | V 7n1SutbgmCc, U5nsEM77vLI (narration only); no deep-dive exists (searched twice) |
+| 1.3 | Arp 2.0, kit arp, randomizer | D arpeggiator.mdx, cl | V xvmyK0y9FMk (arp + randomizer demo), U5nsEM77vLI; kit arp: none |
+| 1.3 | Warbler, Dimension, Digital reverb, new Grain | D cl, cf §4.2.3-4.2.5; S dsp/reverb/digital.hpp, gui/menu_item/reverb/*.h, mod_fx/*.h, l10n/english.json:648-653 | V U5nsEM77vLI (narration only); no demo video exists |
+| 1.3 | Note/row editors, custom iterance | D note_noterow_editor.mdx, cl | V U5nsEM77vLI (narration), xvmyK0y9FMk (iterance/probability use); no editor demo |
+| 1.3 | Save/load patterns | D save_load_patterns.mdx | V U5nsEM77vLI (narration only); no demo |
+| 1.3 | MIDI device definitions, per-track MIDI Follow | D midi_device_definition_files.mdx, cl | V U5nsEM77vLI (narration incl. CC 89/90); G424fN_hcsQ for c1.2 Follow basics; no 1.3 demo |
+| 1.3 | Threshold recording, tempo automation in arranger | D cl | V U5nsEM77vLI (narration only); no demo |
+| 1.3 | Overview | gh release v1.3.0 | V 7n1SutbgmCc, U5nsEM77vLI, UrrIAe4feRI (OLED), pFkQP6SuMaM (live-audio rig on 1.3 beta); SOr12Bh4tYg no subs |
 | Official | Song/arranger/sequencer/sampling/synth/FX/MIDI/CV basics | D manual/* | V RSKT 01-14, aBeeDwukpTs, MZtHX1dEgwg, MrWiggly, Rezzonator (titles), Free Beat |
 | Official | Wavetable (4.0) | D docs/menus/oscillator | V 3tYMxQtrEic, oSLIhBLWnJM, Q3MSScjkkj0, 3M_LwDUKYt8, rGBRG9TUTWk |
-| Official | CV/gate | D manual/engines/cv_gate_engine.mdx | V baNWSA69ock, Cf509wo2GWg |
+| Official | CV/gate | D manual/engines/cv_gate_engine.mdx; S gui/menu_item/cv/volts.h, gate/ | V baNWSA69ock, Cf509wo2GWg |
+| Official | Looping, arming, overdubs, footswitch | guide p.176, 201-208 | V JoLCEb-pv-A, 2Q_xrdaLnWQ, nfrIi6TLys0 |
+| Official | Clock follow/lead, nudge, tempo magnitude, sync scaling, USB host | guide p.242-252, 290 | V J6wCv4PXKNo |
+| Official | Gain staging / master compressor | cf §4.1.1 | V Bj8W_7SSB5c |
 
 ## Cited by title only (found in search, no transcript pulled or available)
-73e2O0QBbSU RSKT live looping performance · 76h5l1jcfp8 Ron Cavagnaro Multisamples (2.1) · C8DuDL4wPg0 Simon Jakobsson voice drum slicing · IBIPGdaVrDs Ron Cavagnaro guitar audio loop box (1.2) · TR84StdwRrM Ron Cavagnaro record entire songs (1.2) · YDSA1AobDA4 Oakland Ghosts Synths for Dummies · bNX4QzWAwSE The Free Radikal DX7 presets · ba7aql0c4Wk euclidean melodies · ko5woAo1xkM Sean Good Vibes row-view looping c1.3 · siogBb_KIbw Nicholas Darde live looping 1.2 · tccByO_vTW4 Bay Mud mix via Reaper · xiBfueT6Xcs Ron Cavagnaro fat synth. Facts attributed to these are only what the title says; treat as pointers.
+73e2O0QBbSU RSKT live looping performance · 76h5l1jcfp8 Ron Cavagnaro Multisamples (2.1) · C8DuDL4wPg0 Simon Jakobsson voice drum slicing · YDSA1AobDA4 Oakland Ghosts Synths for Dummies · bNX4QzWAwSE The Free Radikal DX7 presets · ba7aql0c4Wk euclidean melodies · ko5woAo1xkM Sean Good Vibes row-view looping c1.3 (still no subtitles) · siogBb_KIbw Nicholas Darde live looping 1.2 · tccByO_vTW4 Bay Mud mix via Reaper · xiBfueT6Xcs Ron Cavagnaro fat synth. Facts attributed to these are only what the title says; treat as pointers.

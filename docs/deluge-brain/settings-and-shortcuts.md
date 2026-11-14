@@ -104,3 +104,32 @@ Columns x = 0..15 left to right; within a column, items listed from y = 0 (botto
 | 14 | delay rate, sync, analog, feedback, ping-pong, -, -, - |
 | 15 | (mod source column; Shift + pad opens) -, velocity spread (VELOCITY pad), randomizer lock (RANDOM pad), randomizer note probability (NOTE pad), -, -, -, - (c1.3) [matches cl c1.3 "new shortcuts"] |
 The source table has 16 x-columns (0-15); in column 15 a plain press is a patch-cable source, Shift + press opens these menus. Verify on the device before injecting presses by position [inferred y orientation].
+
+## Extra combos found in the second pass (videos + docs)
+| Action | Buttons | Source |
+|---|---|---|
+| New DX7 synth (only way to create one) | CUSTOM 1 (gold-strip button) + SYNTH | [doc: dx_synth.mdx:51-53; video: IiwvwLqUmq4] |
+| Select a kit row / pad without sounding it | Shift + audition pad | [video: 7HK8_cKsAOY, 8nixFhgpAZ4] |
+| Open any sound shortcut without Shift | audition pad + shortcut pad | [video: pd1KYLvXVuE] |
+| Toggle an on/off menu item without entering it | press SELECT on the item (dot / checkbox = on, c1.2) | [video: IiwvwLqUmq4] |
+| Velocity view: next row | turn VERTICAL while in velocity view | [video: IiwvwLqUmq4] |
+| Learn a gold-knob param to a controller / unlearn | hold LEARN + turn controller knob / Shift + LEARN + turn (UNL) | [video: J6wCv4PXKNo] |
+| Learn controller notes to a sound / unlearn | hold LEARN + hold audition pad (clip) or clip row (song), play a key; repeat to unlearn | [video: J6wCv4PXKNo] |
+| Clone preset as a separate instance | LOAD + SYNTH/KIT, hold LOAD until CLONE, LOAD | [video: aNBUDid9FiU] |
+| Collect (save song + its samples to a folder) | hold SAVE until COLLECT, SAVE | [video: aNBUDid9FiU] |
+| Save kit preset | hold SAVE + KIT | [video: 8LKPtX4o210] |
+| Slice / multisample / wavetable on load | in the browser long-press SELECT: ALL / SLICE (kit), MULTI (folder), WAVE (file) | [video: 8LKPtX4o210, oSLIhBLWnJM, 3M_LwDUKYt8] |
+| Clear an audio clip, keep its FX | HORIZONTAL (press) + BACK in the audio clip | [video: thhT8aZT7eQ] |
+| Delay an armed launch by N loops | hold launch pad while arming + turn SELECT | [video: aNBUDid9FiU] |
+| Insert / delete time in arranger | Shift + turn HORIZONTAL right / left | [video: X0cVBUjX0c4] |
+| Move clip song view <-> arranger | hold clip row (song) or instance tail (arranger) + SONG | [video: X0cVBUjX0c4, TR84StdwRrM] |
+| Arm a track/clip for recording | hold RECORD + tap its launch/audition pad (state shown while RECORD held) | [guide p.176; video: JoLCEb-pv-A] |
+| CPU warning | PLAY button blinks when voices are being culled (High CPU indicator setting) | [video: gxnK2XJthYo; src: gui/l10n/english.json:943] |
+| Clear an armed launch countdown | press SELECT while the countdown number shows (turn SELECT to change it) | [guide p.140] |
+| Text keyboard layout (QWERTY/AZERTY/QWERTZ) | Settings > Pads > Keyboard for text | [guide p.31] |
+| Shortcut layout version (1.0 / 3.0 faceplate) | Settings > Pads > Shortcuts version | [guide p.31] |
+| Pad refresh rate for filming (not saved) | hold CLIP + turn SELECT (keep 8-200) | [guide p.281] |
+| Rename a kit sound / an arranger track | Shift or audition + NAME pad / audition + NAME (arranger) | [guide p.30] |
+| Manual tempo double/half against incoming clock | hold LEARN + turn TEMPO | [guide p.250] |
+| Nudge MIDI sync by one clock | HORIZONTAL + turn TEMPO (shows NUDGE) | [guide p.243] |
+| Default mute/launch pad colours | Settings > Pads | [guide p.281] |

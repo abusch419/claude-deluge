@@ -33,3 +33,29 @@ Videos [video: yaHdBgO0kJ8, IiwvwLqUmq4; BcfFJ1XAQLk title].
 
 ## Mixing out of the box
 Mix a finished track and process it in a DAW [video: jAkylGafFqo (RSKT), tccByO_vTW4 title (Bay Mud)]. Alex routes the Deluge into his QU-16 (channels 7+8, `docs/status.md`), so final level checks happen on the mixer.
+
+## Gain staging, loudest clean level (second pass) [video: Bj8W_7SSB5c, Bay Mud, c1.2.1]
+Five level stages, in signal order: oscillator level (Shift + osc VOLUME pad; kit samples often already at 50 max) -> kit row level (AFFECT ENTIRE off, row selected, LEVEL gold; or audition + master volume) -> clip/kit/synth master volume (AFFECT ENTIRE on, or SELECT > Master volume; in song row view hold the clip row + LEVEL gold) -> song volume (song view, AFFECT ENTIRE on, LEVEL gold or SELECT > Master volume) -> the hardware output knob.
+- Raise inner stages before the output knob; he keeps the output knob between 1/2 and 3/4 because higher clips downstream gear.
+- Master compressor (song view, AFFECT ENTIRE on, SIDECHAIN gold) is one-knob threshold + auto makeup by default; 5-10 already gives audible glue and loudness. Press that knob for full mode: upper = threshold, lower = blend / ratio / attack / release / HPF. Blend fully down removes the compressor and lets the DAC clip; he advises leaving it on.
+- Per-clip compressors (SELECT > Compressor in a kit) catch drum transients first so the master compressor works less.
+For Alex: into the QU-16, set song volume and the master compressor on the Deluge, keep its output knob around 2/3, and gain the QU-16 channels 7+8 from there [inferred from video + docs/status.md routing].
+
+## Effects details from RSKT Video Manual 04 (second pass) [video: UHJwmLQbf0E, official firmware era]
+- Gold-knob LEDs flash when a param passes its default (centre) value: an easy way to reset by feel.
+- **Delay amount past about the second LED enters self-feedback** and gets very loud fast: keep it low with headphones/PA. Analog delay uses more CPU than digital. For Alex this matches the clavichord knife edge (CC 20/24/27) [video + docs/status.md].
+- **Dedicated sidechain trigger**: add a kick row, set its LEVEL to 0 (silent), keep its sidechain SEND (Shift + SEND pad in the sidechain column) at max, and set SEND to 0 on the audible kick. Now pumping follows only the silent row's pattern. The Deluge auto-sets SEND high on kick samples.
+- Reverb gold press cycles small/medium/large; full control via Shift + the reverb column (room size, damping, width, pan, amount).
+- Stutter: press and hold the gold STUTTER knob; turn it left while held and release, and the rate springs back to centre (turning right does not spring back). RSKT uses stutter mostly to resample rises/fills (Shift + RECORD) for later use.
+- Custom gold slots: select a param (e.g. LFO1 rate), select CUSTOM, hold LEARN and turn the gold knob. Default custom 2/3 = decimation/bitcrush. Saturation has no gold slot (Shift + SATURATION pad).
+- Record knob automation: RECORD while playing and turn a gold knob. Delete it: Shift + press that gold knob.
+- Mod matrix tricks: ENV2 -> filter frequency (negative depth inverts); LFO1 can modulate the **depth of a cable** fed by LFO2 (select the cable, press SELECT, add LFO1), not the other way round; noise level patched to RANDOM gives random hat-like noise hits.
+
+## The 1.3 mod FX and reverb in detail (second pass; no video deep dive exists, so from docs and source)
+Reach: Shift + MOD FX TYPE pad (or press the upper gold MOD knob with AFFECT ENTIRE on) to pick the type; Shift + rate/depth/feedback/offset pads in the LFO1/mod FX column (x=12) for the params [src: gui/ui/menus.cpp:1919-1937 map].
+- **Warbler** (c1.3): a randomly drifting vibrato plus a comb filter: tape wobble up to "chewed tape". Params rate/depth/feedback/offset. **Tape warble starting point: rate ~15, depth 5-10, feedback 0-2, offset 25** [cf §4.2.4]. Feedback is offered for Warbler (and flanger, phaser, grain) [src: gui/menu_item/mod_fx/feedback.h:30].
+- **Dimension** (c1.3): Boss/Roland Dimension-style stereo widening chorus; same controls as chorus (rate, depth, offset; no feedback) [cf §4.2.3; src: gui/menu_item/mod_fx/offset.h:32, feedback.h:30].
+- **Grain** (c1.0, reworked c1.3): MOD RATE = grain rate 0.5-180 Hz; DEPTH = grain **Mix** (dry/wet); FEEDBACK = **Pitch Spread** (min: unison and octaves only; higher adds 5ths and multi-octave jumps); OFFSET = **Density** (sparse up to 8 layered grains) [cf §4.2.5; src: gui/l10n/english.json:648-653]. The old 1.0 behaviour RSKT demoed (amount ranges = reversed octave-up / +1 oct / synced) is gone [video: fk2l-3OTRi4 describes c1.0].
+- **Warble LFO** (c1.3): the warbler's random wave as an LFO shape for any LFO [cf §4.2.6].
+- **Reverb models** (Song or sound FX > Reverb > Model): Freeverb (original), Mutable (Rings, default since c1.1), **Digital** (c1.3) [cl]. Digital is a Dattorro/Lexicon-style plate built on the Mutable engine [src: dsp/reverb/digital.hpp:9-24]. On Mutable and Digital the menu relabels ROOM SIZE as **Time** and WIDTH as **Diffusion** [src: gui/menu_item/reverb/room_size.h:35-39, width.h:35-39]; LPF and HPF only apply to those two [src: gui/menu_item/reverb/lpf.h:37, hpf.h:38]. Digital's decay is capped (0.1-0.9) so the top of the knob no longer rings for half a minute [src: dsp/reverb/digital.hpp:20-24].
+For Alex: Digital reverb with its LPF down is a darker plate that sits behind live cymbals; Warbler on a pad or keys clip gives a lo-fi tape feel without touching his drums; both are song-level moves an agent can only make by menu (no default MIDI Follow CC for model/type) [inferred; check MIDIFollow.XML].

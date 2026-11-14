@@ -58,3 +58,39 @@ For Alex: record a jam's backing moves into the arranger, then export stems (SAV
 5. **Keep the backing alive**: note probability 60-90% and arp randomizer with LOCK on percussion layers.
 6. **Follow him**: drive the Deluge from the Mac's tempo follower via MIDI clock, lock tempo after the groove settles (`docs/status.md`).
 7. **Loop his groove**: threshold recording + Sampler-mode audio clip on his drum mic feed, then play over the loop.
+
+## Song view habits and gotchas from the RSKT Video Manual (second pass)
+- **One clip per instrument at a time.** Clones share the instrument (same "track"), so launching a clone stops the original. To play two clips of the same preset together, load a separate instance: in the clip, LOAD + KIT/SYNTH, hold LOAD until CLONE shows, press LOAD again (preset becomes e.g. "0A") [video: aNBUDid9FiU]. A preset still in use by a playing clip is skipped when scrolling presets on another clip; mute that clip first [video: aNBUDid9FiU].
+- **Delay an armed launch**: while playing, hold a launch pad as you arm it and turn SELECT to make it wait extra loops (screen counts down) [video: aNBUDid9FiU].
+- **Solo for breathing room**: HORIZONTAL (press) + launch pad solos on the next bar; Shift for instant. RSKT solos a track to buy thinking time mid-set [video: aNBUDid9FiU].
+- **Fill via section repeats**: section pad + turn SELECT sets repeats (infinite by default); a one-loop "fill" section of a cloned drum clip plays once then hands back [video: aNBUDid9FiU].
+- **Song versions and sets**: SAVE on an existing song offers NAME_2 (scroll left with SELECT to overwrite instead). Save each set song as SET, SET2... so the load list is short; LOAD a new song while playing and it starts when the current one ends; TEMPO + LOAD keeps the current tempo [video: aNBUDid9FiU].
+- **Collect**: hold SAVE until COLLECT shows, then SAVE: writes the song plus every sample it uses into its own folder (portable to another Deluge). Writes to the card: Alex's yes first [video: aNBUDid9FiU; rule].
+- Delete a song in the browser: Shift + SAVE (DELETE), confirm [video: aNBUDid9FiU].
+- Colour discipline (drums blue, bass purple, pads green, leads yellow) makes songs readable at a glance on stage [video: aNBUDid9FiU].
+For Alex: the "next song starts when this one ends" load is the cleanest between-songs change in a set; SET/SET2 naming keeps the browser short [inferred from video].
+
+## Sampling your own drumming into a processed break (second pass) [video: nfrIi6TLys0, Simon Jakobsson; closest video to Alex's setup]
+1. Song view: tap an empty row, press SELECT to make it an audio clip; LEARN + tap the clip, choose STEREO with the dot (monitoring) (on 1.3.0: pick the input, then hold the clip and turn SELECT to Sampler or Looper).
+2. Make a simple bass clip, tap tempo, metronome on (Shift + TAP TEMPO).
+3. In the audio clip press RECORD (count-in), play the drums, stop. Let cymbals ring; then trim the clip (not the audio) to 8 bars by tapping the last column, scrolling back and tapping the column at the end of bar 8.
+4. **Pump a live drum loop**: new kit with the 808 kit, kick on four-on-the-floor, kit LEVEL to 0 (silent trigger), then raise SIDECHAIN on the drum audio clip; Shift + sidechain VOLUME (duck amount) down a bit, Shift + sidechain RELEASE slower (towards 50).
+5. Layer an unexpected percussion one-shot kit (he uses a Casio VL-1 sample) with delay and a little sidechain.
+6. Record LPF automation on the break (RECORD + PLAY, turn the gold knob); Shift + press the gold knob deletes it to retry.
+7. Retune the whole break: in the audio clip Shift + TRANSPOSE (master column). Add chorus (mod FX) or decimation for a produced, big-beat feel.
+8. In song view hold any clip and turn gold knobs (sidechain, reverb, delay) to tweak it without entering it.
+For Alex: this is the "loop my own groove, then make it sound produced" path; an agent can do steps 6-8 by MIDI Follow CCs on the drum clip (filter, sidechain, reverb) once he's recorded it [inferred].
+
+## LFO "stutter" gate (second pass) [video: 8nixFhgpAZ4, Simon Jakobsson, official 4.0]
+Patch LPF FREQUENCY to LFO1 at full depth with the cutoff all the way down, set LFO1 shape to **square** and sync it (Shift + LFO1 SYNC, e.g. 16th): the sound gates on and off in time, polyphonically (unlike an arp). Changing the LFO1 sync rate live is the performance move; combine with ping-pong direction and per-row lengths. Tip: Shift + audition pad selects a row without sounding it.
+For Alex: a pad or keys part gated this way gives rhythmic backing that follows the clock without notes to program; an agent can change the gate rate between sections by menu or (r-build) by injected presses [inferred].
+
+## Record-to-arranger and grid tips from Ron Cavagnaro (second pass) [video: nkRGmWao0wE, rIPdeY7S2Kk, WU07jmudBVQ, 3LgkCNt-AhE, yaHdBgO0kJ8]
+- During record-to-arranger, **performance view moves are recorded too** (as song-level automation in the arranger); the stutter *trigger* is not recorded (rate is) [video: rIPdeY7S2Kk]. Stop automation recording with SONG or RECORD [video: nkRGmWao0wE].
+- Shift + SONG in the arranger opens the **arranger automation overview** (song-level params over time, e.g. master LEVEL fades in/out); CROSSSCREEN follows the playhead; HORIZONTAL + BACK clears that automation [video: rIPdeY7S2Kk].
+- Section repeats work while recording to the arranger: hold the section pad and turn SELECT for how many times it plays before moving on [video: nkRGmWao0wE].
+- Grid view: **learn one clip to a key/pad** so that key launches it [video: WU07jmudBVQ, c1.0]. **On 1.3.0 the gesture moved**: clip/section launch learning is in Song menu > MIDI Learn (hold the clip or section, send the note); LEARN + pad in grid green mode now learns the instrument / audio source instead [cl c1.3, CHANGELOG.mdx:426; video: U5nsEM77vLI]. See the MIDI learn bullets in midi-cv-and-remote.md. Shift + launch = immediate.
+- Grid blue mode: hold a clip + tap an empty slot copies it; hold a column + turn VERTICAL recolours the track [video: WU07jmudBVQ].
+- Export all clips: stop, hold SAVE + press RECORD (don't press RECORD first) [video: yaHdBgO0kJ8].
+- Name clips (hold pad + SELECT > Clip name, e.g. "INTRO"); the arranger shows the names when placing [video: wBb4Eganhpg].
+For Alex: learning each backing clip (or section) to a spare drum-trigger note via Song menu > MIDI Learn gives him foot/stick control of launches without MIDI Follow; launches quantize to the loop unless Shift [inferred].
