@@ -113,4 +113,4 @@ if __name__ == "__main__":
         if s == 0x99 and n in (38, 40) and v >= 6 and time.time() - last > 1.0:
             last = time.time()
             big = v >= 25
-            threading.Thread(target=throw, args=(95 if big else 70, 0.4 if big else 0.25, 3.0 if big else 1.8, MIX if big else (CH2_FX2,)), daemon=True).start()
+            threading.Thread(target=throw, args=(95 if big else 70, 0.4 if big else 0.25, 3.0 if big else 1.8, MIX if big else [CH2_FX2] + DELUGE), daemon=True).start()
