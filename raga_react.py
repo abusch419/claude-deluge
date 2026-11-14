@@ -13,6 +13,7 @@ MODES = {
     "bloom": "toms open the tanpura bright; kick swells it",
     "bend": "kick sags the tanpura's pitch like a loosened string; snare nudges it up",
     "all": "echo + bloom + bend",
+    "moth": "Black Moth: kick opens the bass pad, toms bend the detuned lead down like a tape slowing, hard snares nudge the bell up",
     "subtle": "steady drone; kick leans the pitch a hair, snares slowly warm the tone, toms open a little space",
     "brent": "kick bends the tanpura (scaled to Alex's kick); snares, ghosts too, open its tone and it settles back; toms throw it into echo and space",
 }
@@ -51,6 +52,14 @@ class React:
 
     def hit(self, n, v):
         m, loud = self.mode, v / 127
+        if m == "moth":
+            if n == KICK:
+                self.glide((1, 74), min(127, 70 + v), 0.02, SPB * 2)
+            if n in TOMS:
+                self.bend(-round(60 + 80 * min(1, v / 70)), 0.03, SPB * 3, ch=11)
+            if n in SNARE and v > 30:
+                self.bend(round(15 + 20 * min(1, v / 90)), 0.02, SPB, ch=7)
+            return
         if m == "subtle":
             if n == KICK:
                 self.bend(-round(4 + 8 * min(1, v / 60)), 0.05, SPB * 2)
