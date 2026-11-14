@@ -56,3 +56,8 @@ See `CLAUDE.md` (rules, jam checklist, lessons) and `docs/firmware-notes.md` (cu
 - 2026-11-13: Black Moth 1 song built (file only, untested); see docs/black-moth.md.
 
 - 2026-11-13: Raga Drone mode from Brent's tanpura.zip (his engine rendered in A). Song SONGS/CLAUDE/2026.11.13 Raga Drone 1.XML, sample SAMPLES/CLAUDE/BRENT_TANPURA_A.wav. See docs/raga-drone.md. upload.py now retries a timed-out chunk.
+
+## 2026-11-14 morning pickup
+- New modes tonight: Raga Dub, Steady Drone, Black Moth 2, Moth Run (all on SoundCloud playlist), Latin World (in progress).
+- Latin World 2 (A Dorian, 116): last pass simplified for Alex to find the groove: bass on 1 and 3 with a pickup, congas low on 1 and 3, open tones on 2/4, cabasa 8ths accented on 2 and 4, bell removed, NO dub echo. Not yet played to. Refs (YouTube audio in scratchpad): Trilok Gurtu "Shobharock", Cochemea "Maso Ye'eme", Masekela "Stimela".
+- Old SoundCloud uploads of Black Moth 2 / Moth Run (not in playlist) still up; deleting needs Alex's OK.
