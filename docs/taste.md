@@ -51,3 +51,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-11-13: Black Moth 2 blessed as a mode (hazy A synths, rough shekere on HAT NOISE swung half-time, wet drums with synced echo, Raga kit, drums buried with sub kick kept). Next ask: same kind of thing, more energetic.
 - 2026-11-13: Alex hates the TR-808 clave/woodblock ('awful'). Never use 808 Claves.
 - 2026-11-13: Alex hates the TR-808 clave/woodblock ('awful'). Never use 808 Claves (kit RIM and KICK rows still use it in Raga Drone 5/6, Black Moth 2, Moth Run 1).
+- 2026-11-14 (Alex, core rule): every mode needs a clear PULSE, a steady low hit he can lock to (he programmed one himself on a "Heavy Echo Drums" kit in Latin World: syncopated hits through the bar). Not that exact pattern, but always something like it. Build the pulse first, before bass lines, pads or percussion colour. A groove without a pulse is "boring, weird, fuzzy, hard to know where the groove goes".
