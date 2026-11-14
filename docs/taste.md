@@ -47,3 +47,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 
 - Authentic first, weird later (2026-11-12): build the real roots/dub band (his drums, electric bass, guitar skank, organ bubble, percussion) before any odd sounds.
 - Untested by Alex (2026-11-12, Dub Machine Play 3): FreePats CC0 fingered electric bass (Yamaha RBX), Telecaster Clean multisample skank, Linndrum congas + cabasa, VD late rim in heavy reverb, violent dry/soaked dub moves.
+- 2026-11-13: Alex liked toms plucking the tanpura sample high (A/E/G) as sympathetic strings: 'nice, that tracks'. Rule: reactive voices should come from the drone's own timbre, not new instruments (no tablas, no hang drums).
