@@ -94,3 +94,12 @@ For Alex: a pad or keys part gated this way gives rhythmic backing that follows 
 - Export all clips: stop, hold SAVE + press RECORD (don't press RECORD first) [video: yaHdBgO0kJ8].
 - Name clips (hold pad + SELECT > Clip name, e.g. "INTRO"); the arranger shows the names when placing [video: wBb4Eganhpg].
 For Alex: learning each backing clip (or section) to a spare drum-trigger note via Song menu > MIDI Learn gives him foot/stick control of launches without MIDI Follow; launches quantize to the loop unless Shift [inferred].
+
+## Third pass: details from transcripts
+- Record to arranger does **not** record stutter; mute toggles are captured on bar boundaries, so rapid on/off mutes won't print. Sequence fast mutes inside a clip instead [video: nkRGmWao0wE].
+- Song view sections: hold a section colour pad and turn to set how many times it repeats before moving on (a verse twice, then the chorus) [video: nkRGmWao0wE].
+- Arranger: recording automation into one instance of a clip changes every instance that shares it. Shift + press an instance makes it a standalone (white) copy first [video: EvJcnfoPGxU].
+- Grid view: Shift + launch switches immediately instead of at the loop end; deleting a clip in grid has no undo, save first [video: 3LgkCNt-AhE, WU07jmudBVQ]. Clips cannot be reordered in grid; move tracks in the arranger and grid follows [video: fk2l-3OTRi4].
+- Hold-vs-tap timing for momentary pads: Settings > Defaults > Hold press time [video: rIPdeY7S2Kk].
+- Performance view in c1.1 saved its layout to one `PerformanceView.XML` default, not per song [video: YykJfzpjMIM]; see file-formats.md for 1.3.
+- A fast-blinking PLAY button when an old song plays is the voice-culling warning; it does not always mean audible loss [video: gxnK2XJthYo; inferred meaning].

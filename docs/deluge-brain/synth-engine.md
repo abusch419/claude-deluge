@@ -103,3 +103,20 @@ For Alex: stems of a backing track in one kit, one row per stem, give an agent p
 - Multisample key ranges: in a multisampled synth Shift + BROWSE shows ranges like "A2-D2" (BOT/TOP = open-ended); HORIZONTAL picks the lower/upper bound, SELECT moves it, Shift + turn SELECT inserts a range above/below, Shift + SAVE deletes one [guide p.187].
 - Line input as oscillator: C3 plays the input at its own pitch; other notes pitch-shift it [guide p.195].
 - Preset folders: SAVE + SYNTH/KIT, type a folder name, hold SAVE until CREATE FOLDER, SAVE [guide p.25]. Moving a preset to another card = its XML plus a sample sub-folder of the same name [guide p.26] (card writes: Alex's yes).
+
+## Third pass: details from full transcript reads (official-era unless marked)
+- Vibrato rides LFO1's rate; sync LFO1 to change vibrato speed in time [video: pd1KYLvXVuE]
+- Priority (voice section) default medium; high keeps the sound when the CPU starts dropping voices [video: pd1KYLvXVuE]
+- Single-cycle waveforms load as a sample oscillator (Shift+TYPE -> SAMPLE, Shift+BROWSE); wavetable mode handles them better [video: pd1KYLvXVuE]
+- Random hi-hat: noise osc level patched to RANDOM + short decay, sustain 0; LFO on decay for slow movement [video: pd1KYLvXVuE]
+- Osc 2 level patched to ENV2 with long attack: osc 2 fades in after a sample on osc 1 ends [video: pd1KYLvXVuE]
+- Arp octaves 1-8, gate = note length share, sync off -> free ARP RATE [video: pd1KYLvXVuE]
+- FM: in FM mode the upper/lower gold knobs (cutoff/res strip, labelled FM) are FM MOD 1 / MOD 2 amounts; modulator TRANSPOSE sets its ratio. Ratios: +12 semis = 1:2, +19 semis +2 cents = 1:3; guide has a full ratio table (1:2..1:12) [video: BykNmbJ6nG8]
+- FM 8 "algorithms" built by hand: C1 alone; M1->C1; M1+M2->C1; M2->M1->C1 (Shift+DESTINATION over FM MOD 2 -> MOD 1); same four with carrier 2 up. DESTINATION over FM MOD 1 says SOON. No filter in FM on official fw (c1.2 adds optional FM filters) [video: BykNmbJ6nG8]
+- FM drums in kits: audition pad + SYNTH opens the row's synth; FM kick = transpose patched to ENV2; FM cymbal = feedback + carrier 2 up an octave + decay patched to RANDOM, mono polyphony so hits cut each other [video: BykNmbJ6nG8]
+- Ring mod output = sum and difference of the two osc frequencies: both osc on the same note sound an octave up; osc 1 +12 gives a fifth-above tone plus the root. PW works as a waveshaper in ring mod. Use: risers/FX, then resample them into a kit row [video: -pujFVANOxY]
+- Sample load options (long-press SELECT in the browser): MULTISAMPLE (folder), basic/single-cycle WAVEFORM, WAVETABLE [video: oSLIhBLWnJM]
+- Wavetable auto-mapping: loading a wavetable sets the gold strip to CUSTOM 2/3: upper = wavetable position, lower = LFO2 depth on position. With wavetables on both oscs, lower gold = osc 2 position. Wavetables can go through ring mod [video: oSLIhBLWnJM]
+- Correct way to modulate an LFO's rate: Shift + LFO2 RATE, then Shift + LFO1 pad (slow blink). Pressing SELECT and picking LFO1 inside a cable instead modulates that cable's depth [video: oSLIhBLWnJM]
+- Wavefold (c1.0): Shift + the unlabelled pad between SATURATION and LPF FREQUENCY; works on sine/triangle, little on square; patch it to ENV2 for more [video: fk2l-3OTRi4]
+- Grain c1.0 "feedback" picks grain type by range 0-10 / 11-20 / 21-30 (default) / 31-40 / 41-50; CPU heavy, one track only, resample [video: fk2l-3OTRi4] (1.3 changed Grain, see pass 4)

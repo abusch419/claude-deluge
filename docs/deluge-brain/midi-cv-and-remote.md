@@ -116,3 +116,9 @@ For Alex: an agent sending Follow CCs should assume Jump unless the takeover set
 - Reverb sidechain (sound menu FX > Reverb > Reverb sidechain > Volume ducking): AUTO (takes the sidechain of the sound with the most reverb) or 0-50 [guide p.228].
 - **Incoming controller moves are recorded as automation** whenever RECORD is on and the clip is playing (learned params; velocity too). A param with automation shows a dot after its name when assigning a knob. Erase recorded CC automation: record again while holding Shift and moving the controller [guide p.246]. For Alex: if the Deluge is recording (record-to-arranger or a live take) while an agent sends MIDI Follow CCs, those moves likely land in the clip as automation [inferred: Follow CCs take the same param path; verify before relying on it either way].
 - MIDI clip channel from song view: hold the clip row + turn SELECT (1-16; MIDI button flashes) [guide p.257].
+
+## Third pass: details from transcripts
+- MIDI Follow menu (c1.1): up to three controller channels (A/B/C), a feedback channel (set NONE if the controller can't take CCs back) and "display parameters" (shows the param name on screen when a CC arrives) [video: avUcqCHGcUs].
+- c1.1 added MIDI learn of song and kit AFFECT ENTIRE params [video: k_PtJMUhgh0].
+- Clock in from Ableton: Settings > T-CLOCK (trigger clock) input stays AUTO (PPQN is for analog clocks); MIDI > clock in ON [video: 50mt-7LorhQ].
+- CV: S-trig pulls up to 5 V or 12 V set by a small switch behind the front panel (10k pull-up); V-trig = positive voltage while on. Gates 3/4 can carry trigger clock and run out with a PPQN setting. Volts/oct per output goes up to 2 V/oct or Hz/V [video: Cf509wo2GWg; guide CV chapter].

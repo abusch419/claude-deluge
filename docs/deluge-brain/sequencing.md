@@ -116,3 +116,13 @@ For Alex: riding arp **note probability** down and up is a one-knob "sparser/den
 ## From the official Guidebook 4.1, sequencing (second pass)
 - **Scale detection**: with notes already in a chromatic clip, turning SCALE on picks the best-fit scale and root from those notes and flashes its name [guide p.51].
 - **Copy automation between params**: select the source pair (e.g. LEVEL/PAN), LEARN + press the gold knob for that param ("AUTOMATION COPIED"); select the destination pair, Shift + LEARN + press its gold knob ("AUTOMATION PASTED"); one param at a time, undoable. Stutter can't be automated (official) [guide p.69].
+
+## Third pass: details from transcripts
+- Recording MIDI from a DAW: the Deluge quantizes recorded notes to the record quantization; set it finer (32nds) or fast notes land wrong, then crop the clip to length with Shift + turn HORIZONTAL [video: ttQjEc0mUtE].
+- Zoomed out, a white pad means "a note is in this span but not exactly on the shown step"; zoom in to see it. Clips can be thousands of bars long (alt playback start helps there) [video: hUF1IV93PvA].
+- Humanize/quantize (hold audition + turn TEMPO, c1.0) is destructive: original positions are not kept [video: fk2l-3OTRi4].
+- Automation with exact ramp ends: hold two step pads, lower gold sets the left value, upper gold the right value [video: fk2l-3OTRi4]. The interpolation toggle (press SELECT in automation view) only affects newly drawn automation; redraw after switching [video: fk2l-3OTRi4, P6d6wghIYNA].
+- MIDI clips' CC lanes drew stepped in c1.0 (no interpolation when drawn); recorded knob motion is smooth [video: KR3xTCeQj0Y].
+- c1.1: keyboard views retrigger a held note when pressed again; converting a non-empty synth/MIDI/CV clip to a kit (or back) is blocked; changing preset in song or arranger view changes every clip of that instrument, in clip view only that clip [video: k_PtJMUhgh0].
+- c1.1 added scales incl. melodic minor, Hungarian minor, Marva, Indian, Arabian, Hirajoshi, blues, pentatonic minor, plus 5- and 6-note scales [video: k_PtJMUhgh0].
+- Chord keyboard row mode intervals were "still in development" in c1.2 [video: lBg1vCwBG0o]; check `chord_keyboard.mdx` for 1.3.

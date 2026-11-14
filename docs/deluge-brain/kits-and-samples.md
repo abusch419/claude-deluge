@@ -102,3 +102,11 @@ For Alex: (1) a Looper-mode audio clip on his drum mic channel puts his live kit
 - In **Looper** mode the red pad overdubs into the same clip (pedal-style sound-on-sound); in **Player**/**Sampler** each take goes to a new clip.
 - Select a different clip first to change the template; new takes land in the first unused clip of that column.
 For Alex: set a template audio clip with his drum-bus FX once, then each LAYERING LOOP press stacks a new fixed-length drum layer he can mute per take [inferred from video].
+
+## Third pass: details from transcripts
+- Manual ("lazy") slicing (c1.0): after OK there is no way back into the slicer; edit slices row by row afterwards [video: fk2l-3OTRi4].
+- Kit row randomizer (audition + RANDOM) picked from only 25 files per folder in c1.0; from c1.1 it uses the whole folder [video: fk2l-3OTRi4].
+- KIT + Shift + DELETE removes all unused rows; hold a row + DELETE removes one [video: fk2l-3OTRi4].
+- Resampling writes into a `RESAMPLE` folder on the card [video: 7HK8_cKsAOY].
+- DX7 patches: changing to another patch goes back through the DX7 load browser; the knob doesn't step through patches [video: T0hJ3IyWAuE].
+- c1.1: new slices get their playback mode from a default setting (one-shot under 2 s) [video: k_PtJMUhgh0].
