@@ -13,6 +13,7 @@ MODES = {
     "bloom": "toms open the tanpura bright; kick swells it",
     "bend": "kick sags the tanpura's pitch like a loosened string; snare nudges it up",
     "all": "echo + bloom + bend",
+    "brent": "kick bends the tanpura (scaled to Alex's kick); snares, ghosts too, open its tone and it settles back; toms throw it into echo and space",
 }
 
 
@@ -49,6 +50,16 @@ class React:
 
     def hit(self, n, v):
         m, loud = self.mode, v / 127
+        if m == "brent":
+            if n == KICK:
+                self.bend(-round(20 + 40 * min(1, v / 60)), 0.04, SPB * 1.5)
+            if n in SNARE:
+                self.open = min(127, self.now[LPF] + 3 + v // 6)
+                self.glide(LPF, self.open, 0.02, SPB * 3)
+            if n in TOMS:
+                self.glide(ECHO, ECHO_MAX, 0.03, SPB * 4)
+                self.glide(VERB, 100, SPB * 0.25, SPB * 6)
+            return
         if m in ("echo", "all") and n in SNARE:
             self.glide(ECHO, round(16 + 8 * loud), 0.03, SPB * 4)
             self.glide(DRY, 0, 0.03, SPB * 1.5)
