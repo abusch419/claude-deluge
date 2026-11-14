@@ -19,4 +19,4 @@ Different lengths so it drifts instead of looping. No drums, no drop-outs. Other
 - Tempo really reads 92 on the Deluge (fraction computed from the 100/70 BPM songs).
 - Ghostly Sines as bass may be thin; the Detuned Saw Pad was tuned as a short fuzzy hit for Brent's drone and may be too short or harsh as a lead. Swap by ear.
 - No extra warble added yet; next step is LFO vibrato on chords and lead once Alex hears it.
-- Black Moth 2: Raga kit added (snare cabasa, rim clave, kick tick, toms tanpura plucks, ch10 from 35). Alex's favourite perc = RIDE SIZZLE noise playing the swung half-time pattern ('like a shekere but rough'); HAT NOISE version was the wrong one.
+- Black Moth 2: Raga kit added (snare cabasa, rim clave, kick tick, toms tanpura plucks, ch10 from 35). Alex's favourite perc = HAT NOISE playing the swung half-time pattern ('like a shekere but rough'); he dislikes RIDE SIZZLE.
