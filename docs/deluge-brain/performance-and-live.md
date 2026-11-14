@@ -103,3 +103,11 @@ For Alex: learning each backing clip (or section) to a spare drum-trigger note v
 - Hold-vs-tap timing for momentary pads: Settings > Defaults > Hold press time [video: rIPdeY7S2Kk].
 - Performance view in c1.1 saved its layout to one `PerformanceView.XML` default, not per song [video: YykJfzpjMIM]; see file-formats.md for 1.3.
 - A fast-blinking PLAY button when an old song plays is the voice-culling warning; it does not always mean audible loss [video: gxnK2XJthYo; inferred meaning].
+
+## Pass 6: Guidebook 4.1 Song view chapter (p.136-151) details
+- Armed clips show a loop countdown on screen; turn SELECT while it shows to wait more or fewer loops, press SELECT to cancel the arm [guide p.139-140].
+- Solo a clip: hold HORIZONTAL + its launch pad (arms for the next loop); add Shift for immediate; press the launch pad again to un-solo [guide p.141].
+- Only one clip per instrument plays at a time: two clips on the same preset stop each other [guide p.137]. To reuse a preset as a separate instrument: LOAD + SYNTH/KIT, pick it, hold LOAD until CLONE (e.g. 10A) [guide p.144].
+- Section repeats: hold a section pad + turn SELECT: INFINITE (default), a number, or LAUNCH NON-EXCLUSIVELY [guide p.145-146] (1.3 adds Launch Exclusively sections [cl c1.3]).
+- Loading a song while playing waits for the current loop; hold LOAD to finish loading first, release to arm ("SONG WILL BEGIN..."); TEMPO + LOAD keeps the current tempo [guide p.150]. For Alex's set changes this is the gapless way to switch songs; an agent must not do it without his yes.
+- Deleting a clip in song view has no undo [guide p.143].

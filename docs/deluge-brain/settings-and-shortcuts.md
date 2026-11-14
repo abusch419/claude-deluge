@@ -133,3 +133,15 @@ The source table has 16 x-columns (0-15); in column 15 a plain press is a patch-
 | Manual tempo double/half against incoming clock | hold LEARN + turn TEMPO | [guide p.250] |
 | Nudge MIDI sync by one clock | HORIZONTAL + turn TEMPO (shows NUDGE) | [guide p.243] |
 | Default mute/launch pad colours | Settings > Pads | [guide p.281] |
+
+## Pass 6: Guidebook 4.1 System chapter (p.276-290), with community changes
+- Settings defaults for new songs: tempo, swing, key, scale (incl. RANDOM), velocity (default 64), resolution (96...6144, default 384), bend range 0-96 semitones (default 12), swing interval (16th) [guide p.276]. Only swing interval is stored in the song; the rest are machine settings [guide p.277].
+- Pad colours for mute/launch states (active, muted, stopped, soloed) in Settings > Pads [guide p.276].
+- Pad brightness: Shift + LEARN + turn VERTICAL; display refresh for filming: hold CLIP + turn SELECT (keep between 8 and 200); neither is saved [guide p.281].
+- Factory reset: hold SELECT while powering on [guide p.277]. On 1.3 there is also Settings > Reset (flash, community features, MIDI Follow, MIDI devices, factory) [cl c1.3]. **Agents never do either.**
+- Firmware update: one `.bin` in the card root, hold Shift while powering on [guide p.279-280]. **Never an agent action, and never before a show** (`../../CLAUDE.md`).
+- CPU (official notes, still the right mental model on 1.3): under load the Deluge drops voices, releasing and oldest first. Rough capacity: ~110 plain sample voices or ~64 simple synth voices. Heaviest: analog delay, time stretch, independent pitch/speed (incl. live input), unison (multiplies), arps in POLY with long release. Every loaded sound costs a little even when silent; 50-100+ loaded sounds starts to hurt, so don't import huge sample folders as kits. A multisample counts as one sound [guide p.288]. On 1.3, check Settings > Voice usage [src: gui/ui/menus.cpp:1051].
+- Interpolation: 16-point windowed sinc since official 2.1; under CPU overload it may fall back to linear [guide p.289].
+- RAM 64 MB for synths, params and notes (over 2 million notes); samples stream from the card. Ejecting the card mid-play stops playing samples until reinserted [guide p.289]. Loading a sample-heavy song while another plays can drop sounds for the first seconds [guide p.289].
+- USB host: needs DC power (not battery); one hub, up to four devices ("MAXIMUM NUMBER OF USB DEVICES ALREADY HOSTED"); reboot before reconnecting a computer [guide p.290].
+- Official quick reference extras: nudge clock = press HORIZONTAL + turn TEMPO; metronome = Shift + TAP TEMPO; swing = Shift + turn TEMPO; 1 BPM steps = push-turn TEMPO (community fine tempo makes plain turns 1 BPM; push-turn is then coarse) [guide p.282; cl c1.0]; arranger clear = hold HORIZONTAL + BACK; solo in arranger = hold HORIZONTAL + MUTE [guide p.283-284].
