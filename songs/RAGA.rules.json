@@ -1,0 +1,201 @@
+{
+  "song": "Raga Drone 1 Drums",
+  "song_file": "2026.11.13 Raga Drone 2.XML",
+  "bpm": 70,
+  "key": {
+    "root": "A",
+    "root_midi": 45,
+    "scale": "mixolydian",
+    "mode_notes": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9,
+      10
+    ]
+  },
+  "port": "Deluge Port 1",
+  "channels": {
+    "drone": 9,
+    "toms": 3,
+    "ride": 4,
+    "hat": 5,
+    "sitar": 9
+  },
+  "drums": {
+    "channel": 10,
+    "kick": 35,
+    "snare": 38,
+    "toms": {
+      "low": 43,
+      "mid": 45,
+      "high": 48
+    },
+    "ride": [
+      51
+    ],
+    "hats": {
+      "closed": 42,
+      "open": 46,
+      "pedal": 44
+    }
+  },
+  "drone": {
+    "notes": [
+      60
+    ],
+    "velocity": 55
+  },
+  "combo": {
+    "window_ms": 60
+  },
+  "wobble": {
+    "rate_hz": 5.0,
+    "min_depth": 1500,
+    "max_depth": 8191,
+    "min_s": 2.0,
+    "max_s": 5.0,
+    "update_hz": 80
+  },
+  "tom_notes": {
+    "low": 57,
+    "mid": 64,
+    "high": 67
+  },
+  "note_length_s": {
+    "toms": 0.4,
+    "ride": 0.1,
+    "hat": 0.04
+  },
+  "echo_cc": {
+    "delay": 52,
+    "reverb": 91,
+    "min": 20,
+    "max": 100
+  },
+  "hat_delay_cc": {
+    "cc": 52,
+    "min": 10,
+    "max": 70
+  },
+  "brightness": {
+    "start": 0.2,
+    "full_scale_bars": 8,
+    "cutoff_cc": 74,
+    "cutoff_min": 30,
+    "cutoff_max": 96,
+    "richness_cc": 26,
+    "richness_min": 0,
+    "richness_max": 90
+  },
+  "notes": "Raga Drone: Brent's tanpura (Sitar track, ch 9, note 60 = A) is the drone voice; wobble swaps it with Ghostly Sines. Laser toms on ch 3.",
+  "ghost": {
+    "channel": 11,
+    "preset": "SYNTHS/054 Ghostly Sines.XML",
+    "volume": 0.6
+  },
+  "drone_voices": {
+    "channels": [
+      9,
+      11
+    ],
+    "shift": [
+      0,
+      -15
+    ],
+    "presets": [
+      "Brent's tanpura (Sitar track)",
+      "Ghostly Sines an octave down"
+    ]
+  },
+  "overtones": {
+    "every_kicks": [
+      5,
+      12
+    ],
+    "stages": [
+      {
+        "name": "major 9: sine with noise sizzle, slow fade",
+        "channels": [
+          11,
+          13
+        ],
+        "notes": [
+          69,
+          73,
+          76,
+          80,
+          83
+        ],
+        "length_s": [
+          4,
+          8
+        ],
+        "presets": [
+          "SYNTHS/054 Ghostly Sines.XML",
+          "Noise Lead track reshaped into pure noise sizzle"
+        ]
+      },
+      {
+        "name": "dominant 7: saw pad fuzz hit, delay echo",
+        "channels": [
+          12
+        ],
+        "notes": [
+          69,
+          73,
+          76,
+          79
+        ],
+        "length_s": [
+          0.3,
+          0.6
+        ],
+        "presets": [
+          "SYNTHS/139 Detuned Saw Pad.XML"
+        ]
+      },
+      {
+        "name": "minor 6: soft laser",
+        "channels": [
+          3
+        ],
+        "notes": [
+          69,
+          72,
+          76,
+          78
+        ],
+        "length_s": [
+          0.4,
+          1.0
+        ],
+        "presets": [
+          null
+        ]
+      },
+      {
+        "name": "major: tanpura",
+        "channels": [
+          9
+        ],
+        "notes": [
+          67,
+          72
+        ],
+        "length_s": [
+          4,
+          8
+        ],
+        "presets": [
+          "SAMPLES/CLAUDE/TANPURA_A.wav on the Sitar track"
+        ]
+      }
+    ],
+    "noise_volume": 0.35,
+    "cycle_bars": 32
+  },
+  "wobble_every_kicks": 25
+}

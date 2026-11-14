@@ -24,7 +24,7 @@ class Judge:
 
 def panic(why):
     print(f"GUARD: {why} -> cutting sound", flush=True)
-    subprocess.run(["pkill", "-f", "dub.py|drone.py|tempo.py|dubprobe.py"])
+    subprocess.run(["pkill", "-f", "[Pp]ython.* (dub|drone|tempo|dubprobe)\\.py"])
     o = rtmidi.MidiOut()
     if "Deluge Port 1" not in o.get_ports():
         print("GUARD: Deluge not connected, nothing to cut", flush=True)
@@ -46,7 +46,7 @@ def demo():
 
 
 def run():
-    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-f", "avfoundation", "-i", ":5", "-af", "pan=mono|c0=c6+c7",
+    ff = subprocess.Popen(["ffmpeg", "-v", "error", "-f", "avfoundation", "-i", ":5", "-af", "pan=mono|c0=0.5*c6+0.5*c7",
                            "-ar", str(RATE), "-f", "f32le", "-"], stdout=subprocess.PIPE)
     j, last = Judge(), 0
     while True:

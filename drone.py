@@ -1,7 +1,7 @@
 import json, math, os, random, sys, time
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
-RULES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "songs", "DRONE A.rules.json")
+RULES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "songs", next((a.split("=",1)[1] for a in sys.argv if a.startswith("--rules=")), "DRONE A.rules.json"))
 
 
 class Drone:
@@ -237,6 +237,10 @@ def run():
     ins, outs = rtmidi.MidiIn(), rtmidi.MidiOut()
     ins.open_port(ins.get_ports().index(r["port"]))
     ins.ignore_types(timing=False)
+    kit = None
+    if "Preview Kit" in " ".join(rtmidi.MidiIn().get_ports()):
+        kit = rtmidi.MidiIn()
+        kit.open_port(next(i for i, p in enumerate(kit.get_ports()) if p.startswith("Preview Kit")))
     last_clock = 0
     last_tick = time.perf_counter()
     outs.open_port(outs.get_ports().index(r["port"]))
@@ -247,7 +251,7 @@ def run():
         while True:
             now = time.perf_counter()
             msgs = []
-            while (msg := ins.get_message()):
+            while (msg := ins.get_message() or (kit and kit.get_message())):
                 b = msg[0]
                 if b == [0xFA]:
                     d.beat = 0

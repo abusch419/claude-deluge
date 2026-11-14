@@ -9,3 +9,9 @@ From Brent's "raga machine" email (2026-11-13, tanpura.zip): his own tanpura eng
 - Proven on the mixer 2026-11-13: playing mean -25 dB, max -13 dB; silent within about a second of stop.
 - Open: exact tuning on the Deluge is unconfirmed. FFT peaks on the mixer don't line up cleanly with the render (buzz partials move). Trust Alex's ear; tune with `transpose`/`cents` in the builder.
 - Preview drummer: `songs/2026.11.13 Raga Drone 1 Drums.XML` adds a DRUMS kit (VD Late acoustic samples, learned to MIDI ch 11 from note 36, so Alex's ch 10 kit can't fire it). `preview_kit.py` follows the Deluge clock: plays the groove on that kit and sends Alex's own kit notes (ch 10: kick 35, snare 38, toms 43/45/48) on a virtual port "Preview Kit", so anything listening to his drums reacts the same. His turn: `pkill -f preview_kit.py`. Hats/cymbals sound only (his don't send MIDI).
+
+## Raga Drone 2: Brent's full drum design on the tanpura (2026-11-13)
+- Song `SONGS/CLAUDE/2026.11.13 Raga Drone 2.XML` = Raga Drone 1 Drums with the always-on Sitar note removed, so the drums play the drone.
+- Run: `preview_kit.py` (digital drummer), then `python3 drone.py --rules=RAGA.rules.json` (Brent's rules: kick+snare+floor tom toggle, kick wobble, ghost overtones and chord cycle, laser toms, ride brightens, hat darkens). Tanpura is the drone voice (ch 9, note 60 = A); every 25th kick swaps it with Ghostly Sines.
+- Live `writeNotes` can't remove a note outside the song's scale (firmware `rowTargetError`), so that one change went through a new song file.
+- guard.py was summing L+R (+6 dB) and fired "too loud" constantly, killing drone.py and cutting sound. Now averages; pkill pattern only matches python processes.
