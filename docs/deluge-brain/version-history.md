@@ -49,3 +49,26 @@ Full list [cl]:
 ## After 1.3.0
 Nightly and beta builds exist (2026-11-14) with unreleased features; the live delugecommunity.com may describe them. Don't assume anything there is on Alex's device.
 Alex's custom remote-control builds (r3..r9) sit on top of 1.3.0: see midi-cv-and-remote.md.
+
+## Pass 7: known issues on 1.3.0 and what's coming (GitHub, 2026-11-14)
+Read-only via `gh issue list/view`, `gh pr list`, `gh release list` on SynthstromAudible/DelugeFirmware.
+
+**Open issues that matter for Alex's live use** (status open on 2026-11-14 unless noted):
+- #5316 hard freeze on the 1.3 branch while editing an audio clip's FX from the arranger (2026-11-14). #5250 freeze scrolling audio clip options (reported on an old beta; maintainer asked for a retest on 1.3.0). #5207 crash loading samples into a kit (Discord report, 2026-10-29). Treat audio-clip FX editing in arranger and kit sample loading as "not mid-show" [inferred].
+- #4826 under heavy CPU load, **kit and audio clips drift behind the beat** instead of dropping voices (stretched drum loops in kits reproduce it). Relevant to backing tracks under live drums: watch Voice usage, avoid many STRETCH loops at once [inferred].
+- #4975 in row view, status pad + SELECT (enter clip settings) also toggles the clip's mute; with playback on you get a countdown. Agents and Alex: expect a mute change when using that gesture.
+- #4978 UNDO after a looper take can unmute the previously selected track.
+- #4749 MIDI CC automation whose whole lane is 0 never sends the 0.
+- #3250 record count-in always clicks the metronome, even with the metronome off.
+- #4294 MIDI program change skipping values on 1.3 beta (a patch may already be merged; unconfirmed).
+- #4740 dragging tempo very low with a synced delay at high amount clicks; maintainers call it expected ("don't do that").
+- #4804 threshold recording to an audio clip glitches at the end of a take (plays back fine).
+- #4926 drone notes ignore probability/iterance/fill; #2939 master transpose cuts drone notes until retriggered.
+
+**Fixed after 1.3.0 on the release/1.3 branch** (merged 2026-11-08..13; would come as a 1.3.x build, none released yet): sound editor undo crash (#5265), always send note-off before note-on (#5266), Windows 11 USB clock CIN 0x5 (#5286), sample randomization crash (#5287), session row audio input source menu crash (#5293), USB host recovery (#5294), preset scrolling section name (#5295), sound editor crash from the settings menu (#5302), CV clip automation SELECT (#5310) [gh pr list --base release/1.3].
+
+**Coming on main (nightly), not in 1.3.0**: envelope curves (#5296), better threshold recording OLED UI (#5229), faster reverb (#5256), faster interpolation (#5252), voice culling based on predicted margin (#5277), time-stretch hop fix (#5273). Feature requests opened this week: arranger looping (#5304), move sections in grid (#5303), edit all clips of a track (#5305). The main-branch changelog has no "next version" section yet (diff against the 1.3.0 copy only flips the "Latest release" badge). Releases: nightly and beta builds dated 2026-11-14 exist; latest stable is v1.3.0 [gh release list].
+Rule unchanged: no firmware change right before a show.
+
+**Forums and Reddit**: Reddit JSON endpoints (www and old.reddit) returned HTTP 403 on 2026-11-14; web search found no 1.3-specific Reddit threads. Synthstrom forum hits were older (official 4.1.3 OLED freezes, c1.0 arranger crash, low battery glitching, an interrupt-controller freeze bug developers asked beta users to test). Nothing 1.3-specific; gap stays open.
+Sources: https://forums.synthstrom.com/discussion/comment/22274 , https://www.elektronauts.com/t/synthstrom-audible-deluge-inc-open-source-development/29613?page=147
