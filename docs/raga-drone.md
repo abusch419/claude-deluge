@@ -15,3 +15,4 @@ From Brent's "raga machine" email (2026-11-13, tanpura.zip): his own tanpura eng
 - Run: `preview_kit.py` (digital drummer), then `python3 drone.py --rules=RAGA.rules.json` (Brent's rules: kick+snare+floor tom toggle, kick wobble, ghost overtones and chord cycle, laser toms, ride brightens, hat darkens). Tanpura is the drone voice (ch 9, note 60 = A); every 25th kick swaps it with Ghostly Sines.
 - Live `writeNotes` can't remove a note outside the song's scale (firmware `rowTargetError`), so that one change went through a new song file.
 - guard.py was summing L+R (+6 dB) and fired "too loud" constantly, killing drone.py and cutting sound. Now averages; pkill pattern only matches python processes.
+- Feedback runaway 2026-11-13: tom echo CC 52 went up to 100 on hard hits (runaway starts ~CC 69). Capped at 55 (toms) / 50 (hat). Song reload was the only thing that silenced it.

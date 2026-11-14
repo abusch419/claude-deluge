@@ -73,12 +73,12 @@
     "delay": 52,
     "reverb": 91,
     "min": 20,
-    "max": 100
+    "max": 55
   },
   "hat_delay_cc": {
     "cc": 52,
     "min": 10,
-    "max": 70
+    "max": 50
   },
   "brightness": {
     "start": 0.2,
