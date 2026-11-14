@@ -4,7 +4,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 sys.path.insert(0, REPO)
 import live
+import deluge
 
+SCREEN = {"px": None, "t": 0}
 STATE = {"song": None, "clips": [], "file": None, "err": None, "t": 0}
 LOCK = threading.Lock()
 
@@ -84,14 +86,35 @@ def poll():
         time.sleep(2)
 
 
+def poll_screen():
+    d = None
+    while True:
+        try:
+            d = d or live.connect()
+            while d.i.get_message():
+                pass
+            d.o.send_message(deluge.SCREEN_REQ)
+            end = time.time() + 2
+            while time.time() < end:
+                m = d.i.get_message()
+                px = m and deluge.screen_pixels(m[0])
+                if px:
+                    SCREEN.update(px=["".join(map(str, r)) for r in px], t=time.time())
+                    break
+                time.sleep(0.003)
+        except Exception:
+            d = None
+        time.sleep(0.4)
+
+
 class H(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *a, **k):
         super().__init__(*a, directory=HERE, **k)
 
     def do_GET(self):
-        if self.path == "/state":
+        if self.path in ("/state", "/screen"):
             with LOCK:
-                body = json.dumps(STATE).encode()
+                body = json.dumps(STATE if self.path == "/state" else SCREEN).encode()
             self.send_response(200)
             self.send_header("Content-Type", "application/json")
             self.end_headers()
@@ -105,4 +128,5 @@ class H(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     assert knob("0x00000000") == 25 and knob("0x80000000") == 0 and knob("0x7FFFFFFF") == 50
     threading.Thread(target=poll, daemon=True).start()
+    threading.Thread(target=poll_screen, daemon=True).start()
     http.server.ThreadingHTTPServer(("127.0.0.1", 8766), H).serve_forever()
