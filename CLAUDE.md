@@ -90,3 +90,4 @@ The proven dub setup (Deluge band + QU-16 dub engineer + Logic stems + bounce + 
 - Talk in one plain sentence unless he asks for more.
 - Bounces: never open them in QuickTime; just save to ~/Desktop/claude jam archive/ and say the file name (Alex previews in Finder). (2026-11-13)
 - Bounces: Alex's headphone mix (Logic track 'dub mix' = QU Mix 5-6) is the balance he hears and likes ('what I'm hearing in Logic is perfect'). Default bounce = that file, loudness-normalised. Let him hear a bounce before uploading to SoundCloud. (2026-11-13)
+- Every bounce: trim leading/trailing silence (silencedetect -50 dB) before handing it over. (2026-11-13: Moth Run had 31 s of dead air.)
