@@ -1,0 +1,44 @@
+# Deluge brain: everything the Deluge can do, up to Alex's firmware
+
+Written 2026-11-14 for any agent working with Alex's Synthstrom Deluge. Plain English first, then buttons and sources.
+Deep reference (file:line level, SysEx bytes, XML encodings, CC tables) stays in `../firmware/`; this folder is the feature guide and links there instead of repeating it.
+
+## Which firmware Alex runs
+- Device: **community firmware 1.3.0 "Derbyshire"** (stock release, tag `v1.3.0`, released 2026-11-04 per `gh release list`). Upgraded 2026-11-09; identity request answers 1.3.0 (`docs/firmware-notes.md:38-39`).
+- Custom builds: Claude-built remote-control firmware on branch `claude/newclip` in `~/dev/deluge/DelugeFirmware` (v1.3.0 + 31 commits, HEAD `581a684c`, 2026-11-11). `docs/status.md:54` calls the current one "r9": `~/dev/deluge/builds/deluge-v1.3.0-r9.bin` (1781580 bytes, sha256 b51743c3e4ca941d..., built 2026-11-11 11:13, matching HEAD 581a684c at 11:14 [inferred match by time]). `docs/firmware-notes.md` documents only r3 to r8, each marked "not flashed yet"; r9 adds 3e032c92 (docs) and 581a684c (loadSong keeps the song browser as current UI while the old song is gone) on top of r8. **Whether r9 is on the device is unverified**: check with Alex or an identity/remote ping before using any r-build command. See [midi-cv-and-remote.md](midi-cv-and-remote.md).
+- Display: inferred OLED (his card holds `Deluge-Guidebook-4p1-OLED.pdf`, backup `~/DelugeBackups/sd-2026-11-08`). Not confirmed on the device.
+- KB correction: `docs/firmware/README.md` "Alex's device right now: Firmware 1.1.1" is stale; it has been 1.3.0 since 2026-11-09 (`docs/firmware-notes.md:38`).
+
+## Files
+| File | What's in it |
+|---|---|
+| [views-and-visualization.md](views-and-visualization.md) | Every view: song row/grid, arranger, clip, keyboard layouts, automation, velocity, performance, waveform, browser, OLED vs 7-seg, VU meter |
+| [sequencing.md](sequencing.md) | Notes, probability/iterance/fill, euclidean, arp 2.0, randomizer, scales, transpose, patterns, recording |
+| [synth-engine.md](synth-engine.md) | Subtractive/FM/ringmod/wavetable/DX7, oscillators, filters, 4 envs, 4 LFOs, mod matrix, unison; building sounds live; how an agent designs/tweaks sounds |
+| [kits-and-samples.md](kits-and-samples.md) | Kits, slicing, multisamples, time stretch, drum randomizer, kit arp, audio clips, sampling, looping |
+| [fx-and-mixing.md](fx-and-mixing.md) | FX chain, mod FX, reverb models, delay, compressors, sidechain, stutter, EQ, song-level mixing, audio export |
+| [midi-cv-and-remote.md](midi-cv-and-remote.md) | MIDI learn, MIDI Follow, takeover, global commands, clock, CV/gate, device definitions, SysEx + Mac remote control |
+| [performance-and-live.md](performance-and-live.md) | Launching, sections, fill/once clips, macros, performance view, live looping, record to arranger, recipes for Alex's drum jams |
+| [file-formats.md](file-formats.md) | Card folders, what each file is, pattern files, settings files, version compatibility |
+| [settings-and-shortcuts.md](settings-and-shortcuts.md) | Settings tree, community features menu, full button-combo cheat sheet |
+| [version-history.md](version-history.md) | What each community release added (1.0 to 1.3), plus what only official firmware had |
+| [sources.md](sources.md) | Every URL and video, tiered, with a release x feature coverage table |
+
+## Source tags used everywhere
+- `[cl]` community changelog shipped with v1.3.0: `~/dev/deluge/fw-v1.3.0/website/src/content/docs/changelogs/CHANGELOG.mdx`
+- `[cf §x]` feature overview: `.../docs/features/community_features.mdx`, section number
+- `[doc: name]` another page under `.../website/src/content/docs/` (version-matched copy of delugecommunity.com)
+- `[src: path:line]` firmware source in `~/dev/deluge/fw-v1.3.0/src/deluge/`
+- `[video: id]` YouTube transcript (see sources.md); `[forum: ...]` forum post
+- `[unverified]` not confirmed in source or docs; `[inferred]` reasoned, not read
+
+## Top rules for agents (carry these everywhere)
+- Read only toward the device unless Alex says yes to the exact action. Never write/move/delete on the SD card or the backup.
+- Never send firmware-load, debug or other dangerous SysEx: list in `../firmware/midi-usb-sysex.md` §8.
+- No autosave; Load Song gives no unsaved-changes warning (`../firmware/README.md`).
+- Songs saved on 1.3.0 don't load on older firmware (commit 14366c40, `../firmware/README.md`).
+- No firmware changes right before a show.
+- Record-to-arranger (hold RECORD + press SONG while stopped) **clears the arrangement after the scroll position** before recording [src: gui/views/session_view.cpp:258-271].
+
+## Hardware in one paragraph [video: aBeeDwukpTs, baNWSA69ock]
+16x8 RGB pads (not velocity sensitive; velocity comes from settings, sidebar controls or external MIDI) plus two side columns; 2 gold knobs with a parameter-pair strip; SELECT, TEMPO, HORIZONTAL (X), VERTICAL (Y) encoders; 7-seg or OLED screen; stereo 1/4" outs, headphones, line in, mic in with gain, built-in mic and emergency speaker; MIDI DIN in/out; USB (MIDI device, power, and USB host for keyboards with an adapter when powered); clock in; 2 CV + 4 gate outs; SD card; internal battery. Clip types: synth, kit, MIDI, CV, audio.

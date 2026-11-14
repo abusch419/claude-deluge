@@ -1,0 +1,76 @@
+# Sequencing
+
+Plain English: every clip is a looping pattern of any length. You paint notes on the grid, play them in live (record), or let generators (arp, euclidean, probability, randomizer) vary them. Clips run independently, so a 7-step clip against a 16-step clip makes polyrhythms [video: Z9s4UsW9vpo].
+
+For Alex: backing parts that vary a little each bar (probability, iterance, fill, arp randomizer) sound less like a loop under live drums. Fill notes on SYNC-SCALING (or a footswitch MIDI command) let him trigger a drum-fill-friendly variation while playing. Remote note writing (`writeNotes`) needs an r-build; see midi-cv-and-remote.md.
+
+## Step editing (official)
+In clip view [doc: reference/shortcuts.mdx]:
+- Tap pad = add/remove note. Hold start + tap end (same row) = length. Hold first column + tap last = full-screen drone.
+- Hold note + turn HORIZONTAL = velocity. Hold note + press-turn HORIZONTAL = nudge. Hold note + turn VERTICAL = note repeat (ratchet-like).
+- Hold note + gold knob = per-note parameter lock (automation on that step) [video: aBeeDwukpTs].
+- Shift + turn HORIZONTAL = clip length; Shift + press HORIZONTAL = double clip and copy content; VERTICAL + turn HORIZONTAL = shift whole clip; HORIZONTAL + BACK = clear clip.
+- Copy notes LEARN + HORIZONTAL; paste Shift + LEARN + HORIZONTAL; paste gently (keep existing) Shift + CROSSSCREEN + HORIZONTAL (c1.1); copy a single row (c1.1) [cf §4.5.4-4.5.5].
+- Zoom: press-turn HORIZONTAL; deeper zoom in c1.2 [cl].
+- TRIPLETS view and CROSSSCREEN (edit all screens at once) [video: aBeeDwukpTs].
+- Play from here: HORIZONTAL + PLAY starts from the current screen [video: Z9s4UsW9vpo] (STAR setting swaps this, c1.2 [cf §5]).
+
+## Probability, iterance, fill (official; independent and stackable in c1.3)
+- Probability: hold note + turn SELECT left. Iterance ("1 of 3" etc.): hold note + turn SELECT right. c1.3: **both apply together**, and to fill [cl c1.3].
+- Custom iterance (c1.3): scroll iterance fully right to CUSTOM, press SELECT, set DIVISOR 1-8 and toggle each iteration [cl c1.3].
+- Fill: hold note + press SYNC-SCALING to cycle fill modes (c1.3) [cl]. FILL notes play only while fill is held; NOT FILL (c1.1) only when it isn't [cl c1.1]. Fill trigger = SYNC-SCALING when community setting SCAL = Fill (original sync-scaling then Shift + SYNC-SCALING), or the FILL global MIDI command [cf §5].
+- Row probability (c1.0): hold audition pad + turn SELECT [cf §4.3.6].
+- Note editor (c1.3): hold note + press SELECT; selected note blinks; edited notes show yellow. Row editor: hold audition + press SELECT [cl c1.3].
+- New grid shortcuts c1.3: Shift + NOTE pad (patch source column) = note probability; Shift + VELOCITY pad = velocity probability; Shift + RANDOM pad = randomizer lock [cl c1.3].
+- Hold all notes + turn SELECT left = "dependence on first note" (official) [doc: reference/shortcuts.mdx].
+
+## Euclidean / row length (official)
+Per-row length independent of clip: hold audition + turn HORIZONTAL. Events: hold audition + press-turn VERTICAL. Rotate: hold audition + press-turn HORIZONTAL [doc: reference/shortcuts.mdx]. RSKT also covers melody generation with different row lengths [video: ba7aql0c4Wk title only, P1XtP77zClA].
+Row play direction (c1.1): hold audition while entering PLAY DIRECTION menu; clip direction via Shift + DIRECTION pad [cl c1.1].
+
+## Quantize / humanize (c1.0)
+Hold audition + turn TEMPO: right quantize, left humanize, per row; in arranger per track; setting QUAN [cf §4.3.3, §5].
+
+## Arpeggiator (official, redesigned c1.1, Arp 2.0 in c1.3)
+Reach: Shift + ARP pad (voice section) or Sound menu > Arpeggiator; horizontal menu on OLED (c1.3) [doc: arpeggiator.mdx].
+- Presets: Off, Up, Down, Both, Random, Walk (c1.3), Custom (separate Octave Mode and Note Mode) [doc: arpeggiator.mdx].
+- Basic: gate, sync (off..128th, triplets/dotted), rate. Pattern: octaves, octave mode, note mode (c1.3 adds Walk1-3, Pattern), step repeat 1-8, rhythm, sequence length, ratchets [cl].
+- c1.3 randomizer: note, bass, swap, glide, chord probability + chord polyphony, reverse probability, velocity/gate/octave spread, LOCK to freeze the random pattern [cl c1.3].
+- MPE-aware (c1.1). Works on synth, MIDI and CV clips; c1.3 also on MIDI/gate kit rows, plus a **Kit Arpeggiator** across rows (Affect Entire on, SELECT > Kit Arpeggiator; rows opt out with "Include in Kit Arp"; rows with no note tails are excluded) [doc: arpeggiator.mdx].
+- Chord simulator on kit rows (c1.3) emulates a held chord so note mode works on a single row [cl].
+For Alex: a kit arp with LOCK gives a repeatable but non-robotic shaker/percussion layer an agent can toggle via MIDI Follow [inferred; kit arp params are MIDI Follow controllable per doc: arpeggiator.mdx].
+
+## Randomizer submenu (c1.3)
+Sound menu > Randomizer: Lock, Velocity Spread, Note Probability, Reverse Probability; affects sequenced and arpeggiated notes [cl c1.3].
+
+## Scales and key
+- SCALE toggles scale mode; Shift + SCALE cycles scales; SCALE + audition pad = root note; KEYBOARD view: SCALE + turn SELECT = root [doc: reference/shortcuts.mdx; forum: elektronauts p186].
+- c1.1: 5/6-note scales and 8 new scales. c1.2: user scale (LEARN + SCALE learns notes from this and all scale clips) and Song > Active Scales to pick the Shift+SCALE rotation [cl].
+- c1.3: long-press SCALE shows root/scale safely; sharps vs flats setting [cl].
+- Scale change in one clip changes the key of all scale-mode clips (gotcha) [forum: elektronauts p186].
+
+## Transpose
+- In a clip: press-turn VERTICAL = octave; Shift + press-turn VERTICAL = nudge notes a semitone (c1.1 changed so it no longer changes the song key) [cl c1.1].
+- Song views: press-turn VERTICAL = master transpose of all scale clips; Shift + press-turn sets the interval (c1.1) [cf §4.1.7]. Master transpose cents (c1.3) [cl].
+- Screen transpose (c1.3): HORIZONTAL + turn VERTICAL; press-turn keeps octave (voice leading) [cl].
+- **MIDI transpose (c1.1)**: learn Settings > MIDI > CMD > TRANSPOSE to a channel, or set a MIDI clip's channel to "Transpose"; chromatic or in-scale mode; first note per song picks the octave; transposing cuts sounding notes [cf §3.3].
+For Alex: a bass pedal or pad on his kit sending notes on the transpose channel could move the whole backing to a new key between songs [inferred].
+
+## Recording notes live
+- Arm record (RECORD), play pads, an external keyboard, or keyboard view while playing; count-in bars 1-4 (c1.1); metronome Shift + TAP TEMPO (toggle during count-in c1.2) [cl].
+- Linear recording ("auto extend"): unmute an armed empty clip while recording; drone notes record cleanly (c1.2/c1.3) [cl].
+- Grid quick record (c1.1): Settings > Defaults > UI > Song > Grid > Empty pads > Create + Record; in green mode while playing+recording, tap an empty pad to record a new take from the next bar [doc: looping_in_grid_view.mdx].
+- MIDI learn a clip's input: hold LEARN + hold the clip, play a key [video: aBeeDwukpTs].
+
+## Save / load patterns (c1.3)
+Pattern files keep notes with velocity, probability, lift, iterance, fill [doc: save_load_patterns.mdx].
+- Melodic: SAVE + HORIZONTAL / LOAD + HORIZONTAL; LOAD + CROSSSCREEN + HORIZONTAL = add without overwrite; LOAD + SCALE + HORIZONTAL = no stretch. Hold PLAY in the load menu to preview.
+- Kit: same with AFFECT ENTIRE on; single drum row: AFFECT ENTIRE off, select the row first.
+- Folders: `PATTERNS/MELODIC`, `PATTERNS/RHYTHMIC/KIT`, `PATTERNS/RHYTHMIC/DRUM`. MIDI files convert via `contrib/midi2deluge` (web app + python).
+For Alex: an agent could build a library of backing grooves as pattern XML on the Mac; loading them onto the card needs his explicit yes per file (card write) [inferred].
+
+## Song macros (c1.2)
+See performance-and-live.md.
+
+## Seq transpose and velocity mode videos
+Ron Cavagnaro covers 1.2 velocity view sequencing and seq transpose [video: VKbAr3fZe5I], chord memory [video: lBg1vCwBG0o, WRPPImHKUEI], alt playback on long clips [video: hUF1IV93PvA], user scales [video: hRVOVK1HCqc].

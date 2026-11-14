@@ -1,0 +1,106 @@
+# Settings and shortcuts cheat sheet (community firmware 1.3.0)
+
+Plain English: Shift + SELECT opens Settings from anywhere. SELECT alone opens the menu for whatever you're in (song menu in song/arranger view, sound menu in a clip). Hold BACK to leave any menu; SONG also jumps out (c1.3). Most things are "hold X + do Y". Older combos changed in 1.3 are flagged.
+Sources: `[doc: reference/shortcuts.mdx]` (community shortcuts table, "updated as of c1.0"), [cl], [cf], source where marked. The device companion page (`reference/deluge_companion.mdx`, data under `website/src/components/deluge_companion/data/shortcuts/`) has the same by area.
+
+## Settings menu (Shift + SELECT) top level [src: gui/ui/menus.cpp:1896-1912]
+Actions (c1.3 reset menu) · CV · Gate · Trigger clock · MIDI · Defaults · Pads · Sample browser preview · Flash status · Recording · Community features · Battery level (c1.3) · Voice usage (c1.3) · Firmware version.
+- MIDI [src: gui/ui/menus.cpp:1232]: Clock, MIDI Follow, Select kit row, Thru, Transpose, Takeover, Commands (global commands), Input differentiation, Devices (per port: thru and relative CC in c1.3 [cl]; MPE and clock per device [inferred]).
+- Defaults [src: gui/ui/menus.cpp:1438]: UI (song layout + grid options, clip type, keyboard incl. sidebar controls and favourites, accessibility, use sharps [cl]), Automation, Tempo, Swing amount, Swing interval, Key, Scales (init scale, active scales), Velocity, Magnitude (resolution), Bend range, Metronome volume, Patch cable polarity, Startup song, Pad brightness, Slice mode, High CPU indicator, Hold press time, Screensaver.
+- Recording [src: gui/ui/menus.cpp:1033]: Count-in, Quantize, Margins, Monitor mode, Threshold recording.
+
+## Community features menu (Settings > Community Features; 7-seg FEAT) [cf §5]
+Drum randomizer (DRUM) · Fine tempo knob (TEMP, on) · Quantize (QUAN) · Catch notes (CATC, on) · Delete unused kit rows (UNUS) · Alt golden knob delay params (DELA) · Allow insecure develop sysex (SYSX: firmware load, keep OFF) · Sync scaling action (SCAL: Fill) · Highlight incoming notes (HIGH) · Norns layout (NORN) · Sticky shift (STIC) · Light shift (LIGH) · DX7 engine (DX7) · Emulated display (EMUL) · KB view sidebar menu exit (EXIT) · Launch event playhead (PLAY) · Chord keyboards (CHRD) · Alt playback start (STAR) · Grid view loop pads (LOOP) · Alt tap tempo (TAPT) · Horizontal menus · Rounded corners · Trim from start of audio clips (TRIM) · Show battery level (BATT) · Shortcut overlay (OVER). Alex's r-builds add USB Remote Control (REMO, default off) (`docs/firmware-notes.md`).
+Saved to `SETTINGS/CommunityFeatures.XML`.
+
+## Global
+| Action | Buttons |
+|---|---|
+| Settings | Shift + SELECT |
+| Undo / redo | BACK / Shift + BACK |
+| Exit menu | hold BACK (c1.1); SONG (c1.3) |
+| Tempo / fine tempo | turn TEMPO / press-turn TEMPO (swapped by TEMP setting) |
+| Swing amount / interval | Shift + turn TEMPO / hold TAP TEMPO + turn TEMPO (c1.2) |
+| Tap tempo | tap TAP TEMPO (4 taps with TAPT, c1.3) |
+| Metronome | Shift + TAP TEMPO |
+| Nudge clock | HORIZONTAL + turn TEMPO |
+| Brightness | Shift + LEARN + turn VERTICAL |
+| Swap OLED / emulated 7-seg | Shift + LEARN + AFFECT ENTIRE (EMUL = Toggle) |
+| Zoom / show zoom | press-turn HORIZONTAL / press HORIZONTAL |
+| Play from screen | HORIZONTAL + PLAY (CROSSSCREEN + PLAY with accessibility setting, c1.3) |
+| Play arranger from a clip pad | hold clip pad + PLAY (c1.3) |
+| Threshold recording mode | RECORD + turn SELECT (c1.3) |
+| Resample / loop resample | Shift + RECORD / RECORD + PLAY twice |
+| Audio export (stems) | SAVE + RECORD while stopped (c1.2; in kit = drums c1.3) |
+| Load song / at current tempo | LOAD, turn SELECT, LOAD / ... TEMPO + LOAD |
+| New song | Shift + LOAD, then LOAD |
+| Delete song (in browser) | Shift + SAVE |
+| Favourite in browser | Shift + favourite pad; recolour Shift + turn VERTICAL (c1.3) |
+
+## Song view
+| Action | Buttons |
+|---|---|
+| Row / grid layout | hold SONG + turn SELECT |
+| To arranger and back | SONG [src via ../firmware/ui-and-playback.md §1.3] |
+| Song menu | SELECT |
+| Performance view | KEYBOARD (c1.2) |
+| Record into arranger | hold RECORD + press SONG (clears arrangement after scroll point) [src: session_view.cpp:258-271] |
+| Launch/mute armed / instant | launch pad / Shift + launch pad |
+| Solo armed / instant | HORIZONTAL + launch pad / Shift + launch pad (shortcuts.mdx lists Shift + launch pad as immediate solo and Shift + mute pad as instant launch) |
+| Section launch / repeats | tap section pad / section pad + turn SELECT |
+| Section colour | Shift + section pad |
+| Move row | hold row pad + turn VERTICAL |
+| Clone clip | hold clip + tap pad of another row |
+| Delete clip | hold clip + SAVE |
+| Clip settings (mode, name, convert to audio) | hold clip (grid) / status pad (row) + SELECT (c1.2) |
+| Create audio clip | empty clip pad + SELECT |
+| Audio input source | hold LEARN + press clip |
+| Audio clip mode (player/sampler/looper) | hold audio clip + turn SELECT (c1.3) |
+| Overdub take / layering | hold RECORD + pad (or audition pad) of the row below |
+| Tempo from audio clip | TEMPO + clip pad |
+| Master transpose / interval | press-turn VERTICAL / Shift + press-turn VERTICAL (c1.1) |
+| VU meter | AFFECT ENTIRE on, select LEVEL/PAN, press it again (c1.1) |
+| Master compressor | AFFECT ENTIRE on, SIDECHAIN/REVERB pair, upper gold (press for full mode) |
+| Grid modes | right sidebar pads: green launch, blue edit (tap = permanent, hold = temporary) |
+| Grid instant row launch | Shift + section pad (green mode) |
+| Macro from clip view | hold SONG + left sidebar pad (c1.2) |
+
+## Arranger
+Place instance: tap pad · length: hold start + tap end · move: hold + turn HORIZONTAL · change clip: hold + turn SELECT · unique white copy: Shift + pad · enter clip: tap a non-first pad of an instance · mute track: mute pad · solo: HORIZONTAL + mute pad · new/changed instrument: hold audition + turn SELECT or SYNTH/KIT/MIDI/CV · delete track: hold audition + SAVE · clear arrangement: HORIZONTAL + BACK · insert/delete time: Shift + HORIZONTAL (all automation, c1.3) · tempo automation: record + turn TEMPO; at a spot: hold pad + turn TEMPO (c1.3); delete: Shift + TEMPO (c1.2) · quantize/humanize track: hold audition + turn TEMPO.
+
+## Clip view
+Colour Shift + turn VERTICAL · preset/channel: turn SELECT · length Shift + turn HORIZONTAL · double Shift + press HORIZONTAL · shift contents VERTICAL + turn HORIZONTAL · clear HORIZONTAL + BACK · direction Shift + DIRECTION pad · name Shift + NAME pad (c1.2; kits need AFFECT ENTIRE) · note length hold start + tap end · velocity hold note + turn HORIZONTAL · repeat hold note + turn VERTICAL · nudge hold note + press-turn HORIZONTAL · probability hold note + turn SELECT left · iterance hold note + turn SELECT right · fill hold note + SYNC-SCALING (c1.3) · note editor hold note + press SELECT (c1.3) · row editor hold audition + press SELECT (c1.3) · copy LEARN + HORIZONTAL · paste Shift + LEARN + HORIZONTAL · paste gently Shift + CROSSSCREEN + HORIZONTAL · per-note param hold note + gold · delete automation Shift + gold · copy/paste automation LEARN (+ Shift) + gold · euclid events hold audition + press-turn VERTICAL · row length hold audition + turn HORIZONTAL · rotate hold audition + press-turn HORIZONTAL · screen transpose HORIZONTAL + turn VERTICAL (c1.3) · octave press-turn VERTICAL · semitone nudge Shift + press-turn VERTICAL · scale on/off SCALE · cycle scales Shift + SCALE · root SCALE + audition · show root/scale long-press SCALE (c1.3) · learn user scale LEARN + SCALE (c1.2) · automation view CLIP again / Shift + CLIP / audition + CLIP · velocity view audition + VELOCITY pad (c1.3) · save/load pattern SAVE/LOAD + HORIZONTAL (c1.3) · blank synth Shift + SYNTH · save preset SAVE + SYNTH/KIT · load preset LOAD + SYNTH/KIT/MIDI · sound menu SELECT or Shift + shortcut pad.
+
+## Kit clip
+Load sample audition + LOAD · synth into row audition + SYNTH · save row as synth audition + SAVE · row to MIDI audition + MIDI (upper gold note, lower gold channel) · row to gate audition + CV · row colour Shift + audition + turn VERTICAL · move row audition + mute pad + turn VERTICAL · delete row hold row + SAVE · delete unused rows KIT + Shift + SAVE · random sample LOAD + RANDOM pad (c1.3; LOAD + audition + RANDOM for chosen rows; LOAD + AFFECT ENTIRE + RANDOM for all) · record into row audition + RECORD · slicer Shift + KIT, choose, Shift + SELECT; lazy chop HORIZONTAL · kit FX menu AFFECT ENTIRE + SELECT · kit drum export SAVE + RECORD (c1.3).
+
+## Keyboard view
+Enter KEYBOARD · layout KEYBOARD + turn SELECT · offset Shift + turn HORIZONTAL · root SCALE + turn SELECT · sidebar control: hold top sidebar pad + turn HORIZONTAL · kit pad size press-turn HORIZONTAL (c1.3).
+
+## Performance view
+Tap = latch, hold = momentary · clear held HORIZONTAL + BACK · edit values/params Shift + KEYBOARD · save/load layout SAVE/LOAD + KEYBOARD · menu SELECT.
+
+## Gold knob presses
+Cutoff/res: upper = LP/HP/EQ target, lower = slope · delay: upper = ping-pong, lower = digital/analog (DELA swaps to sync type/rate) · sidechain/reverb: upper = compressor sync, lower = room size · mod rate/depth (affect entire): upper = type, lower = depth/offset/feedback · stutter: upper = engage; press-turn = ramp.
+
+## Shift + pad shortcut map (sound shortcuts) [src: gui/ui/menus.cpp:1919-1937]
+Columns x = 0..15 left to right; within a column, items listed from y = 0 (bottom row) to y = 7 (top) [y orientation inferred].
+| x | y0 .. y7 |
+|---|---|
+| 0 | sample1: repeat, reverse, time stretch, pitch/speed, recorder, file, interpolation, start (end when editing) |
+| 1 | sample2: same |
+| 2 | osc1: volume, transpose, type, pulse width, phase, feedback, wave index, noise |
+| 3 | osc2: volume, transpose, type, pulse width, phase, feedback, wave index, osc sync |
+| 4 | mod1: volume, transpose, -, -, phase, feedback, -, sequence direction |
+| 5 | mod2: volume, transpose, -, -, phase, feedback, mod destination, stutter rate (layer 2: stutter direction) |
+| 6 | volume, master transpose, vibrato, pan, synth mode, sample-rate reduction, bitcrush, saturation |
+| 7 | portamento, polyphony, priority, unison detune, unison number, compressor threshold, -, wavefold |
+| 8 | ENV1 release, sustain, decay, attack; LPF morph, mode, resonance, frequency |
+| 9 | ENV2 release, sustain, decay, attack; HPF morph, mode, resonance, frequency |
+| 10 | sidechain release, sync, volume, attack, shape, send; bass, bass freq |
+| 11 | arp rate, sync, gate, octaves, preset; edit name; treble, treble freq |
+| 12 | LFO1 rate, sync, type; mod FX type, offset, feedback, depth, rate |
+| 13 | LFO2 rate, sync, type; reverb amount, pan, width, damping, room size |
+| 14 | delay rate, sync, analog, feedback, ping-pong, -, -, - |
+| 15 | (mod source column; Shift + pad opens) -, velocity spread (VELOCITY pad), randomizer lock (RANDOM pad), randomizer note probability (NOTE pad), -, -, -, - (c1.3) [matches cl c1.3 "new shortcuts"] |
+The source table has 16 x-columns (0-15); in column 15 a plain press is a patch-cable source, Shift + press opens these menus. Verify on the device before injecting presses by position [inferred y orientation].

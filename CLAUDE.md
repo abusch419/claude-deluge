@@ -93,3 +93,6 @@ The proven dub setup (Deluge band + QU-16 dub engineer + Logic stems + bounce + 
 - Every bounce: trim leading/trailing silence (silencedetect -50 dB) before handing it over. (2026-11-13: Moth Run had 31 s of dead air.)
 
 - Every mode starts with a clear pulse (a steady low hit Alex can lock to) before anything else. See docs/taste.md 2026-11-14.
+
+## Deluge brain
+Before using any Deluge feature, read `docs/deluge-brain/README.md` (full feature reference for community firmware 1.3.0, views, shortcuts, remote control).
