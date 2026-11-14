@@ -50,3 +50,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-11-13: Alex liked toms plucking the tanpura sample high (A/E/G) as sympathetic strings: 'nice, that tracks'. Rule: reactive voices should come from the drone's own timbre, not new instruments (no tablas, no hang drums).
 - 2026-11-13: Black Moth 2 blessed as a mode (hazy A synths, rough shekere on HAT NOISE swung half-time, wet drums with synced echo, Raga kit, drums buried with sub kick kept). Next ask: same kind of thing, more energetic.
 - 2026-11-13: Alex hates the TR-808 clave/woodblock ('awful'). Never use 808 Claves.
+- 2026-11-13: Alex hates the TR-808 clave/woodblock ('awful'). Never use 808 Claves (kit RIM and KICK rows still use it in Raga Drone 5/6, Black Moth 2, Moth Run 1).
