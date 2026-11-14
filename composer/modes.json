@@ -36,6 +36,15 @@
   "colour": "#b5552e"
  },
  {
+  "id": "moth-run",
+  "name": "Moth Run",
+  "song": "SONGS/CLAUDE/2026.11.13 Moth Run 1.XML",
+  "bpm": 116,
+  "behaviour": "Black Moth 2 palette at 116: driving 8th bass with octave pops, 8th bell arp, straight 16th shekere; raga_react moth; snare_throw wetdrums, FX2 dotted-8th/dotted-quarter",
+  "qu16_scene": 7,
+  "colour": "#e0559a"
+ },
+ {
   "id": "dub",
   "name": "Dub",
   "song": "SONGS/CLAUDE/2026.11.12 Dub Machine Play 6",
