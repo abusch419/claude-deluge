@@ -44,7 +44,7 @@ Evidence levels (pass 5): **verified-in-source** = `[src: file:line]` (all 72+ c
 
 ## Top rules for agents (carry these everywhere)
 - Driving the Deluge from the Mac: follow [agent-playbook.md](agent-playbook.md).
-- Read only toward the device unless Alex says yes to the exact action. One standing exception in `../../CLAUDE.md:87`: save the loaded song at its own path after a live edit (agent-playbook.md §0.3); open policy question for Alex whether that standing OK still holds. Never write/move/delete on the SD card or the backup.
+- Read only toward the device unless Alex says yes to the exact action. One standing exception in `../../CLAUDE.md:87`: save the loaded song at its own path after a live edit (agent-playbook.md §0.3); Alex confirmed on 2026-11-14 that it holds: save every live change straight away, without asking. Never write/move/delete on the SD card or the backup.
 - Never send firmware-load, debug or other dangerous SysEx: list in `../firmware/midi-usb-sysex.md` §8.
 - No autosave; Load Song gives no unsaved-changes warning (`../firmware/README.md`).
 - Songs saved on 1.3.0 don't load on older firmware (commit 14366c40, `../firmware/README.md`).

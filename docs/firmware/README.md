@@ -3,7 +3,7 @@
 Read by the `deluge-firmware-expert` agent (~/.claude/agents/deluge-firmware-expert.md). Written 2026-11-08 from community firmware v1.3.0 (`~/dev/deluge/fw-v1.3.0`), history in `~/dev/deluge/DelugeFirmware`. Every fact cites file:line; "inferred" means not read in code.
 
 ## Alex's device right now
-- Firmware 1.1.1 (screen: 1.1.1-DEV-9FBD773A = release_1_1_1 commit). No USB file access until 1.3.0.
+- Community firmware 1.3.0 since 2026-11-09, plus Claude's remote-control layer (custom build; see ../firmware-notes.md). Was 1.1.1 before.
 - MIDI Follow on, channel 1, Port 1. CC map: his card's `MIDIFollow.XML`, not the 1.3.0 defaults.
 - Verified card backup: `~/DelugeBackups/sd-2026-11-08` (33,445 files).
 
