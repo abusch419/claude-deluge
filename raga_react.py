@@ -57,8 +57,6 @@ class React:
                 self.open = min(127, self.now[LPF] + 3 + v // 6)
                 self.glide(LPF, self.open, 0.02, SPB * 3)
             if n in TOMS:
-                self.bend(200, 0.01, SPB * 2, ch=2)
-                self.glide((2, 52), 40, 0.02, SPB * 4)
                 self.glide(ECHO, ECHO_MAX, 0.03, SPB * 4)
                 self.glide(VERB, 100, SPB * 0.25, SPB * 6)
             return
