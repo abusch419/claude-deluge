@@ -18,6 +18,15 @@
   "colour": "#c9733a"
  },
  {
+  "id": "steady-drone",
+  "name": "Steady Drone",
+  "song": "SONGS/CLAUDE/2026.11.13 Steady Drone 1.XML",
+  "bpm": 70,
+  "behaviour": "Brent's tanpura held steady; toms pluck it high; raga_react.py subtle (kick leans pitch a hair, snares warm the tone, toms open space)",
+  "qu16_scene": null,
+  "colour": "#8a6d3b"
+ },
+ {
   "id": "raga-dub",
   "name": "Raga Dub",
   "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 6.XML",
