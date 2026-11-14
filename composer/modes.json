@@ -64,11 +64,11 @@
  },
  {
   "id": "latin",
-  "name": "Latin (empty)",
-  "song": null,
-  "bpm": null,
-  "behaviour": null,
-  "qu16_scene": null,
+  "name": "Latin World",
+  "song": "SONGS/CLAUDE/2026.11.13 Latin World 1.XML",
+  "bpm": 104,
+  "behaviour": "Inspiration: Trilok Gurtu 'Shobharock', Cochemea 'Maso Ye'eme', Hugh Masekela 'Stimela'. Linndrum congas tumbao + cabasa on the kit clip, anticipated tumbao bass on DRONE PAD, bell guajeo (A D Em D), Stars pad; Alex's kit: snare cabasa, toms tanpura plucks; snare_throw light; raga_react moth",
+  "qu16_scene": 7,
   "colour": "#d9a03c"
  }
 ]
