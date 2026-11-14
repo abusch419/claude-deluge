@@ -6,6 +6,7 @@ DELUGE = [(0x20 + c, 0x20, 0x11) for c in (6, 7)]
 MIX = KIT + DELUGE
 DEEP = 'deep' in sys.argv
 BED = 45 if DEEP else 20
+KITBED = 90 if 'wetdrums' in sys.argv else 0
 FX2_MASTER = (0x01, 0x17, 0x07)
 FX2_RET = (0x09, 0x17, 0x07)
 UNITY = 0x62
@@ -56,7 +57,7 @@ def throw(top=100, hold=0.25, fall=1.6, chans=(CH2_FX2,)):
     time.sleep(hold)
     steps = 16
     for k in range(steps, -1, -1):
-        for p in chans: send(max(int(top * k / steps), BED if p in DELUGE else 0), p)
+        for p in chans: send(max(int(top * k / steps), BED if p in DELUGE else KITBED if p in KIT else 0), p)
         time.sleep(fall / steps)
 
 
@@ -80,7 +81,7 @@ if __name__ == "__main__":
     with lock:
         for note in (0x01, 0x09):
             out.send_message([0x90, note, 0x3F]); out.send_message([0x90, note, 0x00])
-    for p in KIT: send(0, p)
+    for p in KIT: send(KITBED, p)
     for p in DELUGE: send(0 if sys.argv[1:] == ['zero'] else BED, p)
     with lock:
         for n in (0x26, 0x27):
