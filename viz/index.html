@@ -26,8 +26,6 @@
   .bar i { display:block; height:100%; background:var(--fx); }
   .tag { color:var(--fx); font-weight:700; }
   .empty { color:var(--dim); font-size:12px; }
-  #oled-wrap { background:#000; border:2px solid #1d2028; border-radius:10px; padding:24px; margin-bottom:24px; }
-  #oled { width:100%; height:auto; image-rendering:pixelated; display:block; height:auto; aspect-ratio:128/48; }
   @media (max-width:900px) { .track { grid-template-columns:1fr; } }
 </style>
 </head>
@@ -38,7 +36,6 @@
   <div><div class="lbl">Song file</div><div id="file" style="font-size:18px">—</div></div>
   <div id="status"></div>
 </header>
-<section id="oled-wrap"><canvas id="oled" width="1024" height="384"></canvas></section>
 <main id="tracks"></main>
 <script>
 const NOTE = ["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
@@ -103,17 +100,6 @@ async function tick() {
 }
 tick(); setInterval(tick, 2000);
 
-async function screen() {
-  try {
-    const s = await (await fetch("/screen")).json();
-    if (!s.px) return;
-    const g = document.getElementById("oled").getContext("2d");
-    g.fillStyle = "#000"; g.fillRect(0, 0, 1024, 384);
-    g.fillStyle = "#9fe8ff"; g.shadowColor = "#5fd0ff"; g.shadowBlur = 6;
-    s.px.forEach((row, y) => { for (let x = 0; x < 128; x++) if (row[x] === "1") g.fillRect(x * 8, y * 8, 7, 7); });
-  } catch (e) {}
-}
-screen(); setInterval(screen, 500);
 </script>
 </body>
 </html>

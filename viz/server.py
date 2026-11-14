@@ -144,5 +144,4 @@ class H(http.server.SimpleHTTPRequestHandler):
 if __name__ == "__main__":
     assert knob("0x00000000") == 25 and knob("0x80000000") == 0 and knob("0x7FFFFFFF") == 50
     threading.Thread(target=poll, daemon=True).start()
-    threading.Thread(target=poll_screen, daemon=True).start()
     http.server.ThreadingHTTPServer(("127.0.0.1", 8766), H).serve_forever()
