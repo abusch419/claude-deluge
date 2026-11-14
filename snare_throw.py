@@ -5,7 +5,7 @@ KIT = [(0x20 + c, 0x20, 0x11) for c in range(4)]
 DELUGE = [(0x20 + c, 0x20, 0x11) for c in (6, 7)]
 MIX = KIT + DELUGE
 DEEP = 'deep' in sys.argv
-BED = 45 if DEEP else 20
+BED = 30 if DEEP else 20
 KITBED = 70 if 'wetdrums' in sys.argv else 0
 FX2_MASTER = (0x01, 0x17, 0x07)
 FX2_RET = (0x09, 0x17, 0x07)
@@ -104,7 +104,7 @@ if __name__ == "__main__":
             ticks = 0
         elif s == 0xF8:
             ticks += 1
-            if ticks % (24 * (8 if DEEP else 16)) == 24 * (7 if DEEP else 15):
+            if ticks % (24 * 16) == 24 * 15:
                 group = random.choice([DELUGE, DELUGE, KIT, [CH2_FX2] + DELUGE, MIX])
                 top = random.choice([65, 75, 85])
                 threading.Thread(target=throw, args=(top, 0.4, random.choice([2.6, 3.4, 4.5] if DEEP else [1.8, 2.6, 3.4]), group), daemon=True).start()
