@@ -59,7 +59,7 @@ def run():
             print(f"level {level:.0f} dB peak {peak:.0f} dB", flush=True)
             last = time.time()
         why = j.feed(level, peak)
-        if why and why.startswith("stuck") and subprocess.run(["pgrep", "-f", "[Pp]ython.* drone\\.py"], capture_output=True).returncode == 0:
+        if why and why.startswith("stuck") and subprocess.run(["pgrep", "-f", "[Pp]ython.* (drone|raga_react)\\.py"], capture_output=True).returncode == 0:
             why = None
         if why:
             panic(why)
