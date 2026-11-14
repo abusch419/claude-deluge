@@ -3,7 +3,7 @@ import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(Sy
 
 CH = 8
 LPF, VOL, VERB, ECHO, DRY = 7, 8, 13, 14, 15
-BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0, DRY: 127}
+BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0, DRY: 127, (2, 52): 10}
 ECHO_MAX = 24
 KICK, SNARE, TOMS = 35, (38, 40), (43, 45, 48)
 SPB = 60 / 70
@@ -36,16 +36,16 @@ class React:
                     if self.gen[cc] != g: return
                     v = round(a + (b - a) * i / steps)
                     if v != self.now[cc]:
-                        self.now[cc] = v; self.send([0xB0 | CH, cc, v])
+                        self.now[cc] = v; self.send([0xB0 | cc[0], cc[1], v] if isinstance(cc, tuple) else [0xB0 | CH, cc, v])
                     time.sleep(dur / steps)
         threading.Thread(target=run, daemon=True).start()
 
-    def bend(self, cents, up, down):
+    def bend(self, cents, up, down, ch=CH):
         def run():
             for steps, a, b, dur in ((6, 0, cents, up), (20, cents, 0, down)):
                 for i in range(1, steps + 1):
                     v = 8192 + round((a + (b - a) * i / steps) / 200 * 8191)
-                    self.send([0xE0 | CH, v & 127, v >> 7]); time.sleep(dur / steps)
+                    self.send([0xE0 | ch, v & 127, v >> 7]); time.sleep(dur / steps)
         threading.Thread(target=run, daemon=True).start()
 
     def hit(self, n, v):
@@ -57,6 +57,8 @@ class React:
                 self.open = min(127, self.now[LPF] + 3 + v // 6)
                 self.glide(LPF, self.open, 0.02, SPB * 3)
             if n in TOMS:
+                self.bend(200, 0.01, SPB * 2, ch=2)
+                self.glide((2, 52), 40, 0.02, SPB * 4)
                 self.glide(ECHO, ECHO_MAX, 0.03, SPB * 4)
                 self.glide(VERB, 100, SPB * 0.25, SPB * 6)
             return
@@ -78,7 +80,7 @@ class React:
 def main(mode):
     r = React(mode)
     for cc, v in BASE.items():
-        r.send([0xB0 | CH, cc, v])
+        r.send([0xB0 | cc[0], cc[1], v] if isinstance(cc, tuple) else [0xB0 | CH, cc, v])
     ins = []
     for _ in range(20):
         if any(n.startswith("Preview Kit") for n in rtmidi.MidiIn().get_ports()):
