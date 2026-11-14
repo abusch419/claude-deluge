@@ -65,9 +65,9 @@
  {
   "id": "latin",
   "name": "Latin World",
-  "song": "SONGS/CLAUDE/2026.11.13 Latin World 1.XML",
-  "bpm": 104,
-  "behaviour": "Inspiration: Trilok Gurtu 'Shobharock', Cochemea 'Maso Ye'eme', Hugh Masekela 'Stimela'. Linndrum congas tumbao + cabasa on the kit clip, anticipated tumbao bass on DRONE PAD, bell guajeo (A D Em D), Stars pad; Alex's kit: snare cabasa, toms tanpura plucks; snare_throw light; raga_react moth",
+  "song": "SONGS/CLAUDE/2026.11.13 Latin World 2.XML",
+  "bpm": 116,
+  "behaviour": "A Dorian at 116, one-chord Am9 vamp (refs: Trilok Gurtu 'Shobharock' ~117 dark modal, Cochemea 'Maso Ye'eme', Masekela 'Stimela': percussion-heavy, hypnotic). Bass ostinato on DRONE PAD, Am7 bell guajeo, Am9 pad, Linndrum congas tumbao with 16th ghosts + cabasa on the kit clip; snare_throw light; raga_react moth",
   "qu16_scene": 7,
   "colour": "#d9a03c"
  }
