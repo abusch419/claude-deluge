@@ -22,6 +22,7 @@ Deep reference (file:line level, SysEx bytes, XML encodings, CC tables) stays in
 | [file-formats.md](file-formats.md) | Card folders, what each file is, pattern files, settings files, version compatibility |
 | [settings-and-shortcuts.md](settings-and-shortcuts.md) | Settings tree, community features menu, full button-combo cheat sheet |
 | [version-history.md](version-history.md) | What each community release added (1.0 to 1.3), plus what only official firmware had |
+| [agent-playbook.md](agent-playbook.md) | **For agents driving the Deluge over USB**: safety lessons, exact commands, what each feature can be reached by remotely |
 | [sources.md](sources.md) | Every URL and video, tiered, with a release x feature coverage table |
 
 Second pass (2026-11-14): sections marked "(second pass)" at the end of each topic file add techniques from a full read of the RSKT Video Manual, loopop, Simon Jakobsson, Ron Cavagnaro (Alex's playlist) and others, the official Guidebook 4.1 (`[guide p.N]`, printed page), and source-backed detail for the 1.3 mod FX and Digital reverb. Read status per video: sources.md.
