@@ -42,6 +42,7 @@ svg{position:absolute;inset:0;width:100%;height:100%}
 .pill rect{fill:var(--panel);stroke:var(--cable);stroke-width:1}
 .pill text{fill:var(--cable);font:500 11px var(--mono);letter-spacing:.04em}
 .pill:hover rect{fill:#1c1f28}
+.tile .q{position:absolute;left:12px;bottom:6px;font:11px var(--mono);color:var(--c);cursor:pointer}
 .hint{position:absolute;left:16px;bottom:12px;font:12px var(--mono);color:var(--dim)}
 @media (max-width:640px){.brand span{display:none}}
 .tile .note,.cnote{display:block;margin-top:8px;font:12px/1.35 var(--display);color:var(--ink);opacity:.85;min-height:1.2em;outline:none;cursor:text;border-radius:4px}
@@ -101,9 +102,11 @@ function render() {
     const m = byId[n.mode], t = document.createElement("div");
     t.className = "tile" + (m.song ? "" : " empty") + (n.id === linkFrom ? " linking" : "");
     t.style.setProperty("--c", m.colour); t.style.left = n.x + "px"; t.style.top = n.y + "px";
-    t.innerHTML = `<span class="jack"></span><b>${m.name.replace(" (empty)", "")}</b><div class="meta">${m.bpm ? `<span><i>${m.bpm}</i> bpm</span>` : "<span>not built</span>"}${m.qu16_scene ? `<span>scene <i>${m.qu16_scene}</i></span>` : ""}</div><span class="note"></span><span class="x" title="Remove">remove</span>`;
+    t.innerHTML = `<span class="jack"></span><b>${m.name.replace(" (empty)", "")}</b><div class="meta">${m.bpm ? `<span><i>${m.bpm}</i> bpm</span>` : "<span>not built</span>"}${m.qu16_scene ? `<span>scene <i>${m.qu16_scene}</i></span>` : ""}</div><span class="note"></span><span class="x" title="Remove">remove</span>${m.song ? `<span class="q" title="Load on the Deluge">queue</span>` : ""}`;
     editable(t.querySelector(".note"), n);
     t.querySelector(".x").onpointerdown = e => { e.stopPropagation(); song.nodes = song.nodes.filter(o => o !== n); song.links = song.links.filter(l => l.from !== n.id && l.to !== n.id); autosave(); render(); };
+    const q = t.querySelector(".q");
+    if (q) q.onpointerdown = async e => { e.stopPropagation(); q.textContent = "loading…"; const r = await (await fetch("/api/queue/" + n.mode, { method: "POST" })).json(); q.textContent = r.error || "queued"; };
     t.onpointerdown = e => drag(e, n, t);
     map.appendChild(t);
   }
