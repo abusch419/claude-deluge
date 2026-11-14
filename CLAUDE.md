@@ -96,3 +96,5 @@ The proven dub setup (Deluge band + QU-16 dub engineer + Logic stems + bounce + 
 
 ## Deluge brain
 Before using any Deluge feature, read `docs/deluge-brain/README.md` (full feature reference for community firmware 1.3.0, views, shortcuts, remote control).
+
+- No dead tracks (Alex, 2026-11-14): when a sound is replaced or a part is dropped, remove its track, never leave an empty one. The remote cannot delete tracks, so strip empty clips/instruments from the song XML at the next stop-and-reload, or ask Alex to delete it on the Deluge.
