@@ -59,7 +59,7 @@ Same as r10 plus:
 
 ## USB file read/write timeouts while the song plays (read 2026-11-14, cause partly inferred, not tested on the device)
 - File commands (open/read/write/close) are run by the "Handle pending SysEx traffic" task (deluge.cpp, priority 12, needs the SD card). It is skipped whenever the card is busy, and while a song plays the card is busy streaming samples (cluster loading runs at higher priority and inside the audio routine). So each request waits for a gap in streaming; with sample-heavy songs a gap can take long. Inferred from the scheduler code; not measured.
-- Real client bug (fixed in tools/upload.py and tools/download.py): replies were matched by command name only, not by the sequence number the Deluge echoes back (byte 6 of the reply). After one slow reply timed out, the late reply was taken as the answer to the next request, so every later request was one behind and kept timing out or got the wrong block. Both now wait for their own sequence number.
+- Likely client bug (not fixed): tools/upload.py and tools/download.py match replies by command name only, so after one timeout a late reply can be taken as the answer to the next request. A first fix matching byte 6 (seq) on every reply broke connecting on the device (the `session` handshake reply does not carry the sent seq) and was reverted 2026-11-14. A retry would scope seq matching to read/write replies and be tested against the real handshake first.
 - No firmware change: raising the sysex task's priority would take card time from sample streaming and risk dropouts during a jam.
 - Safe workaround: do file transfers with playback stopped; while playing, expect slow transfers and keep retries.
 
