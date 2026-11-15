@@ -1,0 +1,11 @@
+[0:a]highpass=f=30,equalizer=f=60:t=q:w=1:g=2,equalizer=f=1000:t=q:w=1:g=6,equalizer=f=3500:t=q:w=1:g=5,volume=14dB[k];
+[1:a]highpass=f=80,equalizer=f=200:t=q:w=1:g=1.5,equalizer=f=4500:t=q:w=1:g=3,volume=10dB[s];
+[2:a]highpass=f=80,lowpass=f=13000,highshelf=f=8000:g=2,volume=21dB[ol];
+[3:a]highpass=f=80,lowpass=f=13000,highshelf=f=8000:g=2,volume=21dB[or];
+[k][s]amix=inputs=2:normalize=0,asplit=2[ks1][ks2];
+[ks1][ol]amix=inputs=2:normalize=0[dl];[ks2][or]amix=inputs=2:normalize=0[dr];
+[dl][dr]join=inputs=2:channel_layout=stereo,acompressor=threshold=-18dB:ratio=2.5:attack=20:release=200:makeup=2,volume=-11dB,asplit=2[drums][dsend];
+[4:a][5:a]join=inputs=2:channel_layout=stereo,asplit=2[del][delsend];
+[dsend]volume=-2dB[ds];[delsend]volume=-14dB[es];
+[ds][es]amix=inputs=2:normalize=0,highpass=f=200,lowpass=f=6000,aecho=0.8:0.7:23|41|67|97|131|173:0.5|0.42|0.35|0.28|0.2|0.14,aecho=0.6:0.6:211|283|359:0.12|0.08|0.05[rev];
+[del][drums][rev]amix=inputs=3:normalize=0,acompressor=threshold=-28dB:ratio=2:attack=30:release=250[mix]
