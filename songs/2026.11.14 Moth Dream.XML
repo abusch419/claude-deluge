@@ -460,7 +460,7 @@
 			<lfo2 type="triangle" syncLevel="0" syncType="0" />
 			<lfo3 type="triangle" syncLevel="0" syncType="0" />
 			<lfo4 type="triangle" syncLevel="0" syncType="0" />
-			<unison num="2" detune="18" spread="40" />
+			<unison num="4" detune="18" spread="40" />
 			<modKnobs>
 				<modKnob controlsParam="pan" />
 				<modKnob controlsParam="volumePostFX" />
@@ -5846,7 +5846,7 @@
 				modFXDepth="0xC8000000"
 				delayRate="0x00000000"
 				delayFeedback="0xA8000000"
-				reverbAmount="0x2E000000"
+				reverbAmount="0x58000000"
 				arpeggiatorRate="0x00000000"
 				stutterRate="0x00000000"
 				sampleRateReduction="0x80000000"
@@ -6047,7 +6047,7 @@
 				oscBPulseWidth="0x00000000"
 				oscBWavetablePosition="0x00000000"
 				noiseVolume="0x80000000"
-				volume="0xFA000000"
+				volume="0x10000000"
 				pan="0x00000000"
 				lpfFrequency="0x06000000"
 				lpfResonance="0x80000000"
@@ -6067,7 +6067,7 @@
 				modFXDepth="0xC8000000"
 				delayRate="0x1A000000"
 				delayFeedback="0xA8000000"
-				reverbAmount="0x2E000000"
+				reverbAmount="0x58000000"
 				arpeggiatorRate="0x00000000"
 				stutterRate="0x00000000"
 				sampleRateReduction="0x80000000"
@@ -6097,7 +6097,7 @@
 					attack="0xE6000000"
 					decay="0xE6666654"
 					sustain="0x7FFFFFFF"
-					release="0x10000000" />
+					release="0x42000000" />
 				<envelope2
 					attack="0xE6666654"
 					decay="0xE6666654"
@@ -6267,7 +6267,7 @@
 				oscBPulseWidth="0x00000000"
 				oscBWavetablePosition="0x00000000"
 				noiseVolume="0x80000000"
-				volume="0xDC000000"
+				volume="0xF0000000"
 				pan="0x00000000"
 				lpfFrequency="0x06000000"
 				lpfResonance="0xC4000000"

@@ -96,7 +96,8 @@
     "bpm": 96,
     "behaviour": "E-flat major 9 to A-flat major 7 at 96 BPM: rolling 3-against-4 double bass, real Latin percussion (dusty), dub clav offbeats, Moog synth that warbles, dips and swells off Alex's drums (raga_react.py wobble), and an Eno-style lead of five notes on loops of 17-29 beats. Warbler tape warble and haze on everything.",
     "qu16_scene": null,
-    "colour": "#7a5ac4"
+    "colour": "#7a5ac4",
+    "locked": true
   },
   {
     "id": "moth-dream",
@@ -105,7 +106,8 @@
     "bpm": 80,
     "behaviour": "Latin Moth, super dreamy: 80 BPM, deeper tape warble, big reverb, slow-swelling synth, soft far-away percussion and clav.",
     "qu16_scene": null,
-    "colour": "#7a5ac4"
+    "colour": "#7a5ac4",
+    "locked": true
   },
   {
     "id": "moth-fury",
@@ -114,6 +116,7 @@
     "bpm": 116,
     "behaviour": "Latin Moth, aggressive: 116 BPM, tighter and brighter, little warble, drier synth with instant attack, louder clav and percussion, for playing fast and hard.",
     "qu16_scene": null,
-    "colour": "#7a5ac4"
+    "colour": "#7a5ac4",
+    "locked": true
   }
 ]

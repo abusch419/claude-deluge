@@ -100,3 +100,5 @@ Before using any Deluge feature, read `docs/deluge-brain/README.md` (full featur
 - No dead tracks (Alex, 2026-11-14): when a sound is replaced or a part is dropped, remove its track, never leave an empty one. The remote cannot delete tracks, so strip empty clips/instruments from the song XML at the next stop-and-reload, or ask Alex to delete it on the Deluge.
 
 - Clipping (Alex, 2026-11-14, many takes ruined): the Deluge clips INSIDE (sum of tracks), which the QU-16 USB meters cannot see (they read -13 dB while it audibly clipped). Every song Claude builds starts with every track volume <= 28/50, kit <= 28, unison <= 2, note velocities <= 80, reverb <= 30, then gets louder only on Alex's ask. Never assume a mixer reading means no clipping; Alex's ears and the Deluge VU meter (AFFECT ENTIRE + LEVEL/PAN twice) are the truth.
+
+- Locked modes (Alex, 2026-11-14): Latin Moth (SONGS/CLAUDE/2026.11.14 Latin Moth 1), Moth Dream, Moth Fury. These are the versions on his three green Logic takes. Never edit these song files; make a new numbered copy for any change.
