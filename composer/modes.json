@@ -22,6 +22,7 @@
   {
     "id": "steady-drone",
     "name": "Steady Drone",
+    "react": "subtle",
     "song": "SONGS/CLAUDE/2026.11.13 Steady Drone 1.XML",
     "bpm": 70,
     "behaviour": "Brent's tanpura held steady; toms pluck it high; raga_react.py subtle (kick leans pitch a hair, snares warm the tone, toms open space)",
@@ -32,6 +33,7 @@
   {
     "id": "raga-dub",
     "name": "Raga Dub",
+    "react": "brent",
     "song": "SONGS/CLAUDE/2026.11.13 Raga Drone 6.XML",
     "bpm": 70,
     "behaviour": "Brent's tanpura on the Deluge; kit (ch10): snare shaker, rim clave, kick woody tick, toms tanpura plucks; shaker pulse clip; raga_react.py brent (kick bends, snare opens tone, toms echo); dub.sh mixer echo throws",
@@ -102,6 +104,7 @@
   {
     "id": "latin-psych",
     "name": "Latin Psych",
+    "react": "wobble",
     "song": "SONGS/CLAUDE/2026.11.14 Latin Psych 1.XML",
     "bpm": 96,
     "behaviour": "E-flat major 9 to A-flat major 7 at 96 BPM: rolling 3-against-4 double bass, real Latin percussion (dusty), dub clav offbeats, Moog synth that warbles, dips and swells off Alex's drums (raga_react.py wobble), and an Eno-style lead of five notes on loops of 17-29 beats. Warbler tape warble and haze on everything.",
@@ -113,6 +116,7 @@
   {
     "id": "psych-dream",
     "name": "Psych Dream",
+    "react": "wobble",
     "song": "SONGS/CLAUDE/2026.11.14 Psych Dream.XML",
     "bpm": 80,
     "behaviour": "Latin Psych, super dreamy: 80 BPM, deeper tape warble, big reverb, slow-swelling synth, soft far-away percussion and clav.",
@@ -124,6 +128,7 @@
   {
     "id": "psych-fury",
     "name": "Psych Fury",
+    "react": "fury",
     "song": "SONGS/CLAUDE/2026.11.14 Psych Fury.XML",
     "bpm": 116,
     "behaviour": "Latin Psych, aggressive: 116 BPM, tighter and brighter, little warble, drier synth with instant attack, louder clav and percussion, for playing fast and hard.",

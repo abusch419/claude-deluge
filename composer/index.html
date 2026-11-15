@@ -40,7 +40,7 @@ svg{position:absolute;inset:0;width:100%;height:100%}
 .tile .jack:hover{background:var(--cable)}
 .picking .tile{outline:1px dashed var(--cable);outline-offset:4px;cursor:pointer}
 .cable.temp{opacity:.5;stroke-dasharray:6 6}
-.tile .listen{position:absolute;left:62px;bottom:6px;font:11px var(--mono);color:var(--dim);text-decoration:none}
+.tile .listen{position:absolute;left:12px;bottom:6px;font:11px var(--mono);color:var(--dim);text-decoration:none}
 .tile .listen:hover{color:var(--ink)}
 .tile.linking{outline:2px solid var(--cable);outline-offset:5px}
 .cable{fill:none;stroke:var(--cable);stroke-width:3;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 0 4px #e8c26a55)}
@@ -48,7 +48,6 @@ svg{position:absolute;inset:0;width:100%;height:100%}
 .pill rect{fill:var(--panel);stroke:var(--cable);stroke-width:1}
 .pill text{fill:var(--cable);font:500 11px var(--mono);letter-spacing:.04em}
 .pill:hover rect{fill:#1c1f28}
-.tile .q{position:absolute;left:12px;bottom:6px;font:11px var(--mono);color:var(--c);cursor:pointer}
 .hint{position:absolute;left:16px;bottom:12px;font:12px var(--mono);color:var(--dim)}
 @media (max-width:640px){.brand span{display:none}}
 .tile .note,.cnote{display:block;margin-top:8px;font:12px/1.35 var(--display);color:var(--ink);opacity:.85;min-height:1.2em;outline:none;cursor:text;border-radius:4px}
@@ -70,6 +69,8 @@ svg{position:absolute;inset:0;width:100%;height:100%}
   <div class="songbar">
     <span id="status">autosaved</span>
     <input id="name" value="untitled" aria-label="Arrangement name">
+    <button class="btn" id="play">Play arrangement</button>
+    <button class="btn" id="stop">Stop</button>
     <button class="btn" id="chain">Chain →</button>
     <button class="btn" id="save">Save as</button>
     <select id="load" aria-label="Saved arrangements"></select>
@@ -78,7 +79,7 @@ svg{position:absolute;inset:0;width:100%;height:100%}
 </header>
 <div id="map"><svg id="arrows"></svg><div class="hint">drag modules · chain two with the Chain → button or by dragging a tile's dot onto another (several per module is fine) · click a cable label to change the transition, alt-click to remove · click any note to edit</div></div>
 <script type="module">
-import { TRANSITIONS, visible } from "./path.js";
+import { TRANSITIONS, visible } from "./path.js?v=2";
 const allModes = await (await fetch("modes.json")).json();
 const modes = allModes.filter(m => m.soundcloud);
 const byId = Object.fromEntries(allModes.map(m => [m.id, m]));
@@ -113,11 +114,9 @@ function render() {
     const m = byId[n.mode], t = document.createElement("div");
     t.className = "tile" + (m.song ? "" : " empty") + (n.id === linkFrom ? " linking" : "");
     t.style.setProperty("--c", m.colour); t.style.left = n.x + "px"; t.style.top = n.y + "px";
-    t.innerHTML = `<span class="jack" title="Drag to another mode to chain"></span><b>${m.name.replace(" (empty)", "")}</b><div class="meta">${m.bpm ? `<span><i>${m.bpm}</i> bpm</span>` : "<span>not built</span>"}${m.qu16_scene ? `<span>scene <i>${m.qu16_scene}</i></span>` : ""}</div><span class="note"></span><span class="x" title="Remove">remove</span>${m.song ? `<span class="q" title="Load on the Deluge">queue</span>` : ""}<a class="listen" href="${m.soundcloud}" target="_blank" rel="noopener">listen</a>`;
+    t.innerHTML = `<span class="jack" title="Drag to another mode to chain"></span><b>${m.name.replace(" (empty)", "")}</b><div class="meta">${m.bpm ? `<span><i>${m.bpm}</i> bpm</span>` : "<span>not built</span>"}${m.qu16_scene ? `<span>scene <i>${m.qu16_scene}</i></span>` : ""}</div><span class="note"></span><span class="x" title="Remove">remove</span><a class="listen" href="${m.soundcloud}" target="_blank" rel="noopener">listen</a>`;
     editable(t.querySelector(".note"), n);
     t.querySelector(".x").onpointerdown = e => { e.stopPropagation(); song.nodes = song.nodes.filter(o => o !== n); song.links = song.links.filter(l => l.from !== n.id && l.to !== n.id); autosave(); render(); };
-    const q = t.querySelector(".q");
-    if (q) q.onpointerdown = async e => { e.stopPropagation(); q.textContent = "loading…"; const r = await (await fetch("/api/queue/" + n.mode, { method: "POST" })).json(); q.textContent = r.error || "queued"; };
     t.querySelector(".listen").onpointerdown = e => e.stopPropagation();
     t.querySelector(".jack").onpointerdown = e => cableDrag(e, n);
     t.dataset.id = n.id;
@@ -198,6 +197,10 @@ document.getElementById("loadBtn").onclick = async () => {
   const n = document.getElementById("load").value; if (!n) return;
   song = await (await fetch("songs/" + encodeURIComponent(n) + ".json")).json();
   document.getElementById("name").value = n; autosave(); render();
+};
+for (const k of ["play", "stop"]) document.getElementById(k).onclick = async () => {
+  const r = await (await fetch("/api/" + k, { method: "POST" })).json();
+  document.getElementById("status").textContent = r.status;
 };
 refreshList(); render();
 </script></body></html>
