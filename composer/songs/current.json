@@ -1,58 +1,90 @@
 {
  "nodes": [
   {
-   "id": "a",
-   "mode": "brent-drone",
-   "x": 57.51953125,
-   "y": 56.0546875,
-   "note": "8 bars, sparse"
+   "id": "nztel1",
+   "mode": "steady-drone",
+   "x": 427.6203851184986,
+   "y": 78.53406312191325,
+   "note": ""
   },
   {
-   "id": "b",
-   "mode": "dub",
-   "x": 420,
-   "y": 60,
-   "note": "16 bars, full band"
+   "id": "ns8oxx",
+   "mode": "raga-dub",
+   "x": 710.988434395775,
+   "y": 66.80567034476866,
+   "note": ""
   },
   {
-   "id": "c",
+   "id": "n4ehlc",
+   "mode": "psych-run",
+   "x": 995.4763311236336,
+   "y": 68.6559539833793,
+   "note": ""
+  },
+  {
+   "id": "n1twvo",
    "mode": "psych-pop",
-   "x": 420,
-   "y": 330,
-   "note": "maybe instead"
+   "x": 1226.35752600914,
+   "y": 83.21437212592156,
+   "note": ""
   },
   {
-   "id": "d",
-   "mode": "dub",
-   "x": 800,
-   "y": 60,
-   "note": "reprise, drums only"
+   "id": "nn9w0o",
+   "mode": "latin-psych",
+   "x": 1176.8568008252937,
+   "y": 398.794960807051,
+   "note": ""
   },
   {
-   "id": "nzfso8",
+   "id": "nj4mu0",
+   "mode": "psych-dream",
+   "x": 794.0339035827058,
+   "y": 388.2821466691837,
+   "note": ""
+  },
+  {
+   "id": "nnfyqj",
    "mode": "psych-fury",
-   "x": 723.4131099145728,
-   "y": 324.78521860833814,
+   "x": 492.80743389942677,
+   "y": 379.6231919459283,
    "note": ""
   }
  ],
  "links": [
   {
-   "from": "a",
-   "to": "b",
+   "from": "nztel1",
+   "to": "ns8oxx",
    "transition": "echo-wash",
-   "note": "build with echo"
+   "note": ""
   },
   {
-   "from": "a",
-   "to": "c",
-   "transition": "hard cut on bar 1",
-   "note": "alt"
+   "from": "ns8oxx",
+   "to": "n4ehlc",
+   "transition": "echo-wash",
+   "note": ""
   },
   {
-   "from": "b",
-   "to": "d",
-   "transition": "drop-to-drone",
+   "from": "n4ehlc",
+   "to": "n1twvo",
+   "transition": "echo-wash",
+   "note": ""
+  },
+  {
+   "from": "n1twvo",
+   "to": "nn9w0o",
+   "transition": "echo-wash",
+   "note": ""
+  },
+  {
+   "from": "nn9w0o",
+   "to": "nj4mu0",
+   "transition": "echo-wash",
+   "note": ""
+  },
+  {
+   "from": "nj4mu0",
+   "to": "nnfyqj",
+   "transition": "echo-wash",
    "note": ""
   }
  ]

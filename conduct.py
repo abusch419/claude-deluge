@@ -58,7 +58,11 @@ def react(mode):
 
 
 def load(path):
-    subprocess.run([sys.executable, "deluge.py", "load", path], cwd=HERE, check=True)
+    for _ in range(4):
+        if subprocess.run([sys.executable, "deluge.py", "load", path], cwd=HERE).returncode == 0:
+            return
+        time.sleep(2)
+    raise SystemExit(f"could not load {path}")
 
 
 def main(dry, already_playing):
