@@ -7,6 +7,8 @@ BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0, DRY: 127, (2, 52): 10}
 ECHO_MAX = 24
 KICK, SNARE, TOMS = 35, (38, 40), (43, 45, 48)
 SPB = 60 / 70
+SPB_W = 60 / 138
+WOB = 13
 
 MODES = {
     "echo": "snare drops the dry tanpura for a beat and leaves its echo ringing; toms soak it in reverb",
@@ -15,6 +17,7 @@ MODES = {
     "all": "echo + bloom + bend",
     "moth": "Black Moth: kick opens the bass pad, toms bend the detuned lead down like a tape slowing, hard snares nudge the bell up",
     "subtle": "steady drone; kick leans the pitch a hair, snares slowly warm the tone, toms open a little space",
+    "wobble": "Latin synth: kick dips the synth's pitch, snare makes it warble and fade, toms bend it down slow and deep",
     "brent": "kick bends the tanpura (scaled to Alex's kick); snares, ghosts too, open its tone and it settles back; toms throw it into echo and space",
 }
 
@@ -50,8 +53,25 @@ class React:
                     self.send([0xE0 | ch, v & 127, v >> 7]); time.sleep(dur / steps)
         threading.Thread(target=run, daemon=True).start()
 
+    def warble(self, cents, cycles, dur, ch):
+        def run():
+            steps = cycles * 8
+            for i in range(steps + 1):
+                c = cents * (1 - i / steps) * (1 if (i // 4) % 2 == 0 else -1) * abs(((i % 4) - 2) / 2 - 0)
+                v = 8192 + round(c / 200 * 8191)
+                self.send([0xE0 | ch, v & 127, v >> 7]); time.sleep(dur / steps)
+        threading.Thread(target=run, daemon=True).start()
+
     def hit(self, n, v):
         m, loud = self.mode, v / 127
+        if m == "wobble":
+            if n == KICK:
+                self.bend(-round(25 + 35 * min(1, v / 70)), 0.02, SPB_W * 0.75, ch=WOB)
+            if n in SNARE and v > 25:
+                self.warble(round(20 + 40 * min(1, v / 90)), 6, SPB_W * 2, WOB)
+            if n in TOMS:
+                self.bend(-round(100 + 100 * min(1, v / 70)), SPB_W * 0.5, SPB_W * 4, ch=WOB)
+            return
         if m == "moth":
             if n == KICK:
                 self.glide((1, 74), min(127, 70 + v), 0.02, SPB * 2)
