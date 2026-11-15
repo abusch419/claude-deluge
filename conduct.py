@@ -48,7 +48,11 @@ def transition(kind):
 
 def react(mode):
     subprocess.run(["pkill", "-f", "raga_react.py"])
-    if mode.get("react"):
+    subprocess.run(["pkill", "-f", "drone.py"])
+    if mode.get("react") == "drone":
+        subprocess.Popen([sys.executable, "drone.py"], cwd=HERE,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    elif mode.get("react"):
         subprocess.Popen([sys.executable, "raga_react.py", mode["react"]], cwd=HERE,
                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 

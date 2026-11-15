@@ -7,7 +7,8 @@
     "behaviour": "drone.py: kicks wobble/swap drone, overtones cycle maj9 > dom7 > min6 > major every 32 bars",
     "qu16_scene": null,
     "colour": "#7b6cd9",
-    "soundcloud": "https://soundcloud.com/deepcurrent/sets/live-synth-engine-generation/s-tjn883PDbtC"
+    "soundcloud": "https://soundcloud.com/deepcurrent/sets/live-synth-engine-generation/s-tjn883PDbtC",
+    "react": "drone"
   },
   {
     "id": "raga-drone",
