@@ -88,5 +88,14 @@
     "behaviour": "Chromatic at 138: double bass in 3-against-4 groupings through Ebm9, A7, Ab7, D7alt over the same Latin percussion.",
     "qu16_scene": null,
     "colour": "#c47a3a"
+  },
+  {
+    "id": "latin-moth",
+    "name": "Latin Moth",
+    "song": "SONGS/CLAUDE/2026.11.14 Latin Moth 1.XML",
+    "bpm": 96,
+    "behaviour": "E-flat major 9 to A-flat major 7 at 96 BPM: rolling 3-against-4 double bass, real Latin percussion (dusty), dub clav offbeats, Moog synth that warbles, dips and swells off Alex's drums (raga_react.py wobble), and an Eno-style lead of five notes on loops of 17-29 beats. Warbler tape warble and haze on everything.",
+    "qu16_scene": null,
+    "colour": "#7a5ac4"
   }
 ]
