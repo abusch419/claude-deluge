@@ -36,11 +36,11 @@
     "colour": "#b5552e"
   },
   {
-    "id": "moth-run",
-    "name": "Moth Run",
-    "song": "SONGS/CLAUDE/2026.11.13 Moth Run 1.XML",
+    "id": "psych-run",
+    "name": "Psych Run",
+    "song": "SONGS/CLAUDE/2026.11.13 Psych Run 1.XML",
     "bpm": 116,
-    "behaviour": "Black Moth 2 palette at 116, tight: staccato 8th bass with octave pops, one-chord A bell arp, straight 16th shekere, clave on the kit; raga_react moth; light dub (snare_throw.py plain), FX2 on quarter/half",
+    "behaviour": "Psych Pop 2 palette at 116, tight: staccato 8th bass with octave pops, one-chord A bell arp, straight 16th shekere, clave on the kit; raga_react moth; light dub (snare_throw.py plain), FX2 on quarter/half",
     "qu16_scene": 7,
     "colour": "#e0559a"
   },
@@ -54,11 +54,11 @@
     "colour": "#2f9e6b"
   },
   {
-    "id": "black-moth",
-    "name": "Black Moth",
-    "song": "SONGS/CLAUDE/2026.11.13 Black Moth 2.XML",
+    "id": "psych-pop",
+    "name": "Psych Pop",
+    "song": "SONGS/CLAUDE/2026.11.13 Psych Pop 2.XML",
     "bpm": 92,
-    "behaviour": "Black Moth 2: hazy A loop at 92, bass on DRONE PAD, rough shekere (HAT NOISE, swung half-time); Raga kit on Alex's drums (snare cabasa, rim clave, kick tick, toms tanpura plucks); raga_react.py moth; snare_throw.py wetdrums with FX2 delay synced to 92",
+    "behaviour": "Psych Pop 2: hazy A loop at 92, bass on DRONE PAD, rough shekere (HAT NOISE, swung half-time); Raga kit on Alex's drums (snare cabasa, rim clave, kick tick, toms tanpura plucks); raga_react.py moth; snare_throw.py wetdrums with FX2 delay synced to 92",
     "qu16_scene": 7,
     "colour": "#d96ca8"
   },
@@ -90,9 +90,9 @@
     "colour": "#c47a3a"
   },
   {
-    "id": "latin-moth",
-    "name": "Latin Moth",
-    "song": "SONGS/CLAUDE/2026.11.14 Latin Moth 1.XML",
+    "id": "latin-psych",
+    "name": "Latin Psych",
+    "song": "SONGS/CLAUDE/2026.11.14 Latin Psych 1.XML",
     "bpm": 96,
     "behaviour": "E-flat major 9 to A-flat major 7 at 96 BPM: rolling 3-against-4 double bass, real Latin percussion (dusty), dub clav offbeats, Moog synth that warbles, dips and swells off Alex's drums (raga_react.py wobble), and an Eno-style lead of five notes on loops of 17-29 beats. Warbler tape warble and haze on everything.",
     "qu16_scene": null,
@@ -100,21 +100,21 @@
     "locked": true
   },
   {
-    "id": "moth-dream",
-    "name": "Moth Dream",
-    "song": "SONGS/CLAUDE/2026.11.14 Moth Dream.XML",
+    "id": "psych-dream",
+    "name": "Psych Dream",
+    "song": "SONGS/CLAUDE/2026.11.14 Psych Dream.XML",
     "bpm": 80,
-    "behaviour": "Latin Moth, super dreamy: 80 BPM, deeper tape warble, big reverb, slow-swelling synth, soft far-away percussion and clav.",
+    "behaviour": "Latin Psych, super dreamy: 80 BPM, deeper tape warble, big reverb, slow-swelling synth, soft far-away percussion and clav.",
     "qu16_scene": null,
     "colour": "#7a5ac4",
     "locked": true
   },
   {
-    "id": "moth-fury",
-    "name": "Moth Fury",
-    "song": "SONGS/CLAUDE/2026.11.14 Moth Fury.XML",
+    "id": "psych-fury",
+    "name": "Psych Fury",
+    "song": "SONGS/CLAUDE/2026.11.14 Psych Fury.XML",
     "bpm": 116,
-    "behaviour": "Latin Moth, aggressive: 116 BPM, tighter and brighter, little warble, drier synth with instant attack, louder clav and percussion, for playing fast and hard.",
+    "behaviour": "Latin Psych, aggressive: 116 BPM, tighter and brighter, little warble, drier synth with instant attack, louder clav and percussion, for playing fast and hard.",
     "qu16_scene": null,
     "colour": "#7a5ac4",
     "locked": true

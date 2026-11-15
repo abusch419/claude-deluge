@@ -90,7 +90,7 @@ The proven dub setup (Deluge band + QU-16 dub engineer + Logic stems + bounce + 
 - Talk in one plain sentence unless he asks for more.
 - Bounces: never open them in QuickTime; just save to ~/Desktop/claude jam archive/ and say the file name (Alex previews in Finder). (2026-11-13)
 - Bounces: Alex's headphone mix (Logic track 'dub mix' = QU Mix 5-6) is the balance he hears and likes ('what I'm hearing in Logic is perfect'). Default bounce = that file, loudness-normalised. Let him hear a bounce before uploading to SoundCloud. (2026-11-13)
-- Every bounce: trim leading/trailing silence (silencedetect -50 dB) before handing it over. (2026-11-13: Moth Run had 31 s of dead air.)
+- Every bounce: trim leading/trailing silence (silencedetect -50 dB) before handing it over. (2026-11-13: Psych Run had 31 s of dead air.)
 
 - Every mode starts with a clear pulse (a steady low hit Alex can lock to) before anything else. See docs/taste.md 2026-11-14.
 
@@ -101,6 +101,6 @@ Before using any Deluge feature, read `docs/deluge-brain/README.md` (full featur
 
 - Clipping (Alex, 2026-11-14, many takes ruined): the Deluge clips INSIDE (sum of tracks), which the QU-16 USB meters cannot see (they read -13 dB while it audibly clipped). Every song Claude builds starts with every track volume <= 28/50, kit <= 28, unison <= 2, note velocities <= 80, reverb <= 30, then gets louder only on Alex's ask. Never assume a mixer reading means no clipping; Alex's ears and the Deluge VU meter (AFFECT ENTIRE + LEVEL/PAN twice) are the truth.
 
-- Locked modes (Alex, 2026-11-14): Latin Moth (SONGS/CLAUDE/2026.11.14 Latin Moth 1), Moth Dream, Moth Fury. These are the versions on his three green Logic takes. Never edit these song files; make a new numbered copy for any change.
+- Locked modes (Alex, 2026-11-14): Latin Psych (SONGS/CLAUDE/2026.11.14 Latin Psych 1), Psych Dream, Psych Fury. These are the versions on his three green Logic takes. Never edit these song files; make a new numbered copy for any change.
 
 - Bounce mix (Alex blessed direction, 2026-11-14): stems mixed with `tools/bounce_chain.txt` (ffmpeg `-/filter_complex`; inputs kick, snare, oh l, oh r, deluge L, deluge R): drums inside the track (bus -11 dB, shared reverb, glue comp), kick click + 1 kHz knock and snare crack so they read on a phone, bright overheads for hats/ride/toms. Then loudnorm -14 LUFS / -1.5 dBTP, trim silence, fades. Replace files in place, never leave duplicates.

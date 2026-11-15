@@ -53,16 +53,16 @@ Read this at the start of every session, and update it before ending one. Newest
 
 See `CLAUDE.md` (rules, jam checklist, lessons) and `docs/firmware-notes.md` (custom firmware r9, remote commands).
 - **Mode composer v1** (`composer/`): `cd composer && python3 server.py`, open http://localhost:8765. Arranging board for talking arrangements with Claude (no triggering). Live arrangement autosaves to composer/songs/current.json; see composer/README.md. Self-check: `node composer/selfcheck.mjs`.
-- 2026-11-13: Black Moth 1 song built (file only, untested); see docs/black-moth.md.
+- 2026-11-13: Psych Pop 1 song built (file only, untested); see docs/black-moth.md.
 
 - 2026-11-13: Raga Drone mode from Brent's tanpura.zip (his engine rendered in A). Song SONGS/CLAUDE/2026.11.13 Raga Drone 1.XML, sample SAMPLES/CLAUDE/BRENT_TANPURA_A.wav. See docs/raga-drone.md. upload.py now retries a timed-out chunk.
 
 ## 2026-11-14 morning pickup
-- New modes tonight: Raga Dub, Steady Drone, Black Moth 2, Moth Run (all on SoundCloud playlist), Latin World (in progress).
+- New modes tonight: Raga Dub, Steady Drone, Psych Pop 2, Psych Run (all on SoundCloud playlist), Latin World (in progress).
 - Latin World 2 (A Dorian, 116): last pass simplified for Alex to find the groove: bass on 1 and 3 with a pickup, congas low on 1 and 3, open tones on 2/4, cabasa 8ths accented on 2 and 4, bell removed, NO dub echo. Not yet played to. Refs (YouTube audio in scratchpad): Trilok Gurtu "Shobharock", Cochemea "Maso Ye'eme", Masekela "Stimela".
-- Old SoundCloud uploads of Black Moth 2 / Moth Run (not in playlist) still up; deleting needs Alex's OK.
+- Old SoundCloud uploads of Psych Pop 2 / Psych Run (not in playlist) still up; deleting needs Alex's OK.
 - 2026-11-14 ~00:30: Latin World needs an audible, punchy bass. Tried: FM Bell low (too thin, -57 dB in the bass band), Rich Saw Bass copied from Dub Machine (sound block has no params in that song file, near silent), tanpura low (not punchy, note numbers clash with the A Dorian scale check). Next: load a real bass preset from SYNTHS/ on the card into the song (full sound XML), prove it in the 60-250 Hz band on the mixer before telling Alex.
 - Bass fix lead: card SYNTHS presets (backup ~/dev/deluge/card-backups/2026-11-09/SYNTHS/, e.g. '000 Rich Saw Bass.XML', '002 Basic Square Bass.XML') are old element-format: <defaultParams> holds the params; in a song those go in the clip's <soundParams>. Also the groove needs a pulse: kick-like low thump on every beat (Alex: 'still doesn't have a pulse').
 - Morning start: Latin World 3 has Alex's own pulse on a new kit track '0001 Heavy Echo Drums' (clip 0, 127 BPM). If the save above says 'not in session view', save it first thing. Then: real bass (see bass lead above) under his pulse.
 
-- Stashed for Latin Moth (Alex, 2026-11-14): 4) swap the Moog for the Black Moth detuned saw / Stars pad sounds, 5) a filtered, wobbly vocoder-ish lead.
+- Stashed for Latin Psych (Alex, 2026-11-14): 4) swap the Moog for the Black Moth detuned saw / Stars pad sounds, 5) a filtered, wobbly vocoder-ish lead.

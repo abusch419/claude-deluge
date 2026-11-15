@@ -10,8 +10,8 @@ Playlist (private): live synth engine generation nov 2026, https://soundcloud.co
 - 2026-11-12 | SoundCloud (private): "2026.11.12 Dub Machine Play 6 take 1 (warm drums)" https://soundcloud.com/deepcurrent/2026-11-12-dub-machine-play-6 | Deluge song: SONGS/CLAUDE/2026.11.12 Dub Machine Play 6 | engine: snare_throw.py (QU-16 FX2) | commit ea59979 | mix: stems from Logic take #45, drums 40% darkened + tape
 | 2026.11.13 Raga Dub | https://soundcloud.com/deepcurrent/2026-11-13-raga-dub/s-RHQeXj7NKHW |
 | 2026.11.13 Steady Drone | https://soundcloud.com/deepcurrent/2026-11-13-steady-drone/s-gp7IFRCRYaF |
-| 2026.11.13 Black Moth 2 | https://soundcloud.com/deepcurrent/2026-11-13-black-moth-2-1/s-J9Qq1eMo96N |
-| 2026.11.13 Moth Run | https://soundcloud.com/deepcurrent/2026-11-13-moth-run-1/s-fegYbQI4XE6 |
-| 2026.11.14 | Latin Moth | take #65 | https://soundcloud.com/deepcurrent/2026-11-14-latin-moth (private) |
-| 2026.11.14 | Moth Dream | take #67 | https://soundcloud.com/deepcurrent/2026-11-14-moth-dream (private) |
-| 2026.11.14 | Moth Fury | take #68 | https://soundcloud.com/deepcurrent/2026-11-14-moth-fury (private) |
+| 2026.11.13 Psych Pop 2 | https://soundcloud.com/deepcurrent/2026-11-13-black-moth-2-1/s-J9Qq1eMo96N |
+| 2026.11.13 Psych Run | https://soundcloud.com/deepcurrent/2026-11-13-moth-run-1/s-fegYbQI4XE6 |
+| 2026.11.14 | Latin Psych | take #65 | https://soundcloud.com/deepcurrent/2026-11-14-latin-moth (private) |
+| 2026.11.14 | Psych Dream | take #67 | https://soundcloud.com/deepcurrent/2026-11-14-moth-dream (private) |
+| 2026.11.14 | Psych Fury | take #68 | https://soundcloud.com/deepcurrent/2026-11-14-moth-fury (private) |
