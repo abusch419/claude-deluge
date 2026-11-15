@@ -106,3 +106,6 @@ Before using any Deluge feature, read `docs/deluge-brain/README.md` (full featur
 - Bounce mix (Alex blessed direction, 2026-11-14): stems mixed with `tools/bounce_chain.txt` (ffmpeg `-/filter_complex`; inputs kick, snare, oh l, oh r, deluge L, deluge R): drums inside the track (bus -11 dB, shared reverb, glue comp), kick click + 1 kHz knock and snare crack so they read on a phone, bright overheads for hats/ride/toms. Then loudnorm -14 LUFS / -1.5 dBTP, trim silence, fades. Replace files in place, never leave duplicates.
 
 - Composer modes: a new mode = a SoundCloud upload + a composer/modes.json entry with its soundcloud URL (track title on SoundCloud = mode name).
+
+## Modes must be repeatable (2026-11-14, Alex)
+A mode = a Deluge song that sounds the same every time you load it and press PLAY, with nothing on the Mac running. No guard, react script or Mac-played note may be needed for its core sound. Before calling a mode done: load it cold with every Mac script stopped, record 30 s on the mixer, and compare to its SoundCloud take. Drum reactions are optional extras on top, never required.
