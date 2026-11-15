@@ -3,7 +3,7 @@ import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(Sy
 
 CH = 8
 LPF, VOL, VERB, ECHO, DRY = 7, 8, 13, 14, 15
-BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0, DRY: 127, (2, 52): 10}
+BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0, DRY: 127, (2, 52): 10, (13, 1): 0}
 ECHO_MAX = 24
 KICK, SNARE, TOMS = 35, (38, 40), (43, 45, 48)
 SPB = 60 / 70
@@ -67,6 +67,7 @@ class React:
         if m == "wobble":
             if n == KICK:
                 self.bend(-round(25 + 35 * min(1, v / 70)), 0.02, SPB_W * 0.75, ch=WOB)
+                self.glide((WOB, 1), min(127, 60 + v), 0.03, SPB_W * 3)
             if n in SNARE and v > 25:
                 self.warble(round(20 + 40 * min(1, v / 90)), 6, SPB_W * 2, WOB)
             if n in TOMS:
