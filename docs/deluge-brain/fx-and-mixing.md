@@ -2,7 +2,7 @@
 
 Plain English: FX live at three levels: per sound (each synth/kit row), per clip/kit/audio track ("affect entire"), and per song (master bus, reached with AFFECT ENTIRE on in song/arranger view) [video: aBeeDwukpTs]. Chain order and every param: `../firmware/sound-engine.md` §4.
 
-For Alex: song-level FX are the fastest live moves over his drums: master LPF/HPF sweeps, stutter, reverb throws, and they sit on performance view pads. Delay feedback on his clavichord is a knife edge (delay feedback (CC 52 on his map) at value 20 fades, 24 long tail, 27 runs away; keep it at 24 or below (tools/safe_check.py)) [docs/status.md:48; MIDIFollow-on-card.XML:41; agent-playbook.md:15, 48], so measure before using it live.
+For Alex: song-level FX are the fastest live moves over his drums: master LPF/HPF sweeps, stutter, reverb throws, and they sit on performance view pads. Delay feedback is a knife edge; cap 24 (see agent-playbook.md:15), so measure before using it live.
 
 ## Per-sound FX (all official unless noted)
 - Distortion: saturation, bitcrush, decimation (sample-rate reduction), **wavefold** (c1.0, pre-filter, own pad between SATURATION and LPF) [cl c1.0].
@@ -43,7 +43,7 @@ For Alex: into the QU-16, set song volume and the master compressor on the Delug
 
 ## Effects details from RSKT Video Manual 04 (second pass) [video: UHJwmLQbf0E, official firmware era]
 - Gold-knob LEDs flash when a param passes its default (centre) value: an easy way to reset by feel.
-- **Delay amount past about the second LED enters self-feedback** and gets very loud fast: keep it low with headphones/PA. Analog delay uses more CPU than digital. For Alex this matches the clavichord knife edge (values 20/24/27 on delay feedback CC 52) [video + docs/status.md].
+- **Delay amount past about the second LED enters self-feedback** and gets very loud fast: keep it low with headphones/PA. Analog delay uses more CPU than digital. For Alex: see agent-playbook.md:15 [video].
 - **Dedicated sidechain trigger**: add a kick row, set its LEVEL to 0 (silent), keep its sidechain SEND (Shift + SEND pad in the sidechain column) at max, and set SEND to 0 on the audible kick. Now pumping follows only the silent row's pattern. The Deluge auto-sets SEND high on kick samples.
 - Reverb gold press cycles small/medium/large; full control via Shift + the reverb column (room size, damping, width, pan, amount).
 - Stutter: press and hold the gold STUTTER knob; turn it left while held and release, and the rate springs back to centre (turning right does not spring back). RSKT uses stutter mostly to resample rises/fills (Shift + RECORD) for later use.
@@ -64,8 +64,8 @@ For Alex: Digital reverb with its LPF down is a darker plate that sits behind li
 - c1.1 changed the master compressor to reduce clipping, so c1.0 songs may come out at a different level; fix with AFFECT ENTIRE volume or Song menu > master volume [video: k_PtJMUhgh0].
 - Stem export gotchas: special characters in a track name stop that file exporting; if a track won't render, turn offline rendering off (exports in real time); cancelling keeps the stems already written. NORMALIZE renders each stem as loud as possible (turn it off to keep your mix levels) [video: yaHdBgO0kJ8, BcfFJ1XAQLk, IiwvwLqUmq4].
 - Filters in FM (c1.2) are switched on from the filter section of the FM sound, not the community settings menu [video: IiwvwLqUmq4].
-- c1.0 master compressor UI: song view, AFFECT ENTIRE, SIDECHAIN gold knobs: upper sets amount, press upper toggles ONE (auto with makeup gain) / FULL, press lower for attack/release/sidechain HPF/ratio [video: fk2l-3OTRi4, P6d6wghIYNA]. 1.3 layout: see "The 1.3 mod FX and reverb in detail" and settings-and-shortcuts.md.
-- Analog delay: press the delay gold knob; high feedback "will hurt your ears" [video: RGRlln8OW1s]. Same knife edge as Alex's delay feedback value 24 lesson (CC 52).
+- c1.0 master compressor UI: song view, AFFECT ENTIRE, SIDECHAIN gold knobs: upper sets amount, press upper toggles ONE (auto with makeup gain) / FULL, press lower for attack/release/sidechain HPF/ratio [video: fk2l-3OTRi4, P6d6wghIYNA]. 1.3 layout: see the master compressor line near the top of this file.
+- Analog delay: press the delay gold knob; high feedback "will hurt your ears" [video: RGRlln8OW1s]. Alex's cap: agent-playbook.md:15.
 
 ## Pass 4: mod FX, Grain, Digital reverb from the v1.3.0 source and PRs
 - Mod FX types in menu order: Disabled (enum NONE), Flanger, Chorus, Phaser, Stereo chorus, **Warble** (shown as Warbler in docs), **Dimension**, **Grain**; default None [src: ../definitions_cxx.hpp:409-418 (src/definitions_cxx.hpp); model/global_effectable/global_effectable.cpp:1189; processing/sound/sound.cpp:90].

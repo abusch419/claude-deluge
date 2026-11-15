@@ -9,7 +9,7 @@ Plain English: every synth (and every kit row) is a "sound": 2 oscillators (or s
 Fine edits: press-turn SELECT or Shift + turn SELECT (c1.3 horizontal menus); Shift + turn SELECT = jump +/-5 in lists (c1.0) [cl].
 
 ## Building a synth from scratch: Simon Jakobsson's method [video: Z9s4UsW9vpo] (high priority for Alex)
-His workflow, step by step, with the buttons he used (official firmware era; all still valid on 1.3.0):
+His workflow, step by step, with the buttons he used (official firmware era; not all re-checked on 1.3.0):
 1. **New blank synth**: in song view make a clip, then Shift + SYNTH (init patch, a square-ish basic sound) [also doc: reference/shortcuts.mdx "Load blank synth"].
 2. **Osc 1 type**: Shift + TYPE pad (osc 1 section) -> saw. Subtractive mode is the default; he prefers it over FM/ring mod.
 3. **Osc 2**: Shift + osc 2 TYPE -> square; lower its level (osc 2 volume pad).
@@ -60,11 +60,11 @@ SOUND > MIDI (bottom of the menu): set a channel (and note for drums) so a synth
 
 ## How an agent designs and tweaks sounds live (Alex's rig)
 Paths, safest first:
-1. **MIDI Follow CCs** (works today on stock 1.3.0, USB Port 1, channel 1 on his device per `docs/firmware-notes.md:40`). CCs go to the selected/active clip's sound: cutoff, resonance, envelopes, LFO rates, FX sends, unison, arp params, wavetable position, FM amounts. CC numbers: **read his card's MIDIFollow.XML first** (1.3.0 reads `SETTINGS/MIDIFollow.XML`; his backup copy is the old root-level file from 1.1.1, so the active mapping may be the 1.3.0 default regenerated in SETTINGS/) [cl c1.3; ../firmware/sound-engine.md "Which CC table applies"]. Default table: `../firmware/midi-usb-sysex.md` §3. Takeover mode matters: in JUMP the value snaps to the CC; send from the current value (feedback on) to avoid jumps [cf §3.3 lists JUMP/PICKUP/SCALE; the advice is inferred].
+1. **MIDI Follow CCs** (works today on stock 1.3.0, USB Port 1, channel 1 on his device per `docs/firmware-notes.md:40`). CCs go to the selected/active clip's sound: cutoff, resonance, envelopes, LFO rates, FX sends, arp params (no unison CC: MIDIFollow-on-card.XML), wavetable position, FM amounts. CC numbers: **read his card's MIDIFollow.XML first** (1.3.0 reads `SETTINGS/MIDIFollow.XML`; his backup copy is the old root-level file from 1.1.1, so the active mapping may be the 1.3.0 default regenerated in SETTINGS/) [cl c1.3; ../firmware/sound-engine.md "Which CC table applies"]. Default table: `../firmware/midi-usb-sysex.md` §3. Takeover mode matters: in JUMP the value snaps to the CC; send from the current value (feedback on) to avoid jumps [cf §3.3 lists JUMP/PICKUP/SCALE; the advice is inferred].
 2. **Per-track channels (c1.3)**: configure MIDI Follow track channels so the agent can tweak track 3's filter without changing which clip Alex has selected [cl c1.3].
 3. **Patch cable depths and things without CCs** (osc type, filter mode, routing, LFO shape, adding a cable): button-only on stock firmware. On a remote-control r-build an agent can inject Shift + pad presses and SELECT turns, within the allowlist (see midi-cv-and-remote.md). Not available on stock 1.3.0.
 4. **Write a preset/song XML on the Mac** and upload (needs Alex's yes per file, `tools/upload.py`), then load it. Best for big changes; never during a take.
-Live rules (from `CLAUDE.md` lessons): tune new sounds with Alex by ear, start low, quiet and sparse; change one thing at a time; measure echo/feedback settings before using (delay feedback is a knife edge: delay feedback (CC 52 on his map) at value 20 fades, 24 long tail, 27 runs away; keep it at 24 or below on his clavichord [docs/status.md:48; cap: agent-playbook.md:15, :48, tools/safe_check.py]); run `guard.py` during any jam.
+Live rules (from `CLAUDE.md` lessons): tune new sounds with Alex by ear, start low, quiet and sparse; change one thing at a time; measure echo/feedback settings before using (delay feedback is a knife edge; cap 24: see agent-playbook.md:15); run `guard.py` during any jam.
 Musical CC recipes (build, drop, breakdown, warmth, grit): `../firmware/sound-engine.md` §6.
 
 ## Videos for deeper synthesis

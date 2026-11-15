@@ -60,7 +60,7 @@ Saved to `SETTINGS/CommunityFeatures.XML`.
 | Tempo from audio clip | TEMPO + clip pad |
 | Master transpose / interval | press-turn VERTICAL / Shift + press-turn VERTICAL (c1.1) |
 | VU meter | AFFECT ENTIRE on, select LEVEL/PAN, press it again (c1.1) |
-| Master compressor | AFFECT ENTIRE on, SIDECHAIN/REVERB pair, upper gold [doc: reference/shortcuts.mdx:72] (press for full mode [unverified]) |
+| Master compressor | AFFECT ENTIRE on, SIDECHAIN/REVERB pair, upper gold [doc: reference/shortcuts.mdx:72]; press it for FULL mode [doc: features/community_features.mdx:528-530]; see fx-and-mixing.md |
 | Grid modes | right sidebar pads: green launch, blue edit (tap = permanent, hold = temporary) |
 | Grid instant row launch | Shift + section pad (green mode) |
 | Macro from clip view | hold SONG + left sidebar pad (c1.2) |

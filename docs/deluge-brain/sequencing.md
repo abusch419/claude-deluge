@@ -9,7 +9,7 @@ In clip view [doc: reference/shortcuts.mdx]:
 - Tap pad = add/remove note. Hold start + tap end (same row) = length. Hold first column + tap last = full-screen drone. [guide p.48]
 - Hold note + turn HORIZONTAL = velocity. Hold note + press-turn HORIZONTAL = nudge. Hold note + press-turn VERTICAL = note repeat (ratchet-like); a plain VERTICAL turn while holding a note moves its pitch. [src: gui/views/instrument_clip_view.cpp:6730-6744 velocity/nudge; 6416-6425 note repeat (VERTICAL pressed branch), 6441-6447 plain turn; video: hUF1IV93PvA "hold down a note ... go up and down till I find the note" (c1.2)]
 - Hold note + gold knob = per-note parameter lock (automation on that step) [doc: reference/shortcuts.mdx "Per note parameter change"; guide p.66].
-- Shift + turn HORIZONTAL = clip length; Shift + press HORIZONTAL = double clip and copy content (only when already fully zoomed out; otherwise the first press zooms out to the whole clip, the second doubles [src: gui/views/instrument_clip_view.cpp:735-752 zoomToMax() else doubleClipLengthAction; video: hUF1IV93PvA "now it just zoomed out to the full clip ... now it just duplicated it" (c1.2)]); VERTICAL + turn HORIZONTAL = shift whole clip; HORIZONTAL + BACK = clear clip. [doc: reference/shortcuts.mdx]
+- Shift + turn HORIZONTAL = clip length; Shift + press HORIZONTAL = double clip and copy content (only when already fully zoomed out; otherwise the first press zooms out to the whole clip, the second doubles [src: gui/views/instrument_clip_view.cpp:735-752 zoomToMax() else doubleClipLengthAction; video: hUF1IV93PvA "now it just zoomed out to the full clip ... now it just duplicated it" (c1.2)]); VERTICAL + turn HORIZONTAL = shift whole clip; HORIZONTAL + BACK = clear clip (1.3.0 default: shift and clear leave automation alone, see :201) [doc: reference/shortcuts.mdx].
 - Copy notes LEARN + HORIZONTAL; paste Shift + LEARN + HORIZONTAL; paste gently (keep existing) Shift + CROSSSCREEN + HORIZONTAL (c1.1); copy a single row (c1.1) [cf §4.5.4-4.5.5].
 - Zoom: press-turn HORIZONTAL; deeper zoom in c1.2 [cl].
 - TRIPLETS view and CROSSSCREEN (edit all screens at once) [video: aBeeDwukpTs].
@@ -32,7 +32,7 @@ Row play direction (c1.1): hold audition while entering PLAY DIRECTION menu; cli
 Hold audition + turn TEMPO: right quantize, left humanize, per row; in arranger per track; setting QUAN [cf §4.3.3, §5].
 
 ## Arpeggiator (official, redesigned c1.1, Arp 2.0 in c1.3)
-Reach: Shift + ARP pad (voice section) or Sound menu > Arpeggiator; horizontal menu on OLED (c1.3) [cf §2.2; src: gui/ui/menus.cpp:376-398]. The Shift + ARP pad reach is [unverified]; arpeggiator.mdx:33 only says that grid shortcut became "Arp Preset".
+Reach: Shift + arp PRESET pad (opens Preset; the rest via Sound menu > Arpeggiator); horizontal menu on OLED (c1.3) [cf §2.2; src: gui/ui/menus.cpp:376-398, :1932; doc: features/arpeggiator.mdx:33].
 - Presets: Off, Up, Down, Both, Random, Walk (c1.3), Custom (separate Octave Mode and Note Mode) [doc: arpeggiator.mdx].
 - Basic: gate, sync (OFF, then whole..256th each as even/triplet/dotted, 28 values; names assume default resolution [src: model/sync.h:21-36]), rate. Pattern: octaves, octave mode, note mode (c1.3 adds Walk1-3, Pattern), step repeat 1-8, rhythm, sequence length, ratchets [cl].
 - c1.3 randomizer: note, bass, swap, glide, chord probability + chord polyphony, reverse probability, velocity/gate/octave spread, LOCK to freeze the random pattern [cl c1.3].
@@ -127,7 +127,7 @@ For Alex: riding arp **note probability** down and up is a one-knob "sparser/den
 ## Pass 4: Arp 2.0, kit arp, randomizer, note/row editors from the v1.3.0 source
 Source root `~/dev/deluge/fw-v1.3.0/src/deluge/`. Values are on the usual 0-50 menu scale unless noted.
 
-**Arp menu tree** (Sound menu > Arpeggiator; Shift + ARP pad) [src: gui/ui/menus.cpp:375-449]:
+**Arp menu tree** (Sound menu > Arpeggiator; Shift + arp PRESET pad opens Preset [src: gui/ui/menus.cpp:1932]) [src: gui/ui/menus.cpp:375-449]:
 - MODE (on/off) [src: ../definitions_cxx.hpp:518-521 `ArpMode {OFF, ARP}`].
 - BASIC page: PRESET, GATE, SYNC, RATE (kits use a separate unpatched kit rate) [src: gui/ui/menus.cpp:376-380].
 - PATTERN page: OCTAVES 1-8 (default 2), STEP REPEAT 1-8 (default 1), OCTAVE MODE, NOTE MODE (kit rows: NOTE MODE FOR DRUMS + CHORD TYPE), RHYTHM, SEQUENCE LENGTH [src: menus.cpp:387-394; gui/menu_item/arpeggiator/octaves.h:53-54, step_repeat.h:53-54; modulation/arpeggiator.h:83-86].
@@ -198,15 +198,15 @@ PR numbers above were checked as contained in tag v1.3.0-rc (`git tag --contains
 - Play direction menu (Shift + DIRECTION) offers FORWARD / REVERSE / PING-PONG, default FORWARD; a kit row (AFFECT ENTIRE off) also gets NONE = follow the clip's direction [guide p.36-37]. 1.3.0 same: NONE only appears when a single note row is selected [src: gui/menu_item/sequence/direction.h:95-105, 128 OBEY_PARENT].
 - Note velocity: hold one or more note pads + turn HORIZONTAL; default 64, and the last velocity you set is used for the next note you place [guide p.45, p.299] (Settings default velocity range 1-127 [guide p.276]).
 - Note repeat: hold pad + press-turn VERTICAL; the repeats are spaced evenly inside that pad's time span [guide p.45].
-- Clear clip (HORIZONTAL + BACK) shows "CLIP CLEARED" and removes notes outside the view and the clip's automation too [guide p.46, p.68].
+- Clear clip (HORIZONTAL + BACK) shows "CLIP CLEARED" and removes notes outside the view and the clip's automation too [guide p.46, p.68]. 1.3.0: Defaults > Automation > Clear is on by default, so clear removes only notes; automation is cleared in automation view [src: storage/flash_storage.cpp:253; doc: features/automation_view.mdx:399-409].
 - Triplets view greys out every 4th column; it keeps the zoom it was turned on at; to change division, leave triplets, rezoom, re-enter [guide p.47].
 - Note longer than a screen: hold start pad, scroll to the next screen, tap the end pad on the same row; a note from first to last column of the clip is a special case that sustains across the loop without retriggering (drone) [guide p.48].
-- Shift whole clip (VERTICAL + turn HORIZONTAL) moves notes and automation one zoom step; events falling off one edge wrap to the other [guide p.49, p.61].
+- Shift whole clip (VERTICAL + turn HORIZONTAL) moves notes and automation one zoom step; events falling off one edge wrap to the other [guide p.49, p.61]. 1.3.0: Defaults > Automation > Shift is on by default, so automation stays put [src: storage/flash_storage.cpp:254; doc: features/automation_view.mdx:413-419].
 - Single-note nudge (hold pad + press-turn HORIZONTAL) moves at the song's resolution, default 384th notes [guide p.49].
 - Note copy (LEARN + HORIZONTAL) copies the visible time range including rows above/below the view; works across clips and songs; paste lands transposed if the view is transposed, is truncated if the destination is shorter, and is stretched/squeezed to the destination zoom [guide p.49, p.299].
 - New synth, MIDI and CV clips start in scale mode, major scale [guide p.50].
 - Custom scale: notes that fit none of the 7 built-in scales show OTHER; Shift + SCALE then shows "CUSTOM SCALE WITH MORE THAN 7 NOTES IN USE" when more than 7 notes are used [guide p.50, p.53]. 1.3.0 has more scales and 5/6-note scales (already in brain), so the "7 scales" count in the guide is outdated.
-- Scale-degree nudge (hold audition + press-turn SELECT) can be done silently with Shift + audition; SCALE flashes when a move is refused [guide p.53]. On 1.3.0 see Contradictions (audition + press SELECT opens the row editor).
+- Scale-degree nudge (hold audition + press-turn SELECT) can be done silently with Shift + audition; SCALE flashes when a move is refused [guide p.53]. On 1.3.0 audition + press SELECT opens the row editor (see Pass 4 above).
 - Clip length (Shift + turn HORIZONTAL): display shows bars:beats:16ths; columns past the end light dim grey; auto-scroll when extending past the right edge, auto-zoom when shrinking below half the grid [guide p.60].
 - Double clip (Shift + press HORIZONTAL) auto-zooms out (e.g. 16th to 8th) and rewrites iterance on copied notes so the doubled clip sounds the same as before [guide p.61]. 1.3.0 same [src: model/note/note_row.cpp:2776 generateRepeats, 3096 new Iterance].
 - Horizontal scroll moves a full 16-step page and does nothing if the clip has no more length; vertical scroll moves one row [guide p.58].

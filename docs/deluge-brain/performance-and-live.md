@@ -7,7 +7,7 @@ Alex's use: he plays live drums; the Deluge plays backing. Priorities: never sto
 ## Launching clips and sections (official + community)
 - Row view: left column pads launch/mute (arms for the next loop); Shift + pad = instant [doc: reference/shortcuts.mdx]. Section pads (right column) launch every clip of that colour; set repeats per section (section pad + turn SELECT), and share/non-exclusive modes [doc: reference/shortcuts.mdx].
 - Grid view green mode: tap clips to arm; Shift + section pad = launch the row now [cf §4.1.5].
-- Solo: HORIZONTAL + launch pad (armed) or Shift + launch pad (instant); un-solo via mute pad [doc: reference/shortcuts.mdx].
+- Solo: see settings-and-shortcuts.md (HORIZONTAL + launch pad; add Shift for instant; plain Shift + launch pad is instant launch/mute [src: gui/views/view.cpp:2821, 2826-2832]).
 - c1.2 countdown: bars/beats to the next launch on screen and a white playhead over the last bar (setting PLAY) [cl c1.2].
 - Sections: 24 since c1.3 (was 12) [cl c1.3]. **Launch Exclusively** (c1.3, left of "launch non-exclusively" in the repeats setting): that section ignores all other launch activity [cl c1.3; cf §4.2.10].
 - Catch notes (c1.0, on by default): instant switches play in-progress notes late; turn off (CATC) for drums to avoid flams [cf §4.1.4].
@@ -62,7 +62,7 @@ For Alex: record a jam's backing moves into the arranger, then export stems (SAV
 ## Song view habits and gotchas from the RSKT Video Manual (second pass)
 - **One clip per instrument at a time.** Clones share the instrument (same "track"), so launching a clone stops the original. To play two clips of the same preset together, load a separate instance: in the clip, LOAD + KIT/SYNTH, hold LOAD until CLONE shows, press LOAD again (preset becomes e.g. "0A") [video: aNBUDid9FiU].
 - **Delay an armed launch**: while playing, hold a launch pad as you arm it and turn SELECT to make it wait extra loops (screen counts down) [video: aNBUDid9FiU].
-- **Solo for breathing room**: HORIZONTAL (press) + launch pad solos on the next bar; Shift for instant. RSKT says soloing helps when performing [video: aNBUDid9FiU].
+- **Solo for breathing room**: solo gestures: see settings-and-shortcuts.md. RSKT says soloing helps when performing [video: aNBUDid9FiU].
 - **Fill via section repeats**: section pad + turn SELECT sets repeats (infinite by default); a one-loop "fill" section of a cloned drum clip plays once then hands back [video: aNBUDid9FiU].
 - **Song versions and sets**: SAVE on an existing song offers NAME_2 (scroll left with SELECT to overwrite instead). He names set songs SET, SET2 (short load list [inferred]); LOAD a new song while playing and it starts when the current one ends; TEMPO + LOAD keeps the current tempo [video: aNBUDid9FiU].
 - **Collect**: hold SAVE until COLLECT shows, then SAVE: writes the song plus every sample it uses into its own folder (portable to another Deluge). Writes to the card: Alex's yes first [video: aNBUDid9FiU; rule].
@@ -106,7 +106,7 @@ For Alex: learning each backing clip (or section) to a spare drum-trigger note v
 
 ## Pass 6: Guidebook 4.1 Song view chapter (p.136-151) details
 - Armed clips show a loop countdown on screen; turn SELECT while it shows to wait more or fewer loops, press SELECT to cancel the arm [guide p.139-140].
-- Solo a clip: hold HORIZONTAL + its launch pad (arms for the next loop); add Shift for immediate; press the launch pad again to un-solo [guide p.141].
+- Solo a clip: see settings-and-shortcuts.md; press the launch pad again to un-solo [guide p.141].
 - Only one clip per instrument plays at a time: two clips on the same preset stop each other [guide p.137]. To reuse a preset as a separate instrument: LOAD + SYNTH/KIT, pick it, hold LOAD until CLONE (e.g. 10A) [guide p.144].
 - Section repeats: hold a section pad + turn SELECT: INFINITE (default), a number, or LAUNCH NON-EXCLUSIVELY [guide p.145-146] (1.3 adds Launch Exclusively sections [cl c1.3]).
 - Loading a song while playing waits for the current loop; hold LOAD to finish loading first, release to arm ("SONG WILL BEGIN..."); TEMPO + LOAD keeps the current tempo [guide p.150]. For Alex's set changes this is the gapless way to switch songs; an agent must not do it without his yes.
@@ -143,7 +143,7 @@ For Alex: learning each backing clip (or section) to a spare drum-trigger note v
 - Clone a clip in song view: hold its pad + tap a pad on the destination row; the clone is a full copy of the notes on the same instrument, gets the next section colour and is not launched [guide p.143]. 1.3.0: section = old section + 1 [src: gui/views/session_view.cpp:2192 (cloneClip at 2162)].
 - Move a clip row: hold its pad + turn VERTICAL [guide p.143].
 - Hold an occupied clip pad: instrument button flashes and screen shows its type/preset; while holding, press SYNTH/KIT and turn SELECT to change it; holding an empty row shows what a tap would create [guide p.142].
-- Hold a clip pad + press SELECT turns it into an audio clip, refused if it has notes [guide p.143].
+- Official 4.1: hold a clip pad + press SELECT turns it into an audio clip, refused if it has notes [guide p.143]. 1.3.0: on grid clips / row status pads it opens CLIP SETTINGS (Convert to Audio); only an empty row-view main pad converts directly [doc: features/community_features.mdx:445-448].
 - Save and load work while playing; a load switches at the loop end [guide p.147].
 - TEMPO + LOAD while playing keeps the tempo: with tempo magnitude matching on it may use a multiple of the old tempo; as a clock follower the tempo stays regardless [guide p.150].
 - Playing from song view hands transport to the arranger and back: while the arrangement plays, song-view pads are dim; launching any clip or section there takes over from the arranger [guide p.165].
