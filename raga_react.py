@@ -7,7 +7,7 @@ BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0, DRY: 127, (2, 52): 10, (13, 1): 0}
 ECHO_MAX = 24
 KICK, SNARE, TOMS = 35, (38, 40), (43, 45, 48)
 SPB = 60 / 70
-SPB_W = 60 / 138
+SPB_W = 60 / 96
 WOB = 13
 
 MODES = {
