@@ -1,4 +1,4 @@
-import sys, time, threading, rtmidi
+import math, sys, time, threading, rtmidi
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
 CH = 8
@@ -7,7 +7,7 @@ BASE = {LPF: 80, VOL: 104, VERB: 48, ECHO: 0, DRY: 127, (2, 52): 10, (13, 1): 0}
 ECHO_MAX = 24
 KICK, SNARE, TOMS = 35, (38, 40), (43, 45, 48)
 SPB = 60 / 70
-SPB_W = 60 / 96
+SPB_W = 60 / 116
 WOB = 13
 
 MODES = {
@@ -17,6 +17,7 @@ MODES = {
     "all": "echo + bloom + bend",
     "moth": "Black Moth: kick opens the bass pad, toms bend the detuned lead down like a tape slowing, hard snares nudge the bell up",
     "subtle": "steady drone; kick leans the pitch a hair, snares slowly warm the tone, toms open a little space",
+    "fury": "Moth Fury: like wobble, plus the harder Alex plays over the last few seconds the darker the synth gets (mod wheel closes), easing back open when he plays softer",
     "wobble": "Latin synth: kick dips the synth's pitch, snare makes it warble and fade, toms bend it down slow and deep",
     "brent": "kick bends the tanpura (scaled to Alex's kick); snares, ghosts too, open its tone and it settles back; toms throw it into echo and space",
 }
@@ -64,6 +65,21 @@ class React:
 
     def hit(self, n, v):
         m, loud = self.mode, v / 127
+        if m == "fury":
+            now = time.time()
+            self.energy = getattr(self, "energy", 0.0) * 0.5 ** ((now - getattr(self, "last", now)) / 8) + v / 127
+            self.last = now
+            base = round(90 - 70 * (1 - math.exp(-self.energy / 20)))
+            if base != self.now[(WOB, 1)]:
+                self.now[(WOB, 1)] = base; self.send([0xB0 | WOB, 1, base])
+            BASE[(WOB, 1)] = base
+            if n == KICK:
+                self.bend(-round(25 + 35 * min(1, v / 70)), 0.02, SPB_W * 0.75, ch=WOB)
+            if n in SNARE and v > 25:
+                self.warble(round(20 + 40 * min(1, v / 90)), 6, SPB_W * 2, WOB)
+            if n in TOMS:
+                self.bend(-round(100 + 100 * min(1, v / 70)), SPB_W * 0.5, SPB_W * 4, ch=WOB)
+            return
         if m == "wobble":
             if n == KICK:
                 self.bend(-round(25 + 35 * min(1, v / 70)), 0.02, SPB_W * 0.75, ch=WOB)
