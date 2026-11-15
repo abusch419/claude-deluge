@@ -81,15 +81,23 @@ def main(dry, already_playing):
         if dry:
             continue
         load(song_path(m))
-        if not playing:
+        time.sleep(3)
+        if peak_db() < -60:
             subprocess.run([sys.executable, "deluge.py", "press", "PLAY"], cwd=HERE, check=True)
-            playing = True
         react(m)
         time.sleep(secs)
         if out:
             transition(out["transition"])
     if not dry:
         print("arrangement done; last mode keeps looping", flush=True)
+
+
+def peak_db():
+    r = subprocess.run(["ffmpeg", "-hide_banner", "-f", "avfoundation", "-i", ":5", "-t", "2", "-af",
+                        "pan=stereo|c0=c6|c1=c7,astats=metadata=0", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    vals = [float(l.split(":")[-1]) for l in r.splitlines() if "Peak level dB" in l]
+    return max(vals) if vals else -99
 
 
 def test():
