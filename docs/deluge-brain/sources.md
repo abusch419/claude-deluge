@@ -220,8 +220,8 @@ D = community doc/changelog, S = firmware source checked, V = video transcript.
 
 ## Final gaps (after pass 9, 2026-11-14)
 - **Transcripts**: all 97 read word for word (pass 3 for RSKT 09-12/14/15, pass 2 and pass 10 for the rest; Z9s4UsW9vpo covered step by step in pass 1).
-- **Guidebook**: all chapters read cover to cover (pass 10). About 70% of guide-only items are official-4.1 statements not separately checked in 1.3.0 source; they carry `[guide p.N]` only.
+- **Guidebook**: all chapters read cover to cover (pass 10). Many guide-only items are official-4.1 statements not separately checked in 1.3.0 source; they carry `[guide p.N]` only.
 - **Videos**: no demo exists (searched in English, French, German, Spanish, Japanese, Russian) for kit arp, Warbler, Dimension, Digital reverb, threshold recording, per-track MIDI Follow, pattern save/load. ihuawIIQ2mY, SOr12Bh4tYg, Z7xnkfJrVwY still have no subtitles.
 - **Community**: Reddit JSON endpoints 403; no 1.3-specific Reddit or Synthstrom-forum threads found; Discord not reachable.
 - **On the device (needs Alex present)**: exact r-build number; whether MIDI Follow CCs record as automation; whether CC 120/123 silence looping samples; per-track MIDI Follow track numbering with clips that have no active clip; whether 1.3 still blocks saturation at kit level.
-- **KB corrections outside this folder** (not edited here, only docs/deluge-brain/ is committed by these passes): `docs/status.md:47` says guard.py loads a safe song, but guard.py:25-35 only kills scripts and sends CC 120/123; `docs/firmware/README.md` still says firmware 1.1.1 (device is 1.3.0 since 2026-11-09).
+- **KB corrections outside this folder** (not edited here, only docs/deluge-brain/ is committed by these passes): `docs/status.md:47` says guard.py loads a safe song, but guard.py:25-35 only kills scripts and sends CC 120/123; (the earlier firmware/README.md 1.1.1 note has since been fixed upstream: it now says 1.3.0).

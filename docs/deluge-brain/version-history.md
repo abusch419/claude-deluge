@@ -13,8 +13,8 @@ Sources: `[cl]` = bundled CHANGELOG.mdx (it still labels 1.3.0 "Upcoming"; the f
 Audio: master compressor; stereo chorus; Grain mod FX; wavefold distortion (pre-filter); unison stereo spread; SVF notch/bandpass filters; LPF/HPF morph; filter routing (HPF->LPF, LPF->HPF, parallel); LFO shapes random walk and sample&hold; sync triplets/dotted. [cl]
 Sequencing: **automation view** (draw automation on the grid); probability by row; quantize/humanize; FILL notes. [cl]
 Keyboard: drum keyboard view (kit rows across grid, velocity spread); in-key layout; row step 1-16; highlight incoming notes; Norns layout. [cl]
-MIDI: CC1 for collapsed MPE Y; extra USB MIDI ports (3 total); CCs learnable to global commands (footswitch friendly); takeover modes jump/pickup/scale. [cl]
-UI: **grid view** (Ableton-style session layout); lazy chop (manual slicing); synth presets into kit rows; gold-knob value popups; mod matrix menu; FILL clip launch mode; Shift+Select fast scroll; stutter quantize; fine tempo knob option; sticky shift; metronome volume; alt gold delay params; catch-notes toggle; waveform loop lock; random sample from folder; batch delete unused kit rows; shift audio waveforms in clips; large SysEx (screen mirror, debug, firmware load gated by a setting). [cl]
+MIDI: CC1 for collapsed MPE Y; extra USB MIDI ports [cl] (3 total, `../firmware-notes.md:39-41`); CCs learnable to global commands (footswitch friendly); takeover modes jump/pickup/scale. [cl]
+UI: **grid view** (Ableton-style session layout); lazy chop (manual slicing); synth presets into kit rows; gold-knob value popups; mod matrix menu; FILL clip launch mode; Shift+Select fast scroll; stutter quantize; fine tempo knob option; sticky shift; metronome volume; alt gold delay params; catch-notes toggle; waveform loop lock; random sample from folder; batch delete unused kit rows; shift audio waveforms in clips; large SysEx (7SEG/OLED emulation, firmware load over USB, gated by a setting). [cl]
 c1.0.1: USB port order fix, MIDI-learn corruption fix, crash fixes. [cl]
 
 ## c1.1.0 "Beethoven" (2024-07-01), c1.1.1 (2024-08-27)
@@ -33,7 +33,7 @@ c1.2.1: click fix when recording audio and scrolling waveforms. [cl]
 ## c1.3.0 "Derbyshire" (2026-11-04) — Alex's version
 Headline (release notes): LFO 3/4 and envelopes 3/4 via layered shortcuts; Warble LFO; unipolar/bipolar patch cables; Warbler, Dimension, faster Grain, Digital reverb, MI reverb LPF; reworked sample loading/caching (big performance gain over 1.2.1); **Arp 2.0**; independent probability/iterance/fill with note and note-row editors; randomizer; save/load patterns + MIDI-file conversion; tempo automation in arranger; **OLED horizontal menus**; much more stable clock (gate/USB/DIN); **MIDI device definition files**; interpolated CC automation. [gh release view v1.3.0]
 Full list [cl]:
-- Audio clips: **player / sampler / looper modes** replace "(monitoring)" input entries (hold clip + turn SELECT); trim from start (community setting TRIM); Edit Name menu. [cl c1.3]
+- Audio clips: **player / sampler / looper modes** replace "(monitoring)" input entries (turn SELECT in an audio clip); trim from start (community setting TRIM); Edit Name menu. [cl c1.3]
 - Arranger: record tempo automation (turn tempo while recording, or hold a pad + turn tempo); start playback from the held clip pad; Shift+HORIZONTAL inserts/deletes time for all automation. [cl c1.3]
 - Session: default new clip type setting + "use last clip type"; sections 12 -> 24; **Launch Exclusively** sections; grid clip enter via pad+CLIP; selected clip pulses (shows MIDI Follow / loop target). [cl c1.3]
 - MIDI Follow: settings moved to `SETTINGS/MIDIFollow.XML` (delete old copies when upgrading); per-track channels (up to 16) with CC 89 mute / CC 90 solo; feedback TRACK+A/B/C; mixed relative/absolute devices. [cl c1.3]
@@ -48,13 +48,13 @@ Full list [cl]:
 
 ## After 1.3.0
 Nightly and beta builds exist (2026-11-14) with unreleased features; the live delugecommunity.com may describe them. Don't assume anything there is on Alex's device.
-Alex's custom remote-control builds (r3..r9) sit on top of 1.3.0: see midi-cv-and-remote.md.
+Alex's custom remote-control builds (r3..r10) sit on top of 1.3.0: see midi-cv-and-remote.md.
 
 ## Pass 7: known issues on 1.3.0 and what's coming (GitHub, 2026-11-14)
 Read-only via `gh issue list/view`, `gh pr list`, `gh release list` on SynthstromAudible/DelugeFirmware.
 
 **Open issues that matter for Alex's live use** (status open on 2026-11-14 unless noted):
-- #5316 hard freeze on the 1.3 branch while editing an audio clip's FX from the arranger (2026-11-14). #5250 freeze scrolling audio clip options (reported on an old beta; maintainer asked for a retest on 1.3.0). #5207 crash loading samples into a kit (Discord report, 2026-10-29). Treat audio-clip FX editing in arranger and kit sample loading as "not mid-show" [inferred].
+- #5316 hard freeze on the 1.3 branch while editing an audio clip's FX from the arranger (2026-11-14). #5250 freeze scrolling audio clip options (reported on an old beta; maintainer asked for a retest on 1.3.0 [unverified]). #5207 crash loading samples into a kit (Discord report [unverified], 2026-10-29). Treat audio-clip FX editing in arranger and kit sample loading as "not mid-show" [inferred].
 - #4826 under heavy CPU load, **kit and audio clips drift behind the beat** instead of dropping voices (stretched drum loops in kits reproduce it). Relevant to backing tracks under live drums: watch Voice usage, avoid many STRETCH loops at once [inferred].
 - #4975 in row view, status pad + SELECT (enter clip settings) also toggles the clip's mute; with playback on you get a countdown. Agents and Alex: expect a mute change when using that gesture.
 - #4978 UNDO after a looper take can unmute the previously selected track.

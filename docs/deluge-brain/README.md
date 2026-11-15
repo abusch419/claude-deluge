@@ -5,9 +5,8 @@ Deep reference (file:line level, SysEx bytes, XML encodings, CC tables) stays in
 
 ## Which firmware Alex runs
 - Device: **community firmware 1.3.0 "Derbyshire"** (stock release, tag `v1.3.0`, released 2026-11-04 per `gh release list`). Upgraded 2026-11-09; identity request answers 1.3.0 (`docs/firmware-notes.md:38-39`).
-- Custom builds: Claude-built remote-control firmware on branch `claude/newclip` in `~/dev/deluge/DelugeFirmware` (v1.3.0 + 31 commits at r9, HEAD `581a684c`, 2026-11-11; on 2026-11-14 the branch gained 21a06279 "allow RECORD press", not built into any .bin yet). `docs/status.md:54` calls the current one "r9": `~/dev/deluge/builds/deluge-v1.3.0-r9.bin` (1781580 bytes, sha256 b51743c3e4ca941d..., built 2026-11-11 11:13, matching HEAD 581a684c at 11:14 [inferred match by time]). `docs/firmware-notes.md` documents only r3 to r8, each marked "not flashed yet"; r9 adds 3e032c92 (docs) and 581a684c (loadSong keeps the song browser as current UI while the old song is gone) on top of r8. **Whether r9 is on the device is unverified**: check with Alex or an identity/remote ping before using any r-build command. See [midi-cv-and-remote.md](midi-cv-and-remote.md).
+- Custom builds: Claude-built remote-control firmware on branch `claude/newclip` in `~/dev/deluge/DelugeFirmware` (v1.3.0 + 31 commits at r9, HEAD `581a684c`, 2026-11-11; on 2026-11-14 the branch gained 21a06279 "allow RECORD press", built as `~/dev/deluge/builds/deluge-v1.3.0-r10.bin`, 1781612 bytes, 2026-11-14 17:22 [inferred from matching timestamps; `docs/firmware-notes.md:54`]). `docs/status.md:54` calls the current one "r9": `~/dev/deluge/builds/deluge-v1.3.0-r9.bin` (1781580 bytes, sha256 b51743c3e4ca941d..., built 2026-11-11 11:13, matching HEAD 581a684c at 11:14 [inferred match by time]). `docs/firmware-notes.md` documents r3 to r8 and r10 (not r9), each marked "not flashed yet"; r9 adds 3e032c92 (docs) and 581a684c (loadSong keeps the song browser as current UI while the old song is gone) on top of r8. **Whether r9 or r10 is on the device is unverified**: check with Alex or an identity/remote ping before using any r-build command. See [midi-cv-and-remote.md](midi-cv-and-remote.md).
 - Display: OLED, confirmed 2026-11-14 (remote `screen` returns a 128x48 image; see "Checked on the device" below).
-- KB correction: `docs/firmware/README.md` "Alex's device right now: Firmware 1.1.1" is stale; it has been 1.3.0 since 2026-11-09 (`docs/firmware-notes.md:38`).
 
 ## Files
 | File | What's in it |
@@ -47,12 +46,12 @@ Evidence levels (pass 5): **verified-in-source** = `[src: file:line]` (all 72+ c
 - Read only toward the device unless Alex says yes to the exact action. One standing exception in `../../CLAUDE.md:87`: save the loaded song at its own path after a live edit (agent-playbook.md §0.3); Alex confirmed on 2026-11-14 that it holds: save every live change straight away, without asking. Never write/move/delete on the SD card or the backup.
 - Never send firmware-load, debug or other dangerous SysEx: list in `../firmware/midi-usb-sysex.md` §8.
 - No autosave; Load Song gives no unsaved-changes warning (`../firmware/README.md`).
-- Songs saved on 1.3.0 don't load on older firmware (commit 14366c40, `../firmware/README.md`).
+- Songs saved on 1.3.0 don't load on older firmware (v1.3.0 `model/note/note_row.cpp` has no writer for the old note format; commit 14366c40 is on beta/nightly, not an ancestor of tag v1.3.0).
 - No firmware changes right before a show.
 - Record-to-arranger (hold RECORD + press SONG while stopped) **clears the arrangement after the scroll position** before recording [src: gui/views/session_view.cpp:258-271].
 
 ## Hardware in one paragraph [video: aBeeDwukpTs, baNWSA69ock]
-16x8 RGB pads (not velocity sensitive; velocity comes from settings, sidebar controls or external MIDI) plus two side columns; 2 gold knobs with a parameter-pair strip; SELECT, TEMPO, HORIZONTAL (X), VERTICAL (Y) encoders; 7-seg or OLED screen; stereo 1/4" outs, headphones, line in, mic in with gain, built-in mic and emergency speaker; MIDI DIN in/out; USB (MIDI device, power, and USB host for keyboards with an adapter when powered); clock in; 2 CV + 4 gate outs; SD card; internal battery. Clip types: synth, kit, MIDI, CV, audio.
+16x8 RGB pads (not velocity sensitive; velocity comes from settings, sidebar controls or external MIDI) plus two side columns; 2 gold knobs with a parameter-pair strip; SELECT, TEMPO, HORIZONTAL (X), VERTICAL (Y) encoders; 7-seg or OLED screen; stereo 1/4" outs, headphones, line in, mic in with gain [guide p.6, p.8], built-in mic and emergency speaker; MIDI DIN in/out; USB (MIDI device, power, and USB host for keyboards with an adapter when powered); clock in; 2 CV + 4 gate outs; SD card; internal battery. Clip types: synth, kit, MIDI, CV, audio.
 
 ## Checked on the device (2026-11-14)
 - Screen: OLED (remote `screen` returns a 128x48 image).

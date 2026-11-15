@@ -5,13 +5,13 @@ Plain English: the Deluge talks MIDI on 5-pin DIN in/out and USB (3 virtual port
 For Alex: the Mac side (his Python tools: `deluge.py`, `live.py`, `dub.py`, `upload.py`) drives the Deluge mostly with notes and CCs over USB Port 1 (MIDI Follow channel 1), reads the screen and files over SysEx, and his drum triggers reach the Mac through the Deluge's DIN MIDI Thru (`CLAUDE.md:46`).
 
 ## Ports and channels
-- USB: Port 1 (main), Port 2 (MPE or second device), Port 3 (reserved: companion apps) since c1.0; port order fixed c1.0.1/c1.1 [cl]. Settings > MIDI > Devices lists them. On 1.3.0 JSON file commands answer on Ports 1 and 2, not 3 (`docs/firmware-notes.md:39`).
+- USB: Port 1 (main), Port 2 (MPE or second device), Port 3 (reserved: companion apps) since c1.0 [cf:140]; port order fixed c1.0.1/c1.1 [cl]. Settings > MIDI > Devices lists them. On 1.3.0 JSON file commands answer on Ports 1 and 2, not 3 (`docs/firmware-notes.md:39`).
 - c1.3 per-device settings: **MIDI Thru** per port (overrides the global switch once devices are set up) and **Use Relative CC** [cl c1.3]. Alex's fix: Shift+SELECT > MIDI > Devices > DIN ports > MIDI-Thru > On (`CLAUDE.md:46`).
 - MIDI clips: pick channel with SELECT turn; program/bank/sub-bank (shown 0-127 since c1.3); gold knobs send CCs (gold + turn SELECT picks the CC); MIDI arp; MPE collapse (c1.1); CC renaming + device definition files (c1.3) [cl; video: aBeeDwukpTs].
 - MIDI presets saved in `MIDI/` (c1.1) [cl].
 
 ## MIDI learn [doc: reference/shortcuts.mdx; cf §3.3]
-- Clip/instrument note input: hold LEARN + hold the clip (or audition pad), play a note.
+- Clip/instrument note input: hold LEARN + hold the clip (or audition pad), play a note [guide p.244; video: J6wCv4PXKNo].
 - Param to an external knob: hold LEARN + turn the hardware knob while the param is selected (gold slot or menu). Unlearn: Shift + LEARN.
 - Song params and kit affect-entire params learnable (c1.1).
 - Whole kit to one channel (c1.1).
@@ -19,7 +19,7 @@ For Alex: the Mac side (his Python tools: `deluge.py`, `live.py`, `dub.py`, `upl
 - Learned params survive preset changes (c1.3 fix) [cl].
 
 ## Global MIDI commands (Settings > MIDI > Commands)
-Exactly 12 [src: definitions_cxx.hpp:584-598]: Playback restart, Play, Record, Tap, Loop, Loop continuous layering, Undo, Redo, Fill, Transpose, Next song (c1.3), Shift (c1.3: note on / CC>0 = down). There is no separate Stop command (Play toggles) [inferred] [cl; ../firmware/midi-usb-sysex.md §4]. Learnable as notes, CCs (c1.0) or program changes (c1.1) [cl]. Quick learn of LOAD NEXT SONG: hold LEARN + LOAD and send [cf §3.3].
+Exactly 12 [src: ../definitions_cxx.hpp:584-599]: Playback restart, Play, Record, Tap, Loop, Loop continuous layering, Undo, Redo, Fill, Transpose, Next song (c1.3), Shift (c1.3: note on / CC>0 = down). There is no separate Stop command (Play toggles) [inferred] [cl; ../firmware/midi-usb-sysex.md §4]. Learnable as notes, CCs (c1.0) or program changes (c1.1) [cl]. Quick learn of LOAD NEXT SONG: hold LEARN + LOAD and send [cf §3.3].
 For Alex: a footswitch or a spare drum pad on LOOP / LAYERING LOOP / FILL is the hands-free control set while drumming [inferred]. NEXT SONG loads another song: treat as dangerous mid-jam (`../firmware/midi-usb-sysex.md` §8.6).
 
 ## MIDI Follow (c1.1, big c1.3 update)
@@ -27,18 +27,18 @@ For Alex: a footswitch or a spare drum pad on LOOP / LAYERING LOOP / FILL is the
 - Incoming notes play the selected/active clip; CCs set its params from a CC map. Map file: `SETTINGS/MIDIFollow.XML` in c1.3 (moved from flash; **delete old MIDIFollow.XML files when upgrading to 1.3** so it regenerates) [cl c1.3]. Alex's backup has the old root file from 1.1.1; check the SETTINGS/ copy on the card (read-only) before trusting CC numbers.
 - Feedback sends current values back as CCs when context changes (Alex's device does this, `docs/firmware-notes.md:40`).
 - c1.3 per-track channels (up to 16): track 1 = bottom arranger row / left grid column; CC 89 toggles mute (with SHIFT = instant), CC 90 toggles solo; feedback modes TRACK, TRACK+A/B/C [cl c1.3].
-- Kit arp params controllable [doc: arpeggiator.mdx]. Select Kit Row setting moves knob focus with incoming notes (c1.1) [cf §3.3].
+- Kit arp params controllable by golden knobs and MIDI CC [doc: arpeggiator.mdx:59-62, 246-250]. Select Kit Row setting moves knob focus with incoming notes (c1.1) [cf §3.3].
 - Grid view: the pulsing clip is the one MIDI Follow controls (c1.3) [cl].
 - Videos: Bay Mud MIDI Follow with external gear [video: G424fN_hcsQ], Ron Cavagnaro basics and grid workflow [video: avUcqCHGcUs, WKI__I8qBIU].
 
 ## Takeover (Settings > MIDI > Takeover)
-Jump (default), Pickup, Scale (c1.0), Relative (c1.1); relative per device c1.3 [cf §3.3].
+Jump (default), Pickup, Scale (c1.0), Relative (c1.1); relative per device c1.3 [cl:411-413, 450].
 
 ## MIDI transpose (c1.1)
 See sequencing.md: a channel (command TRANSPOSE) or a MIDI clip set to "Transpose" changes the key of all scale clips [cf §3.3].
 
 ## Clock and sync
-- Clock in/out over DIN and USB (24 PPQN, start/stop/continue/SPP); defaults on; much more stable clock in 1.3.0 on gate/USB/DIN [gh release v1.3.0; ../firmware/midi-usb-sysex.md §5].
+- Clock in/out over DIN and USB (24 PPQN, start/stop/continue/SPP); defaults on; much more stable clock in 1.3.0 on gate/USB/DIN [unverified] [gh release v1.3.0; ../firmware/midi-usb-sysex.md §5].
 - No tempo-by-CC; set tempo by clock or TAP command [../firmware/midi-usb-sysex.md §5, inferred there].
 - Tempo magnitude matching and relative-speed settings [doc: manual/device_overview/controls.mdx].
 - Nudge: HORIZONTAL + turn TEMPO [doc: reference/shortcuts.mdx].
@@ -56,7 +56,7 @@ For Alex: his Mac tempo follower (`tempo.py`) can follow his kick; sending MIDI 
 Name CCs per MIDI instrument; files in `MIDI_DEVICES/DEFINITION/`; labels show on gold popups and automation [cl c1.3; doc: midi_device_definition_files.mdx].
 
 ## Third-party
-LUMI Keys scale sync (c1.1) [cf §4.10.1]; Loopy Pro and TouchOSC MIDI Follow templates (c1.1) [cf §3.3]; Norns midigrid layout (c1.0). Mac-only stem upload tool by Michael Forrest [video: GxpPS_kQ960]. Downrush (wireless card editing with a WiFi SD card) [video: aBeeDwukpTs]. Vuefinder / DEx companion apps [doc: resources/applications/overview.mdx].
+LUMI Keys scale sync (c1.1) [cf §4.10.1]; Loopy Pro and TouchOSC MIDI Follow templates (c1.1) [cf §3.3]; Norns midigrid layout (c1.0). Mac-only stem upload tool by Michael Forrest [video: GxpPS_kQ960; sources.md:66]. Downrush (wireless card editing with a WiFi SD card) [video: aBeeDwukpTs]. Vuefinder / DEx companion apps [doc: resources/applications/overview.mdx].
 
 ## SysEx on stock 1.3.0 (what an agent can use today)
 Full protocol: `../firmware/midi-usb-sysex.md` §7 and `fw-v1.3.0/docs/dev/SysExProtocolNotes.md`.
@@ -66,9 +66,9 @@ Full protocol: `../firmware/midi-usb-sysex.md` §7 and `fw-v1.3.0/docs/dev/SysEx
 - **Never send**: firmware load (03 01/03 02), any write/delete/rename/move/copy without Alex's yes, HID 02 00 04 mode swap on stage, request floods. List: `../firmware/midi-usb-sysex.md` §8.
 
 ## Alex's custom remote-control builds (r-builds, on top of 1.3.0)
-Status: built on branch `claude/newclip`; latest bin `~/dev/deluge/builds/deluge-v1.3.0-r9.bin` (r8 + 581a684c, loadSong UI fix); firmware-notes marks r3..r8 "not flashed yet"; `docs/status.md:54` refers to "custom firmware r9". **Confirm what's flashed before use**: a stock 1.3.0 device answers these commands with no reply or an error [inferred].
-Adds JSON SysEx commands (`docs/firmware-notes.md:48-125`):
-- `getSong` (bpm, root, scale, clips with names/types/channels/play state), `getNotes`, `writeNotes` (max 32 notes/message, one undo step each, refuses out-of-scale pitches on scale clips, reports skipped/failed), `rowSettings`, `newClip` (synth clip from preset with MIDI channel; clears undo), `saveSong` (refuses existing files except the loaded song's own path), `loadSong` (async done message), `press`/`pad`/`knob` (taps only, default-deny allowlist per view, no SHIFT/RECORD/SAVE/LEARN, no gold knobs since r6, no arranger pads, refuses while record armed).
+Status: built on branch `claude/newclip`; latest bin `~/dev/deluge/builds/deluge-v1.3.0-r9.bin` (r8 + 581a684c, loadSong UI fix); firmware-notes marks the live build and r8 "not flashed yet" and r3..r7 "superseded" (`docs/firmware-notes.md:48, 57-105`); `docs/status.md:54` refers to "custom firmware r9"; `~/dev/deluge/builds/deluge-v1.3.0-r10.bin` (r9 + RECORD press, `docs/firmware-notes.md:54-55`) also exists. **Confirm what's flashed before use**: a stock 1.3.0 device answers these commands with no reply or an error [inferred].
+Adds JSON SysEx commands (`docs/firmware-notes.md:48-121`):
+- `getSong` (bpm, root, scale, clips with names/types/channels/play state), `getNotes`, `writeNotes` (max 32 notes/message, one undo step each, refuses out-of-scale pitches on scale clips, reports skipped/failed), `rowSettings`, `newClip` (synth clip from preset with MIDI channel; clears undo), `saveSong` (refuses existing files except the loaded song's own path), `loadSong` (async done message), `press`/`pad`/`knob` (taps only, default-deny allowlist per view, no SHIFT/SAVE/LEARN, no RECORD up to r9 (r10 allows RECORD wherever PLAY is allowed, `docs/firmware-notes.md:55`), no gold knobs since r6, no arranger pads, refuses while record armed).
 - Gate: Settings > Community Features > **USB Remote Control** (REMO), default Off; USB device port only. (`docs/firmware-notes.md`)
 - Remote save/load never write SETTINGS/.
 - Do not use press/pad/knob on "hands" builds b242908e and earlier (`CLAUDE.md:65`).
@@ -81,7 +81,7 @@ For Alex: with an r-build an agent can rewrite the bass line between phrases (`w
 - Sample-and-hold style CV: a CV clip with the arp in random mode.
 
 ## MIDI with external gear, from RSKT Video Manual 13 (second pass) [video: J6wCv4PXKNo, official firmware era]
-- **USB host** (class-compliant keyboard into the Deluge's USB via an OTG adapter) needs the Deluge on its power adapter.
+- **USB host** (class-compliant keyboard into the Deluge's USB via an OTG adapter [unverified]) needs the Deluge on its power adapter.
 - Learn a keyboard to a sound: in clip view hold LEARN + hold an audition pad, press a key (pads flash white). From song view: hold LEARN + press the clip row, press a key. Same gesture again unlearns. One channel per sound: put each synth/kit on its own controller channel, then switching the controller's channel switches which Deluge part you play.
 - Learn a knob: select the param (Shift + its pad), hold LEARN, turn the controller knob (LEARN shows). Unlearn: select the param, hold Shift + LEARN, turn the knob (UNL shows). Mappings are per sound and per channel.
 - Kit rows to drum pads: hold LEARN + hold the row's audition pad, hit the controller pad. Launch/mute pads and section pads learn the same way (hold LEARN + hold the pad, send a note).
@@ -90,19 +90,19 @@ For Alex: with an r-build an agent can rewrite the bass line between phrases (`w
 - **External synth through the Deluge**: MIDI clip on the synth's channel + an audio clip with monitoring on fed by the synth's audio into line in; the audio clip's FX (sidechain, reverb, decimation) apply live, and you can record takes into it. MIDI clip gold knobs send CCs: hold the gold knob, turn SELECT to pick the CC number; record or step-lock them like any automation. MIDI clips have no mod matrix.
 - **External FX on one part**: the Deluge has one stereo out, so pan the part to process hard left and everything else hard right, and send only the left side through the pedal [video].
 - **Clock to external sequencers**: the Deluge sends MIDI clock on DIN and USB; use the receiver's start/reset so its sequence restarts with the Deluge; the external sequencer can still be parameter-locked by silent notes in a Deluge MIDI clip carrying CC automation.
-- iPad/DAW over USB: the Deluge appears as a class-compliant MIDI device (name "Deluge"); map its gold-knob CCs in the DAW's MIDI-learn mode.
+- iPad/DAW over USB: the Deluge appears as a class-compliant [unverified] MIDI device (name "Deluge"); map its gold-knob CCs in the DAW's MIDI-learn mode.
 - In scale mode a MIDI drum clip may hide the note a DAW drum rack needs (e.g. closed hat): turn scale mode off for that clip (the official "hold audition, press-turn SELECT" semitone nudge may open the row editor on 1.3.0 [src: gui/views/instrument_clip_view.cpp:3873-3875]).
 For Alex: the "one channel per part" learn trick is how a second controller (or an agent over USB) could play a chosen Deluge part without touching the selected clip; MIDI Follow per-track channels (c1.3) do the same for CCs [inferred].
 
 ## MIDI Follow in practice (second pass) [video: G424fN_hcsQ, Bay Mud, c1.2]
 - Set channel A by learning: Settings > MIDI > MIDI-Follow > Channel > A, press LEARN and play a note on the controller (it picks the controller's channel).
 - The **active clip** is the last one you entered or tapped in song view; tapping a clip row in song view makes it active without entering it.
-- Kits: notes start at the **kit root note** (default 48 = C3) and go up one row per semitone (lowest row first). Velocity-sensitive controller pads play kit rows with velocity.
-- Default CC map follows common conventions (e.g. **CC 74 = LPF cutoff**), so many controllers work out of the box; otherwise remap the controller or edit `SETTINGS/MIDIFollow.XML` (Alex: read-only unless he says yes). With AFFECT ENTIRE on in a kit, Follow CCs hit the whole kit.
+- Kits: notes start at the **kit root note** (default 36 on 1.3.0 [src: io/midi/midi_follow.cpp:136]; the c1.2 video shows 48 = C3) and go up one row per semitone (lowest row first). Velocity-sensitive controller pads play kit rows with velocity.
+- Default CC map follows common conventions (e.g. **CC 74 = LPF cutoff**), so many controllers work out of the box; otherwise remap the controller or edit `SETTINGS/MIDIFollow.XML` (Alex: read-only unless he says yes). With AFFECT ENTIRE on in a kit, Follow CCs hit the whole kit [unverified].
 - **Follow and learn coexist**: a param learned the classic way (e.g. Song menu > FX > Reverb amount, hold LEARN, turn a knob) stays on that knob whatever clip Follow is on.
 - **Learning two sounds to the same channel stacks them** (both play): useful for layering, a trap when you meant to swap; unlearn in song view (hold LEARN, learned rows blink, press one) [video: G424fN_hcsQ].
 - Takeover **Scale** avoids jumps when Follow moves a knob between tracks with different values (he prefers it over Jump/Pickup).
-- MIDI Follow plus per-device MIDI Thru lets a controller play an external synth through the Deluge's MIDI clip on that synth's channel.
+- MIDI Follow plus per-device MIDI Thru (c1.3) [cl:414-416] lets a controller play an external synth through the Deluge's MIDI clip on that synth's channel.
 For Alex: an agent sending Follow CCs should assume Jump unless the takeover setting says otherwise; with Scale, a sudden CC from the Mac moves proportionally, not absolutely [inferred from video; check his Takeover setting before relying on exact values].
 
 ## From the official Guidebook 4.1, MIDI chapter (second pass) [guide pages are printed numbers; PDF = +6]
@@ -132,10 +132,10 @@ For Alex: an agent sending Follow CCs should assume Jump unless the takeover set
 - Feedback can go to TRACK, or TRACK + A/B/C (both) [doc: midi_follow_mode.mdx:78-82; fixed in PR #4758]. Since PR #4708 Follow no longer sends irrelevant MIDI to audio tracks.
 - All MIDI Follow settings live in `MIDIFollow.XML` (PR #4526 to-do list).
 
-**MIDI device definitions** (PR #2823, seangoodvibes): rename CCs in a MIDI clip (automation view, select the CC, Shift + NAME pad); saved with the song, a MIDI preset (SAVE + MIDI) or a definition file in `MIDI_DEVICES/DEFINITION/` [src: gui/ui/load/load_midi_device_definition_ui.cpp:36]. Load labels: LOAD + gold knob, or MIDI clip menu > Device Definition > File Linked; Hide Unlabeled CC hides the rest [doc: midi_device_definition_files.mdx:69-83; src: l10n/english.json:629-631]. The v1.3.0 repo ships **204 ready-made definitions** under `contrib/sd_card/MIDI_DEVICES/DEFINITION/` (30 Roland, 19 Korg, 16 Elektron, 10 Moog...) converted from the MIDI Guide templates [`git ls-tree v1.3.0`; PR #4437, #4355; video: AsiUoHD9Lzk]. They are not on Alex's card unless copied (his 2026-11-08 backup has no MIDI_DEVICES folder). Copying them is a card write: Alex's yes first.
+**MIDI device definitions** (PR #2823, seangoodvibes): rename CCs in a MIDI clip (automation view, select the CC, Shift + NAME pad); saved with the song, a MIDI preset (SAVE + MIDI) or a definition file in `MIDI_DEVICES/DEFINITION/` [src: gui/ui/load/load_midi_device_definition_ui.cpp:36]. Load labels: LOAD + gold knob, or MIDI clip menu > Device Definition > File Linked; Hide Unlabeled CC hides the rest [doc: midi_device_definition_files.mdx:69-83; src: l10n/english.json:629-631]. The v1.3.0 repo ships **202 ready-made definitions** under `contrib/sd_card/MIDI_DEVICES/DEFINITION/` (30 Roland, 19 Korg, 16 Elektron, 10 Moog...) converted from the MIDI Guide templates [`git ls-tree v1.3.0`; PR #4437, #4355; video: AsiUoHD9Lzk]. They are not on Alex's card unless copied (his 2026-11-09 card backup, `~/dev/deluge/card-backups/2026-11-09`, has no MIDI_DEVICES folder). Copying them is a card write: Alex's yes first.
 
-**Threshold recording** (PR #2808, in v1.3.0): audio recording from line in / mic waits until the input crosses a level. Settings > Recording > Threshold Recording > Mode: OFF (default), LOW, MEDIUM, HIGH; per song in the Song menu; RECORD + turn SELECT shows and changes it temporarily [src: gui/ui/menus.cpp:1015-1041, 1816-1837; definitions_cxx.hpp:1061-1067]. Start thresholds 11.5 / 14.5 / 17.5 (LOW quiet sources, MEDIUM most sources incl. the built-in mic, HIGH noisy or gained mics) [src: model/sample/sample_recorder.cpp:321-336]. Fixes in 1.3.0 for misaligned clips and tempoless recording (PR #4665, #4678). The better OLED UI (PR #5229, 2026-11-05) is **not** in v1.3.0.
-For Alex: threshold recording on MEDIUM lets a looped drum take start on his first hit instead of a count-in [inferred].
+**Threshold recording** (PR #2808, in v1.3.0): audio recording from line in / mic waits until the input crosses a level; only for audio recorded to kit rows and the first "tempoless" audio clip [cl:233; cf:490]. Settings > Recording > Threshold Recording > Mode: OFF (default), LOW, MEDIUM, HIGH; per song in the Song menu; RECORD + turn SELECT shows and changes it temporarily [src: gui/ui/menus.cpp:1015-1041, 1816-1837; ../definitions_cxx.hpp:1061-1067]. Start thresholds 11.5 / 14.5 / 17.5 (LOW quiet sources, MEDIUM most sources incl. the built-in mic with gain off [cl:228], HIGH noisy or gained mics) [src: model/sample/sample_recorder.cpp:321-336]. Fixes in 1.3.0 for misaligned clips and tempoless recording (PR #4665, #4678). The better OLED UI (PR #5229, 2026-11-05) is **not** in v1.3.0.
+For Alex: threshold recording on MEDIUM lets the first tempoless audio clip (or a kit-row recording) start on his first hit instead of a count-in [inferred; cl:233].
 
 
 ## Third-party apps that write to the card (agents: never use them on Alex's Deluge)
@@ -145,7 +145,7 @@ The 1.3 USB SysEx file access lets community apps mirror the screen and also **e
 - MIDI clip CC automation step resolution: drawn CC values step at the current zoom, so zoom in (e.g. 16ths) before drawing to make steps finer. [video: KR3xTCeQj0Y, c1.0] (brain already notes c1.0 stepping; c1.3 interpolates)
 - MIDI Follow settings menu saves and exits on any pad press. [video: avUcqCHGcUs, "I'm going to press any pad it's going to save the settings", c1.1]
 - MIDI device catalog workflow (c1.3): LOAD + gold knob > pick maker (Elektron, Arturia, Moog...) > device; then press a gold knob and turn SELECT through the labelled CCs (labelled = CCs the device really has). SAVE + MIDI stores channel + knob map as a MIDI preset; LOAD + MIDI recalls it. [video: AsiUoHD9Lzk; brain has the pieces, this is the end-to-end order]
-- Michael Forrest's "Deluge Stems Uploader" (Mac, paid): file names must follow his `<song><section> <bars>` convention, the SD card volume must be named DELUGE, it lays stems out as sections with colours, and it does not set the song tempo (edit and save on the Deluge) [video: GxpPS_kQ960 "your sd card has to be called deluge"]
+- Michael Forrest's "Deluge Stems Uploader" (Mac [sources.md:66], paid): file names must follow his `<song><section> <bars>` convention, the SD card volume must be named DELUGE, it lays stems out as sections with colours, and it does not set the song tempo (edit and save on the Deluge) [video: GxpPS_kQ960 "your sd card has to be called deluge"]
 - MIDI clip automation view (c1.1) loads the param-to-CC map from MIDI Follow; reach those params with Shift + the shortcut pad in the first grid column (second pad from top) [video: k_PtJMUhgh0] "load the parameter to CC mappings from the midi follow mode".
 - MIDI clip channel: turn SELECT left past channel 1 to reach the transpose ("internal transpose") channel [video: VKbAr3fZe5I, hRVOVK1HCqc] "just turn to the left we can see internal transpose" (c1.2).
 - An arpeggiated MIDI clip routed into a synth whose own arp is on: the synth arpeggiates the incoming arp notes (arp of an arp) [video: VuAESUsW8bw] "sending midi into here and that is being translated through the arpeggiator" (c1.1).
@@ -155,7 +155,7 @@ The 1.3 USB SysEx file access lets community apps mirror the screen and also **e
 
 ## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
 - MIDI implementation chart (official 4.1): transmits note on, channel aftertouch, pitch bend, CCs, bank select CC0/CC32, program change, SPP, clock/start/continue/stop (only when clock out is on); recognises note on, poly and channel aftertouch, pitch bend, learned CCs, All Notes Off, SPP, clock/start/continue/stop; does not recognise bank select or program change, SysEx, MTC, song select, active sensing [guide p.241]. 1.3.0 differs: SysEx is recognised (screen/file API, identity) [cl c1.2; brain]; program change is recognised for learned things/global commands [src: playback/playback_handler.cpp:3002-3013]; note-off is sent as a real note-off with velocity 1-127 [src: io/midi/midi_engine.cpp:422-438].
-- MIDI clip gold-knob CCs: each of the 8 affect pairs gives 2 slots, 16 CCs per MIDI clip; hold the gold knob + turn SELECT; choices CC 0-119 plus pitch bend and aftertouch; NONE = unassigned [guide p.255]. 1.3.0 same range: real CCs 0-119, then fake 120 = pitch bend, 121 = aftertouch, 122 = Y axis/mod wheel, 123 = none [src: definitions_cxx.hpp:760-767]; with Hide Unlabeled CC on, the list skips unnamed CCs [src: model/instrument/midi_instrument.cpp:735-748].
+- MIDI clip gold-knob CCs: each of the 8 affect pairs gives 2 slots, 16 CCs per MIDI clip; hold the gold knob + turn SELECT; choices CC 0-119 plus pitch bend and aftertouch; NONE = unassigned [guide p.255]. 1.3.0 same range: real CCs 0-119, then fake 120 = pitch bend, 121 = aftertouch, 122 = Y axis/mod wheel, 123 = none [src: ../definitions_cxx.hpp:760-767]; with Hide Unlabeled CC on, the list skips unnamed CCs [src: model/instrument/midi_instrument.cpp:735-748].
 - MIDI clip CC automation: RECORD + PLAY, turn the gold knob; the CC popup then says (AUTOMATED); Shift + press that gold knob deletes it [guide p.256].
 - Two MIDI clips on the same channel get a suffix ("2A", "2B") so they count as separate instruments that can play at once [guide p.254]. 1.3.0 same: saved as channelSuffix / sub-slot, letter 'A' + n [src: model/instrument/instrument.cpp:67, 107].
 - MIDI clip menu (official): PGM / BANK (CC0) / SUB-BANK (CC32) None,1-128; play direction; arpeggiator mode, sync (4 bar ... 64th), octaves 1-8, gate, rate [guide p.253]. 1.3.0 shows program/bank as 0-127 (brain already).
@@ -178,5 +178,5 @@ The 1.3 USB SysEx file access lets community apps mirror the screen and also **e
 - Kit CV row: hold the row's audition pad to see its gate channel; turn LOWER gold while holding to pick gate 1-4; save the kit (SAVE + KIT) to keep it [guide p.272].
 - Arpeggiator is the only sound-editor function on CV clips [guide p.269].
 - MIDI Commands in the official list include RESTART (restart playback if playing) and LAYERING LOOP (loop with overdub layers) [guide p.276]; already in brain list as "Playback restart" / "Loop continuous layering".
-- Learned external controller commands use MIDI notes, not CCs; a learned clip need not be on screen to receive notes; holding LEARN alone flashes everything already learned [guide p.314].
+- Learned external controller commands use MIDI notes, not CCs (official 4.1; community firmware also learns CCs since c1.0 and program changes since c1.1 [cl:1009, 894]); a learned clip need not be on screen to receive notes; holding LEARN alone flashes everything already learned [guide p.314].
 - Changing a MIDI clip's gold-knob CC hides CCs that already have automation (shown with "."), so you cannot overwrite them by mistake [guide p.313].

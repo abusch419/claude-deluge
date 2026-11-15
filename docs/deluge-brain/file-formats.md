@@ -2,7 +2,7 @@
 
 Plain English: everything lives on the SD card as folders of XML files plus WAV samples. Songs reference presets and samples by path, so moving or renaming a sample breaks songs that use it. Byte-level formats (song/kit/synth XML, note hex, param encoding, safe-writing checklist): `../firmware/file-formats.md`.
 
-Rule: agents never write, move, rename or delete anything on the card or the backup (`~/DelugeBackups/sd-2026-11-08`) without Alex's yes for that exact action. Reading the backup is fine.
+Rule: agents never write, move, rename or delete anything on the card or the backups (`~/DelugeBackups/sd-2026-11-08`, `~/dev/deluge/card-backups/2026-11-09`; both exist) without Alex's yes for that exact action. Reading the backup is fine.
 
 ## Folders (1.3.0)
 | Path | What | Since |
@@ -28,12 +28,12 @@ Rule: agents never write, move, rename or delete anything on the card or the bac
 
 ## Compatibility
 - Community-firmware songs don't load on official firmware [forum: synthstromaudible.github.io via search].
-- Songs saved on 1.3.0 don't load on older community builds (commit 14366c40, `../firmware/README.md`).
+- Songs saved on 1.3.0 don't load on older community builds (v1.3.0 `model/note/note_row.cpp` has no old-format writer; 14366c40 is not in v1.3.0's history).
 - One firmware `.bin` covers OLED and 7-seg; very old units may need a bootloader update (logo doesn't animate / static at boot) [forum: GitHub wiki Update-guide via search]. Upgrade/rollback procedure: `../firmware/versions-and-upgrade.md`.
 
 ## File-type features
 - Pattern files: notes with velocity, probability, lift, iterance, fill; MIDI files convert with `contrib/midi2deluge` [doc: save_load_patterns.mdx].
 - DX7 `.syx` patch banks load into the DX7 engine (c1.2) [doc: dx_synth.mdx].
 - Export WAVs carry loop-point markers [doc: audio_export.mdx].
-- Wavetables are WAV files used as osc type wavetable (official 4.0) [video: 3tYMxQtrEic].
+- Wavetables are mono WAV/AIFF files used as osc type wavetable (official 4.0) [video: 3tYMxQtrEic for the 4.0 date; guide synth chapter for file rules; src: storage/audio/audio_file.cpp:258-272 Serum `clm ` chunk].
 - Over USB (1.3.0 JSON SysEx): list dirs and read files; write only with Alex's yes via `tools/upload.py` (`docs/firmware-notes.md:43-46`).
