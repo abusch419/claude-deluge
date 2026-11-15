@@ -67,6 +67,8 @@ def main(dry, already_playing):
     steps = chain(song, {i for i, m in modes.items() if m.get("song") and m.get("soundcloud")})
     if not steps:
         sys.exit("nothing to play")
+    if "--skip-first" in sys.argv:
+        steps = steps[1:]
     playing = already_playing
     for i, (node, out, alts) in enumerate(steps):
         m = modes[node["mode"]]
@@ -111,7 +113,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a == ["--test"]:
         test()
-    elif set(a) <= {"--dry-run", "--already-playing"}:
+    elif set(a) <= {"--dry-run", "--already-playing", "--skip-first"}:
         main("--dry-run" in a, "--already-playing" in a)
     else:
         sys.exit("usage: conduct.py [--dry-run] [--already-playing] | --test")
