@@ -51,6 +51,18 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. One undo step per message (r3).
 - `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.
 
+## Remote control r11 (builds/deluge-v1.3.0-r11.bin, 1783204 bytes, sha256 3c9a872b5ec6f660f7b075ef3e18b38e9acf3681d291f01e9a82bc18758fb726, firmware branch claude/newclip da5f8e1f, built 2026-11-14, not flashed yet)
+Same as r10 plus:
+- `{"deleteClip":{"clip":i,"name":..,"clipName":..}}` → `{clip}` or err. Runs the same code as deleting a clip by hand (hold clip + SAVE/DELETE in session view): the instrument is deleted, or hibernated if edited, when no other clip uses it; a clip also placed in the arranger stays there. Clears undo history like the hand delete (no undo step). Refuses: not in session view / ui mode active (so never while a clip view or arranger is open), `recording` (record on, or the clip is armed, an overdub or recording), `arranger playing`, `last clip`, `sync scaling clip`, `clip changed` (name check), `bad clip`. `python3 live.py delete <clip>` (no retry on timeout, on purpose: a lost reply plus retry could hit the next clip).
+- `newClip` accepts `KITS/....XML` too (drum rows set up like a kit made by hand). `python3 newtrack.py KITS/808.XML 10`.
+- Unit tests 338/338.
+
+## USB file read/write timeouts while the song plays (read 2026-11-14, cause partly inferred, not tested on the device)
+- File commands (open/read/write/close) are run by the "Handle pending SysEx traffic" task (deluge.cpp, priority 12, needs the SD card). It is skipped whenever the card is busy, and while a song plays the card is busy streaming samples (cluster loading runs at higher priority and inside the audio routine). So each request waits for a gap in streaming; with sample-heavy songs a gap can take long. Inferred from the scheduler code; not measured.
+- Real client bug (fixed in tools/upload.py and tools/download.py): replies were matched by command name only, not by the sequence number the Deluge echoes back (byte 6 of the reply). After one slow reply timed out, the late reply was taken as the answer to the next request, so every later request was one behind and kept timing out or got the wrong block. Both now wait for their own sequence number.
+- No firmware change: raising the sysex task's priority would take card time from sample streaming and risk dropouts during a jam.
+- Safe workaround: do file transfers with playback stopped; while playing, expect slow transfers and keep retries.
+
 ## Remote control r10 (builds/deluge-v1.3.0-r10.bin, 1781612 bytes, sha256 6ce70ad9dd2c2948..., firmware branch claude/newclip 21a06279, built 2026-11-14, not flashed yet)
 Same as r9 plus: RECORD press allowed in every view that allows PLAY (Alex: Claude may use RECORD). Unit tests 335/335.
 

@@ -138,6 +138,17 @@ def clear_clip(d, clip):
     print(f"cleared clip {clip}")
 
 
+def delete_msg(clip, name):
+    return {"deleteClip": {"clip": clip, **name}}
+
+
+def delete_clip(d, clip):
+    r = d.call(delete_msg(clip, clip_name(d, clip)))
+    if "err" in r:
+        sys.exit(f"delete refused: {r['err']}")
+    print(f"deleted clip {clip}")
+
+
 def undo(d):
     snaps = sorted(os.listdir(SNAP_DIR)) if os.path.isdir(SNAP_DIR) else []
     if not snaps:
@@ -263,6 +274,25 @@ def test():
         def call(self, cmd):
             self.sent.append(cmd)
             return {"err": "nothing to clear"} if cmd["writeNotes"]["y"] == 64 else {"added": 0, "skipped": 0}
+    assert delete_msg(1, {"name": "000 TR-808", "clipName": "Verse"}) == \
+        {"deleteClip": {"clip": 1, "name": "000 TR-808", "clipName": "Verse"}}
+    class Del(Fake):
+        def __init__(self, reply):
+            self.reply, self.deletes = reply, 0
+        def call(self, cmd):
+            if "deleteClip" in cmd:
+                self.deletes += 1
+                return self.reply
+            return Fake.call(self, cmd)
+    ok = Del({"clip": 1})
+    delete_clip(ok, 1)
+    assert ok.deletes == 1
+    bad = Del({"err": "recording"})
+    try:
+        delete_clip(bad, 1)
+        raise AssertionError("refusal not reported")
+    except SystemExit:
+        assert bad.deletes == 1
     dev = Dev()
     put_rows(dev, 1, kit, {"60": [], "64": []})
     assert [m["writeNotes"]["y"] for m in dev.sent] == [60, 64]
@@ -280,6 +310,8 @@ if __name__ == "__main__":
         notes(connect(), int(a[1]))
     elif a[:1] == ["clear"] and len(a) == 2:
         clear_clip(connect(), int(a[1]))
+    elif a[:1] == ["delete"] and len(a) == 2:
+        delete_clip(connect(), int(a[1]))
     elif a == ["undo"]:
         undo(connect())
     elif a[:1] == ["row"] and len(a) >= 3:
@@ -295,4 +327,4 @@ if __name__ == "__main__":
         a = [x for x in a if x != "--clear"]
         write(connect(), int(a[1]), int(a[2]), [parse_note(x) for x in a[3:]], clear)
     else:
-        sys.exit("usage: live.py song | clear <clip> | undo | notes <clip> | write <clip> <pitch|drum row> pos:len:vel[:prob[:iter[:fill]]] ... [--clear] | row <clip> <y> [--length N] [--dir D] | save <SONGS/...XML> [--overwrite] | --test")
+        sys.exit("usage: live.py song | clear <clip> | delete <clip> | undo | notes <clip> | write <clip> <pitch|drum row> pos:len:vel[:prob[:iter[:fill]]] ... [--clear] | row <clip> <y> [--length N] [--dir D] | save <SONGS/...XML> [--overwrite] | --test")
