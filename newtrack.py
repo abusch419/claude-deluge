@@ -21,11 +21,15 @@ def valid_path(path):
     return path.upper().startswith(("SYNTHS/", "KITS/")) and path.upper().endswith(".XML")
 
 
-def send(path, ch):
+def new_clip_msg(path, ch, vol=None):
+    return {"newClip": {"path": path, "ch": ch, **({} if vol is None else {"vol": vol})}}
+
+
+def send(path, ch, vol=None):
     if not valid_path(path):
         sys.exit("path must be SYNTHS/....XML or KITS/....XML")
     import live
-    return live.call(live.connect(), {"newClip": {"path": path, "ch": ch}})
+    return live.call(live.connect(), new_clip_msg(path, ch, vol))
 
 
 def test():
@@ -43,13 +47,15 @@ def test():
     assert bytes(k[7:-1]) == b'{"newClip":{"path":"KITS/808.XML","ch":10}}'
     assert valid_path("SYNTHS/Sitar.XML") and valid_path("KITS/808.XML") and valid_path("kits/sub/a.xml")
     assert not valid_path("SONGS/A.XML") and not valid_path("KITSX/A.XML") and not valid_path("KITS/A.WAV")
+    assert new_clip_msg("KITS/808.XML", 10) == {"newClip": {"path": "KITS/808.XML", "ch": 10}}
+    assert new_clip_msg("SYNTHS/A.XML", 1, 20) == {"newClip": {"path": "SYNTHS/A.XML", "ch": 1, "vol": 20}}
     print("ok")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--test"]:
         test()
-    elif len(sys.argv) == 3:
-        print(send(sys.argv[1], int(sys.argv[2])))
+    elif len(sys.argv) in (3, 5) and sys.argv[3:4] in ([], ["--vol"]):
+        print(send(sys.argv[1], int(sys.argv[2]), int(sys.argv[4]) if len(sys.argv) == 5 else None))
     else:
-        sys.exit("usage: newtrack.py SYNTHS/Name.XML|KITS/Name.XML <midi channel 1-16> | --test")
+        sys.exit("usage: newtrack.py SYNTHS/Name.XML|KITS/Name.XML <midi channel 1-16> [--vol 0-50, default 30] | --test")

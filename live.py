@@ -149,6 +149,17 @@ def delete_clip(d, clip):
     print(f"deleted clip {clip}")
 
 
+def volume_msg(clip, name, vol):
+    return {"setVolume": {"clip": clip, **name, "vol": vol}}
+
+
+def set_volume(d, clip, vol):
+    r = call(d, volume_msg(clip, clip_name(d, clip), vol))
+    if "err" in r:
+        sys.exit(f"volume refused: {r['err']}")
+    print(f"clip {clip} volume {vol}")
+
+
 def undo(d):
     snaps = sorted(os.listdir(SNAP_DIR)) if os.path.isdir(SNAP_DIR) else []
     if not snaps:
@@ -293,6 +304,8 @@ def test():
         raise AssertionError("refusal not reported")
     except SystemExit:
         assert bad.deletes == 1
+    assert volume_msg(1, {"name": "000 TR-808", "clipName": "Verse"}, 25) == \
+        {"setVolume": {"clip": 1, "name": "000 TR-808", "clipName": "Verse", "vol": 25}}
     dev = Dev()
     put_rows(dev, 1, kit, {"60": [], "64": []})
     assert [m["writeNotes"]["y"] for m in dev.sent] == [60, 64]
@@ -312,6 +325,8 @@ if __name__ == "__main__":
         clear_clip(connect(), int(a[1]))
     elif a[:1] == ["delete"] and len(a) == 2:
         delete_clip(connect(), int(a[1]))
+    elif a[:1] == ["volume"] and len(a) == 3:
+        set_volume(connect(), int(a[1]), int(a[2]))
     elif a == ["undo"]:
         undo(connect())
     elif a[:1] == ["row"] and len(a) >= 3:
@@ -327,4 +342,4 @@ if __name__ == "__main__":
         a = [x for x in a if x != "--clear"]
         write(connect(), int(a[1]), int(a[2]), [parse_note(x) for x in a[3:]], clear)
     else:
-        sys.exit("usage: live.py song | clear <clip> | delete <clip> | undo | notes <clip> | write <clip> <pitch|drum row> pos:len:vel[:prob[:iter[:fill]]] ... [--clear] | row <clip> <y> [--length N] [--dir D] | save <SONGS/...XML> [--overwrite] | --test")
+        sys.exit("usage: live.py song | clear <clip> | delete <clip> | volume <clip> <0-50> | undo | notes <clip> | write <clip> <pitch|drum row> pos:len:vel[:prob[:iter[:fill]]] ... [--clear] | row <clip> <y> [--length N] [--dir D] | save <SONGS/...XML> [--overwrite] | --test")
