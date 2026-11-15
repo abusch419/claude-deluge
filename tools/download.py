@@ -17,7 +17,7 @@ def raw(d, cmd):
     end = time.time() + 5
     while time.time() < end:
         m = d.i.get_message()
-        if m and m[0][:5] == [0xF0, 0, 0x21, 0x7B, 1] and m[0][5] in (4, 5) and m[0][6] == seq:
+        if m and m[0][:5] == [0xF0, 0, 0x21, 0x7B, 1] and m[0][5] in (4, 5):
             body = bytes(m[0][7:-1])
             j, _, data = body.partition(b"\x00")
             r = json.loads(j)
