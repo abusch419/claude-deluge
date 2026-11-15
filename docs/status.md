@@ -66,3 +66,9 @@ See `CLAUDE.md` (rules, jam checklist, lessons) and `docs/firmware-notes.md` (cu
 - Morning start: Latin World 3 has Alex's own pulse on a new kit track '0001 Heavy Echo Drums' (clip 0, 127 BPM). If the save above says 'not in session view', save it first thing. Then: real bass (see bass lead above) under his pulse.
 
 - Stashed for Latin Psych (Alex, 2026-11-14): 4) swap the Moog for the Black Moth detuned saw / Stars pad sounds, 5) a filtered, wobbly vocoder-ish lead.
+
+## 2026-11-14 night: set fixed for tomorrow
+- Root cause of "drones play a second then just perc": SAMPLES/CLAUDE/BRENT_TANPURA_A.wav on the card had been replaced by a 5 s file (corrupt upload; MIDI floods "MidiInCore: message queue limit reached" can corrupt transfers, so always byte-verify and retry). Re-uploaded the 60 s original (verified) and, because the Deluge keeps the old copy in memory until a power cycle, also uploaded BRENT_TANPURA_A60.wav and pointed Steady Drone 1 and Raga Drone 6 at it. Old card copies kept in scratchpad/fix/*.orig.XML; 5 s file in samples/BRENT_TANPURA_A.card-5s-backup.wav.
+- guard.py stays OFF during sets (it cut held drones).
+- Brent Drone 4 needs drone.py (Mac plays the drone, silent until first hit). Verified with simulated hits via a virtual "Preview Kit" port. Not yet self-contained; rebuild as a pure Deluge song is still owed.
+- Rehearsed the set (conduct.py) on the mixer: Steady Drone -15, Raga Dub -12, Psych Run -9, Psych Pop -11, Latin Psych -15, Psych Dream -18, Psych Fury -23 dB, all sustained, silence after stop.
