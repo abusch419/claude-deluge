@@ -74,3 +74,10 @@ Rule unchanged: no firmware change right before a show.
 
 **Forums and Reddit**: Reddit JSON endpoints (www and old.reddit) returned HTTP 403 on 2026-11-14; web search found no 1.3-specific Reddit threads. Synthstrom forum hits were older (official 4.1.3 OLED freezes, c1.0 arranger crash, low battery glitching, an interrupt-controller freeze bug developers asked beta users to test). Nothing 1.3-specific; gap stays open.
 Sources: https://forums.synthstrom.com/discussion/comment/22274 , https://www.elektronauts.com/t/synthstrom-audible-deluge-inc-open-source-development/29613?page=147
+
+## Pass 10: full word-for-word transcript reads (2026-11-14, era noted per item; check 1.3.0 behaviour where marked unverified)
+- Release channels (Bay Mud, c1.0/1.1 era): "stable" = feature-locked, not just bug-free; beta = features locked, polishing; nightly features can change or vanish; per-PR test builds are downloadable from GitHub PRs [video: XfGUyXBSFZM] "feature locked anything that's on that firmware is now supported"
+- Community firmware runs fine on 7-segment units; old bootloaders were not a problem for him (only matters when swapping cards a lot) [video: XfGUyXBSFZM] "had the oldest boot loader possible ... never had an issue"
+- Official firmware last release 4.1.4 (unified the two displays); Synthstrom maintains bug fixes only, no new features, no back-porting of community features [video: XfGUyXBSFZM] ~middle
+- c1.1 removed converting an audio clip to an instrument clip (Synth/Kit/MIDI/CV) because it was buggy [video: k_PtJMUhgh0]; checked fw-v1.3.0 CHANGELOG.mdx:809 "Removed ability to convert an Audio Clip to an Instrument Clip".
+- Nightly crashes reported mostly when switching modes fast while playing (e.g. changing keyboard layout while in the DX7 menu); save often on non-release builds [video: pmDlRK_uzLE] "I was just trying to change the chord keyboard off while also in the DX7 menu".
