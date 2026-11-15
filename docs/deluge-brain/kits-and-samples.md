@@ -132,3 +132,41 @@ For Alex: set a template audio clip with his drum-bus FX once, then each LAYERIN
 - Name sample folders/files with the important word first; the small screen cuts long names. [video: 7HK8_cKsAOY] "put the import bit of the name at the beginning" (official era)
 - Monitor a source before sampling into a kit row: keep a synth clip with input osc + drone note playing, then in the new kit row press RECORD to sample. [video: 7HK8_cKsAOY] (official era)
 - Truncate a loop: resample with RECORD + PLAY (starts at pattern start), RECORD + PLAY again stops exactly at the loop end, then slice the resample cleanly; slicing an untrimmed sample slices the wrong range. [video: 7HK8_cKsAOY] "there is no current truncate function" (official era; adds the "why" to existing resample notes)
+
+## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
+- Shift + KIT opens the browser for the first row; press a blank MUTE pad to exit quickly and keep an empty kit [guide p.112].
+- Replace a row's sample: Shift + BROWSE (row selected) keeps the row's parameters; audition + LOAD (or audition + KIT) resets them to defaults [guide p.113]. 1.3.0 not checked in source [unverified].
+- Load a whole folder into rows: Shift + KIT, highlight a folder, hold SELECT until the menu, choose ALL, SELECT [guide p.114]. 1.3.0 kit menu: Load all / Slice; ALL works on a file or folder, Slice only on a file [src: gui/context_menu/sample_browser/kit.cpp:38-48]. Guide suggests about 8 samples per folder [guide p.114].
+- Bulk edit without AFFECT ENTIRE mode: hold AFFECT ENTIRE while turning SELECT on POLYPHONY, REPEAT MODE, REVERSE, SPEED, PITCH/SPEED to apply to every row [guide p.111]. 1.3.0 extends this to all params except osc type and cable strengths (already in brain) [cl c1.3].
+- Default kit preset when pressing KIT is "000 TR-808" [guide p.110]; rows without a sound show an unlit MUTE pad [guide p.110].
+- In play mode, kit step pads enter silently; when stopped they also audition [guide p.109]. Factory loop samples time-stretch to tempo and span several steps [guide p.109].
+- Rename a row: select row, Shift + NAME, type, RETURN = the delay-amount pad [guide p.115].
+- Delete a sample: in the file browser, Shift + SAVE on the highlighted file, then SAVE or SELECT to confirm [guide p.173]. 1.3.0: the sample browser refuses with "audio file is used in current song" if the current song uses it, and folders cannot be deleted. The guide's warning that the Deluge won't tell you if songs use it still applies to other songs [src: gui/ui/browser/browser.cpp:1582-1596; gui/ui/browser/sample_browser.cpp:431-447].
+- Load a file into an audio clip: in the audio clip's clip view press Shift + BROWSE (opens in the folder last used), or press SELECT > SAMPLE > file browser; the highlighted file plays as a preview [guide p.172].
+- Converting a row to audio (hold pad + SELECT) fails if the instrument row already has notes (OLED shows a message, 7-seg "CANT") [guide p.175, 177].
+- Arming in the arranger (hold RECORD): flashing red mute pad = armed; dim grey-red = "semi-armed" (armed but won't record because the track already has audio); dim colour = not armed. Tracks start disarmed. RECORD + mute pad toggles. Stop with RECORD; playback goes on to the end of the clip [guide p.178].
+- Audio clip recording has no length limit; the length is fixed only when the clip already has audio [guide p.176, 178].
+- Quick edit in an audio clip's clip view: Shift + turn HORIZONTAL time-stretches the clip longer/shorter. Press the last waveform column (flashes red = loop point), then a new column: to the right adds silence, to the left trims; this does not stretch. Press the red column again to drop the cursor [guide p.179-180].
+- Waveform view (Shift + WAVEFORM): green = start, red = end; press the marker column then a new column, or turn SELECT; OLED shows the position in ms and samples. Turn HORIZONTAL to scroll, press-turn to zoom. Move the end marker first, zoom out then in. Loop markers exist for samples only, not audio clips [guide p.191-193].
+- Moving waveform markers on an audio clip time-stretches it (length is tied to tempo); TEMPO + clip pad afterwards brings tempo back to the clip's natural length [guide p.192].
+- Sample loop playback: plays from START, jumps at LOOP END (or END) back to LOOP START [guide p.193]. Delete a loop marker by repeating the hold-start/end + tap gesture on it [guide p.193].
+- Default repeat mode on load: 2 seconds or shorter = ONCE, longer = CUT [guide p.194]. 1.3.0 same, threshold under 2002 ms [src: gui/ui/browser/sample_browser.cpp:1073-1075].
+- WAV/AIFF loop-point tags and root-note tags are read; note tags override pitch detection [guide p.188, 194].
+- Pitch detection on synth samples cross-checks the files' alphabetical order; name multisample files low to high (it understands note names like B#2 < A3, Eb < E) [guide p.188].
+- Kit recording ends normalised [guide p.181, 186].
+- Record into a synth oscillator: SELECT > OSCILLATOR 1/2 > RECORD AUDIO, pick range (BOTTOM-TO-TOP), SELECT starts, RECORD ends [guide p.186].
+- Multisample load fills gaps if the sample set doesn't cover the whole range [guide p.185].
+- Sampling monitoring setting: Settings > Recording > Sampling Monitoring: Conditional (default: mic only with headphones in; line in always), On, Off [guide p.182]. 1.3.0 same three options [src: gui/ui/menus.cpp:1021,1039; gui/menu_item/monitor/mode.h:34-36].
+- Speed (time stretch) range -48..+48, default 0; not available when repeat mode is STRETCH; STRETCH makes pitch/speed independent automatically, set PITCH/SPEED back to LINKED for a "record speeding up" effect [guide p.196-197].
+- Live input as an oscillator: Shift + TYPE on osc 1, choose IN (or line in options); C3 plays the input at its own pitch, other notes pitch-shift it [guide p.195].
+- Re-sampling with RECORD + audition pad (or keyboard pad) plays the note and records it [guide p.189].
+- After recording a sample into a kit row (audition + RECORD), the Deluge normalises it to full level; audio clip recordings are not normalised [guide p.303]. 1.3.0: sample recorder still has a normalisation path [src: model/sample/sample_recorder.cpp:709].
+- Only one sliced sample per kit; you can add plain samples to a sliced kit but not slices to an existing kit [guide p.303].
+- Loading samples into a synth (in browser, hold SELECT and turn): MULTI (folder of multisamples), BASIC (no pitch detection), SINGLE (single cycle); plain press = chromatic with pitch detection [guide p.307]. 1.3.0: options Multisamples, Basic, Single-cycle, Wavetable [src: gui/context_menu/sample_browser/synth.cpp:39-45].
+- Samples under 20 ms auto-transpose to C and loop; pitch is detected from audio, not the filename; order multisamples low to high on the card [guide p.307].
+- Multisample ranges: BOT-TOP is the default single range; turn SELECT left/right to pick lower/upper range, insert or delete ranges; a C3 drone note helps match pitch [guide p.307].
+- Synth oscillator from external audio: OSC1 type IN L / OSC2 IN R; a stereo-to-mono split lets two sources feed the two oscillators [guide p.307].
+- Waveform view loop points: hold the green start bar + tap right to create loop start, hold the red end bar + tap left for loop end; hold loop bar + press start/end bar to delete [guide p.308].
+- Audio clip end trimming: tap the rightmost column to move the red end point; the clip still time-stretches to fit, so you may need "grab tempo" afterwards [guide p.304].
+- Loop recordings live only in RAM until you save the song (or Collect) [guide p.315].
+- Hold RECORD + PLAY while playing to quantise the start of a loop resample to the loop start [guide p.303].

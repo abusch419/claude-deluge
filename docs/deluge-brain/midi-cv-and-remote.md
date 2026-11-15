@@ -45,7 +45,7 @@ See sequencing.md: a channel (command TRANSPOSE) or a MIDI clip set to "Transpos
 For Alex: his Mac tempo follower (`tempo.py`) can follow his kick; sending MIDI clock from the Mac to the Deluge makes the backing follow him [inferred; matches CLAUDE.md plan order].
 
 ## CV and gate
-- 2 CV out (1 V/oct), 4 gate out; gates 3/4 default to clock and run, configurable in Settings > CV/Gate [video: baNWSA69ock; doc: manual/engines/cv_gate_engine.mdx].
+- 2 CV out (1 V/oct), 4 gate out; gate 3 can carry run and gate 4 clock (`WHICH_GATE_OUTPUT_IS_RUN 2`, `..._CLOCK 3`, 0-indexed [src: processing/engines/cv_engine.h:25-26]); all four gates reset to V-trig [src: storage/flash_storage.cpp:296-298]; configurable in Settings > CV/Gate [video: baNWSA69ock; doc: manual/engines/cv_gate_engine.mdx].
 - CV clip: SELECT turn picks CV 1, 2, or **both** (c1.3; CV2 source Off / Y / aftertouch / velocity); arp works on CV; CV clips nameable (c1.3) [cl c1.3].
 - Kit rows to gates (audition + CV, lower gold picks gate) for triggering modular drums [doc: reference/shortcuts.mdx].
 - Clock in jack.
@@ -122,7 +122,7 @@ For Alex: an agent sending Follow CCs should assume Jump unless the takeover set
 - MIDI Follow menu (c1.1): up to three controller channels (A/B/C), a feedback channel (set NONE if the controller can't take CCs back) and "display parameters" (shows the param name on screen when a CC arrives) [video: avUcqCHGcUs].
 - c1.1 added MIDI learn of song and kit AFFECT ENTIRE params [video: k_PtJMUhgh0].
 - Clock in from Ableton: Settings > T-CLOCK (trigger clock) input stays AUTO (PPQN is for analog clocks); MIDI > clock in ON [video: 50mt-7LorhQ].
-- CV: S-trig pulls up to 5 V or 12 V set by a small switch behind the front panel (10k pull-up); V-trig = positive voltage while on. Gates 3/4 can carry trigger clock and run out with a PPQN setting. Volts/oct per output goes up to 2 V/oct or Hz/V [video: Cf509wo2GWg; guide CV chapter].
+- CV: S-trig pulls up to 5 V or 12 V set by a small switch on the top surface near the rear [guide p.268] (10k pull-up); V-trig = positive voltage while on. Gates 3/4 can carry trigger clock and run out with a PPQN setting. Volts/oct per output goes up to 2 V/oct or Hz/V [video: Cf509wo2GWg; guide CV chapter].
 
 ## Pass 4: per-track MIDI Follow, device definitions, threshold recording from the v1.3.0 source
 **MIDI Follow menu** (Settings > MIDI > MIDI Follow): CHANNEL submenu = Follow Channel A, B, C plus **Track 1-16**; KIT ROOT NOTE; FEEDBACK (channel, automation, filter); DISPLAY PARAM [src: gui/ui/menus.cpp:1066-1145].
@@ -152,3 +152,31 @@ The 1.3 USB SysEx file access lets community apps mirror the screen and also **e
 - Each CV track drives its own gate: a CV track on CV1 fires gate 1, one on CV2 fires gate 2 (so two gate square-wave voices = two CV tracks). [video: baNWSA69ock] "duplicate this track set it to cv2 ... gate 1 ... k2 is on the right" (official era).
 - MIDI learn of external knobs to kit params is per row: one hardware knob can be learned to the same param on several rows one by one so it moves all of them; set it up once and save the kit preset so the mappings come back. [video: gonDORY_rS0] "shift frequency learn turn it next sample frequency learn" (official era; on 1.3 kit AFFECT ENTIRE params are also learnable, c1.1).
 - Some params refuse MIDI learn and show CAN'T (saturation). [video: gonDORY_rS0] "shift saturation hold down learn it'll say can't" (official era, not checked on 1.3).
+
+## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
+- MIDI implementation chart (official 4.1): transmits note on, channel aftertouch, pitch bend, CCs, bank select CC0/CC32, program change, SPP, clock/start/continue/stop (only when clock out is on); recognises note on, poly and channel aftertouch, pitch bend, learned CCs, All Notes Off, SPP, clock/start/continue/stop; does not recognise bank select or program change, SysEx, MTC, song select, active sensing [guide p.241]. 1.3.0 differs: SysEx is recognised (screen/file API, identity) [cl c1.2; brain]; program change is recognised for learned things/global commands [src: playback/playback_handler.cpp:3002-3013]; note-off is sent as a real note-off with velocity 1-127 [src: io/midi/midi_engine.cpp:422-438].
+- MIDI clip gold-knob CCs: each of the 8 affect pairs gives 2 slots, 16 CCs per MIDI clip; hold the gold knob + turn SELECT; choices CC 0-119 plus pitch bend and aftertouch; NONE = unassigned [guide p.255]. 1.3.0 same range: real CCs 0-119, then fake 120 = pitch bend, 121 = aftertouch, 122 = Y axis/mod wheel, 123 = none [src: definitions_cxx.hpp:760-767]; with Hide Unlabeled CC on, the list skips unnamed CCs [src: model/instrument/midi_instrument.cpp:735-748].
+- MIDI clip CC automation: RECORD + PLAY, turn the gold knob; the CC popup then says (AUTOMATED); Shift + press that gold knob deletes it [guide p.256].
+- Two MIDI clips on the same channel get a suffix ("2A", "2B") so they count as separate instruments that can play at once [guide p.254]. 1.3.0 same: saved as channelSuffix / sub-slot, letter 'A' + n [src: model/instrument/instrument.cpp:67, 107].
+- MIDI clip menu (official): PGM / BANK (CC0) / SUB-BANK (CC32) None,1-128; play direction; arpeggiator mode, sync (4 bar ... 64th), octaves 1-8, gate, rate [guide p.253]. 1.3.0 shows program/bank as 0-127 (brain already).
+- Global command learn flow: Settings > MIDI > Commands > pick a command, press SELECT (LEARN blinks; display NONE if unassigned), hold LEARN + press the footswitch; display shows SET. Turning SELECT on the item clears it [guide p.248]. 1.3.0 same (NONE/SET, turning SELECT clears) [src: gui/menu_item/midi/command.cpp:94-112]; OLED also shows the learned device, channel/zone and note; FILL cannot be learned to a program change ("can't learn PC") [src: command.cpp:36-60, 131-138].
+- Learning an external keyboard to a clip: audition pads blink/turn pink when mapped; repeat the gesture to unmap [guide p.244]. Unmap a learned knob: select the param (flashing pad), hold Shift + LEARN [guide p.245].
+- Assigning a new MIDI param to a knob does not carry its existing automation over; copy/paste it by hand [guide p.246]. Recorded pitch bend and channel pressure stay with a MIDI/synth/CV clip across preset and clip-type changes; note-off velocity from a controller is recorded too [guide p.246].
+- Trigger clock (Settings > Trigger clock): input PPQN (default 24) and AUTO start on/off; output PPQN (default 24) [guide p.240].
+- USB host messages: "USB HUB ATTACHED", "USB DEVICE DETACHED"; no message and not working usually means power [guide p.236]. The device must be connected at boot in host mode, then can be replugged [guide p.236].
+- MPE input: X = pitch bend (hard-wired; set bend range 0 to cancel it), Y and aftertouch are patchable mod sources. Kits: learn the controller note to a row; all three dimensions and bend range per row; kits cannot output MPE, but recorded aftertouch goes out as poly aftertouch for that row's note [guide p.259].
+- MPE manual setup: Settings > MIDI > Devices > (DIN ports | Computer | named USB device) > MPE > IN or OUT > Lower zone (master ch 1) / Upper zone (master ch 16) > member channels OFF, 1-15; per-device default velocity also there; stored in MIDIDevices.XML [guide p.260-261]. 1.3.0: file is SETTINGS/MIDIDevices.XML [cl c1.3; brain file-formats.md:16].
+- MPE out: the Deluge sends MCM (MPE configuration messages) when the output zone changes or at power-up; clips with recorded MPE replay it to an MPE synth [guide p.263]. 1.3.0 same [src: io/midi/midi_device_manager.cpp:78-84, midi_device.cpp:168].
+- CV outputs swing 0 V to 10 V; each output settable 0.01-2.00 V/oct in 0.01 V steps or Hz/V; standards: 1 V/oct Moog/Roland/ARP/Doepfer, 1.2 V/oct Buchla/EML, 0.32 V/oct EMS, Hz/V Yamaha/Korg [guide p.267]. 1.3.0: default 1.00 V/oct and transpose 0 on both outputs after reset [src: storage/flash_storage.cpp:290-294].
+- CV jack wiring: signal on tip, sleeve grounded, ring to ground through 10k [guide p.269].
+- Trigger clock input accepts 3.3-12 V, counts rising edges, any PPQN; DIN SYNC pin 3 can be wired to the tip [guide p.268]. 1.3.0: input and output PPQN default 24, input auto-start on [src: storage/flash_storage.cpp:300-304].
+- Gate 3 can be set to "run" (high while playing) and gate 4 to trigger clock out; once set they output no notes [guide p.268, 271]. 1.3.0 same: gate index 2 = run, 3 = clock, offered as a third mode option only on those gates [src: processing/engines/cv_engine.h:25-26; gui/menu_item/gate/mode.h:52-66].
+- DIN SYNC and many clock inputs want 5 V max: set the gate voltage switch to 5 V before sending trigger clock [guide p.268].
+- Gate minimum off-time 0.1-10 ms [guide p.271]. 1.3.0 same, default 1.0 ms [src: gui/menu_item/gate/off_time.h:24-26; processing/engines/cv_engine.cpp:43].
+- Gates 1-2 follow CV 1-2 automatically (a CV clip on channel N gates on gate N) [guide p.270-271].
+- Song view: hold a CV clip's pad + turn SELECT to switch it between CV 1 and 2; CV button flashes while held [guide p.272].
+- Kit CV row: hold the row's audition pad to see its gate channel; turn LOWER gold while holding to pick gate 1-4; save the kit (SAVE + KIT) to keep it [guide p.272].
+- Arpeggiator is the only sound-editor function on CV clips [guide p.269].
+- MIDI Commands in the official list include RESTART (restart playback if playing) and LAYERING LOOP (loop with overdub layers) [guide p.276]; already in brain list as "Playback restart" / "Loop continuous layering".
+- Learned external controller commands use MIDI notes, not CCs; a learned clip need not be on screen to receive notes; holding LEARN alone flashes everything already learned [guide p.314].
+- Changing a MIDI clip's gold-knob CC hides CCs that already have automation (shown with "."), so you cannot overwrite them by mistake [guide p.313].

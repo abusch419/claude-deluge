@@ -59,3 +59,11 @@ Evidence levels (pass 5): **verified-in-source** = `[src: file:line]` (all 72+ c
 - Firmware: a custom remote-control build is running (live `writeNotes` and `load` worked on 2026-11-13; stock 1.3.0 has neither). Exact rN not readable remotely.
 - MIDI Follow map: card copy is `MIDIFollow-on-card.XML` (default map: CC74 LPF cutoff, CC52 delay feedback, CC53 delay rate, CC7 volume).
 - Still unverified: whether MIDI Follow CCs record as automation while RECORD is on. Test only with Alex present.
+
+## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
+- Power: 9-12 V DC, centre-NEGATIVE, at least 500 mA; wrong polarity can damage the Deluge. DC and USB together = runs from DC. Draws up to 500 mA [guide p.3, p.7].
+- Battery: user-replaceable 18650 3.7 V Li-ion (protected or not, any mAh), about 6 h; charges whenever USB or DC is connected, even switched off. LED: yellow charging, green full, red low, off = running on battery [guide p.7, p.16].
+- USB host only works if the Deluge is on DC, the USB device is connected first, and then the Deluge is powered up [guide p.7].
+- Outputs: L/MONO and R are resistor-balanced 1/4" (47 ohm); line in is TRS (mono, balanced or stereo, 4k); mic in 3.5 mm with 4.5 V plug-in power, gain switch also affects the internal mic; CV/gate/clock jacks are tip signal, ring to ground via 10k [guide p.8]. CV out 2x, gate 4x (V-trig or S-trig) [guide p.6].
+- SD card: any size, FAT32, pins up; can be inserted with power on or off; samples stream from it, so keep it in [guide p.8, p.12].
+- Native sample format 16/24-bit 44.1 kHz, files up to 32-bit/96 kHz, WAV or AIFF [guide p.9].

@@ -148,3 +148,16 @@ For Alex: the dummy-clip stop point lets an agent or bandmate punch in a fixed-l
 - Chord Library layout: the right column has 8 differently coloured pads that page through more chord types, 32 chords per root in all. [video: Jc2ntpQP1mc] "in all there are 32 different chords" (c1.2)
 - Kit velocity keyboard (c1.2): selecting a pad selects that kit row, so you can edit its FX (reverb, delay) right there. Brain lists "row select" only. [video: Jc2ntpQP1mc] "you do have the ability to tailor The Sounds" (c1.2)
 - Automation editor pad selection: pick two columns, then upper gold sets the left value and lower gold the right (exact values). Already in sequencing third pass; this video toggles it by pressing an encoder (which one unclear). [video: RGRlln8OW1s] "if I click down on this knob we have pad selection on" (c1.x)
+
+## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
+- Keyboard view: pressing a note also lights the same note an octave up and down [guide p.54].
+- Guide says scale mode and keyboard view are not available for kits [guide p.110]. 1.3.0 differs: kit keyboard views exist (kit pad size press-turn HORIZONTAL c1.3) [doc: reference/shortcuts.mdx; brain settings-and-shortcuts.md:78].
+- Arranger zoom: press HORIZONTAL to show the grid resolution, press-turn it to change (2nd ... 64th); guide says 2nd is default [guide p.160].
+- Arranger PLAY plays from the start; hold HORIZONTAL + PLAY plays from the scroll position; muted rows show yellow in the playhead column [guide p.159].
+- Entering a clip from an instance tail and pressing PLAY there starts the arrangement from that instance; SONG returns to the arranger [guide p.158, 165].
+- New instances default to the section colour of the last placed instance [guide p.158].
+- Blank white instance: hold an instance pad + turn SELECT to WHITE, release; it is an empty clip not shown in song view, on that row's instrument [guide p.162].
+- Arranger audition pads play the synth root note or kit sound (audio tracks silent); holding shows the preset name [guide p.156, 158].
+- Delete a track: hold audition + SAVE; the screen says so if the instrument cannot be deleted [guide p.161].
+- Clips can't go to clip view via CLIP from the arranger; go through song view or tap an instance tail [guide p.157].
+- Isomorphic keyboard chord shapes chart (intervals, triads, sus2/sus4, aug, dim) [guide p.319-320]; pictures only, no text worth copying.

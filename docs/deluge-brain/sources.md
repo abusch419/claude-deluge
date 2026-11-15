@@ -14,7 +14,7 @@ Everything in this folder came from the sources below. Raw transcripts (97 video
 | `~/DelugeBackups/sd-2026-11-08/The_Unofficial_Deluge_Video_Manual.txt` | points to RSKT's series playlist https://www.youtube.com/watch?v=RfDnbN5VDdI&list=PLrIHpKJ98bAit7QCezdDLIGzmLJ1eYDRr |
 
 ### Pass 6 guidebook read status
-Re-extracted per page with pypdf 7.1 layout mode (spaces still lost). Read cover to cover in pass 6: Song view (p.136-151), Effects (p.214-233), System and general (p.276-293). Read in pass 2 by procedure heading: every other chapter (232 headings listed, uncovered ones read in full). Not read word for word: Overview/basic operation (p.1-32), Sequencing (33-72), Synthesizers (73-106), Kits (107-116), Modulation (117-134), Arranger (153-168), Audio (169-198), Looping (199-212), MIDI (235-264), CV (265-274), community guide (295-322), index.
+Pass 10 (2026-11-14): every printed page 1-322 read word for word (all chapters incl. the community shortcut cheat sheet p.295-322, which describes official 4.1, not community firmware), seven parallel readers, each item checked for a 1.3.0 change in `~/dev/deluge/fw-v1.3.0` source/docs. Additions are the "Pass 10: guidebook" section of each topic file. Guide-vs-1.3.0 corrections made in place: gate 3 run / gate 4 clock with all gates reset to V-trig; S-trig voltage switch on the top surface near the rear; record quantize is song-relative; cable-depth modulation rules; Flash status menu = play cursor. Guide wrong for 1.3.0 (brain kept): resample folder is RESAMPLE, delete sample is Shift + SAVE and refuses files the current song uses, MPE auto-learn removed, program change and SysEx are recognised, count-in 1-4 bars, more than seven scales, clear arrangement is HORIZONTAL + BACK. Earlier note: 
 
 ## Guidebook 4.1 page map (printed page; PDF page = printed + 6)
 Overview 1 · Basic operation 11 · Sequencing 33 · Synthesizers 73 · Kits 107 · Modulation 117 · Song view 135 · Arranger view 153 (record from song view into arranger: p.167) · Audio 169 · Looping 199 · Effects 213 · MIDI 235 · CV 265 · System & general 275 · Community guide 295 · Index 323. Covers official firmware 4.1.0 only; community features are not in it.
@@ -220,7 +220,7 @@ D = community doc/changelog, S = firmware source checked, V = video transcript.
 
 ## Final gaps (after pass 9, 2026-11-14)
 - **Transcripts**: all 97 read word for word (pass 3 for RSKT 09-12/14/15, pass 2 and pass 10 for the rest; Z9s4UsW9vpo covered step by step in pass 1).
-- **Guidebook**: read cover to cover only Song view, Effects, System; ten chapters only by procedure heading (pass 2).
+- **Guidebook**: all chapters read cover to cover (pass 10). About 70% of guide-only items are official-4.1 statements not separately checked in 1.3.0 source; they carry `[guide p.N]` only.
 - **Videos**: no demo exists (searched in English, French, German, Spanish, Japanese, Russian) for kit arp, Warbler, Dimension, Digital reverb, threshold recording, per-track MIDI Follow, pattern save/load. ihuawIIQ2mY, SOr12Bh4tYg, Z7xnkfJrVwY still have no subtitles.
 - **Community**: Reddit JSON endpoints 403; no 1.3-specific Reddit or Synthstrom-forum threads found; Discord not reachable.
 - **On the device (needs Alex present)**: exact r-build number; whether MIDI Follow CCs record as automation; whether CC 120/123 silence looping samples; per-track MIDI Follow track numbering with clips that have no active clip; whether 1.3 still blocks saturation at kit level.

@@ -4,7 +4,7 @@ Plain English: Shift + SELECT opens Settings from anywhere. SELECT alone opens t
 Sources: `[doc: reference/shortcuts.mdx]` (community shortcuts table, "updated as of c1.0"), [cl], [cf], source where marked. The device companion page (`reference/deluge_companion.mdx`, data under `website/src/components/deluge_companion/data/shortcuts/`) has the same by area.
 
 ## Settings menu (Shift + SELECT) top level [src: gui/ui/menus.cpp:1896-1912]
-Actions (c1.3 reset menu) · CV · Gate · Trigger clock · MIDI · Defaults · Pads · Sample browser preview · Flash status · Recording · Community features · Battery level (c1.3) · Voice usage (c1.3) · Firmware version.
+Actions (c1.3 reset menu) · CV · Gate · Trigger clock · MIDI · Defaults · Pads · Sample browser preview · Play cursor (labelled flash status in the source: Fast / Disabled / Slow [src: gui/menu_item/flash/status.h:37-39]) · Recording · Community features · Battery level (c1.3) · Voice usage (c1.3) · Firmware version.
 - MIDI [src: gui/ui/menus.cpp:1232]: Clock, MIDI Follow, Select kit row, Thru, Transpose, Takeover, Commands (global commands), Input differentiation, Devices (per port: thru and relative CC in c1.3 [cl]; MPE and clock per device [inferred]).
 - Defaults [src: gui/ui/menus.cpp:1438]: UI (song layout + grid options, clip type, keyboard incl. sidebar controls and favourites, accessibility, use sharps [cl]), Automation, Tempo, Swing amount, Swing interval, Key, Scales (init scale, active scales), Velocity, Magnitude (resolution), Bend range, Metronome volume, Patch cable polarity, Startup song, Pad brightness, Slice mode, High CPU indicator, Hold press time, Screensaver.
 - Recording [src: gui/ui/menus.cpp:1033]: Count-in, Quantize, Margins, Monitor mode, Threshold recording.
@@ -158,3 +158,26 @@ The source table has 16 x-columns (0-15); in column 15 a plain press is a patch-
 - Automation view: turn SELECT inside the editor to scroll to any existing patch cable lanes (c1.1) [video: k_PtJMUhgh0] "use a select encoder while you're in the automation view Editor".
 - Firmware update tip: after Shift + power-on shows UPDATING FIRMWARE, press nothing until done; pressing a button once caused an error [video: pmDlRK_uzLE] "one time I did run into an error".
 - See Contradictions: keyboard view Shift + turn HORIZONTAL.
+
+## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
+- Settings > RECORDING > QUANTIZATION choices: off (384th), 4 bar, 2 bar, 1 bar, 2nd, 4th, 8th, 16th, 32nd, 64th; default 32nd [guide p.46]. 1.3.0: sync levels relative to the song, no triplet/dotted [src: gui/menu_item/record/quantize.h:22-28].
+- Save names: numbered slots 000-999 with sub-slots (e.g. 002 then 0022, 0023) so you never overwrite; named songs iterate NAME 2, NAME 3; backspacing the whole name returns to numbering [guide p.147-148].
+- In the load browser, Shift + turn SELECT skips numbered sub-slots [guide p.148].
+- Song browsing previews each song on the grid [guide p.148].
+- Collect media: SAVE, then hold SAVE before typing a name to get COLLECT MEDIA / CREATE FOLDER; writes a folder named after the song in SONGS/ with copies of all its samples; Deluge-recorded samples (REC00001.WAV) get random characters appended; to move it, copy both SONGNAME.XML and the SONGNAME folder into SONGS/; re-saving an imported song copies the samples back into SAMPLES/ at their original paths [guide p.151]. 1.3.0: menu strings "Collect media" / "Create folder" [src: gui/context_menu/save_song_or_instrument.cpp:37-38]. Card write: Alex's yes first.
+- Shift + LOAD shows "CLEAR SONG: OK" [guide p.149]. 1.3.0 OLED text is "Clear song?" [src: gui/l10n/english.json:143].
+- Settings > "Flash status" is the PLAY CURSOR setting: Fast / Off / Slow [guide p.277]. 1.3.0 same item, options Fast, Disabled, Slow [src: gui/ui/menus.cpp:1046; gui/menu_item/flash/status.h:37-39].
+- Settings > Sample preview: On / Off / Conditional (depends on playback) [guide p.277]. 1.3.0 same item [src: gui/ui/menus.cpp:1044].
+- Settings > Recording > Loop margins: short fade at the loop point of audio clips to avoid clicks [guide p.277]. 1.3.0 "Margins" [src: gui/ui/menus.cpp:1033 per brain].
+- Settings > Recording > Monitoring: On / Off / Conditional (conditional = monitor only with headphones in for mic, always for line in) [guide p.277].
+- Settings > Defaults tempo/swing/key: turn HORIZONTAL inside the item to set a min-max range and get a random value for each new song; scale has RANDOM [guide p.276].
+- Settings > Pads holds exactly Shortcuts version, Keyboard for text, Colours [guide p.276]. 1.3.0 same three [src: gui/ui/menus.cpp:1007-1014].
+- Settings > MIDI > Clock holds Input, Output and Tempo magnitude matching [guide p.276]. 1.3.0 same [src: gui/ui/menus.cpp:1214-1229].
+- Fast scroll in song browser: Shift + turn SELECT [guide p.297].
+- Song browser: a name followed by "." already exists and OVERWRITE flashes on save; A, B, C suffixes are versions of the same song [guide p.297].
+- Text keyboard pops up when loading/saving; in the song loader it hides so you can scroll, tap the grid to bring it back [guide p.297].
+- Undo/redo history is cleared when a preset is changed or the sound editor is entered [guide p.297].
+- Delete clip in song view cannot be undone [guide p.301].
+- Arranger insert/delete time: counter-clockwise deletes (notes falling off the left are deleted, BACK undoes); applies to the visible screen [guide p.310].
+- Track rename is only possible in arranger [guide p.310].
+- Clear arranger row: rows with unique (white) instances lose them completely when the row's instrument is deleted [guide p.310].

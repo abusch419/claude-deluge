@@ -131,3 +131,30 @@ For Alex: learning each backing clip (or section) to a spare drum-trigger note v
 - Grid view: stopping a playing clip shows a countdown to the stop point too, not only for launches. [video: 8AePh07zH_c] "3 2 1 stop" (c1.x)
 - Keep an empty (no automation) copy of a clip in grid to copy down for new variations, because copying a clip copies its automation. [video: RGRlln8OW1s] "copy down a blank automation" (c1.x)
 - Live-loop vocal/instrument template: a "dummy" audio clip with FX set, cleared of audio, then overdub takes into rows below inherit its FX. Already covered; this video adds that he kept practice and final copies as song versions (SAVE increments NAME_2). [video: y9dxRvYyF48]
+
+## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
+- Tempo: turn TEMPO (bigger steps at high BPM), press-turn for 1 BPM steps; press TEMPO to show current BPM [guide p.38].
+- Tap tempo gets more accurate the more taps you give; button flashes green [guide p.38].
+- Metronome: high click on bar start, low on beats; volume follows OUTPUT LEVEL (official) [guide p.38]. 1.3.0 also has a metronome volume setting (already in kits-and-samples.md).
+- Swing: Shift + turn TEMPO, 1-99, 50 = off, above 50 = late, below 50 = early [guide p.39]. 1.3.0 same range [src: gui/ui/menus.cpp:1396 IntegerRange 1-99; playback/playback_handler.cpp:1116].
+- Swing interval: Settings > SWING INTERVAL: 2 bar, 1 bar, 2nd ... 128th, default 16th; saved in the song [guide p.39]. 1.3.0 menu present [src: gui/menu_item/swing/interval.h:27-32].
+- Count-in is skipped when recording starts on a single audio clip that will auto-detect tempo [guide p.44].
+- Song-view launch pad colours: green = playing, red = stopped, flashing green = armed to stop at loop end, flashing red = armed to start [guide p.139]. Muted pads in 1.3.0 use palette yellow-orange, and the "active" colour is a setting [src: gui/colour/palette.h:37; gui/views/view.cpp:2737].
+- Clone a clip in song view: hold its pad + tap a pad on the destination row; the clone is a full copy of the notes on the same instrument, gets the next section colour and is not launched [guide p.143]. 1.3.0: section = old section + 1 [src: gui/views/session_view.cpp:2192 (cloneClip at 2162)].
+- Move a clip row: hold its pad + turn VERTICAL [guide p.143].
+- Hold an occupied clip pad: instrument button flashes and screen shows its type/preset; while holding, press SYNTH/KIT and turn SELECT to change it; holding an empty row shows what a tap would create [guide p.142].
+- Hold a clip pad + press SELECT turns it into an audio clip, refused if it has notes [guide p.143].
+- Save and load work while playing; a load switches at the loop end [guide p.147].
+- TEMPO + LOAD while playing keeps the tempo: with tempo magnitude matching on it may use a multiple of the old tempo; as a clock follower the tempo stays regardless [guide p.150].
+- Playing from song view hands transport to the arranger and back: while the arrangement plays, song-view pads are dim; launching any clip or section there takes over from the arranger [guide p.165].
+- Record-to-arranger ends with RECORD, PLAY or SONG; while recording you cannot switch view or delete clips; gold-knob moves or external MIDI notes on a clip make a cloned (white) instance; Shift + LAUNCH instant launches are placed as if played from the loop start; undo restores the old arrangement [guide p.167].
+- Loop margins: Settings > Recording > Loop Margins (on by default). Records a few ms before and after the take (from a buffer) so the loop point crossfades without a click; only for external inputs, not MIX/OUTPUT. The extra audio is in the WAV with tags; turn it off if the WAVs go to other software [guide p.209]. 1.3.0 same menu, default on [src: gui/ui/menus.cpp:1018-1019,1038; storage/flash_storage.cpp:335].
+- First play of an audio clip can click at the start; audio clips have an attack (short fade-in) set slightly on when margins were recorded, off otherwise [guide p.209]. 1.3.0 [src: model/clip/audio_clip.cpp:248,1075].
+- Continuous layering stops by pressing the main pad of the row currently armed (all red) [guide p.205, 211].
+- Instrument loop recording: arm states differ from audio: flashing red = empty, armed, auto-extend; dim solid green = armed, fixed length. Instrument overdubs always mute the original (same instrument). Stop with launch pad or RECORD. Metronome recommended for the first loop [guide p.210-211].
+- Global MIDI commands list on the guide also includes RESTART and TAP TEMPO for a footswitch [guide p.206]. (brain midi-cv already lists 12.)
+- Plug a MIDI footswitch in while the Deluge is off, then power up [guide p.207]. To unmap, turn SELECT on the command or learn a new input [guide p.207].
+- Record to arranger: while active you cannot switch to clip or arranger view; unmuting a clip after its start places the whole instance [guide p.307].
+- Append recording in arranger: move the play bar to a point, everything right of it is deleted and the new take appended (undoable) [guide p.308].
+- Loop-pedal tempo detection: start from a blank song, metronome off; tempo is estimated from the loop length on close [guide p.315].
+- Preset tempo for loop recording: make a new synth/kit row first; no notes needed, loops then fit that tempo [guide p.316].

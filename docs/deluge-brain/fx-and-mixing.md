@@ -49,7 +49,7 @@ For Alex: into the QU-16, set song volume and the master compressor on the Delug
 - Stutter: press and hold the gold STUTTER knob; turn it left while held and release, and the rate springs back to centre (turning right does not spring back). RSKT uses stutter mostly to resample rises/fills (Shift + RECORD) for later use.
 - Custom gold slots: select a param (e.g. LFO1 rate), select CUSTOM, hold LEARN and turn the gold knob. Default custom 2/3 = decimation/bitcrush. Saturation has no gold slot (Shift + SATURATION pad).
 - Record knob automation: RECORD while playing and turn a gold knob. Delete it: Shift + press that gold knob.
-- Mod matrix tricks: ENV2 -> filter frequency (negative depth inverts); LFO1 can modulate the **depth of a cable** fed by LFO2 (select the cable, press SELECT, add LFO1), not the other way round; noise level patched to RANDOM gives random hat-like noise hits.
+- Mod matrix tricks: ENV2 -> filter frequency (negative depth inverts); LFO1 can modulate the **depth of a cable** fed by LFO2 (select the cable, press SELECT, add LFO1); per-voice sources (LFO2, envelopes, velocity) can also modulate a cable's depth when that cable goes to a per-voice param such as filter cutoff, while global sources (LFO1, LFO3, sidechain) can modulate any cable [guide p.123-124; src: gui/menu_item/source_selection.cpp:272-283]; noise level patched to RANDOM gives random hat-like noise hits.
 
 ## The 1.3 mod FX and reverb in detail (second pass; no video deep dive exists, so from docs and source)
 Reach: Shift + MOD FX TYPE pad (or press the upper gold MOD knob with AFFECT ENTIRE on) to pick the type; Shift + rate/depth/feedback/offset pads in the LFO1/mod FX column (x=12) for the params [src: gui/ui/menus.cpp:1919-1937 map].
@@ -106,3 +106,15 @@ Community 1.3 changes to these pages: mod FX now has 7 types (adds stereo chorus
 - Double/triple tracking ("wall of sound"): record the same guitar part on two audio clips, pan hard L and R, a third quieter in the centre; HPF each take and record LPF sweeps per take for an analog feel. [video: e0uYA5MLdp0] "recording the same phrase a couple of times over" (official era)
 - Analog delay type (press the delay gold knob) called "safer" than digital at high amounts. [video: RGRlln8OW1s] "analog delay so that'll be a little safer" (c1.x; unverified claim)
 - Saturation on bass and drums so they cut through on phone speakers. [video: y9dxRvYyF48] "easier to cut through on smaller speakers" (official era)
+
+## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
+- Mono detection: if only the L/MONO jack is plugged (no R, no headphones), everything is summed to mono: panning and ping-pong are off and stereo samples are folded. 1.3.0 same: stereo render only when headphones or R is plugged (or internal recording is happening) [guide p.8; src: src/deluge/deluge.cpp:145-146]. For Alex: the QU-16 feed must use both L and R cables or his ping-pong/pan moves vanish.
+- Speaker turns on only when headphones, L and R are all unplugged [src: src/deluge/deluge.cpp:142-143].
+- OUTPUT LEVEL (gold) sets main out and headphones together and has no on-screen value [guide p.17].
+- Reverb room size is song-wide; reverb has its own sidechain ducking [guide p.85] (already partly in brain).
+- Shortcut-pad routes per effect (official): Shift + DELAY column pads AMOUNT / RATE / SYNC / STEREO, then turn SELECT; Shift + REVERB pads PAN / WIDTH / DAMPENING / ROOM SIZE / REVERB SIDECHAIN / AMOUNT; Shift + MOD-FX pads TYPE / RATE / OFFSET (chorus) / FEEDBACK (flanger, phaser) / DEPTH (chorus, phaser); Shift + BASS/TREBLE ADJUST and Shift + BASS/TREBLE FREQUENCY pads for EQ. Menu route for all: SELECT > FX > (Delay | Reverb | Mod-FX | EQ | Saturation/Decimation/Bitcrush) [guide p.218, 220, 223, 226, 230]. 1.3.0: mod FX column pad map at gui/ui/menus.cpp:1919-1937 (already cited in brain).
+- EQ on gold knobs: CUTOFF/RES pair, press upper to cycle LPF > HPF > EQ; in EQ mode upper = TREBLE, lower = BASS amount; AFFECT ENTIRE on = whole kit [guide p.221].
+- Distortion on gold knobs: CUSTOM 1/2 (factory default) upper = decimation, lower = bitcrush; AFFECT ENTIRE on = whole kit [guide p.218].
+- Saturation amount is shown OFF, 1-15 (not 0-50) [guide p.217].
+- Reverb room size is shared by the whole song; only the per-sound send (AMOUNT) is per sound [guide p.224-225]. 1.3.0 unchanged for Freeverb; on Mutable/Digital ROOM SIZE is relabelled Time (brain already).
+- Stutter in official 4.1: press STUTTER/CUSTOM 1 gold pair, press and hold upper gold to stutter, release to stop; press and turn while held to change length/speed [guide p.232]. 1.3.0 adds a menu and per-clip settings (brain already).

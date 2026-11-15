@@ -87,7 +87,7 @@ For Alex: the plain/wild clip pair is an easy section switch under his drums; pe
 ## Official 1.3-era basics still worth knowing (second pass) [video: sxB4jr1tGLs, Ron Cavagnaro, official firmware 1.3 (2017), not community 1.3]
 - Pressing HORIZONTAL shows "screen x of y".
 - Undo works in layers: notes pressed together undo together; while recording, each record on/off sets an undo boundary, and you can undo while playing.
-- Recording quantize is a setting (Settings > Recording > Quantize: 16th, 32nd, 64th, zoom, off) and is not tied to zoom.
+- Recording quantize is a setting (Settings > Recording > Quantize; 1.3.0: song-relative sync levels, no triplets or dotted [src: gui/menu_item/record/quantize.h:22-28]; guide default 32nd [guide p.46]) and is not tied to zoom.
 - MIDI clip program change: SELECT > PGM in a MIDI clip; a clone of the clip in another section with a different PGM switches the external synth's patch when that section launches.
 
 ## Clip-view tricks from RSKT Video Manual 02-03 (second pass) [video: p3giyVHjiIw, aNBUDid9FiU]
@@ -196,3 +196,35 @@ PR numbers above were checked as contained in tag v1.3.0-rc (`git tag --contains
 - A sample longer than one bar placed on step 1 shows its tail across the whole clip; in STRETCH mode one note fills and time-fits the bar. [video: 7HK8_cKsAOY] "it fills the whole part here" (official era)
 - Arp riser/speed-up trick: arp on, 1 octave, SYNC OFF, then ride or automate ARP RATE (learn it to a controller) so the arp speeds up and slows down freely. [video: OoAxBegsbbg] "make it off with the rate" (c1.1 era)
 - Round-robin feel on a kit: load the same snare (or hat) on two rows, detune one a few cents, split hits between them (probability). [video: y9dxRvYyF48] "pitched down a few cents" (official era)
+
+## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
+- PLAY toggles play/stop in any view; after stop, playback restarts from the beginning [guide p.17].
+- In clip view while stopped, tapping a pad to add a note also plays the sound; while playing, adding a note is silent [guide p.20].
+- Undo/redo covers note placement, mute/unmute and gold-knob param edits: BACK/UNDO, Shift + BACK = REDO [guide p.20-21, p.27].
+- Synth clip: the audition column shows the root note lit (two pads lit if a full octave is on screen); mute column green = unmuted, yellow = muted [guide p.21].
+- Play direction menu (Shift + DIRECTION) offers FORWARD / REVERSE / PING-PONG, default FORWARD; a kit row (AFFECT ENTIRE off) also gets NONE = follow the clip's direction [guide p.36-37]. 1.3.0 same: NONE only appears when a single note row is selected [src: gui/menu_item/sequence/direction.h:95-105, 128 OBEY_PARENT].
+- Note velocity: hold one or more note pads + turn HORIZONTAL; default 64, and the last velocity you set is used for the next note you place [guide p.45].
+- Note repeat: hold pad + press-turn VERTICAL; the repeats are spaced evenly inside that pad's time span [guide p.45].
+- Clear clip (HORIZONTAL + BACK) shows "CLIP CLEARED" and removes notes outside the view and the clip's automation too [guide p.46, p.68].
+- Triplets view greys out every 4th column; it keeps the zoom it was turned on at; to change division, leave triplets, rezoom, re-enter [guide p.47].
+- Note longer than a screen: hold start pad, scroll to the next screen, tap the end pad on the same row; a note from first to last column of the clip is a special case that sustains across the loop without retriggering (drone) [guide p.48].
+- Shift whole clip (VERTICAL + turn HORIZONTAL) moves notes and automation one zoom step; events falling off one edge wrap to the other [guide p.49, p.61].
+- Single-note nudge (hold pad + press-turn HORIZONTAL) moves at the song's resolution, default 384th notes [guide p.49].
+- Note copy (LEARN + HORIZONTAL) copies the visible time range including rows above/below the view; works across clips and songs; paste lands transposed if the view is transposed, is truncated if the destination is shorter, and is stretched/squeezed to the destination zoom [guide p.49].
+- New synth, MIDI and CV clips start in scale mode, major scale [guide p.50].
+- Custom scale: notes that fit none of the 7 built-in scales show OTHER; Shift + SCALE then shows "CUSTOM SCALE WITH MORE THAN 7 NOTES IN USE" when more than 7 notes are used [guide p.50, p.53]. 1.3.0 has more scales and 5/6-note scales (already in brain), so the "7 scales" count in the guide is outdated.
+- Scale-degree nudge (hold audition + press-turn SELECT) can be done silently with Shift + audition; SCALE flashes when a move is refused [guide p.53]. On 1.3.0 see Contradictions (audition + press SELECT opens the row editor).
+- Clip length (Shift + turn HORIZONTAL): display shows bars:beats:16ths; columns past the end light dim grey; auto-scroll when extending past the right edge, auto-zoom when shrinking below half the grid [guide p.60].
+- Double clip (Shift + press HORIZONTAL) auto-zooms out (e.g. 16th to 8th) and rewrites iterance on copied notes so the doubled clip sounds the same as before [guide p.61]. 1.3.0 same [src: model/note/note_row.cpp:2776 generateRepeats, 3096 new Iterance].
+- Horizontal scroll moves a full 16-step page and does nothing if the clip has no more length; vertical scroll moves one row [guide p.58].
+- Zoom range: in to 128th notes; press HORIZONTAL shows current resolution (e.g. 32ND-NOTES); position readout is bar:beat:16th [guide p.56-59].
+- Cross-screen edit mode is stored per clip together with the zoom it was set at; turning it on in one clip does not turn it on in others [guide p.62].
+- Probability: 5-100 % in 5 % steps [guide p.64]. 1.3.0 same: 20 steps [src: definitions_cxx.hpp:709 kNumProbabilityValues = 20]. Notes on the same step whose probabilities add to 100 % play exactly one of them; notes sharing the same % get a LATCHING option (display shows LATCHING, e.g. 65&65) so a note only plays if the earlier equal note played [guide p.64].
+- Iterance presets run 1 of 2 up to 8 of 8 [guide p.65] (custom iterance in 1.3.0 already in brain).
+- Live knob automation: overwrites on each loop pass while you turn; after you stop, it glides back to the original value so the loop stays smooth; turning an automated knob by hand overrides it until you let go; automation survives deleting the notes [guide p.66].
+- Step automation (hold pad + turn gold knob) holds that value until the next note/step; any automated region makes the whole clip count as automated for that param [guide p.66, p.68].
+- Automation copy/paste uses the time range of the view and rescales to the zoom; "NO AUTOMATION TO COPY" / "NO AUTOMATION TO PASTE" if empty; undo with BACK [guide p.67, p.69]. 1.3.0 string exists [src: gui/views/instrument_clip_view.cpp:1114].
+- Delete one param's automation: Shift + press its gold knob shows "AUTOMATION DELETED" [guide p.69]. 1.3.0 [src: gui/views/automation_view.cpp:1604].
+- New note velocity defaults to the last velocity used; range 0-127, default 64 [guide p.299] (Settings default velocity range 1-127 [guide p.276]).
+- Copy/paste notes covers all notes in the visible columns at the current zoom, including rows above/below the screen [guide p.299].
+- Two notes at the same probability form a group following the first note; "." on screen marks a probability group [guide p.299].
