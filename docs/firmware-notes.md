@@ -51,6 +51,9 @@ Add to the `strcmp` chain in `smSysex::handleNextSysEx` (smsysex.cpp:793-845). T
 - `{"writeNotes":{"clip":i,"y":60,"notes":[[pos,len,vel]],"clear":0|1}}` → added, skipped (overlaps) or err. Needs session view, no UI mode. Refuses pitches outside the song scale on scale-mode clips. Max 32 notes per message; live.py sends 4. One undo step per message (r3).
 - `python3 live.py song | notes <clip> | write <clip> <pitch> pos:len:vel ... [--clear]`.
 
+## Remote control r10 (builds/deluge-v1.3.0-r10.bin, 1781612 bytes, sha256 6ce70ad9dd2c2948..., firmware branch claude/newclip 21a06279, built 2026-11-14, not flashed yet)
+Same as r9 plus: RECORD press allowed in every view that allows PLAY (Alex: Claude may use RECORD). Unit tests 335/335.
+
 ## Remote control r8 (builds/deluge-v1.3.0-r8.bin, 1781644 bytes, sha256 20bc8759..., firmware branch claude/newclip 6c46b8d7, not flashed yet)
 Replaces r7. Same rules as r7 except:
 - Instrument clip grid pads are refused (`recording`) while the arrangement is recording.
