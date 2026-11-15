@@ -1,4 +1,4 @@
-import fcntl, json, sys, time, rtmidi
+import fcntl, json, os, sys, time, rtmidi
 
 LOCK = "/tmp/deluge-usb.lock"
 
@@ -18,8 +18,11 @@ def pack(data):
 
 class Deluge:
     def __init__(self, wait=True):
-        self.lock = open(LOCK, "w")
-        fcntl.flock(self.lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+        self.lock = None
+        if os.environ.get("DELUGE_LOCK_PID") != str(os.getpid()):
+            self.lock = open(LOCK, "w")
+            fcntl.flock(self.lock, fcntl.LOCK_EX | (0 if wait else fcntl.LOCK_NB))
+            os.environ["DELUGE_LOCK_PID"] = str(os.getpid())
         self.o, self.i = rtmidi.MidiOut(), rtmidi.MidiIn()
         self.i.ignore_types(sysex=False)
         self.o.open_port(self.o.get_ports().index(PORT))
@@ -31,7 +34,9 @@ class Deluge:
     def close(self):
         self.i.close_port()
         self.o.close_port()
-        self.lock.close()
+        if self.lock:
+            self.lock.close()
+            os.environ.pop("DELUGE_LOCK_PID", None)
 
     def call(self, cmd, data=None):
         seq = self.seq
