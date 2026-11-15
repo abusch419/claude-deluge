@@ -1,0 +1,59 @@
+{
+ "nodes": [
+  {
+   "id": "a",
+   "mode": "brent-drone",
+   "x": 50,
+   "y": 60,
+   "note": "8 bars, sparse"
+  },
+  {
+   "id": "b",
+   "mode": "dub",
+   "x": 420,
+   "y": 60,
+   "note": "16 bars, full band"
+  },
+  {
+   "id": "c",
+   "mode": "black-moth",
+   "x": 466.8046875,
+   "y": 338.609375,
+   "note": "maybe instead"
+  },
+  {
+   "id": "d",
+   "mode": "dub",
+   "x": 800,
+   "y": 60,
+   "note": "reprise, drums only"
+  },
+  {
+   "id": "no2vyl",
+   "mode": "latin",
+   "x": 746.6292319383955,
+   "y": 310.3660732277674,
+   "note": ""
+  }
+ ],
+ "links": [
+  {
+   "from": "a",
+   "to": "b",
+   "transition": "echo-wash",
+   "note": "build with echo"
+  },
+  {
+   "from": "a",
+   "to": "c",
+   "transition": "echo-wash",
+   "note": "alt"
+  },
+  {
+   "from": "b",
+   "to": "d",
+   "transition": "drop-to-drone",
+   "note": ""
+  }
+ ]
+}

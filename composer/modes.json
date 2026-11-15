@@ -6,7 +6,8 @@
     "bpm": 100,
     "behaviour": "drone.py: kicks wobble/swap drone, overtones cycle maj9 > dom7 > min6 > major every 32 bars",
     "qu16_scene": null,
-    "colour": "#7b6cd9"
+    "colour": "#7b6cd9",
+    "soundcloud": "https://soundcloud.com/deepcurrent/sets/live-synth-engine-generation/s-tjn883PDbtC"
   },
   {
     "id": "raga-drone",
@@ -15,7 +16,8 @@
     "bpm": 70,
     "behaviour": "Deluge clips only: Brent's tanpura engine rendered in A (Sa A2, Pa first) + low sine Sa",
     "qu16_scene": null,
-    "colour": "#c9733a"
+    "colour": "#c9733a",
+    "soundcloud": null
   },
   {
     "id": "steady-drone",
@@ -24,7 +26,8 @@
     "bpm": 70,
     "behaviour": "Brent's tanpura held steady; toms pluck it high; raga_react.py subtle (kick leans pitch a hair, snares warm the tone, toms open space)",
     "qu16_scene": null,
-    "colour": "#8a6d3b"
+    "colour": "#8a6d3b",
+    "soundcloud": "https://soundcloud.com/deepcurrent/2026-11-13-steady-drone/s-gp7IFRCRYaF"
   },
   {
     "id": "raga-dub",
@@ -33,7 +36,8 @@
     "bpm": 70,
     "behaviour": "Brent's tanpura on the Deluge; kit (ch10): snare shaker, rim clave, kick woody tick, toms tanpura plucks; shaker pulse clip; raga_react.py brent (kick bends, snare opens tone, toms echo); dub.sh mixer echo throws",
     "qu16_scene": 7,
-    "colour": "#b5552e"
+    "colour": "#b5552e",
+    "soundcloud": "https://soundcloud.com/deepcurrent/2026-11-13-raga-dub/s-RHQeXj7NKHW"
   },
   {
     "id": "psych-run",
@@ -42,7 +46,8 @@
     "bpm": 116,
     "behaviour": "Psych Pop 2 palette at 116, tight: staccato 8th bass with octave pops, one-chord A bell arp, straight 16th shekere, clave on the kit; raga_react moth; light dub (snare_throw.py plain), FX2 on quarter/half",
     "qu16_scene": 7,
-    "colour": "#e0559a"
+    "colour": "#e0559a",
+    "soundcloud": "https://soundcloud.com/deepcurrent/2026-11-13-moth-run-1/s-fegYbQI4XE6"
   },
   {
     "id": "dub",
@@ -51,7 +56,8 @@
     "bpm": 70,
     "behaviour": "dub.sh: guard.py + snare_throw.py, QU-16 FX2 echo throws on snare, varied 4-bar throws, no drop-outs",
     "qu16_scene": 7,
-    "colour": "#2f9e6b"
+    "colour": "#2f9e6b",
+    "soundcloud": "https://soundcloud.com/deepcurrent/2026-11-12-dub-machine-play-6"
   },
   {
     "id": "psych-pop",
@@ -60,7 +66,8 @@
     "bpm": 92,
     "behaviour": "Psych Pop 2: hazy A loop at 92, bass on DRONE PAD, rough shekere (HAT NOISE, swung half-time); Raga kit on Alex's drums (snare cabasa, rim clave, kick tick, toms tanpura plucks); raga_react.py moth; snare_throw.py wetdrums with FX2 delay synced to 92",
     "qu16_scene": 7,
-    "colour": "#d96ca8"
+    "colour": "#d96ca8",
+    "soundcloud": "https://soundcloud.com/deepcurrent/2026-11-13-black-moth-2-1/s-J9Qq1eMo96N"
   },
   {
     "id": "latin",
@@ -69,7 +76,8 @@
     "bpm": 116,
     "behaviour": "A Dorian at 116, one-chord Am9 vamp (refs: Trilok Gurtu 'Shobharock' ~117 dark modal, Cochemea 'Maso Ye'eme', Masekela 'Stimela': percussion-heavy, hypnotic). Bass ostinato on DRONE PAD, Am7 bell guajeo, Am9 pad, Linndrum congas tumbao with 16th ghosts + cabasa on the kit clip; NO dub echo (Alex couldn't play to it); raga_react moth",
     "qu16_scene": null,
-    "colour": "#d9a03c"
+    "colour": "#d9a03c",
+    "soundcloud": null
   },
   {
     "id": "latin-fusion",
@@ -78,7 +86,8 @@
     "bpm": 138,
     "behaviour": "E-flat Dorian at 138: syncopated double-bass fusion line over real Latin percussion (jam block, woodblock, ganza, agogo, cowbell).",
     "qu16_scene": null,
-    "colour": "#c47a3a"
+    "colour": "#c47a3a",
+    "soundcloud": null
   },
   {
     "id": "latin-chromatic",
@@ -87,7 +96,8 @@
     "bpm": 138,
     "behaviour": "Chromatic at 138: double bass in 3-against-4 groupings through Ebm9, A7, Ab7, D7alt over the same Latin percussion.",
     "qu16_scene": null,
-    "colour": "#c47a3a"
+    "colour": "#c47a3a",
+    "soundcloud": null
   },
   {
     "id": "latin-psych",
@@ -97,7 +107,8 @@
     "behaviour": "E-flat major 9 to A-flat major 7 at 96 BPM: rolling 3-against-4 double bass, real Latin percussion (dusty), dub clav offbeats, Moog synth that warbles, dips and swells off Alex's drums (raga_react.py wobble), and an Eno-style lead of five notes on loops of 17-29 beats. Warbler tape warble and haze on everything.",
     "qu16_scene": null,
     "colour": "#7a5ac4",
-    "locked": true
+    "locked": true,
+    "soundcloud": "https://soundcloud.com/deepcurrent/2026-11-14-latin-moth"
   },
   {
     "id": "psych-dream",
@@ -107,7 +118,8 @@
     "behaviour": "Latin Psych, super dreamy: 80 BPM, deeper tape warble, big reverb, slow-swelling synth, soft far-away percussion and clav.",
     "qu16_scene": null,
     "colour": "#7a5ac4",
-    "locked": true
+    "locked": true,
+    "soundcloud": "https://soundcloud.com/deepcurrent/2026-11-14-moth-dream"
   },
   {
     "id": "psych-fury",
@@ -117,6 +129,7 @@
     "behaviour": "Latin Psych, aggressive: 116 BPM, tighter and brighter, little warble, drier synth with instant attack, louder clav and percussion, for playing fast and hard.",
     "qu16_scene": null,
     "colour": "#7a5ac4",
-    "locked": true
+    "locked": true,
+    "soundcloud": "https://soundcloud.com/deepcurrent/2026-11-14-moth-fury"
   }
 ]

@@ -36,6 +36,12 @@ svg{position:absolute;inset:0;width:100%;height:100%}
 .tile .meta{display:flex;gap:10px;margin-top:8px;font:500 11px var(--mono);color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
 .tile .meta i{font-style:normal;color:color-mix(in srgb,var(--c) 70%,var(--ink))}
 .tile.empty{opacity:.55;border-style:dashed}
+.tile .jack{cursor:crosshair;width:14px;height:14px;top:12px;right:12px}
+.tile .jack:hover{background:var(--cable)}
+.picking .tile{outline:1px dashed var(--cable);outline-offset:4px;cursor:pointer}
+.cable.temp{opacity:.5;stroke-dasharray:6 6}
+.tile .listen{position:absolute;left:62px;bottom:6px;font:11px var(--mono);color:var(--dim);text-decoration:none}
+.tile .listen:hover{color:var(--ink)}
 .tile.linking{outline:2px solid var(--cable);outline-offset:5px}
 .cable{fill:none;stroke:var(--cable);stroke-width:3;stroke-linecap:round;opacity:.85;filter:drop-shadow(0 0 4px #e8c26a55)}
 .pill{cursor:pointer}
@@ -64,20 +70,23 @@ svg{position:absolute;inset:0;width:100%;height:100%}
   <div class="songbar">
     <span id="status">autosaved</span>
     <input id="name" value="untitled" aria-label="Arrangement name">
+    <button class="btn" id="chain">Chain →</button>
     <button class="btn" id="save">Save as</button>
     <select id="load" aria-label="Saved arrangements"></select>
     <button class="btn" id="loadBtn">Open</button>
   </div>
 </header>
-<div id="map"><svg id="arrows"></svg><div class="hint">drag modules · shift-click two to patch a cable (several per module is fine) · click a cable label to change the transition, alt-click to remove · click any note to edit</div></div>
+<div id="map"><svg id="arrows"></svg><div class="hint">drag modules · chain two with the Chain → button or by dragging a tile's dot onto another (several per module is fine) · click a cable label to change the transition, alt-click to remove · click any note to edit</div></div>
 <script type="module">
-import { TRANSITIONS } from "./path.js";
-const modes = await (await fetch("modes.json")).json();
-const byId = Object.fromEntries(modes.map(m => [m.id, m]));
+import { TRANSITIONS, visible } from "./path.js";
+const allModes = await (await fetch("modes.json")).json();
+const modes = allModes.filter(m => m.soundcloud);
+const byId = Object.fromEntries(allModes.map(m => [m.id, m]));
 const map = document.getElementById("map"), svg = document.getElementById("arrows");
 let song = await fetch("songs/current.json").then(r => r.ok ? r.json() : null).catch(() => null)
   ?? { nodes: modes.map((m, i) => ({ id: "n" + i, mode: m.id, x: 60 + (i % 2) * 320, y: 50 + Math.floor(i / 2) * 190, note: "" })), links: [] };
-let linkFrom = null, timer;
+let linkFrom = null, chaining = false, timer;
+const chainBtn = document.getElementById("chain");
 const uid = () => "n" + Math.random().toString(36).slice(2, 7);
 
 function autosave() {
@@ -97,21 +106,27 @@ function editable(el, obj) {
 
 function render() {
   map.querySelectorAll(".tile,.cnote").forEach(t => t.remove());
-  const at = Object.fromEntries(song.nodes.map(n => [n.id, n]));
-  for (const n of song.nodes) {
+  const at = Object.fromEntries(song.nodes.map(n => [n.id, n])), v = visible(song, allModes);
+  map.classList.toggle("picking", chaining || !!linkFrom);
+  chainBtn.textContent = linkFrom ? "pick where it goes…" : chaining ? "pick where it starts…" : "Chain →";
+  for (const n of v.nodes) {
     const m = byId[n.mode], t = document.createElement("div");
     t.className = "tile" + (m.song ? "" : " empty") + (n.id === linkFrom ? " linking" : "");
     t.style.setProperty("--c", m.colour); t.style.left = n.x + "px"; t.style.top = n.y + "px";
-    t.innerHTML = `<span class="jack"></span><b>${m.name.replace(" (empty)", "")}</b><div class="meta">${m.bpm ? `<span><i>${m.bpm}</i> bpm</span>` : "<span>not built</span>"}${m.qu16_scene ? `<span>scene <i>${m.qu16_scene}</i></span>` : ""}</div><span class="note"></span><span class="x" title="Remove">remove</span>${m.song ? `<span class="q" title="Load on the Deluge">queue</span>` : ""}`;
+    t.innerHTML = `<span class="jack" title="Drag to another mode to chain"></span><b>${m.name.replace(" (empty)", "")}</b><div class="meta">${m.bpm ? `<span><i>${m.bpm}</i> bpm</span>` : "<span>not built</span>"}${m.qu16_scene ? `<span>scene <i>${m.qu16_scene}</i></span>` : ""}</div><span class="note"></span><span class="x" title="Remove">remove</span>${m.song ? `<span class="q" title="Load on the Deluge">queue</span>` : ""}<a class="listen" href="${m.soundcloud}" target="_blank" rel="noopener">listen</a>`;
     editable(t.querySelector(".note"), n);
     t.querySelector(".x").onpointerdown = e => { e.stopPropagation(); song.nodes = song.nodes.filter(o => o !== n); song.links = song.links.filter(l => l.from !== n.id && l.to !== n.id); autosave(); render(); };
     const q = t.querySelector(".q");
     if (q) q.onpointerdown = async e => { e.stopPropagation(); q.textContent = "loading…"; const r = await (await fetch("/api/queue/" + n.mode, { method: "POST" })).json(); q.textContent = r.error || "queued"; };
+    t.querySelector(".listen").onpointerdown = e => e.stopPropagation();
+    t.querySelector(".jack").onpointerdown = e => cableDrag(e, n);
+    t.dataset.id = n.id;
     t.onpointerdown = e => drag(e, n, t);
     map.appendChild(t);
   }
   svg.querySelectorAll("g,path").forEach(x => x.remove());
-  song.links.forEach((l, i) => {
+  v.links.forEach(l => {
+    const i = song.links.indexOf(l);
     const a = at[l.from], b = at[l.to];
     const x1 = a.x + 176, y1 = a.y + 19, x2 = b.x + 176, y2 = b.y + 19;
     const my = Math.max(y1, y2) + 60 + Math.abs(x2 - x1) * .15 + i * 45;
@@ -131,10 +146,31 @@ function render() {
   });
 }
 
+function connect(from, to) {
+  if (from !== to) { song.links.push({ from, to, transition: TRANSITIONS[0], note: "" }); autosave(); }
+  linkFrom = null; chaining = false;
+}
+function cableDrag(e, n) {
+  e.stopPropagation(); e.preventDefault();
+  const x1 = n.x + 176, y1 = n.y + 19, r = map.getBoundingClientRect();
+  svg.insertAdjacentHTML("beforeend", `<path class="cable temp" d="M${x1} ${y1} L${x1} ${y1}"/>`);
+  const temp = svg.lastElementChild;
+  const move = ev => temp.setAttribute("d", `M${x1} ${y1} L${ev.clientX - r.left} ${ev.clientY - r.top}`);
+  const up = ev => {
+    removeEventListener("pointermove", move); removeEventListener("pointerup", up);
+    const to = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".tile")?.dataset.id;
+    if (to) connect(n.id, to);
+    render();
+  };
+  addEventListener("pointermove", move); addEventListener("pointerup", up);
+}
+chainBtn.onclick = () => { chaining = !(chaining || linkFrom); linkFrom = null; render(); };
+addEventListener("keydown", e => { if (e.key === "Escape" && (chaining || linkFrom)) { chaining = false; linkFrom = null; render(); } });
+
 function drag(e, n, el) {
-  if (e.shiftKey) {
-    if (!linkFrom) linkFrom = n.id;
-    else if (linkFrom !== n.id) { song.links.push({ from: linkFrom, to: n.id, transition: TRANSITIONS[0], note: "" }); linkFrom = null; autosave(); }
+  if (e.shiftKey || chaining || linkFrom) {
+    if (!linkFrom) { linkFrom = n.id; chaining = false; }
+    else connect(linkFrom, n.id);
     return render();
   }
   const dx = e.clientX - n.x, dy = e.clientY - n.y;

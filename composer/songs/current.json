@@ -3,8 +3,8 @@
   {
    "id": "a",
    "mode": "brent-drone",
-   "x": 50,
-   "y": 60,
+   "x": 57.51953125,
+   "y": 56.0546875,
    "note": "8 bars, sparse"
   },
   {
@@ -16,9 +16,9 @@
   },
   {
    "id": "c",
-   "mode": "black-moth",
-   "x": 466.8046875,
-   "y": 338.609375,
+   "mode": "psych-pop",
+   "x": 420,
+   "y": 330,
    "note": "maybe instead"
   },
   {
@@ -29,10 +29,10 @@
    "note": "reprise, drums only"
   },
   {
-   "id": "no2vyl",
-   "mode": "latin",
-   "x": 746.6292319383955,
-   "y": 310.3660732277674,
+   "id": "nzfso8",
+   "mode": "psych-fury",
+   "x": 723.4131099145728,
+   "y": 324.78521860833814,
    "note": ""
   }
  ],
@@ -46,7 +46,7 @@
   {
    "from": "a",
    "to": "c",
-   "transition": "echo-wash",
+   "transition": "hard cut on bar 1",
    "note": "alt"
   },
   {

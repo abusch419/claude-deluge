@@ -104,3 +104,5 @@ Before using any Deluge feature, read `docs/deluge-brain/README.md` (full featur
 - Locked modes (Alex, 2026-11-14): Latin Psych (SONGS/CLAUDE/2026.11.14 Latin Psych 1), Psych Dream, Psych Fury. These are the versions on his three green Logic takes. Never edit these song files; make a new numbered copy for any change.
 
 - Bounce mix (Alex blessed direction, 2026-11-14): stems mixed with `tools/bounce_chain.txt` (ffmpeg `-/filter_complex`; inputs kick, snare, oh l, oh r, deluge L, deluge R): drums inside the track (bus -11 dB, shared reverb, glue comp), kick click + 1 kHz knock and snare crack so they read on a phone, bright overheads for hats/ride/toms. Then loudnorm -14 LUFS / -1.5 dBTP, trim silence, fades. Replace files in place, never leave duplicates.
+
+- Composer modes: a new mode = a SoundCloud upload + a composer/modes.json entry with its soundcloud URL (track title on SoundCloud = mode name).

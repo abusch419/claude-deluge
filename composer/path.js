@@ -13,3 +13,9 @@ export function describe(song, names) {
   const label = n => names[n.mode] + (n.note ? ` (${n.note})` : "");
   return song.links.map(l => `${label(byId[l.from])} -> [${l.transition}${l.note ? ": " + l.note : ""}] -> ${label(byId[l.to])}`);
 }
+
+export function visible(song, modes) {
+  const shown = new Set(modes.filter(m => m.soundcloud).map(m => m.id));
+  const nodes = song.nodes.filter(n => shown.has(n.mode)), ids = new Set(nodes.map(n => n.id));
+  return { nodes, links: song.links.filter(l => ids.has(l.from) && ids.has(l.to)) };
+}
