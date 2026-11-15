@@ -12,3 +12,6 @@ Playlist (private): live synth engine generation nov 2026, https://soundcloud.co
 | 2026.11.13 Steady Drone | https://soundcloud.com/deepcurrent/2026-11-13-steady-drone/s-gp7IFRCRYaF |
 | 2026.11.13 Black Moth 2 | https://soundcloud.com/deepcurrent/2026-11-13-black-moth-2-1/s-J9Qq1eMo96N |
 | 2026.11.13 Moth Run | https://soundcloud.com/deepcurrent/2026-11-13-moth-run-1/s-fegYbQI4XE6 |
+| 2026.11.14 | Latin Moth | take #65 | https://soundcloud.com/deepcurrent/2026-11-14-latin-moth (private) |
+| 2026.11.14 | Moth Dream | take #67 | https://soundcloud.com/deepcurrent/2026-11-14-moth-dream (private) |
+| 2026.11.14 | Moth Fury | take #68 | https://soundcloud.com/deepcurrent/2026-11-14-moth-fury (private) |
