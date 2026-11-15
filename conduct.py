@@ -84,11 +84,14 @@ def main(dry, already_playing):
             print(f"   alternative cable: {a['transition']} -> {modes[next(n['mode'] for n in song['nodes'] if n['id'] == a['to'])]['name']}")
         if dry:
             continue
+        subprocess.run(["pkill", "-f", "raga_react.py"])
+        subprocess.run(["pkill", "-f", "drone.py"])
         load(song_path(m))
         time.sleep(3)
         if peak_db() < -60:
             subprocess.run([sys.executable, "deluge.py", "press", "PLAY"], cwd=HERE, check=True)
         react(m)
+        print(f"   playing, peak {peak_db():.0f} dB", flush=True)
         time.sleep(secs)
         if out:
             transition(out["transition"])
