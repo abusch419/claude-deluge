@@ -185,6 +185,8 @@ def state_lines(st, leds):
     view = f"view {st.get('ui')} (root {st.get('root')})"
     if st.get("menu"):
         view += f" menu \"{st['menu']}\""
+    if st.get("item"):
+        view += f" item \"{st['item']}\""
     lines = [view, f"ui modes 0x{st.get('modes', 0):x}"]
     play = "stopped"
     if st.get("play"):
@@ -372,20 +374,23 @@ def test():
     pim = Image.open(pout)
     assert pim.size == (18 * 24, 8 * 24) and pim.getpixel((0, 8 * 24 - 1)) == (255, 0, 0)
     assert pim.getpixel((17 * 24, 0)) == (0, 0, 255)
-    st = {"ui": "sound_editor", "root": "instrument_clip", "modes": 0, "menu": "Cutoff", "play": 1, "rec": "off",
+    st = {"ui": "sound_editor", "root": "instrument_clip", "modes": 0, "menu": "LPF", "item": "Frequency", "play": 1,
+          "rec": "off",
           "shift": 0, "shiftStuck": 1, "held": 2, "fw": "1.3.0-dev-x", "dbL": -12, "dbR": -40, "tick": 96,
           "pos": 24, "posOf": "clip", "countIn": 1, "resample": 0, "armed": 1, "active": 0, "bpm10": 1205,
           "songY": 0, "layout": "rows", "clip": 3, "type": "kit", "name": "808", "xScroll": 0,
           "xZoom": 48, "yScroll": 2, "affectEntire": 1, "drum": 4, "drumName": "SNARE"}
     out_lines = state_lines(st, {"on": "PLAY,KIT", "blink": "", "knob0": 64, "knob1": 0})
     text = "\n".join(out_lines)
-    assert 'menu "Cutoff"' in text and "playing clip pos 24 (tick 96), record off, count-in, 120.5 bpm" in text
+    assert 'menu "LPF" item "Frequency"' in text
+    assert "playing clip pos 24 (tick 96), record off, count-in, 120.5 bpm" in text
     assert 'clip 3 kit "808"' in text and "armed 1 active 0" in text and "affect entire on" in text
     assert 'drum row 4 "SNARE"' in text and "resampling" not in text
-    arr = {k: v for k, v in st.items() if k != "affectEntire"}
+    arr = {k: v for k, v in st.items() if k not in ("affectEntire", "item")}
     arr.update(root="session", resample=1, countIn=0, pos=7, posOf="arranger")
     no_ae = "\n".join(state_lines(arr, None))
     assert "affect entire" not in no_ae and "playing arranger pos 7" in no_ae and "resampling" in no_ae
+    assert 'menu "LPF"' in no_ae and "item" not in no_ae
     gaps = []
     t0 = time.monotonic()
     run(type("D", (), {"call": lambda self, m: gaps.append(m) or {}})(), press_msg("play"))
