@@ -32,7 +32,7 @@ Agent translation: each of these is a param an agent can set by CC (MIDI Follow)
 - Modes: Subtractive, FM (2 carriers + 2 modulators, modulator feedback), Ring mod [video: aBeeDwukpTs; ../firmware/sound-engine.md §3].
 - Osc types: sine, triangle, square, saw, analog saw, analog square, wavetable, sample, input L/R/stereo (process live audio through the synth) [video: aBeeDwukpTs; ../firmware/sound-engine.md].
 - Wavetable (official 4.0): load a wavetable WAV as osc type; WAVE INDEX (wavetable position) is modulatable by LFO/env [video: 3tYMxQtrEic, oSLIhBLWnJM, Q3MSScjkkj0, 3M_LwDUKYt8, rGBRG9TUTWk]. Menu doc: `fw-v1.3.0/docs/menus/oscillator/wave_index.md`.
-- Sample oscillator: multisamples (load a folder with long press) [unverified], time stretch, pitch/speed linking, loop points [video: aBeeDwukpTs]; see kits-and-samples.md.
+- Sample oscillator: multisamples (long press a folder in the sample browser, then pick multisamples from the menu) [src: gui/ui/browser/sample_browser.cpp:292-330, gui/context_menu/sample_browser/synth.cpp:86], time stretch, pitch/speed linking, loop points [video: aBeeDwukpTs]; see kits-and-samples.md.
 - Per-osc: transpose (cents), retrigger phase, pulse width, osc sync (osc 2 to 1) [doc: docs/menus/oscillator/*].
 - Noise level, vibrato, portamento in the voice section.
 - **DX7 engine (c1.2)**: an osc type, not a synth mode; create one with CUSTOM 1 + SYNTH (the DX7 ENGINE community setting gives full UI access) [doc: dx_synth.mdx:34, 45, 51]; import patches from `.syx` banks; full operator editing in the DX7 menu, OLED editor view and keyboard-view sidebar [doc: dx_synth.mdx; video: T0hJ3IyWAuE, IiwvwLqUmq4, bNX4QzWAwSE].
@@ -48,7 +48,7 @@ LPF (12/24 dB ladder, drive, SVF), HPF, plus SVF notch/bandpass (c1.0); LPF/HPF 
 - Trick: Simon Jakobsson builds a custom stutter with LFOs [video: 8nixFhgpAZ4 title].
 
 ## Mod matrix (patch cables)
-Sources: ENV1-4, LFO1-4, velocity, note (key tracking), random, aftertouch, sidechain, X/Y (MPE/mod wheel; mod wheel maps to Y [unverified]) [video: aBeeDwukpTs; cl].
+Sources: ENV1-4, LFO1-4, velocity, note (key tracking), random, aftertouch, sidechain, X/Y (MPE/mod wheel; incoming mod wheel CC 1 maps to Y [src: model/instrument/melodic_instrument.cpp:388-391]) [video: aBeeDwukpTs; cl].
 Route: Shift + destination pad, then Shift + source pad, turn SELECT for depth (two decimals since c1.0). Tap a destination to see its sources light. Sound > Mod Matrix lists all (c1.0). Gold knobs on cables reach -50..+50 (c1.1). Automation per cable: in its menu press CLIP (c1.1) [cl].
 
 ## Voice

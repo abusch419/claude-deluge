@@ -39,7 +39,7 @@ Reach: tap a clip (row view: the clip pad; grid: blue mode or pad+CLIP in green 
 Reach: KEYBOARD in a clip. Change layout: KEYBOARD + turn SELECT [doc: chord_keyboard.mdx].
 | Layout | Added | What it is |
 |---|---|---|
-| Isomorphic | official | rows a 4th apart (row step default 5 [guide p.54], adjustable 1-16 [unverified]) like a bass neck [video: aBeeDwukpTs] |
+| Isomorphic | official | rows a 4th apart (row step default 5 [guide p.54], adjustable 1-16 [src: gui/ui/keyboard/layout/column_controls.h:27-28, isomorphic.cpp:63-64]) like a bass neck [video: aBeeDwukpTs] |
 | In-Key | c1.0 | only scale notes |
 | Piano | c1.3 | classic piano layout [cl c1.3] |
 | Chord | c1.2 | in-scale chords, Column mode (substitutions) and Row mode (Launchpad Pro style); needs community setting CHRD; major-scale modes only [doc: chord_keyboard.mdx] |
@@ -68,7 +68,7 @@ Reach: KEYBOARD in song or arranger view [cl c1.2: moved from pink grid mode]. 1
 - Browsing songs and samples shows a preview of the layout/waveform on the grid; press KEYBOARD to pin the keyboard/favourites instead (c1.3) [video: 7n1SutbgmCc].
 
 ## Browser and favourites (c1.3)
-Load screens for synths, kits, songs, samples show a QWERTY keyboard on the grid. A row above it holds **16 favourites** per file type: Shift + pad saves/clears [video: 7n1SutbgmCc], Shift + turn VERTICAL recolours [unverified]. Settings > Defaults > UI > Keyboard > Favourites: off / 16 / 16 banks x 16 [cl c1.3; video: 7n1SutbgmCc].
+Load screens for synths, kits, songs, samples show a QWERTY keyboard on the grid. A row above it holds **16 favourites** per file type: Shift + pad saves/clears [video: 7n1SutbgmCc], Shift + turn VERTICAL recolours the selected favourite [src: gui/ui/browser/browser.cpp:1672-1681]. Settings > Defaults > UI > Keyboard > Favourites: off / 16 / 16 banks x 16 [cl c1.3; video: 7n1SutbgmCc].
 For Alex: put his go-to backing songs on song favourites so a bandmate or agent can find them in one tap [inferred].
 
 ## Mod matrix on the grid
@@ -92,7 +92,7 @@ For Alex: a quick check that the backing isn't clipping into the QU-16 before a 
 - Press HORIZONTAL shows zoom level; hold TAP TEMPO + press TEMPO shows swing interval [doc: reference/shortcuts.mdx, cf §3.4].
 
 ## Arranger workflow from RSKT Video Manual 06 (second pass) [video: X0cVBUjX0c4]
-- Arranger rows follow track creation order, not song-view order [unverified]; hold an audition pad and turn VERTICAL to reorder [guide p.161].
+- Arranger rows follow track creation order, not song-view order [src: model/song/song.cpp:3322-3337, arranger rows are the output list; inferred that song-view clip moves do not touch it]; hold an audition pad and turn VERTICAL to reorder [guide p.161].
 - An instance's first pad colour = the song-view section it came from. Tap the **tail** of an instance to enter that clip.
 - Clones of a clip in song view collapse onto one arranger row (same instrument).
 - Move a clip between views: in song view hold a clip row and press SONG, then (still holding) slide it to a time position; in the arranger hold an instance's tail and press SONG to make it a song-view clip with a new section colour.

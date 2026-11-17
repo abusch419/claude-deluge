@@ -54,7 +54,7 @@ Alex's custom remote-control builds (r3..r10) sit on top of 1.3.0: see midi-cv-a
 Read-only via `gh issue list/view`, `gh pr list`, `gh release list` on SynthstromAudible/DelugeFirmware.
 
 **Open issues that matter for Alex's live use** (status open on 2026-11-14 unless noted):
-- #5316 hard freeze on the 1.3 branch while editing an audio clip's FX from the arranger (2026-11-14). #5250 freeze scrolling audio clip options (reported on an old beta; maintainer asked for a retest on 1.3.0 [unverified]). #5207 crash loading samples into a kit (Discord report [unverified], 2026-10-29). Treat audio-clip FX editing in arranger and kit sample loading as "not mid-show" [inferred].
+- #5316 hard freeze on the 1.3 branch while editing an audio clip's FX from the arranger (2026-11-14). #5250 freeze scrolling audio clip options (reported on an old beta; maintainer asked for a retest on 1.3.0, still open with no reply as of 2026-11-17 [gh issue #5250]). #5207 crash loading samples into a kit (open, no comments as of 2026-11-17 [gh issue #5207], 2026-10-29). Treat audio-clip FX editing in arranger and kit sample loading as "not mid-show" [inferred].
 - #4826 under heavy CPU load, **kit and audio clips drift behind the beat** instead of dropping voices (stretched drum loops in kits reproduce it). Relevant to backing tracks under live drums: watch Voice usage, avoid many STRETCH loops at once [inferred].
 - #4975 in row view, status pad + SELECT (enter clip settings) also toggles the clip's mute; with playback on you get a countdown. Agents and Alex: expect a mute change when using that gesture.
 - #4978 UNDO after a looper take can unmute the previously selected track.

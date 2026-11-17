@@ -118,7 +118,7 @@ Layer 2 items come from the second-layer table [src: gui/ui/menus.cpp:1939-1956]
 | Clone preset as a separate instance | LOAD + SYNTH/KIT, hold LOAD until CLONE, LOAD | [video: aNBUDid9FiU] |
 | Save kit preset | hold SAVE + KIT | [video: 8LKPtX4o210] |
 | Slice / multisample / wavetable on load | in the browser long-press SELECT: ALL / SLICE (kit), MULTI (folder), WAVE (file) | [video: 8LKPtX4o210, oSLIhBLWnJM, 3M_LwDUKYt8] |
-| Clear an audio clip, keep its FX | HORIZONTAL (press) + BACK in the audio clip | [src: gui/views/audio_clip_view.cpp:425-436; video: wBb4Eganhpg] ("keep its FX" [unverified]) |
+| Clear an audio clip, keep its FX | HORIZONTAL (press) + BACK in the audio clip | [src: gui/views/audio_clip_view.cpp:425-436; video: wBb4Eganhpg] (sample cleared, knob/FX settings kept; automation cleared unless the automation-clear default says otherwise) [src: model/clip/audio_clip.cpp:1296-1313] |
 | Delay an armed launch by N loops | hold launch pad while arming + turn SELECT | [video: aNBUDid9FiU] |
 | Move clip song view <-> arranger | hold clip row (song) or instance tail (arranger) + SONG | [video: X0cVBUjX0c4, TR84StdwRrM] |
 | Arm a track/clip for recording | hold RECORD + tap its launch/audition pad (state shown while RECORD held) | [guide p.176; video: JoLCEb-pv-A] |

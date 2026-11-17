@@ -25,7 +25,7 @@ In clip view [doc: reference/shortcuts.mdx]:
 - Hold all notes + turn SELECT left = "dependence on first note" (official) [doc: reference/shortcuts.mdx].
 
 ## Euclidean / row length (official)
-Per-row length independent of clip: hold audition + turn HORIZONTAL. Events: hold audition + press-turn VERTICAL. Rotate: hold audition + press-turn HORIZONTAL [doc: reference/shortcuts.mdx]. RSKT also covers melody generation with different row lengths [unverified] [video: ba7aql0c4Wk title only, P1XtP77zClA].
+Per-row length independent of clip: hold audition + turn HORIZONTAL. Events: hold audition + press-turn VERTICAL. Rotate: hold audition + press-turn HORIZONTAL [doc: reference/shortcuts.mdx]. RSKT also covers melody generation with different row lengths [video: P1XtP77zClA; ba7aql0c4Wk title only, its captions are music only].
 Row play direction (c1.1): hold audition while entering PLAY DIRECTION menu; clip direction via Shift + DIRECTION pad [cl c1.1].
 
 ## Quantize / humanize (c1.0)

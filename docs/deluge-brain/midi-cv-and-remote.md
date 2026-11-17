@@ -38,7 +38,7 @@ Jump (default), Pickup, Scale (c1.0), Relative (c1.1); relative per device c1.3 
 See sequencing.md: a channel (command TRANSPOSE) or a MIDI clip set to "Transpose" changes the key of all scale clips [cf §3.3].
 
 ## Clock and sync
-- Clock in/out over DIN and USB (24 PPQN, start/stop/continue/SPP); defaults on; much more stable clock in 1.3.0 on gate/USB/DIN [unverified] [gh release v1.3.0; ../firmware/midi-usb-sysex.md §5].
+- Clock in/out over DIN and USB (24 PPQN, start/stop/continue/SPP); defaults on; much more stable clock in 1.3.0 on gate/USB/DIN [gh release v1.3.0 notes line 24; ../firmware/midi-usb-sysex.md §5].
 - No tempo-by-CC; set tempo by clock or TAP command [../firmware/midi-usb-sysex.md §5, inferred there].
 - Tempo magnitude matching and relative-speed settings [doc: manual/device_overview/controls.mdx].
 - Nudge: HORIZONTAL + turn TEMPO [doc: reference/shortcuts.mdx].
@@ -81,7 +81,7 @@ For Alex: with an r-build an agent can rewrite the bass line between phrases (`w
 - Sample-and-hold style CV: a CV clip with the arp in random mode.
 
 ## MIDI with external gear, from RSKT Video Manual 13 (second pass) [video: J6wCv4PXKNo, official firmware era]
-- **USB host** (class-compliant keyboard into the Deluge's USB via an OTG adapter [unverified]) needs the Deluge on its power adapter.
+- **USB host** (class-compliant keyboard into the Deluge's USB type-B port) needs the Deluge on its DC power adapter, with the USB device plugged in before the Deluge powers up [doc: manual/device_overview/ports.mdx:110-112]. Which adapter or cable works [device-check].
 - Learn a keyboard to a sound: in clip view hold LEARN + hold an audition pad, press a key (pads flash white). From song view: hold LEARN + press the clip row, press a key. Same gesture again unlearns. One channel per sound: put each synth/kit on its own controller channel, then switching the controller's channel switches which Deluge part you play.
 - Learn a knob: select the param (Shift + its pad), hold LEARN, turn the controller knob (LEARN shows). Unlearn: select the param, hold Shift + LEARN, turn the knob (UNL shows). Mappings are per sound and per channel.
 - Kit rows to drum pads: hold LEARN + hold the row's audition pad, hit the controller pad. Launch/mute pads and section pads learn the same way (hold LEARN + hold the pad, send a note).
@@ -90,7 +90,7 @@ For Alex: with an r-build an agent can rewrite the bass line between phrases (`w
 - **External synth through the Deluge**: MIDI clip on the synth's channel + an audio clip with monitoring on (official era; 1.3.0: Looper/Sampler mode, see kits-and-samples.md) fed by the synth's audio into line in; the audio clip's FX (sidechain, reverb, decimation) apply live, and you can record takes into it. MIDI clip gold knobs send CCs: hold the gold knob, turn SELECT to pick the CC number; record or step-lock them like any automation. MIDI clips have no mod matrix.
 - **External FX on one part**: the Deluge has one stereo out, so pan the part to process hard left and everything else hard right, and send only the left side through the pedal [video].
 - **Clock to external sequencers**: the Deluge sends MIDI clock on DIN and USB; use the receiver's start/reset so its sequence restarts with the Deluge; the external sequencer can still be parameter-locked by silent notes in a Deluge MIDI clip carrying CC automation.
-- iPad/DAW over USB: the Deluge appears as a class-compliant [unverified] MIDI device (name "Deluge"); map its gold-knob CCs in the DAW's MIDI-learn mode.
+- iPad/DAW over USB: the Deluge appears as a class-compliant MIDI device [src: io/midi/r_usb_pmidi_descriptor.c:119-127, audio class, MIDI subclass] (name "Deluge"); map its gold-knob CCs in the DAW's MIDI-learn mode.
 - In scale mode a MIDI drum clip may hide the note a DAW drum rack needs (e.g. closed hat): turn scale mode off for that clip (the official "hold audition, press-turn SELECT" semitone nudge may open the row editor on 1.3.0 [src: gui/views/instrument_clip_view.cpp:3873-3875]).
 For Alex: the "one channel per part" learn trick is how a second controller (or an agent over USB) could play a chosen Deluge part without touching the selected clip; MIDI Follow per-track channels (c1.3) do the same for CCs [inferred].
 
@@ -98,7 +98,7 @@ For Alex: the "one channel per part" learn trick is how a second controller (or 
 - Set channel A by learning: Settings > MIDI > MIDI-Follow > Channel > A, press LEARN and play a note on the controller (it picks the controller's channel).
 - The **active clip** is the last one you entered or tapped in song view; tapping a clip row in song view makes it active without entering it.
 - Kits: notes start at the **kit root note** (default 36 on 1.3.0 [src: io/midi/midi_follow.cpp:136]; the c1.2 video shows 48 = C3) and go up one row per semitone (lowest row first). Velocity-sensitive controller pads play kit rows with velocity.
-- Default CC map follows common conventions (e.g. **CC 74 = LPF cutoff**), so many controllers work out of the box; otherwise remap the controller or edit `SETTINGS/MIDIFollow.XML` (Alex: read-only unless he says yes). With AFFECT ENTIRE on in a kit, Follow CCs hit the whole kit [unverified].
+- Default CC map follows common conventions (e.g. **CC 74 = LPF cutoff**), so many controllers work out of the box; otherwise remap the controller or edit `SETTINGS/MIDIFollow.XML` (Alex: read-only unless he says yes). With AFFECT ENTIRE on in a kit, Follow CCs hit the whole kit's global params; with it off they hit the selected row's sound [src: io/midi/midi_follow.cpp:580-615].
 - **Follow and learn coexist**: a param learned the classic way (e.g. Song menu > FX > Reverb amount, hold LEARN, turn a knob) stays on that knob whatever clip Follow is on.
 - **Learning two sounds to the same channel stacks them** (both play): useful for layering, a trap when you meant to swap; unlearn in song view (hold LEARN, learned rows blink, press one) [video: G424fN_hcsQ].
 - Takeover **Scale** avoids jumps when Follow moves a knob between tracks with different values (he prefers it over Jump/Pickup).

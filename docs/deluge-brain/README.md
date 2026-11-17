@@ -28,6 +28,8 @@ Deep reference (file:line level, SysEx bytes, XML encodings, CC tables) stays in
 
 Passes 3-9 (2026-11-14): each topic file ends with "Third pass" (transcript details), "Pass 4" (1.3 features read from the v1.3.0 source and PRs: arp/kit arp/randomizer/editors, LFO3/4, mod FX, grain, per-track MIDI Follow, device definitions, threshold recording), "Pass 6" (guidebook chapters) sections; pass 5 re-checked every `[src:]` citation; pass 7 added known issues to version-history.md; pass 8 wrote agent-playbook.md; pass 10 added "Pass 10" sections (full transcripts, guidebook). Final gaps: sources.md "Final gaps".
 
+Pass 11 (2026-11-17): all 17 `[unverified]` tags checked against v1.3.0 source/docs (now cited, one fixed, one `[device-check]`), PRs #4708/#4526/#2808 confirmed in v1.3.0, three more transcripts saved.
+
 Second pass (2026-11-14): sections marked "(second pass)" at the end of each topic file add techniques from a full read of the RSKT Video Manual, loopop, Simon Jakobsson, Ron Cavagnaro (Alex's playlist) and others, the official Guidebook 4.1 (`[guide p.N]`, printed page), and source-backed detail for the 1.3 mod FX and Digital reverb. Read status per video: sources.md.
 
 ## Source tags used everywhere
@@ -37,7 +39,7 @@ Second pass (2026-11-14): sections marked "(second pass)" at the end of each top
 - `[src: path:line]` firmware source in `~/dev/deluge/fw-v1.3.0/src/deluge/`
 - `[video: id]` YouTube transcript (see sources.md); `[forum: ...]` forum post
 - `[guide p.N]` official Deluge Guidebook 4.1 OLED, printed page N (PDF page N+6)
-- `[unverified]` not confirmed in source or docs; `[inferred]` reasoned, not read
+- `[unverified]` not confirmed in source or docs; `[device-check]` needs Alex at the Deluge; `[inferred]` reasoned, not read
 - `[PR #n]` a merged pull request on SynthstromAudible/DelugeFirmware (description read; inclusion in v1.3.0 checked with `git tag --contains`)
 - `(docs/...)`, `(CLAUDE.md:n)` Alex's own KB or repo files
 

@@ -18,7 +18,7 @@ For Alex: if his ddrum/trigger module sends notes on one channel, learning a Del
 c1.3: LOAD + RANDOM pad = random sample from the same folder for the selected drum; LOAD + audition + RANDOM = chosen rows; LOAD + AFFECT ENTIRE + RANDOM = all active rows [cl c1.3]. Setting DRUM [cf §5].
 
 ## Slicing
-Shift + KIT, pick a sample, Shift + SELECT for the slicer, set slice count; press HORIZONTAL for **lazy chop** (tap pads while it plays to drop slice points live, c1.0) [doc: reference/shortcuts.mdx; cl]. Default playback mode for new slices (c1.1) [cl]. Voice-sample drum kit by slicing [video: C8DuDL4wPg0 title only] [unverified].
+Shift + KIT, pick a sample, Shift + SELECT for the slicer, set slice count; press HORIZONTAL for **lazy chop** (tap pads while it plays to drop slice points live, c1.0) [doc: reference/shortcuts.mdx; cl]. Default playback mode for new slices (c1.1) [cl]. Voice-sample drum kit by slicing [video: C8DuDL4wPg0, narration only, no button steps].
 
 ## Sample engine
 - Time stretch: per sample, follows tempo; pitch/speed linked or independent [video: aBeeDwukpTs].
@@ -43,7 +43,7 @@ For Alex: threshold Medium lets a loop start exactly on his first hit instead of
 - Trim start without reversing (c1.3, setting TRIM); non-destructive [cl; video: 7n1SutbgmCc].
 - Grab tempo from a clip: TEMPO + clip pad [doc: reference/shortcuts.mdx; video: 8LKPtX4o210].
 - Edit Name in Actions menu, Shift + NAME pad (c1.3) [cl].
-Deep how-tos: Sean Good Vibes grid and row looping on 1.3 [video: 2Q_xrdaLnWQ; ko5woAo1xkM title only, no transcript [unverified]], RSKT Video Manual 08 Audio & Looping [video: JoLCEb-pv-A], Ron Cavagnaro guitar loop box and DAW-like audio [video: IBIPGdaVrDs, TR84StdwRrM].
+Deep how-tos: Sean Good Vibes grid and row looping on 1.3 [video: 2Q_xrdaLnWQ; ko5woAo1xkM row-view looping, tempoless first recording sets tempo, arm state red/magenta flash], RSKT Video Manual 08 Audio & Looping [video: JoLCEb-pv-A], Ron Cavagnaro guitar loop box and DAW-like audio [video: IBIPGdaVrDs, TR84StdwRrM].
 
 ## Grid looping without a controller (c1.2)
 Community setting LOOP lights a red (LOOP) and magenta (LAYERING LOOP) pad in grid view sidebar; they trigger the LOOP and LAYERING LOOP global commands, also learnable as MIDI global commands (footswitch) [doc: looping_in_grid_view.mdx]. Red: starts a new recording, press again to stop [video: 2Q_xrdaLnWQ].
@@ -128,7 +128,7 @@ For Alex: set a template audio clip with his drum-bus FX once, then each LAYERIN
 
 ## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
 - Shift + KIT opens the browser for the first row; press a blank MUTE pad to exit quickly and keep an empty kit [guide p.112].
-- Replace a row's sample: Shift + BROWSE (row selected) keeps the row's parameters; audition + LOAD (or audition + KIT) resets them to defaults [guide p.113]. 1.3.0 not checked in source [unverified].
+- Replace a row's sample: Shift + BROWSE (row selected) keeps the row's parameters; audition + LOAD (or audition + KIT) resets them to defaults [guide p.113]. In 1.3.0 audition + LOAD/KIT opens the drum creator for that row [src: gui/views/instrument_clip_view.cpp:470-493]; Shift + BROWSE keeping params is guide only.
 - Load a whole folder into rows: Shift + KIT, highlight a folder, hold SELECT until the menu, choose ALL, SELECT [guide p.114]. 1.3.0 kit menu: Load all / Slice; ALL works on a file or folder, Slice only on a file [src: gui/context_menu/sample_browser/kit.cpp:38-48]. Guide suggests about 8 samples per folder [guide p.114].
 - Bulk edit without AFFECT ENTIRE mode: hold AFFECT ENTIRE while turning SELECT on POLYPHONY, REPEAT MODE, REVERSE, SPEED, PITCH/SPEED to apply to every row [guide p.111]. 1.3.0 extends this to all params except osc type and cable strengths (already in brain) [cl c1.3].
 - Default kit preset when pressing KIT is "000 TR-808" [guide p.110]; rows without a sound show an unlit MUTE pad [guide p.110].
