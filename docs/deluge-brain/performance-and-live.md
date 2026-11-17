@@ -20,7 +20,7 @@ For Alex: macros let him (or an agent watching) switch backing sections while st
 
 ## Performance view (c1.1; entry moved to KEYBOARD in c1.2)
 Reach: KEYBOARD from song or arranger view [doc: performance_view.mdx].
-- 16 columns = one song-level FX each, 8 pads = 8 values. Short tap (< hold time, default 100 ms) latches, except the stutter column, which is always momentary [src: gui/views/performance_view.cpp:1127,1148]; long press is momentary, snaps back on release. HORIZONTAL + BACK clears all held values. [doc: performance_view.mdx; src: storage/flash_storage.cpp:376-377 default hold 2/20 s = 100 ms]
+- 16 columns = one song-level FX each, 8 pads = 8 values. Short tap (< hold time, default 100 ms) latches, except the stutter column, which is always momentary [src: gui/views/performance_view.cpp:1127,1148]; long press is momentary, snaps back on release. HORIZONTAL + BACK clears all held values. [device: 2026-11-17]: holding a pad was momentary (LPF FREQUENCY 21 and BITCRUSH 36 while held, back on release; device-checks.md r15 row 22). [doc: performance_view.mdx; src: storage/flash_storage.cpp:376-377 default hold 2/20 s = 100 ms]
 - Default columns: 1-2 LPF cutoff/res, 3-4 HPF cutoff/res, 5-6 bass/treble EQ, 7 reverb amount, 8-9 delay amount/rate, 10-13 mod FX rate/depth/feedback/offset, 14 decimation, 15 bitcrush, 16 stutter rate + trigger. Unassigned extras: LPF/HPF morph, bass/treble frequency (c1.1.1). [doc: performance_view.mdx]
 - Edit values [src: gui/views/performance_view.cpp:849-858 SAVE/LOAD + KEYBOARD, 904-925 Shift + KEYBOARD toggles value/param editing]: Shift + KEYBOARD (value mode); press again for param mode (hold a param shortcut pad + tap columns to assign). SAVE + KEYBOARD saves layout to `SETTINGS/PerformanceView.XML`; LOAD + KEYBOARD reloads. Undo/redo supported. BACK exits edit mode (c1.2). [doc: performance_view.mdx]
 - Master transpose and VU meter work here too [cf §4.1.7-4.1.8].
@@ -102,7 +102,7 @@ For Alex: learning each backing clip (or section) to a spare drum-trigger note v
 - Grid view: Shift + launch switches immediately instead of at the loop end; deleting a clip in grid has no undo, save first [video: 3LgkCNt-AhE (immediate launch), WU07jmudBVQ (no undo); guide p.143]. Clips cannot be reordered in grid; grid columns follow the arranger track order, so move tracks there [cf §4.1.5, community_features.mdx:593-594].
 - Hold-vs-tap timing for momentary pads: Settings > Defaults > Hold press time [video: rIPdeY7S2Kk].
 - Performance view in c1.1 saved its layout to one `PerformanceView.XML` default, not per song [video: YykJfzpjMIM]; see file-formats.md for 1.3.
-- A fast-blinking PLAY button when an old song plays is the voice-culling warning; it does not always mean audible loss [video: gxnK2XJthYo; inferred meaning].
+- A fast-blinking PLAY button when an old song plays is the voice-culling warning; it does not always mean audible loss [video: gxnK2XJthYo; inferred meaning]. [device: 2026-11-17]: on 1.3 it is the high-CPU warning, a voice was dropped [src: processing/engines/audio_engine.cpp:505-510]; the PLAY light blinks while Psych Run plays on Alex's device (device-checks.md r15).
 
 ## Pass 6: Guidebook 4.1 Song view chapter (p.136-151) details
 - Armed clips show a loop countdown on screen; turn SELECT while it shows to wait more or fewer loops, press SELECT to cancel the arm [guide p.139-140].

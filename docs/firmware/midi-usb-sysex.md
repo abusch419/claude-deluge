@@ -64,6 +64,7 @@ MPE member channel shortcut -> sound editor menu (if open, it may consume the CC
 - On Track channels only: **CC 89 (value > 0) toggles the clip's mute/launch; CC 90 (value > 0) solos it** (`MF:73-74`, `MF:989-1000`).
 - Feedback filter: if feedback is on and `filter` is enabled, an incoming CC is ignored for 1 s after the Deluge sent feedback on that CC number (`MF:935-940`).
 - With "display param" on, a popup shows param name/value (`MF:1137-1141`).
+- **Recording**: MIDI Follow CCs are recorded as automation when record is on, the clip is armed (`isArmedForRecording`), the clip is active and no count-in is running (`modulation/automation/auto_param.cpp:109-117`, `model/instrument/melodic_instrument.cpp:137, 178`); on an unarmed clip the CC only sets the value. Checked on the device 2026-11-17 (`../deluge-brain/device-checks.md` r13 item 5).
 
 ### Takeover (applies to MIDI Follow and learned knobs)
 `MidiTakeover::calculateKnobPos` (`io/midi/midi_takeover.cpp:39-...`). CC value maps to knob pos `cc - 64`, except **127 maps to +64** (`midi_takeover.cpp:56-59`). Modes: RELATIVE (also forced if the cable has `is_relative`; value >= 64 is negative: offset = value - 128) (`:70-80`), JUMP, PICKUP, SCALE (`:82-...`). JUMP is also forced while recording or step-editing (`:82`). Default mode = JUMP (`ME:233`).
@@ -318,6 +319,13 @@ A full 1024-byte read = 147 groups = 1171 packed bytes (**inferred** arithmetic:
 
 #### Write sizing
 Incoming limit 1024 bytes total. Header 7 + JSON (~50) + `00` + packed + `F7`. **Keep raw write chunks <= 768 bytes** (878 packed) to stay well under 1024 (**inferred** arithmetic). Always `close` after writing (FatFs flushes on close; **inferred** that unclosed writes may be lost on power-off or LRU eviction mid-file).
+
+### Custom r15 read commands (Claude's remote-control build only, not stock 1.3.0)
+Alex's device runs r15 (`1.3.0-dev-8db70422`, flashed 2026-11-17). Besides the r-build commands (getSong, getNotes, writeNotes, press/pad/knob, loadSong, ...) it adds three read-only Json commands; they only read memory, work in every view, while playing and during a load. Full field lists: `../firmware-notes.md` r15.
+- `{"getState":{}}` -> `{"^getState":{ui, root, modes, menu?, play, rec, resample, countIn, shift, shiftStuck, held, fw, dbL, dbR, song?, tick?, bpm10, songY, layout, arrX?, arrZoom?, arrY?, clip, armed?, active?, pos?, posOf?, type, name, xScroll, xZoom, yScroll?, affectEntire?, drum?, drumName?}}`. On the device `dbL`/`dbR` do not follow song volume and `menu` can read "None" on shortcut-pad pages (`../deluge-brain/device-checks.md` r15).
+- `{"getLeds":{}}` -> `{"^getLeds":{"on":"PLAY,KIT,...","blink":"RECORD,...","knob0":N,"knob1":N}}` (button names plus MOD1-MOD8; gold knob ring levels).
+- `{"getPads":{}}` -> `{"^getPads":{"w":18,"h":8,"pressed":"m0,...,m7"}}`, a 0 byte, then 432 packed bytes: R, G, B per pad, row y 0 (bottom) first, x 0-17. No playhead squares, cursor flash or greyout.
+- CLI: `python3 deluge.py state`, `python3 deluge.py pads [out.png]`.
 
 ---
 

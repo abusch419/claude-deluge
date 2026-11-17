@@ -57,7 +57,8 @@ Sound menu > Randomizer is the full randomizer page (see Pass 4) [src: gui/ui/me
 For Alex: a bass pedal or pad on his kit sending notes on the transpose channel could move the whole backing to a new key between songs [inferred].
 
 ## Recording notes live
-- Arm record (RECORD), play pads, an external keyboard, or keyboard view while playing; count-in bars 1-4 (c1.1); metronome Shift + TAP TEMPO (toggle during count-in c1.2) [cl].
+- Arm record (RECORD), play pads, an external keyboard, or keyboard view while playing; count-in bars 1-4 (c1.1; [device: 2026-11-17]: Alex's is 1 bar and notes played during it are not recorded, device-checks.md r15 row 11); metronome Shift + TAP TEMPO (toggle during count-in c1.2) [cl].
+- [device: 2026-11-17] Record arming is per clip and saved in the song (`isArmedForRecording`): an unarmed clip records nothing, notes or automation, even with RECORD on (device-checks.md r13 item 5).
 - Linear recording ("auto extend"): unmute an armed empty clip while recording; drone notes record cleanly (c1.2/c1.3) [cl].
 - Grid quick record (c1.1): Settings > Defaults > UI > Song > Grid > Empty pads > Create + Record; in green mode while playing+recording, tap an empty pad to record a new take from the next bar [doc: looping_in_grid_view.mdx].
 

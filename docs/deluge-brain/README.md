@@ -5,7 +5,7 @@ Deep reference (file:line level, SysEx bytes, XML encodings, CC tables) stays in
 
 ## Which firmware Alex runs
 - Device: **community firmware 1.3.0 "Derbyshire"** (stock release, tag `v1.3.0`, released 2026-11-04 per `gh release list`). Upgraded 2026-11-09; identity request answers 1.3.0 (`docs/firmware-notes.md:38-39`).
-- Custom builds: Claude-built remote-control firmware on branch `claude/newclip` in `~/dev/deluge/DelugeFirmware` (v1.3.0 + 31 commits at r9, HEAD `581a684c`, 2026-11-11; on 2026-11-14 the branch gained 21a06279 "allow RECORD press", built as `~/dev/deluge/builds/deluge-v1.3.0-r10.bin`, 1781612 bytes, 2026-11-14 17:22 [`docs/firmware-notes.md:54`]). `docs/status.md:54` calls the current one "r9": `~/dev/deluge/builds/deluge-v1.3.0-r9.bin` (1781580 bytes, sha256 b51743c3e4ca941d..., built 2026-11-11 11:13, matching HEAD 581a684c at 11:14 [inferred match by time]). `docs/firmware-notes.md` documents r3 to r8 and r10 (not r9), each marked "not flashed yet"; r9 adds 3e032c92 (docs) and 581a684c (loadSong keeps the song browser as current UI while the old song is gone) on top of r8. **Checked on the device 2026-11-17: not r10.** A remote RECORD press answered "not allowed" (r10 allows it), while remote press and loadSong work, so the device runs r9 or an earlier r-build. Flashing r10 is still owed. See [midi-cv-and-remote.md](midi-cv-and-remote.md).
+- Custom build on the device: **r15, `1.3.0-dev-8db70422`**, flashed 2026-11-17 by Alex (SHIFT at power-on, one .bin in the card root) (`docs/firmware-notes.md` r15). The remote can press every button, pad and knob a person can (holds, combos, gold knobs, menus), and it can see what a person sees: view, menu, record and count-in state, LEDs, pad colours and the screen (`getState`, `getLeds`, `getPads`, `screen`). Still refused: SETTINGS/ writes through the file API, firmware paths, the reset menu, Dev sysex. See [agent-playbook.md](agent-playbook.md) and [device-checks.md](device-checks.md).
 - Display: OLED, confirmed 2026-11-14 (remote `screen` returns a 128x48 image; see "Checked on the device" below).
 
 ## Files
@@ -21,12 +21,15 @@ Deep reference (file:line level, SysEx bytes, XML encodings, CC tables) stays in
 | [file-formats.md](file-formats.md) | Card folders, what each file is, pattern files, settings files, version compatibility |
 | [settings-and-shortcuts.md](settings-and-shortcuts.md) | Settings tree, community features menu, full button-combo cheat sheet |
 | [version-history.md](version-history.md) | What each community release added (1.0 to 1.3), what only official firmware had, **known 1.3.0 bugs, fixes queued for 1.3.x and what is coming** |
+| [device-checks.md](device-checks.md) | What was checked hands-on on Alex's Deluge, with dates and results (cited as `[device: date]`) |
 | [agent-playbook.md](agent-playbook.md) | **For agents driving the Deluge over USB**: safety lessons, exact commands, what each feature can be reached by remotely |
 | [sources.md](sources.md) | Every URL and video, tiered, with a release x feature coverage table |
 | [MIDIFollow-on-card.XML](MIDIFollow-on-card.XML) | Alex's MIDI Follow CC map copied off the card (delay feedback CC 52 etc.) |
 | [transcripts/](transcripts/) | Full video transcripts behind the `[video:]` tags |
 
 Passes 3-9 (2026-11-14): each topic file ends with "Third pass" (transcript details), "Pass 4" (1.3 features read from the v1.3.0 source and PRs: arp/kit arp/randomizer/editors, LFO3/4, mod FX, grain, per-track MIDI Follow, device definitions, threshold recording), "Pass 6" (guidebook chapters) sections; pass 5 re-checked every `[src:]` citation; pass 7 added known issues to version-history.md; pass 8 wrote agent-playbook.md; pass 10 added "Pass 10" sections (full transcripts, guidebook). Final gaps: sources.md "Final gaps".
+
+Pass 12 (2026-11-17): r15 flashed; a full hands-on pass on the device (device-checks.md) closed four open questions, and the topic files carry `[device: 2026-11-17]` notes where a claim was confirmed or corrected.
 
 Pass 11 (2026-11-17): all 17 `[unverified]` tags checked against v1.3.0 source/docs (now cited, one fixed, one `[device-check]`), PRs #4708/#4526/#2808 confirmed in v1.3.0, three more transcripts saved.
 
@@ -40,6 +43,7 @@ Second pass (2026-11-14): sections marked "(second pass)" at the end of each top
 - `[video: id]` YouTube transcript (see sources.md); `[forum: ...]` forum post
 - `[guide p.N]` official Deluge Guidebook 4.1 OLED, printed page N (PDF page N+6)
 - `[unverified]` not confirmed in source or docs; `[device-check]` needs Alex at the Deluge; `[inferred]` reasoned, not read
+- `[device: date]` checked hands-on on Alex's Deluge that day; details in device-checks.md
 - `[PR #n]` a merged pull request on SynthstromAudible/DelugeFirmware (description read; inclusion in v1.3.0 checked with `git tag --contains`)
 - `(docs/...)`, `(CLAUDE.md:n)` Alex's own KB or repo files
 
@@ -59,9 +63,9 @@ Evidence levels (pass 5): **verified-in-source** = `[src: file:line]` (all 72+ c
 
 ## Checked on the device (2026-11-14)
 - Screen: OLED (remote `screen` returns a 128x48 image).
-- Firmware: a custom remote-control build is running (live `writeNotes` and `load` worked on 2026-11-13; stock 1.3.0 has neither). Exact rN not readable remotely.
+- Firmware: r15 since 2026-11-17 (see device-checks.md for everything checked that day).
 - MIDI Follow map: card copy is `MIDIFollow-on-card.XML` (default map: CC74 LPF cutoff, CC52 delay feedback, CC53 delay rate, CC7 volume).
-- Still unverified: whether MIDI Follow CCs record as automation while RECORD is on. Test only with Alex present.
+- MIDI Follow CCs do record as automation when record is on and the clip is armed and active [device: 2026-11-17].
 
 ## Pass 10: guidebook 4.1 read cover to cover (2026-11-14; [guide p.N] is official 4.1, 1.3.0 differences noted where checked)
 - Power: 9-12 V DC, centre-NEGATIVE, at least 500 mA; wrong polarity can damage the Deluge. DC and USB together = runs from DC. Draws up to 500 mA [guide p.3, p.7].
