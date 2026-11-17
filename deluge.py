@@ -116,8 +116,12 @@ def screen(d, path=SCREEN_PNG):
     sys.exit("no screen reply in 3s")
 
 
+TAP_GAP = 0.06
+
+
 def run(d, msg):
     r = d.call(msg)
+    time.sleep(TAP_GAP)
     if "err" in r:
         sys.exit(f"{r['err']}" + (f"\nvalid: {r['valid']}" if "valid" in r else ""))
     print("ok")
@@ -182,9 +186,13 @@ def state_lines(st, leds):
     if st.get("menu"):
         view += f" menu \"{st['menu']}\""
     lines = [view, f"ui modes 0x{st.get('modes', 0):x}"]
-    play = f"playing tick {st['tick']}" if st.get("play") else "stopped"
+    play = "stopped"
+    if st.get("play"):
+        play = f"playing {st['posOf']} pos {st['pos']}" if "pos" in st else "playing"
+        play += f" (tick {st['tick']})" if "tick" in st else ""
     bpm = f", {st['bpm10'] / 10:g} bpm" if "bpm10" in st else ""
-    lines.append(f"{play}, record {st.get('rec')}{bpm}")
+    flags = "".join(f", {name}" for k, name in (("resample", "resampling"), ("countIn", "count-in")) if st.get(k))
+    lines.append(f"{play}, record {st.get('rec')}{flags}{bpm}")
     if "song" in st:
         lines.append(f"song: {st['song']}")
     if "clip" in st:
@@ -193,11 +201,15 @@ def state_lines(st, leds):
             clip += f" {st['type']} \"{st.get('name', '')}\""
         if "xScroll" in st:
             clip += f", x {st['xScroll']} zoom {st['xZoom']}"
+        if "armed" in st:
+            clip += f", armed {st['armed']} active {st['active']}"
         if "yScroll" in st:
-            clip += f", y {st['yScroll']}, affect entire {'on' if st.get('affectEntire') else 'off'}"
+            clip += f", y {st['yScroll']}"
+        if "affectEntire" in st:
+            clip += f", affect entire {'on' if st['affectEntire'] else 'off'}"
         lines.append(clip)
     if "drum" in st:
-        lines.append(f"drum {st['drum']} \"{st.get('drumName', '')}\"")
+        lines.append(f"drum row {st['drum']} \"{st.get('drumName', '')}\"")
     if "songY" in st:
         song = f"song view {st['layout']} y {st['songY']}"
         if "arrX" in st:
@@ -362,12 +374,22 @@ def test():
     assert pim.getpixel((17 * 24, 0)) == (0, 0, 255)
     st = {"ui": "sound_editor", "root": "instrument_clip", "modes": 0, "menu": "Cutoff", "play": 1, "rec": "off",
           "shift": 0, "shiftStuck": 1, "held": 2, "fw": "1.3.0-dev-x", "dbL": -12, "dbR": -40, "tick": 96,
-          "bpm10": 1205, "songY": 0, "layout": "rows", "clip": 3, "type": "kit", "name": "808", "xScroll": 0,
+          "pos": 24, "posOf": "clip", "countIn": 1, "resample": 0, "armed": 1, "active": 0, "bpm10": 1205,
+          "songY": 0, "layout": "rows", "clip": 3, "type": "kit", "name": "808", "xScroll": 0,
           "xZoom": 48, "yScroll": 2, "affectEntire": 1, "drum": 4, "drumName": "SNARE"}
     out_lines = state_lines(st, {"on": "PLAY,KIT", "blink": "", "knob0": 64, "knob1": 0})
     text = "\n".join(out_lines)
-    assert 'menu "Cutoff"' in text and "playing tick 96" in text and "120.5 bpm" in text
-    assert 'clip 3 kit "808"' in text and "affect entire on" in text and 'drum 4 "SNARE"' in text
+    assert 'menu "Cutoff"' in text and "playing clip pos 24 (tick 96), record off, count-in, 120.5 bpm" in text
+    assert 'clip 3 kit "808"' in text and "armed 1 active 0" in text and "affect entire on" in text
+    assert 'drum row 4 "SNARE"' in text and "resampling" not in text
+    arr = {k: v for k, v in st.items() if k != "affectEntire"}
+    arr.update(root="session", resample=1, countIn=0, pos=7, posOf="arranger")
+    no_ae = "\n".join(state_lines(arr, None))
+    assert "affect entire" not in no_ae and "playing arranger pos 7" in no_ae and "resampling" in no_ae
+    gaps = []
+    t0 = time.monotonic()
+    run(type("D", (), {"call": lambda self, m: gaps.append(m) or {}})(), press_msg("play"))
+    assert time.monotonic() - t0 >= TAP_GAP and gaps == [press_msg("play")]
     assert "shift stuck" in text and "held 2" in text and "silent" not in text and "leds on: PLAY,KIT" in text
     assert "leds blinking: -" in text and "knob rings 64 0" in text
     quiet = state_lines({"ui": "load_song", "root": "none", "modes": 0, "play": 0, "rec": "armed", "song": "loading",
