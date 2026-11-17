@@ -2,6 +2,48 @@
 
 Results of hands-on checks run on Alex's Deluge over USB. Each line says what was done, what happened, and the date. Topic files cite this file as `[device: N]`.
 
+## 2026-11-17, firmware r15 (1.3.0-dev-8db70422): the remote can see, full hands-on pass
+
+r15 adds `getState`, `getLeds` and `getPads`, so every step below was checked by reading the view, lights, pads or the screen after it, the way a person would. Driver: `python3 hands.py "<step>; <step>; ..."` (one process, many steps; `st` prints a one-line state, `pads` the pad grid, `screen` the OLED). Song: ZZ SCRATCH at song volume 23.
+
+| # | What a person does | How the remote did it | Result |
+|---|---|---|---|
+| 1 | Move between views | SESSION_VIEW, CLIP_VIEW, KEYBOARD presses; a row's pad in song view | `ui` read session, instrument_clip, keyboard_screen, automation (CLIP_VIEW from clip view), arranger (SESSION_VIEW from song view), performance (KEYBOARD from song view or arranger) |
+| 2 | Add / delete a note | tap a grid pad | note count 14 to 15 and back; pad lights up |
+| 3 | Note length | hold the note's pad, tap a later pad in the row | length 1536 to 6144 |
+| 4 | Velocity | hold the note, turn X | popup VELOCITY: 66 |
+| 5 | Probability | hold the note, turn SELECT | popup PROBABILITY 95% |
+| 6 | Undo / redo | BACK; SHIFT + BACK | length went back, then forward |
+| 7 | Zoom, scroll | hold X_ENC + turn X; turn X; turn Y | zoom 1536 / 3072; x 0 / 24576; y 37 / 39 |
+| 8 | Clip length | SHIFT + turn X | first turn only scrolls to the end of the clip; next turns change the length (49152 to 47616 and back) |
+| 9 | Gold knobs and mod buttons | MOD1-8 press, `knob MOD_ENCODER_0/1` | LED moves to the pressed MOD button; ring value and popup follow (BASS: 32; SIDE->SIDE LEVEL) |
+| 10 | Shortcut pad into a parameter | SHIFT + pad, turn SELECT, BACK | LPF page, FREQUENCY 36 to 34 and back |
+| 11 | Record notes live | RECORD, PLAY, hold audition pads | `rec` armed then recording; note recorded. The first tap fell in the 1-bar count-in and was not recorded |
+| 12 | Record a knob move | same pass, gold knob turns | `bass` became an automated parameter in the saved file |
+| 13 | Mute / unmute a clip | status pad (x 16) in song view | pad green to red and back |
+| 14 | New clip, delete clip | tap an empty row; hold the clip's pad + SAVE | 11 to 12 clips and back to 11 |
+| 15 | Tempo, swing | turn TEMPO; SHIFT + turn TEMPO | 116 / 117; SWING: OFF / 49 (the first shifted turn only shows the value) |
+| 16 | Kit: select drum, mute row, add hit | audition pad, row's status pad, grid pad | `drum` and `drumName` follow (HATO); pads show mute and the hit |
+| 17 | Per-drum distortion | AFFECT ENTIRE off, SHIFT + saturation pad | DISTORTION page with SATU, BITC, DECI, WAVE. Kit level (AFFECT ENTIRE on) has only DECI and BITC |
+| 18 | Save under a new name | SAVE, type on the pad keyboard, enter | SAVE SONG proposed ZZ SCRATCH 2; first backspace clears the whole proposed name; typed ZZ SCRATCH B; file of 190624 bytes appeared in SONGS/CLAUDE |
+| 19 | Load from the browser | LOAD, turn SELECT, type to search, LOAD | list scrolls, typing jumps to the match, song loaded and the screen redrew |
+| 20 | Settings menu, read only | SHIFT + SELECT press, turn, BACK | top level is ACTIONS, CV, GATE, TRIGGER CLOCK, MIDI, DEFAULTS, PADS, SAMPLE PREVIEW, PLAY-CURSOR, RECORDING, COMMUNITY FEATURES, BATTERY LEVEL, VOICE USAGE, FIRMWARE VERSION. Same list and order as settings-and-shortcuts.md. The menu reopens on the last item used |
+| 21 | Arranger | SESSION_VIEW twice, tap a pad on a track row, tap again | instance placed (pad lit) and removed |
+| 22 | Performance view | KEYBOARD from song view, hold a pad | LPF FREQUENCY 21 and BITCRUSH 36 while held, back to normal on release |
+
+Other facts read off the device in this pass:
+- **Count-in is 1 bar** (Settings > Recording > Count-in bars). `modes` reads 0x2d during it.
+- **Voice usage while Psych Run plays: live 14, average 14, max 18** (Settings > Voice Usage).
+- **The PLAY light blinks while Psych Run plays** (26 of 71 readings in 12 s on the real song). That is the stock high-CPU warning: a voice was dropped (processing/engines/audio_engine.cpp:505-510). None of the Claude builds touch lights or the audio engine (`git diff v1.3.0..8db70422` shows no change under processing/, dsp/ or model/voice/), and the only added task (release of held remote inputs, 5 ms) was already in the build the device ran before. Whether it blinked on the older build is unknown.
+- **Level**: Psych Run and ZZ SCRATCH clip at the QU-16 capture (over 1200 samples at full scale in 8 s; RMS about -10 dB), and Alex hears clipping. On 2026-11-14 Psych Run peaked near -9 dB and Steady Drone near -15 dB on the same capture; Steady Drone now reads -12 dB RMS. The song files and the audio code are unchanged, so the gain between the Deluge and the capture went up (Deluge volume knob or mixer input gain).
+- `getState` `dbL`/`dbR` do not follow the song volume (about -8 dB at volume 23 and -6 dB at 35), so they show that sound is being made, not how loud the output is.
+- `getState` `menu` reads "None" on some pages reached by a shortcut pad (the LPF page); the screen still shows the page.
+
+Lessons for driving:
+- **Look before every tap**: `st` and `pads` first. A row with no status pad is empty, and tapping it makes a new clip (song view) or a new drum row (kit). Views scroll: a clip view scrolled sideways puts a tap on a different bar.
+- **Read a value before changing it**: open the parameter by its shortcut pad to see the number. A gold-knob turn changes it at once, and turns are not always symmetric (SIDE->SIDE LEVEL went 64 on the ring to 0 after +2 then -2).
+- **Not exercised yet**: audio clips and sampling (they write WAVs to the card), preset browsing, scale and transpose, arp and euclidean menus, MIDI learn, stutter, per-track MIDI Follow (needs a settings change, which Alex's rules reserve for him), USB host.
+
 ## 2026-11-17, firmware r13 (1.3.0-dev-888f4232), scratch song SONGS/CLAUDE/ZZ SCRATCH.XML (copy of Psych Run 1)
 
 1. **Firmware.** Before the flash the Firmware Version screen read `1.3.0-DEV-3E032C92-DIRTY` (an r8/r9-era build). After the flash it reads `1.3.0-DEV-888F4232` (r13). RECORD, SHIFT combos, holds, menus and gold-knob names all go through.
