@@ -42,7 +42,20 @@ Other facts read off the device in this pass:
 Lessons for driving:
 - **Look before every tap**: `st` and `pads` first. A row with no status pad is empty, and tapping it makes a new clip (song view) or a new drum row (kit). Views scroll: a clip view scrolled sideways puts a tap on a different bar.
 - **Read a value before changing it**: open the parameter by its shortcut pad to see the number. A gold-knob turn changes it at once, and turns are not always symmetric (SIDE->SIDE LEVEL went 64 on the ring to 0 after +2 then -2).
-- **Not exercised yet**: audio clips and sampling (they write WAVs to the card), preset browsing, scale and transpose, arp and euclidean menus, MIDI learn, stutter, per-track MIDI Follow (needs a settings change, which Alex's rules reserve for him), USB host.
+- **Still not exercised**: recording into an audio clip and sampling (they write WAVs to the card and need an input), per-track MIDI Follow (needs a settings change, which Alex's rules reserve for him), USB host (needs a cable and a device plugged in).
+
+Second batch, same session (a throwaway clip made on an empty row, deleted afterwards):
+
+| # | What a person does | How the remote did it | Result |
+|---|---|---|---|
+| 23 | Change preset | turn SELECT in a synth clip | 000 Rich Saw Bass to 001 Sync Bass and back (`name` follows) |
+| 24 | Scale mode on / off | SCALE_MODE press | LED off and on; y scroll 37 / 57 |
+| 25 | Change scale | SHIFT + SCALE_MODE | cycles the song's scale and moves every clip's notes with it. Order on this device, 12 scales: Mixolydian, Locrian, Melodic Minor, Harmonic Minor, Hungarian Minor, Marva, Arabian, Major, Minor, Dorian, Phrygian, Lydian, back to Mixolydian. A full cycle put the notes back exactly |
+| 26 | Transpose | hold Y_ENC + turn Y; SHIFT + hold Y_ENC + turn Y | one octave (62 to 74); one scale step in scale mode (62 to 64) |
+| 27 | Arpeggiator | SHIFT + arp pad (x 11, y 4), turn SELECT | ARP BASIC page 1/3, PRESET OFF to UP and back |
+| 28 | MIDI learn | hold LEARN, hold an audition pad, send a note from the Mac on channel 15 | `modes` 0xb with LEARN blinking; the clip's channel in getSong went 0 to 15 |
+| 29 | Stutter | MOD7, hold the upper gold knob's press while playing | the press is held (`held 1`); the effect itself was not measured |
+| 30 | Create an audio clip | hold an empty row's pad + SELECT press | clip "AUDIO1", type audio; opening it shows the audio clip view; deleted with pad + SAVE |
 
 ## 2026-11-17, firmware r13 (1.3.0-dev-888f4232), scratch song SONGS/CLAUDE/ZZ SCRATCH.XML (copy of Psych Run 1)
 
