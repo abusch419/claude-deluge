@@ -2,6 +2,39 @@
 
 Results of hands-on checks run on Alex's Deluge over USB. Each line says what was done, what happened, and the date. Topic files cite this file as `[device: N]`.
 
+## 2026-11-17, later: third batch on r15, and one lock-up
+
+**Lock-up (remote bug, not fixed yet).** To test sampling into a kit row the remote held an audition pad (`hold 17,7`), pressed RECORD, then tried to release the pad. The recording started (screen RECORDING, BACK and RECORD blinking), and from then on the Deluge answered nothing over USB (no JSON reply, no screen, no identity reply) and ignored Alex's physical BACK press. It stayed like that for several minutes, then processed the queued messages in one burst (the release, four `session` requests, a BACK press) and returned to the kit view with the new sample (REC1) on the row. Result on the card: `SAMPLES/RECORD/ZZ SCRATCH/IntMic_000.wav`, 59,345,144 bytes of built-in-mic audio. Likely cause, not yet confirmed in code: a remote hold's release is deferred while the card is busy, the sample recorder keeps the card busy, so the pad stays held and the recorder ignores BACK. **Until this is fixed: never have a remote hold down when a recording starts, and do not sample into a kit row by remote.**
+
+| # | What a person does | How the remote did it | Result |
+|---|---|---|---|
+| 31 | Arm a track for recording | hold RECORD, tap the clip's launch pad | `armed` 0 to 1 and back; record itself stays off |
+| 32 | Stutter | MOD7, hold MOD_ENCODER_1 (the lower knob's press) while playing | `modes` 0x10000000 (stuttering) while held; mixer level rose 5 dB. A repeat pattern did not show in a simple audio check, so the sound itself is confirmed only as "changed" |
+| 33 | Parameter pages (c1.3) | SYNTH / KIT / MIDI / CV pick item 1-4 on the page, CROSS_SCREEN_EDIT / SCALE_MODE flip pages, SELECT turn changes the picked item | LFO 3: shape triangle to square, SYNC off to 8th-notes, RATE 30 to 31; Oscillator 1 page 1/2 and 2/2, type saw to analog saw; LPF mode 24dB to drive; all put back |
+| 34 | Sound menu, top level (synth) | SELECT press in a synth clip, turn | ACTIONS, MASTER, ARPEGGIATOR, RANDOMIZER, COMPRESSOR, FILTERS, FX, SIDECHAIN, OSCILLATOR 1, OSCILLATOR 2, OSC MIXER, ENVELOPE 1-4, LFO 1-4, VOICE, BEND RANGE, MOD MATRIX, PLAY DIRECTION |
+| 35 | Mod matrix, mod FX, reverb, compressor, randomizer, voice | open each from the sound menu | MOD MATRIX lists cables (VELO 50.0 LEVEL, PRES 33.0 LEVEL, NOTE 7.00 LPF FREQ); MOD-FX type list (DISABLED, FLANGER, CHORUS, ...); REVERB 1/2 AMNT ROOM DAMP WDTH, 2/2 MODL (FREE) PAN SIDECHAIN; COMPRESSOR 1/2 THRE RATI BLEN ATK; RANDOMIZER LOCK VELO NOTE RVRS; VOICE 1/2 PRIO MODE VCNT PRTA |
+| 36 | Per-row length | hold audition + turn X | row length 24576 to 23040 and back |
+| 37 | Euclidean fill and rotate | hold audition + hold Y_ENC + turn Y; hold audition + hold X_ENC + turn X | three evenly spaced hits (0, 7680, 15360); rotate moved them by one step |
+| 38 | Note editor, row editor | hold a note + SELECT press; hold audition + SELECT press | NOTE EDITOR: VELO, PROB, ITER, FILL (iterance set to FIRST); ROW EDITOR: PLAY (direction), PROB, ITER, FILL (direction set to ping-pong) |
+| 39 | Nudge, note repeat | hold note + hold X_ENC + turn X; hold note + hold Y_ENC + turn Y | position 1536 to 1537; one note became three of a third the length |
+| 40 | Root note | hold SCALE_MODE + audition pad | root moved to C sharp and the scale name changed to LOCRIAN with the same notes |
+| 41 | Copy, clear, paste notes | LEARN + X_ENC press; X_ENC + BACK; LEARN + SHIFT + X_ENC press | popups NOTES COPIED, NOTES PASTED; 5 notes, 0, 5 again |
+| 42 | Triplets view, clip type | TRIPLETS; on an empty clip MIDI, CV, SYNTH, KIT | LED on and off; type MIDI, CV, synth, kit (0000 Subotnik). On a clip with notes KIT answers CLIP NOT EMPTY |
+| 43 | Section repeats; launch now; queued stop | hold a section pad + turn SELECT; SHIFT + launch pad while playing; plain tap | repeats popup; `play` flips at once with SHIFT; with a plain tap the clip stops at its loop end |
+| 44 | Record a performance into the arranger | hold RECORD + SESSION_VIEW while stopped, mute and unmute a clip, stop | `rec` arrangement while it ran; the arranger then showed the recorded instances |
+| 45 | Clone a clip | hold the clip's pad, tap an empty row | new clip with the same notes on a new section colour; deleted afterwards |
+| 46 | Resample the output | SHIFT + RECORD while playing, RECORD to stop | state said resampling, RECORD LED blinking; file `SAMPLES/RESAMPLE/ZZ SCRATCH/output_000.wav` (1,653,950 bytes). On 1.3.0 recordings go in a folder named after the song |
+| 47 | Record an audio loop | audio clip on an empty row, RECORD, PLAY, wait past the count-in, tap the clip's launch pad, wait for the loop to close | waveform in the clip; file `SAMPLES/CLIPS/TEMP/ZZ SCRATCH/IntMic_000.wav` (input was the built-in mic). Stopping playback before the loop closed threw the take away |
+| 48 | Keyboard layouts | hold KEYBOARD + turn SELECT | ISOMORPHIC, IN-KEY, PIANO |
+| 49 | Velocity view | hold audition + the VELOCITY pad (x 15, y 1) | bars per note, height = velocity; tapping an empty column added a note at that velocity; CLIP_VIEW leaves |
+| 50 | Automation overview and editor | SHIFT + CLIP_VIEW, tap a parameter's pad, tap pads in the editor, X_ENC + BACK | LPF FREQUENCY (NOT AUTOMATED) 28, then (AUTOMATED) after two taps, then NOT AUTOMATED again after the clear |
+| 51 | Save and load a pattern | SAVE + X_ENC press, type a name, enter; LOAD + X_ENC press, LOAD | `PATTERNS/MELODIC/Zz Pattern.XML` (435 bytes) written; after clearing the clip the load brought back all 7 notes with their probability and iterance |
+| 52 | Sample browser on a kit row | hold audition + LOAD, turn SELECT, BACK until out | browser opened on the last recording; `drumName` followed each previewed file and kept the last one after backing out. Whether the row's sound changed was not settled by ear |
+
+Files this session added to the card: `SONGS/CLAUDE/ZZ SCRATCH.XML`, `SONGS/CLAUDE/ZZ SCRATCH B.XML`, `PATTERNS/MELODIC/Zz Pattern.XML`, `SAMPLES/RESAMPLE/ZZ SCRATCH/output_000.wav`, `SAMPLES/CLIPS/TEMP/ZZ SCRATCH/IntMic_000.wav`, `SAMPLES/RECORD/ZZ SCRATCH/IntMic_000.wav` (59 MB, from the lock-up), and `deluge-claude-r15.bin` in the card root.
+
+Still not done: slicer, multisample load, kit arp enable, grid layout switch, stem export (opening its menu is safe; running it writes one WAV per track), threshold recording and per-track MIDI Follow (settings, Alex's), USB host (cable).
+
 ## 2026-11-17, firmware r15 (1.3.0-dev-8db70422): the remote can see, full hands-on pass
 
 r15 adds `getState`, `getLeds` and `getPads`, so every step below was checked by reading the view, lights, pads or the screen after it, the way a person would. Driver: `python3 hands.py "<step>; <step>; ..."` (one process, many steps; `st` prints a one-line state, `pads` the pad grid, `screen` the OLED). Song: ZZ SCRATCH at song volume 23.

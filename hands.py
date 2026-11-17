@@ -12,6 +12,7 @@ USAGE = """usage: hands.py "<step>; <step>; ..."
 steps: press B | pad x y | hold T | release T | combo HELD PRESSED | knob NAME turn | kpress NAME
        turn NAME n      (n single steps, no acceleration)
        type TEXT        (pad keyboard in name screens; < is backspace, \\n is enter)
+       exit             (BACK until no menu or browser is open; never presses BACK as undo)
        wait secs | st | state | pads | screen [name] | load SONGS/..XML
        note ch pitch vel secs | cc ch num val | noteoff-all"""
 SHOTS = os.path.expanduser("~/Desktop/claude-screenshots")
@@ -91,6 +92,14 @@ def step(d, words):
         text = " ".join(a).upper().replace("\\N", "\n")
         out = [call(d, deluge.pad_msg(*KEY_PADS[c])) for c in text]
         return "ok" if set(out) == {"ok"} else " ".join(out)
+    if op == "exit":
+        for _ in range(8):
+            st = d.call({"getState": {}})
+            if st.get("ui") == st.get("root"):
+                return "ok"
+            call(d, deluge.press_msg("BACK"))
+            time.sleep(0.25)
+        return "still in " + str(st.get("ui"))
     if op == "wait":
         time.sleep(float(a[0]))
         return None
