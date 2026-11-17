@@ -1,12 +1,15 @@
+import colorsys
 import json
 import os
 import sys
 import time
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
-from upload import Deluge
+from upload import HDR, Deluge
 
 SCREEN_PNG = os.path.expanduser("~/Desktop/claude-screenshots/deluge-screen.png")
+PADS_W, PADS_H = 18, 8
+HUES = ((15, "R"), (45, "O"), (75, "Y"), (165, "G"), (195, "C"), (255, "B"), (285, "P"), (345, "M"), (361, "R"))
 SCREEN_REQ = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x02, 0x00, 0x00, 0xF7]
 SCREEN_HDR = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x02, 0x40, 0x00, 0x00]
 W, H = 128, 48
@@ -146,6 +149,127 @@ def load(d, path, timeout=120):
     sys.exit(f"no load result in {timeout}s; check getSong")
 
 
+def call_raw(d, cmd):
+    while d.i.get_message():
+        pass
+    seq = d.seq
+    d.o.send_message(HDR + [seq] + list(json.dumps(cmd, separators=(",", ":")).encode()) + [0xF7])
+    if hasattr(d, "lo"):
+        d.seq = d.lo if d.seq >= d.hi else d.seq + 1
+    key = "^" + next(iter(cmd))
+    end = time.time() + 5
+    while time.time() < end:
+        m = d.i.get_message()
+        if m and m[0][:5] == [0xF0, 0, 0x21, 0x7B, 1] and m[0][5] in (4, 5):
+            raw = bytes(m[0][7:-1])
+            head, _, tail = raw.partition(b"\x00")
+            try:
+                body = json.loads(head)
+            except ValueError:
+                continue
+            if "^queueFull" in body:
+                sys.exit("queue full")
+            if key in body:
+                return body[key], list(tail)
+        time.sleep(0.002)
+    raise TimeoutError(cmd)
+
+
+def state_lines(st, leds):
+    if "err" in st:
+        return [f"err: {st['err']}"]
+    view = f"view {st.get('ui')} (root {st.get('root')})"
+    if st.get("menu"):
+        view += f" menu \"{st['menu']}\""
+    lines = [view, f"ui modes 0x{st.get('modes', 0):x}"]
+    play = f"playing tick {st['tick']}" if st.get("play") else "stopped"
+    bpm = f", {st['bpm10'] / 10:g} bpm" if "bpm10" in st else ""
+    lines.append(f"{play}, record {st.get('rec')}{bpm}")
+    if "song" in st:
+        lines.append(f"song: {st['song']}")
+    if "clip" in st:
+        clip = f"clip {st['clip']}"
+        if "type" in st:
+            clip += f" {st['type']} \"{st.get('name', '')}\""
+        if "xScroll" in st:
+            clip += f", x {st['xScroll']} zoom {st['xZoom']}"
+        if "yScroll" in st:
+            clip += f", y {st['yScroll']}, affect entire {'on' if st.get('affectEntire') else 'off'}"
+        lines.append(clip)
+    if "drum" in st:
+        lines.append(f"drum {st['drum']} \"{st.get('drumName', '')}\"")
+    if "songY" in st:
+        song = f"song view {st['layout']} y {st['songY']}"
+        if "arrX" in st:
+            song += f"; arranger x {st['arrX']} zoom {st['arrZoom']} y {st['arrY']}"
+        lines.append(song)
+    shift = "stuck" if st.get("shiftStuck") else ("held" if st.get("shift") else "off")
+    lines.append(f"shift {shift}, remote inputs held {st.get('held', 0)}")
+    lines.append(f"output {st.get('dbL')} / {st.get('dbR')} dBFS" + (" (silent)" if max(st.get("dbL", -99), st.get(
+        "dbR", -99)) < -31 else ""))
+    lines.append(f"firmware {st.get('fw')}")
+    if leds:
+        lines.append("leds on: " + (leds.get("on") or "-"))
+        lines.append("leds blinking: " + (leds.get("blink") or "-"))
+        lines.append(f"knob rings {leds.get('knob0')} {leds.get('knob1')}")
+    return lines
+
+
+def state(d):
+    st = d.call({"getState": {}})
+    leds = d.call({"getLeds": {}}) if "err" not in st else None
+    print("\n".join(state_lines(st, leds)))
+
+
+def pad_code(r, g, b):
+    v = max(r, g, b)
+    if v < 16:
+        return "."
+    h, s, _ = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
+    letter = "W" if s < 0.25 else next(c for limit, c in HUES if h * 360 < limit)
+    return letter + str(max(1, min(9, round(v * 9 / 255))))
+
+
+def pad_colours(reply, tail):
+    if "err" in reply:
+        sys.exit(reply["err"])
+    data = unpack(tail)[:PADS_W * PADS_H * 3]
+    if len(data) != PADS_W * PADS_H * 3:
+        sys.exit(f"short pad reply: {len(data)} bytes")
+    return [[tuple(data[(y * PADS_W + x) * 3:(y * PADS_W + x) * 3 + 3]) for x in range(PADS_W)] for y in range(PADS_H)]
+
+
+def pressed_rows(reply):
+    return [int(v) for v in reply.get("pressed", "").split(",") if v]
+
+
+def pad_lines(colours, pressed=()):
+    lines = []
+    for y in reversed(range(PADS_H)):
+        mask = pressed[y] if y < len(pressed) else 0
+        cells = [pad_code(*colours[y][x]).ljust(2) + ("*" if mask >> x & 1 else " ") for x in range(PADS_W)]
+        lines.append(f"{y} " + "".join(cells[:16]) + "| " + "".join(cells[16:]).rstrip())
+    return lines
+
+
+def save_pads_png(colours, path, scale=24):
+    from PIL import Image
+    im = Image.new("RGB", (PADS_W, PADS_H))
+    im.putdata([colours[PADS_H - 1 - y][x] for y in range(PADS_H) for x in range(PADS_W)])
+    if os.path.dirname(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+    im.resize((PADS_W * scale, PADS_H * scale), Image.NEAREST).save(path)
+
+
+def pads(d, path=None):
+    reply, tail = call_raw(d, {"getPads": {}})
+    colours = pad_colours(reply, tail)
+    print("\n".join(pad_lines(colours, pressed_rows(reply))))
+    if path:
+        save_pads_png(colours, path)
+        print(path)
+
+
 def test():
     assert press_msg("play") == {"press": {"button": "PLAY"}}
     assert press_msg("back") == {"press": {"button": "BACK"}}
@@ -204,6 +328,52 @@ def test():
     from PIL import Image
     im = Image.open(out)
     assert im.size == (W * 4, H * 4) and im.getpixel((0, 0)) == 255 and im.getpixel((4, 0)) == 0
+    from upload import pack as pack7
+    assert pad_code(0, 0, 0) == "." and pad_code(10, 10, 10) == "."
+    assert pad_code(255, 0, 0) == "R9" and pad_code(0, 255, 0) == "G9" and pad_code(0, 0, 128) == "B5"
+    assert pad_code(255, 255, 255) == "W9" and pad_code(255, 128, 0) == "O9" and pad_code(255, 255, 0) == "Y9"
+    assert pad_code(0, 255, 255) == "C9" and pad_code(255, 0, 255) == "M9" and pad_code(128, 0, 255) == "P9"
+    assert pad_code(255, 0, 40) == "R9" and pad_code(20, 0, 0) == "R1"
+    raw = [0] * (PADS_W * PADS_H * 3)
+    raw[0:3] = [255, 0, 0]
+    raw[(7 * PADS_W + 17) * 3:(7 * PADS_W + 17) * 3 + 3] = [0, 0, 255]
+    raw[(3 * PADS_W + 16) * 3 + 1] = 200
+    colours = pad_colours({"w": 18, "h": 8}, pack7(raw))
+    assert colours[0][0] == (255, 0, 0) and colours[7][17] == (0, 0, 255) and colours[3][16] == (0, 200, 0)
+    assert pressed_rows({"pressed": "1,0,0,0,0,0,0,131072"}) == [1, 0, 0, 0, 0, 0, 0, 131072]
+    lines = pad_lines(colours, pressed_rows({"pressed": "1,0,0,0,0,0,0,131072"}))
+    assert len(lines) == 8 and lines[0].startswith("7 ") and lines[-1].startswith("0 R9*")
+    assert lines[0].endswith("B9*") and "| " in lines[4] and lines[4].split("| ")[1].startswith("G7")
+    for bad in [{"err": "remote off"}]:
+        try:
+            pad_colours(bad, [])
+            raise AssertionError(bad)
+        except SystemExit:
+            pass
+    try:
+        pad_colours({}, pack7(raw[:30]))
+        raise AssertionError("short")
+    except SystemExit:
+        pass
+    pout = os.path.join(os.environ.get("TMPDIR", "/tmp"), "deluge-pads-test.png")
+    save_pads_png(colours, pout)
+    pim = Image.open(pout)
+    assert pim.size == (18 * 24, 8 * 24) and pim.getpixel((0, 8 * 24 - 1)) == (255, 0, 0)
+    assert pim.getpixel((17 * 24, 0)) == (0, 0, 255)
+    st = {"ui": "sound_editor", "root": "instrument_clip", "modes": 0, "menu": "Cutoff", "play": 1, "rec": "off",
+          "shift": 0, "shiftStuck": 1, "held": 2, "fw": "1.3.0-dev-x", "dbL": -12, "dbR": -40, "tick": 96,
+          "bpm10": 1205, "songY": 0, "layout": "rows", "clip": 3, "type": "kit", "name": "808", "xScroll": 0,
+          "xZoom": 48, "yScroll": 2, "affectEntire": 1, "drum": 4, "drumName": "SNARE"}
+    out_lines = state_lines(st, {"on": "PLAY,KIT", "blink": "", "knob0": 64, "knob1": 0})
+    text = "\n".join(out_lines)
+    assert 'menu "Cutoff"' in text and "playing tick 96" in text and "120.5 bpm" in text
+    assert 'clip 3 kit "808"' in text and "affect entire on" in text and 'drum 4 "SNARE"' in text
+    assert "shift stuck" in text and "held 2" in text and "silent" not in text and "leds on: PLAY,KIT" in text
+    assert "leds blinking: -" in text and "knob rings 64 0" in text
+    quiet = state_lines({"ui": "load_song", "root": "none", "modes": 0, "play": 0, "rec": "armed", "song": "loading",
+                         "dbL": -99, "dbR": -99, "held": 0, "fw": "f"}, None)
+    assert "song: loading" in quiet and "stopped, record armed" in quiet and quiet[-2].endswith("(silent)")
+    assert state_lines({"err": "remote off"}, None) == ["err: remote off"]
     print("ok")
 
 
@@ -215,6 +385,8 @@ USAGE = """usage: deluge.py press <BUTTON>
        deluge.py knob <SELECT|TEMPO|X|Y|MOD_ENCODER_0|MOD_ENCODER_1> <turn> [--press]
        deluge.py load <SONGS/.../NAME.XML>
        deluge.py screen [out.png]
+       deluge.py state
+       deluge.py pads [out.png]
        deluge.py --test"""
 
 if __name__ == "__main__":
@@ -237,5 +409,9 @@ if __name__ == "__main__":
         load(Deluge(), a[1])
     elif a[:1] == ["screen"] and len(a) in (1, 2):
         screen(Deluge(), *a[1:])
+    elif a == ["state"]:
+        state(Deluge())
+    elif a[:1] == ["pads"] and len(a) in (1, 2):
+        pads(Deluge(), *a[1:])
     else:
         sys.exit(USAGE)
