@@ -41,6 +41,7 @@ def combo(d, held, pressed):
     try:
         r = d.call(tap)
     finally:
+        time.sleep(0.06)
         run(d, up)
     if "err" in r:
         sys.exit(r["err"])
