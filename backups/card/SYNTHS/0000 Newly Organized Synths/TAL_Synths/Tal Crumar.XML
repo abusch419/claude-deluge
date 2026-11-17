@@ -1,0 +1,812 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.1.0-alpha"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="none">
+	<osc1
+		type="sample"
+		loopMode="0"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="21"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-021--a-1.wav"
+				transpose="39"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307658" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="22"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-022--a#-1.wav"
+				transpose="38"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307661" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="23"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-023--h-1.wav"
+				transpose="37"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307664" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="24"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-024--c0.wav"
+				transpose="36"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307666" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="25"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-025--c#0.wav"
+				transpose="35"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307668" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="26"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-026--d0.wav"
+				transpose="34"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307671" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="27"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-027--d#0.wav"
+				transpose="33"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307673" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="28"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-028--e0.wav"
+				transpose="32"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307675" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="29"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-029--f0.wav"
+				transpose="31"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307677" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="30"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-030--f#0.wav"
+				transpose="30"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307679" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="31"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-031--g0.wav"
+				transpose="29"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307681" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="32"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-032--g#0.wav"
+				transpose="28"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307682" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="33"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-033--a0.wav"
+				transpose="27"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307683" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="34"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-034--a#0.wav"
+				transpose="26"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307685" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-035--h0.wav"
+				transpose="25"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307686" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="36"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-036--c1.wav"
+				transpose="24"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307688" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-037--c#1.wav"
+				transpose="23"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307689" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-038--d1.wav"
+				transpose="22"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307690" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="39"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-039--d#1.wav"
+				transpose="21"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307691" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-040--e1.wav"
+				transpose="20"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307692" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-041--f1.wav"
+				transpose="19"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307694" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-042--f#1.wav"
+				transpose="18"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307694" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-043--g1.wav"
+				transpose="17"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307695" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-044--g#1.wav"
+				transpose="16"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307696" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="45"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-045--a1.wav"
+				transpose="15"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307697" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-046--a#1.wav"
+				transpose="14"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307698" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-047--h1.wav"
+				transpose="13"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307699" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="48"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-048--c2.wav"
+				transpose="12"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307699" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-049--c#2.wav"
+				transpose="11"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-050--d2.wav"
+				transpose="10"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-051--d#2.wav"
+				transpose="9"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-052--e2.wav"
+				transpose="8"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307697" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-053--f2.wav"
+				transpose="7"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307698" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-054--f#2.wav"
+				transpose="6"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307699" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-055--g2.wav"
+				transpose="5"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307699" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-056--g#2.wav"
+				transpose="4"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="57"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-057--a2.wav"
+				transpose="3"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-058--a#2.wav"
+				transpose="2"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-059--h2.wav"
+				transpose="1"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="60"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-060--c3.wav"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-061--c#3.wav"
+				transpose="-1"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-062--d3.wav"
+				transpose="-2"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-063--d#3.wav"
+				transpose="-3"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-064--e3.wav"
+				transpose="-4"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307703" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-065--f3.wav"
+				transpose="-5"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-066--f#3.wav"
+				transpose="-6"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-067--g3.wav"
+				transpose="-7"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-068--g#3.wav"
+				transpose="-8"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="69"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-069--a3.wav"
+				transpose="-9"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-070--a#3.wav"
+				transpose="-10"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-071--h3.wav"
+				transpose="-11"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="72"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-072--c4.wav"
+				transpose="-12"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-073--c#4.wav"
+				transpose="-13"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="74"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-074--d4.wav"
+				transpose="-14"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="75"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-075--d#4.wav"
+				transpose="-15"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-076--e4.wav"
+				transpose="-16"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="77"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-077--f4.wav"
+				transpose="-17"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="78"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-078--f#4.wav"
+				transpose="-18"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="79"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-079--g4.wav"
+				transpose="-19"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-080--g#4.wav"
+				transpose="-20"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="81"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-081--a4.wav"
+				transpose="-21"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-082--a#4.wav"
+				transpose="-22"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-083--h4.wav"
+				transpose="-23"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="84"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-084--c5.wav"
+				transpose="-24"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="85"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-085--c#5.wav"
+				transpose="-25"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307703" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="86"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-086--d5.wav"
+				transpose="-26"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="87"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-087--d#5.wav"
+				transpose="-27"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="88"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-088--e5.wav"
+				transpose="-28"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="89"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-089--f5.wav"
+				transpose="-29"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="90"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-090--f#5.wav"
+				transpose="-30"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="91"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-091--g5.wav"
+				transpose="-31"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="92"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-092--g#5.wav"
+				transpose="-32"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307703" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="93"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-093--a5.wav"
+				transpose="-33"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307702" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="94"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-094--a#5.wav"
+				transpose="-34"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="95"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-095--h5.wav"
+				transpose="-35"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="96"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-096--c6.wav"
+				transpose="-36"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307701" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/TAL multisamples/Crumar strings/TAL-23-TAL HS Crumar classic strings-097--c#6.wav"
+				transpose="-37"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307700" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="1" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0xE2000000"
+		pan="0x00000000"
+		lpfFrequency="0x4CCCCCA8"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x1999997E"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0x00000000"
+		modFXDepth="0x00000000"
+		delayRate="0x00000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0xFC000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x00000000">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x06000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="velocity"
+				destination="lpfFrequency"
+				amount="0x19999990" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

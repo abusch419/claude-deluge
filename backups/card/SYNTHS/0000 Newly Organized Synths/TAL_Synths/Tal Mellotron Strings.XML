@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.1.0-alpha"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="none">
+	<osc1
+		type="sample"
+		loopMode="0"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-034--a#0.wav"
+				transpose="26"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483200" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-037--c#1.wav"
+				transpose="23"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483205" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-040--e1.wav"
+				transpose="20"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483070" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-043--g1.wav"
+				transpose="17"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483197" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-046--a#1.wav"
+				transpose="14"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483165" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-049--c#2.wav"
+				transpose="11"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483149" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-052--e2.wav"
+				transpose="8"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483185" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-055--g2.wav"
+				transpose="5"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483206" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-058--a#2.wav"
+				transpose="2"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483217" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-061--c#3.wav"
+				transpose="-1"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483217" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-064--e3.wav"
+				transpose="-4"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483214" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-067--g3.wav"
+				transpose="-7"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483212" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-070--a#3.wav"
+				transpose="-10"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483211" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="74"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-073--c#4.wav"
+				transpose="-13"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483219" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="77"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-076--e4.wav"
+				transpose="-16"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483208" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-079--g4.wav"
+				transpose="-19"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483215" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-082--a#4.wav"
+				transpose="-22"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483211" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="86"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-085--c#5.wav"
+				transpose="-25"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483200" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="89"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-088--e5.wav"
+				transpose="-28"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483220" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="92"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-091--g5.wav"
+				transpose="-31"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483217" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="95"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-094--a#5.wav"
+				transpose="-34"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483213" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="98"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-097--c#6.wav"
+				transpose="-37"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483222" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="101"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-100--e6.wav"
+				transpose="-40"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483215" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="104"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-103--g6.wav"
+				transpose="-43"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483221" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="107"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-106--a#6.wav"
+				transpose="-46"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483226" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Strings/tal2-49-Fairlight Mellotron Strings-109--c#7.wav"
+				transpose="-49"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483222" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="1" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0x10000000"
+		pan="0x00000000"
+		lpfFrequency="0x7FFFFFD2"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x26000000"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0xDC28F5B2"
+		modFXDepth="0x99999995"
+		delayRate="0xF0000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0xEE000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x1EB851CF">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0xF2000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0x00000000"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

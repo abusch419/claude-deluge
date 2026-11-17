@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<song
+	firmwareVersion="c1.1.1"
+	earliestCompatibleFirmware="4.1.0-alpha"
+	previewNumPads="144"
+	preview="000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000F02010F02010F02010F02010F02010F02010F02010000000F02010000000F02010000000F02010F02010F02010F0201000FF06B0004F50103040002050103040002040002000000040002000000030002000000040002030002050103040103050103000000000FF06B0004F009F60009F60009F60009F60009F60009F60009F60009F60009F60009F60009F60009F60009F60009F60009F60009F6000FF06B0004F000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+	arrangementAutoScrollOn="0"
+	xScroll="0"
+	xZoom="768"
+	yScrollSongView="-2"
+	yScrollArrangementView="-6"
+	xScrollArrangementView="0"
+	xZoomArrangementView="3072"
+	timePerTimerTick="16"
+	timerTickFraction="1744830464"
+	rootNote="0"
+	inputTickMagnitude="6"
+	swingAmount="0"
+	swingInterval="7"
+	affectEntire="1"
+	activeModFunction="0"
+	modFXCurrentParam="feedback"
+	currentFilterType="lpf"
+	modFXType="none"
+	lpfMode="24dB"
+	hpfMode="HPLadder"
+	filterRoute="H2L"
+	midiLoopback="0"
+	songGridScrollX="0"
+	songGridScrollY="0"
+	sessionLayout="0">
+	<modeNotes>
+		<modeNote>0</modeNote>
+		<modeNote>1</modeNote>
+		<modeNote>2</modeNote>
+		<modeNote>3</modeNote>
+		<modeNote>4</modeNote>
+		<modeNote>5</modeNote>
+		<modeNote>6</modeNote>
+		<modeNote>7</modeNote>
+		<modeNote>8</modeNote>
+		<modeNote>10</modeNote>
+		<modeNote>11</modeNote>
+	</modeNotes>
+	<reverb
+		roomSize="1889785600"
+		dampening="1932735232"
+		width="2147483647"
+		pan="0"
+		model="1">
+		<compressor
+			attack="327244"
+			release="936"
+			volume="-21474836"
+			shape="-601295438"
+			syncLevel="2" />
+	</reverb>
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7"
+		syncType="0" />
+	<sidechain
+		attack="327244"
+		release="936"
+		syncLevel="6"
+		syncType="0" />
+	<audioCompressor
+		attack="83886080"
+		release="83886080"
+		thresh="0"
+		ratio="1073741824"
+		compHPF="0" />
+	<songParams
+		reverbAmount="0x80000000"
+		volume="0x3504F334"
+		pan="0x00000000"
+		sidechainCompressorShape="0xDC28F5B2"
+		modFXDepth="0x00000000"
+		modFXRate="0xE0000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x80000000"
+		compressorThreshold="0x00000000"
+		lpfMorph="0x80000000"
+		hpfMorph="0x80000000">
+		<delay
+			rate="0x00000000"
+			feedback="0x80000000" />
+		<lpf
+			frequency="0x7FFFFFFF"
+			resonance="0x80000000" />
+		<hpf
+			frequency="0x80000000"
+			resonance="0x80000000" />
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</songParams>
+	<instruments>
+		<audioTrack
+			name="AUDIO2"
+			inputChannel="left"
+			isArmedForRecording="0"
+			activeModFunction="0"
+			colour="0"
+			modFXCurrentParam="feedback"
+			currentFilterType="lpf"
+			modFXType="none"
+			lpfMode="24dB"
+			hpfMode="HPLadder"
+			filterRoute="H2L">
+			<delay
+				pingPong="1"
+				analog="0"
+				syncLevel="7"
+				syncType="0" />
+			<sidechain
+				attack="327244"
+				release="936"
+				syncLevel="6"
+				syncType="0" />
+			<audioCompressor
+				attack="83886080"
+				release="83886080"
+				thresh="0"
+				ratio="1073741824"
+				compHPF="0" />
+		</audioTrack>
+		<audioTrack
+			name="AUDIO1"
+			echoingInput="1"
+			inputChannel="balanced"
+			isArmedForRecording="0"
+			activeModFunction="0"
+			colour="0"
+			modFXCurrentParam="feedback"
+			currentFilterType="lpf"
+			modFXType="none"
+			lpfMode="24dB"
+			hpfMode="HPLadder"
+			filterRoute="H2L">
+			<delay
+				pingPong="1"
+				analog="0"
+				syncLevel="7"
+				syncType="0" />
+			<sidechain
+				attack="327244"
+				release="936"
+				syncLevel="6"
+				syncType="0" />
+			<audioCompressor
+				attack="83886080"
+				release="83886080"
+				thresh="0"
+				ratio="1073741824"
+				compHPF="0" />
+		</audioTrack>
+		<sound
+			presetName="195-VIOLINE"
+			presetFolder="SYNTHS/0000 Newly Organized Synths/Strings"
+			defaultVelocity="64"
+			isArmedForRecording="0"
+			activeModFunction="2"
+			colour="0"
+			inputMidiChannel="0"
+			polyphonic="poly"
+			voicePriority="1"
+			mode="subtractive"
+			modFXType="grainFX"
+			lpfMode="24dB"
+			hpfMode="HPLadder"
+			filterRoute="H2L"
+			maxVoices="8">
+			<osc1
+				type="saw"
+				transpose="0"
+				cents="0"
+				retrigPhase="-1" />
+			<osc2
+				type="square"
+				transpose="0"
+				cents="0"
+				retrigPhase="-1" />
+			<lfo1 type="triangle" syncLevel="0" syncType="0" />
+			<lfo2 type="triangle" />
+			<unison num="8" detune="8" spread="0" />
+			<modKnobs>
+				<modKnob controlsParam="pan" />
+				<modKnob controlsParam="volumePostFX" />
+				<modKnob controlsParam="lpfResonance" />
+				<modKnob controlsParam="lpfFrequency" />
+				<modKnob controlsParam="env1Release" />
+				<modKnob controlsParam="env1Attack" />
+				<modKnob controlsParam="delayFeedback" />
+				<modKnob controlsParam="delayRate" />
+				<modKnob controlsParam="reverbAmount" />
+				<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+				<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+				<modKnob controlsParam="lfo1Rate" />
+				<modKnob controlsParam="portamento" />
+				<modKnob controlsParam="stutterRate" />
+				<modKnob controlsParam="bitcrushAmount" />
+				<modKnob controlsParam="sampleRateReduction" />
+			</modKnobs>
+			<delay
+				pingPong="1"
+				analog="0"
+				syncLevel="7"
+				syncType="0" />
+			<sidechain
+				attack="327244"
+				release="936"
+				syncLevel="7"
+				syncType="0" />
+			<audioCompressor
+				attack="83886080"
+				release="83886080"
+				thresh="0"
+				ratio="1073741824"
+				compHPF="0" />
+			<inputMidiDevice port="din" />
+		</sound>
+	</instruments>
+	<sections>
+		<section id="0" numRepeats="0" />
+		<section id="1" numRepeats="0" />
+		<section id="2" numRepeats="0" />
+		<section id="3" numRepeats="0" />
+		<section id="4" numRepeats="0" />
+		<section id="5" numRepeats="0" />
+		<section id="6" numRepeats="0" />
+		<section id="7" numRepeats="0" />
+		<section id="8" numRepeats="0" />
+		<section id="9" numRepeats="0" />
+		<section id="10" numRepeats="0" />
+		<section id="11" numRepeats="0" />
+	</sections>
+	<sessionClips>
+		<audioClip
+			trackName="AUDIO2"
+			filePath="SAMPLES/RESAMPLE/REC00052.WAV"
+			startSamplePos="0"
+			endSamplePos="375052"
+			pitchSpeedIndependent="1"
+			attack="-2147483648"
+			priority="1"
+			overdubsShouldCloneAudioTrack="1"
+			isPlaying="1"
+			isSoloing="0"
+			isArmedForRecording="1"
+			length="24576"
+			colourOffset="69"
+			section="1">
+			<params
+				reverbAmount="0x80000000"
+				volume="0xE0000000"
+				pan="0x80000000"
+				sidechainCompressorShape="0xDC28F5B2"
+				modFXDepth="0x00000000"
+				modFXRate="0xE0000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x80000000"
+				bitCrush="0x80000000"
+				modFXOffset="0x00000000"
+				modFXFeedback="0x80000000"
+				compressorThreshold="0x00000000"
+				lpfMorph="0x80000000"
+				hpfMorph="0x80000000">
+				<delay
+					rate="0x00000000"
+					feedback="0x80000000" />
+				<lpf
+					frequency="0x7FFFFFFF"
+					resonance="0x80000000" />
+				<hpf
+					frequency="0x80000000"
+					resonance="0x80000000" />
+				<equalizer
+					bass="0x00000000"
+					treble="0x00000000"
+					bassFrequency="0x00000000"
+					trebleFrequency="0x00000000" />
+			</params>
+		</audioClip>
+		<audioClip
+			trackName="AUDIO1"
+			filePath="SAMPLES/RESAMPLE/REC00036.WAV"
+			startSamplePos="0"
+			endSamplePos="750105"
+			pitchSpeedIndependent="1"
+			attack="-2147483648"
+			priority="1"
+			overdubsShouldCloneAudioTrack="1"
+			isPlaying="1"
+			isSoloing="0"
+			isArmedForRecording="1"
+			length="49152"
+			colourOffset="10"
+			section="1">
+			<params
+				reverbAmount="0x80000000"
+				volume="0xE0000000"
+				pan="0x7FFFFFFF"
+				sidechainCompressorShape="0xDC28F5B2"
+				modFXDepth="0x00000000"
+				modFXRate="0xE0000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x80000000"
+				bitCrush="0x80000000"
+				modFXOffset="0x00000000"
+				modFXFeedback="0x80000000"
+				compressorThreshold="0x00000000"
+				lpfMorph="0x80000000"
+				hpfMorph="0x80000000">
+				<delay
+					rate="0x00000000"
+					feedback="0x80000000" />
+				<lpf
+					frequency="0x7FFFFFFF"
+					resonance="0x80000000" />
+				<hpf
+					frequency="0x80000000"
+					resonance="0x80000000" />
+				<equalizer
+					bass="0x00000000"
+					treble="0x00000000"
+					bassFrequency="0x00000000"
+					trebleFrequency="0x00000000" />
+			</params>
+		</audioClip>
+		<instrumentClip
+			inKeyMode="1"
+			yScroll="62"
+			yScrollKeyboard="50"
+			instrumentPresetName="195-VIOLINE"
+			instrumentPresetFolder="SYNTHS/0000 Newly Organized Synths/Strings"
+			isPlaying="1"
+			isSoloing="0"
+			isArmedForRecording="1"
+			length="24576"
+			colourOffset="35"
+			section="1"
+			selected="1"
+			keyboardLayout="0"
+			keyboardRowInterval="5"
+			drumsScrollOffset="0"
+			drumsEdgeSize="4"
+			inKeyScrollOffset="21"
+			inKeyRowInterval="3">
+			<arpeggiator
+				mode="off"
+				syncLevel="2"
+				numOctaves="2"
+				syncType="0"
+				arpMode="off"
+				noteMode="up"
+				octaveMode="up"
+				mpeVelocity="off" />
+			<soundParams
+				arpeggiatorGate="0x00000000"
+				portamento="0x80000000"
+				compressorShape="0xDC28F5B2"
+				oscAVolume="0x7FFFFFFF"
+				oscAPulseWidth="0x00000000"
+				oscAWavetablePosition="0x00000000"
+				oscBVolume="0x80000000"
+				oscBPulseWidth="0x00000000"
+				oscBWavetablePosition="0x00000000"
+				noiseVolume="0x80000000"
+				volume="0x2E000000"
+				pan="0x00000000"
+				lpfFrequency="0x60000000"
+				lpfResonance="0x80000000"
+				hpfFrequency="0xD0000000"
+				hpfResonance="0x80000000"
+				lfo1Rate="0x1EB851CF"
+				lfo2Rate="0xCCCCCCBF"
+				modulator1Amount="0x80000000"
+				modulator1Feedback="0x80000000"
+				modulator2Amount="0x80000000"
+				modulator2Feedback="0x80000000"
+				carrier1Feedback="0x80000000"
+				carrier2Feedback="0x80000000"
+				modFXRate="0x3851EB64"
+				modFXDepth="0xE147AE03"
+				delayRate="0x00000000"
+				delayFeedback="0xAA000000"
+				reverbAmount="0x22000000"
+				arpeggiatorRate="0x00000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x98000000"
+				bitCrush="0x80000000"
+				modFXOffset="0x51EB84F9"
+				modFXFeedback="0x5C28F59B"
+				compressorThreshold="0x00000000"
+				lpfMorph="0x80000000"
+				hpfMorph="0x80000000"
+				waveFold="0x80000000"
+				ratchetProbability="0x80000000"
+				ratchetAmount="0x80000000"
+				sequenceLength="0x80000000"
+				rhythm="0x80000000">
+				<envelope1
+					attack="0xAC000000"
+					decay="0x80000000"
+					sustain="0x7FFFFFD2"
+					release="0xBE000000" />
+				<envelope2
+					attack="0x80000000"
+					decay="0x80000000"
+					sustain="0x7FFFFFD2"
+					release="0x80000000" />
+				<patchCables>
+					<patchCable
+						source="velocity"
+						destination="volume"
+						amount="0x3FFFFFE8" />
+					<patchCable
+						source="aftertouch"
+						destination="volume"
+						amount="0x2A3D7094" />
+					<patchCable
+						source="note"
+						destination="lpfFrequency"
+						amount="0x1EB851E0" />
+					<patchCable
+						source="y"
+						destination="lpfFrequency"
+						amount="0x19999990" />
+					<patchCable
+						source="lfo1"
+						destination="oscAPitch"
+						amount="0x051EB850">
+						<depthControlledBy>
+							<patchCable
+								source="lfo2"
+								amount="0x3FFFFFE8" />
+						</depthControlledBy>
+					</patchCable>
+					<patchCable
+						source="compressor"
+						destination="volumePostReverbSend"
+						amount="0xFF800000" />
+					<patchCable
+						source="lfo1"
+						destination="pitch"
+						amount="0x02800000" />
+				</patchCables>
+				<equalizer
+					bass="0x00000000"
+					treble="0x0A000000"
+					bassFrequency="0x00000000"
+					trebleFrequency="0x00000000" />
+			</soundParams>
+			<bendRange>2</bendRange>
+			<bendRangeMPE>48</bendRangeMPE>
+			<noteRows>
+				<noteRow
+					y="48" />
+				<noteRow
+					y="60" />
+				<noteRow
+					y="67"
+					noteDataWithLift="0x00004800000000DF40401400004B00000000B240401400004E00000000CB40401400005100000000B1404014000054000000009E404014000057000000009F40401400005A00000000D040401400005D0000000103404014" />
+				<noteRow
+					y="68" />
+				<noteRow
+					y="70"
+					noteDataWithLift="0x000018000000011A40401400001B00000000EA40401400001E00000000F240401400002100000000FD40401400002400000000E640401400002700000000ED40401400002A00000000D440401400002D00000000DA404014" />
+				<noteRow
+					y="71" />
+				<noteRow
+					y="72"
+					noteDataWithLift="0x000000000000012B40401400000300000001134040140000060000000102404014000009000000010640401400000C00000000D640401400000F00000000D240401400001200000000DC40401400001500000000E8404014000030000000008B40401400003300000000D440401400003600000000CB40401400003900000000CB40401400003C00000000D840401400003F00000000E3404014000042000000011740401400004500000000BB404014" />
+				<noteRow
+					y="74" />
+				<noteRow
+					y="75"
+					noteDataWithLift="0x000000000000012B4040140000030000000113404014000006000000010240401400000900000000E940401400000C00000000BC40401400000F00000000AD40401400001200000000A640401400001500000000C440401400001800000000E840401400001B00000000BD40401400001E00000000CE40401400002100000000C640401400002400000000E640401400002700000000AC40401400002A000000009C40401400002D000000007940401400003000000000A040401400003300000000A640401400003600000000B340401400003900000000AA40401400003C00000000AB40401400003F000000009940401400004200000000A140401400004500000000CD40401400004800000000C240401400004B000000008D40401400004E000000008D40401400005100000000464040140000540000000061404014000057000000008F40401400005A00000000BF40401400005D00000000C1404014" />
+			</noteRows>
+		</instrumentClip>
+	</sessionClips>
+</song>

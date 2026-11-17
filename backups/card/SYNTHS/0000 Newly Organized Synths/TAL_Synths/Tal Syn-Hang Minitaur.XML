@@ -1,0 +1,1179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.1.0-alpha"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="none">
+	<osc1
+		type="sample"
+		loopMode="2"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="1"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-001--c#-2.wav"
+				transpose="59"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703562"
+					startLoopPos="421046"
+					endLoopPos="431413" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="2"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-002--d-2.wav"
+				transpose="58"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703263"
+					startLoopPos="421921"
+					endLoopPos="431709" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="3"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-003--d#-2.wav"
+				transpose="57"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703191"
+					startLoopPos="421377"
+					endLoopPos="430614" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="4"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-004--e-2.wav"
+				transpose="56"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703015"
+					startLoopPos="421726"
+					endLoopPos="430443" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="5"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-005--f-2.wav"
+				transpose="55"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="702655"
+					startLoopPos="420757"
+					endLoopPos="428987" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="6"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-006--f#-2.wav"
+				transpose="54"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704124"
+					startLoopPos="422398"
+					endLoopPos="430165" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="7"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-007--g-2.wav"
+				transpose="53"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703148"
+					startLoopPos="422594"
+					endLoopPos="429925" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="8"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-008--g#-2.wav"
+				transpose="52"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703526"
+					startLoopPos="421355"
+					endLoopPos="431735" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="9"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-009--a-2.wav"
+				transpose="51"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703246"
+					startLoopPos="422251"
+					endLoopPos="432050" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="10"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-010--a#-2.wav"
+				transpose="50"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703959"
+					startLoopPos="421689"
+					endLoopPos="430938" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="11"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-011--h-2.wav"
+				transpose="49"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703883"
+					startLoopPos="421334"
+					endLoopPos="430065" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="12"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-012--c-1.wav"
+				transpose="48"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704239"
+					startLoopPos="422430"
+					endLoopPos="430673" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="13"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-013--c#-1.wav"
+				transpose="47"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703681"
+					startLoopPos="422077"
+					endLoopPos="429856" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="14"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-014--d-1.wav"
+				transpose="46"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703404"
+					startLoopPos="421672"
+					endLoopPos="429013" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="15"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-015--d#-1.wav"
+				transpose="45"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704356"
+					startLoopPos="422279"
+					endLoopPos="431525" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="16"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-016--e-1.wav"
+				transpose="44"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704112"
+					startLoopPos="422595"
+					endLoopPos="431324" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="17"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-017--f-1.wav"
+				transpose="43"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703746"
+					startLoopPos="422558"
+					endLoopPos="430792" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="18"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-018--f#-1.wav"
+				transpose="42"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704109"
+					startLoopPos="422187"
+					endLoopPos="429963" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="19"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-019--g-1.wav"
+				transpose="41"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704041"
+					startLoopPos="422369"
+					endLoopPos="429713" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="20"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-020--g#-1.wav"
+				transpose="40"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704334"
+					startLoopPos="422088"
+					endLoopPos="430750" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="21"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-021--a-1.wav"
+				transpose="39"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703965"
+					startLoopPos="422102"
+					endLoopPos="430280" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="22"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-022--a#-1.wav"
+				transpose="38"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703805"
+					startLoopPos="422359"
+					endLoopPos="430074" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="23"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-023--h-1.wav"
+				transpose="37"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704321"
+					startLoopPos="421971"
+					endLoopPos="429253" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="24"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-024--c0.wav"
+				transpose="36"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703931"
+					startLoopPos="422369"
+					endLoopPos="430612" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="25"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-025--c#0.wav"
+				transpose="35"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703934"
+					startLoopPos="422647"
+					endLoopPos="430430" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="26"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-026--d0.wav"
+				transpose="34"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704196"
+					startLoopPos="422192"
+					endLoopPos="429538" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="27"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-027--d#0.wav"
+				transpose="33"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704524"
+					startLoopPos="422175"
+					endLoopPos="430259" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="28"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-028--e0.wav"
+				transpose="32"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704264"
+					startLoopPos="422469"
+					endLoopPos="430099" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="29"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-029--f0.wav"
+				transpose="31"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704414"
+					startLoopPos="422435"
+					endLoopPos="429635" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="30"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-030--f#0.wav"
+				transpose="30"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704267"
+					startLoopPos="422530"
+					endLoopPos="430296" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="31"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-031--g0.wav"
+				transpose="29"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704203"
+					startLoopPos="422647"
+					endLoopPos="429977" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="32"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-032--g#0.wav"
+				transpose="28"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704491"
+					startLoopPos="422717"
+					endLoopPos="431366" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="33"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-033--a0.wav"
+				transpose="27"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704513"
+					startLoopPos="422650"
+					endLoopPos="429998" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="34"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-034--a#0.wav"
+				transpose="26"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704324"
+					startLoopPos="422458"
+					endLoopPos="430165" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-035--h0.wav"
+				transpose="25"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704437"
+					startLoopPos="422401"
+					endLoopPos="429675" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="36"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-036--c1.wav"
+				transpose="23"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704380"
+					startLoopPos="422727"
+					endLoopPos="430283" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-037--c#1.wav"
+				transpose="23"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704392"
+					startLoopPos="422680"
+					endLoopPos="429816" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-038--d1.wav"
+				transpose="22"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="689361"
+					startLoopPos="422540" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="39"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-039--d#1.wav"
+				transpose="21"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="673793"
+					startLoopPos="422527" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-040--e1.wav"
+				transpose="20"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="659704"
+					startLoopPos="422540" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-041--f1.wav"
+				transpose="19"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="646357"
+					startLoopPos="422500" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-042--f#1.wav"
+				transpose="18"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="633879"
+					startLoopPos="422583" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-043--g1.wav"
+				transpose="17"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="622132"
+					startLoopPos="422694" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-044--g#1.wav"
+				transpose="16"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="609921"
+					startLoopPos="422543" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="45"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-045--a1.wav"
+				transpose="15"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="599952"
+					startLoopPos="422692" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-046--a#1.wav"
+				transpose="14"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="589650"
+					startLoopPos="422714" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-047--h1.wav"
+				transpose="13"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="579512"
+					startLoopPos="422673" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="48"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-048--c2.wav"
+				transpose="12"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="571713"
+					startLoopPos="422648" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-049--c#2.wav"
+				transpose="11"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="563757"
+					startLoopPos="422738" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-050--d2.wav"
+				transpose="10"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704512"
+					startLoopPos="422708"
+					endLoopPos="554893" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-051--d#2.wav"
+				transpose="9"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704555"
+					startLoopPos="422651"
+					endLoopPos="547416" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-052--e2.wav"
+				transpose="8"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="658462"
+					startLoopPos="422664" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-053--f2.wav"
+				transpose="7"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704486"
+					startLoopPos="422634"
+					endLoopPos="533532" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-054--f#2.wav"
+				transpose="6"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="633036"
+					startLoopPos="422714" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-055--g2.wav"
+				transpose="5"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704567"
+					startLoopPos="422705"
+					endLoopPos="521506" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-056--g#2.wav"
+				transpose="4"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704500"
+					startLoopPos="422672"
+					endLoopPos="516143" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="57"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-057--a2.wav"
+				transpose="3"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="687622"
+					startLoopPos="422748" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-058--a#2.wav"
+				transpose="2"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="589287"
+					startLoopPos="422737" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-059--h2.wav"
+				transpose="1"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="658372"
+					startLoopPos="422746" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="60"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-060--c3.wav"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="571110"
+					startLoopPos="422731" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-061--c#3.wav"
+				transpose="-1"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="632327"
+					startLoopPos="422738" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-062--d3.wav"
+				transpose="-2"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704545"
+					startLoopPos="422710"
+					endLoopPos="554438" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-063--d#3.wav"
+				transpose="-3"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704556"
+					startLoopPos="422752"
+					endLoopPos="547231" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-064--e3.wav"
+				transpose="-4"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704555"
+					startLoopPos="422734"
+					endLoopPos="539410" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-065--f3.wav"
+				transpose="-5"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="588592"
+					startLoopPos="422752" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-066--f#3.wav"
+				transpose="-6"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704571"
+					startLoopPos="422713"
+					endLoopPos="527271" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-067--g3.wav"
+				transpose="-7"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="688543"
+					startLoopPos="414002"
+					endLoopPos="463404" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-068--g#3.wav"
+				transpose="-8"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="649895"
+					startLoopPos="390764"
+					endLoopPos="437393" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="69"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-069--a3.wav"
+				transpose="-9"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="613397"
+					startLoopPos="368869"
+					endLoopPos="456585" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-070--a#3.wav"
+				transpose="-10"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="514306"
+					startLoopPos="348229" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-071--h3.wav"
+				transpose="-11"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="485489"
+					startLoopPos="328732" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="72"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-072--c4.wav"
+				transpose="-12"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="458192"
+					startLoopPos="310321" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-073--c#4.wav"
+				transpose="-13"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="486861"
+					startLoopPos="292939"
+					endLoopPos="362560" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="74"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-074--d4.wav"
+				transpose="-14"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="375293"
+					startLoopPos="276532" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="75"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-075--d#4.wav"
+				transpose="-15"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="354374"
+					startLoopPos="261084" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-076--e4.wav"
+				transpose="-16"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="409394"
+					startLoopPos="246464"
+					endLoopPos="275837" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="77"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-077--f4.wav"
+				transpose="-17"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704580"
+					startLoopPos="422739"
+					endLoopPos="532085" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="78"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-078--f#4.wav"
+				transpose="-18"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="704581"
+					startLoopPos="422740"
+					endLoopPos="472008" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="79"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-079--g4.wav"
+				transpose="-19"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="561227"
+					startLoopPos="413576" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-080--g#4.wav"
+				transpose="-20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="649665"
+					startLoopPos="390391"
+					endLoopPos="482938" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="81"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-081--a4.wav"
+				transpose="-21"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="500282"
+					startLoopPos="368490" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-082--a#4.wav"
+				transpose="-22"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="471982"
+					startLoopPos="347871" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-083--h4.wav"
+				transpose="-23"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="445792"
+					startLoopPos="328373" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="84"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-084--c5.wav"
+				transpose="-24"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="515639"
+					startLoopPos="309960"
+					endLoopPos="346730" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="85"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-085--c#5.wav"
+				transpose="-25"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="397101"
+					startLoopPos="292618" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="86"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-086--d5.wav"
+				transpose="-26"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="374655"
+					startLoopPos="276229" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="87"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-087--d#5.wav"
+				transpose="-27"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="353771"
+					startLoopPos="260761" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="88"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-088--e5.wav"
+				transpose="-28"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="334035"
+					startLoopPos="246177" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="89"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-089--f5.wav"
+				transpose="-29"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="386286"
+					startLoopPos="232398"
+					endLoopPos="287522" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="90"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-090--f#5.wav"
+				transpose="-30"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="297813"
+					startLoopPos="219417" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="91"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-091--g5.wav"
+				transpose="-31"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="280973"
+					startLoopPos="207148" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="92"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-092--g#5.wav"
+				transpose="-32"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="324833"
+					startLoopPos="195588"
+					endLoopPos="241861" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="93"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-093--a5.wav"
+				transpose="-33"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="306590"
+					startLoopPos="184642"
+					endLoopPos="206862" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="94"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-094--a#5.wav"
+				transpose="-34"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="236391"
+					startLoopPos="174336" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="95"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-095--h5.wav"
+				transpose="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="223319"
+					startLoopPos="164610" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="96"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-096--c6.wav"
+				transpose="-36"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="258080"
+					startLoopPos="155412"
+					endLoopPos="191838" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="97"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-097--c#6.wav"
+				transpose="-37"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="216452"
+					startLoopPos="146736" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="98"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-098--d6.wav"
+				transpose="-38"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="230159"
+					startLoopPos="138555"
+					endLoopPos="155201" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="99"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-099--d#6.wav"
+				transpose="-39"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="217121"
+					startLoopPos="130842"
+					endLoopPos="161724" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/TAL multisamples/SynthHang Mtaur/tal-00-synhang-100--e6.wav"
+				transpose="-40"
+				cents="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="204882"
+					startLoopPos="123559"
+					endLoopPos="138150" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="1" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0xF4000000"
+		pan="0x1E000000"
+		lpfFrequency="0x56000000"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x1999997E"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0x00000000"
+		modFXDepth="0x00000000"
+		delayRate="0xF2000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0xCE000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x00000000">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x0E000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="velocity"
+				destination="lpfFrequency"
+				amount="0x19999990" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

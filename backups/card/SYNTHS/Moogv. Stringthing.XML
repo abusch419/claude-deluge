@@ -1,0 +1,894 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<firmwareVersion>3.0.0-alpha</firmwareVersion>
+<earliestCompatibleFirmware>2.1.0</earliestCompatibleFirmware>
+<sound>
+	<osc1>
+		<type>sample</type>
+		<loopMode>2</loopMode>
+		<reversed>0</reversed>
+		<timeStretchEnable>0</timeStretchEnable>
+		<timeStretchAmount>0</timeStretchAmount>
+		<sampleRanges>
+			<sampleRange>
+				<rangeTopNote>26</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-C0-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>577222</endSamplePos>
+					<startLoopPos>91876</startLoopPos>
+					<endLoopPos>198419</endLoopPos>
+				</zone>
+				<transpose>36</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>30</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-E0-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>561018</endSamplePos>
+					<startLoopPos>103205</startLoopPos>
+					<endLoopPos>259676</endLoopPos>
+				</zone>
+				<transpose>32</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>34</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-G#0-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>586544</endSamplePos>
+					<startLoopPos>111710</startLoopPos>
+					<endLoopPos>223460</endLoopPos>
+				</zone>
+				<transpose>28</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>38</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-C1-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>590437</endSamplePos>
+					<startLoopPos>79171</startLoopPos>
+					<endLoopPos>232760</endLoopPos>
+				</zone>
+				<transpose>24</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>42</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-E1-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>571536</endSamplePos>
+					<startLoopPos>108853</startLoopPos>
+					<endLoopPos>248315</endLoopPos>
+				</zone>
+				<transpose>20</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>46</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-G#1-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>573501</endSamplePos>
+					<startLoopPos>121580</startLoopPos>
+					<endLoopPos>245528</endLoopPos>
+				</zone>
+				<transpose>16</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>50</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-C2-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>568629</endSamplePos>
+					<startLoopPos>140574</startLoopPos>
+					<endLoopPos>271260</endLoopPos>
+				</zone>
+				<transpose>12</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>54</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-E2-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>585865</endSamplePos>
+					<startLoopPos>143020</startLoopPos>
+					<endLoopPos>252563</endLoopPos>
+				</zone>
+				<transpose>8</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>58</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-G#2-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>581849</endSamplePos>
+					<startLoopPos>26443</startLoopPos>
+					<endLoopPos>135874</endLoopPos>
+				</zone>
+				<transpose>4</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>62</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-C3-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>577753</endSamplePos>
+					<startLoopPos>49023</startLoopPos>
+					<endLoopPos>146520</endLoopPos>
+				</zone>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>66</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-E3-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>587255</endSamplePos>
+					<startLoopPos>184597</startLoopPos>
+					<endLoopPos>274055</endLoopPos>
+				</zone>
+				<transpose>-4</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>70</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-G#3-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>576589</endSamplePos>
+					<startLoopPos>102312</startLoopPos>
+					<endLoopPos>223741</endLoopPos>
+				</zone>
+				<transpose>-8</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>74</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-C4-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>589284</endSamplePos>
+					<startLoopPos>83314</startLoopPos>
+					<endLoopPos>204817</endLoopPos>
+				</zone>
+				<transpose>-12</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>78</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-E4-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>582430</endSamplePos>
+					<startLoopPos>48605</startLoopPos>
+					<endLoopPos>179645</endLoopPos>
+				</zone>
+				<transpose>-16</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>82</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-G#4-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>574372</endSamplePos>
+					<startLoopPos>53275</startLoopPos>
+					<endLoopPos>133534</endLoopPos>
+				</zone>
+				<transpose>-20</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>86</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-C5-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>588235</endSamplePos>
+					<startLoopPos>95651</startLoopPos>
+					<endLoopPos>198560</endLoopPos>
+				</zone>
+				<transpose>-24</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>90</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-E5-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>582288</endSamplePos>
+					<startLoopPos>40392</startLoopPos>
+					<endLoopPos>132673</endLoopPos>
+				</zone>
+				<transpose>-28</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>94</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-G#5-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>545467</endSamplePos>
+					<startLoopPos>108508</startLoopPos>
+					<endLoopPos>197532</endLoopPos>
+				</zone>
+				<transpose>-32</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>98</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-C6-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>522723</endSamplePos>
+					<startLoopPos>70963</startLoopPos>
+					<endLoopPos>176533</endLoopPos>
+				</zone>
+				<transpose>-36</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>101</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-E6-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>504501</endSamplePos>
+					<startLoopPos>89595</startLoopPos>
+					<endLoopPos>195407</endLoopPos>
+				</zone>
+				<transpose>-40</transpose>
+			</sampleRange>
+			<sampleRange>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/2/String Thing-G6-51.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>472613</endSamplePos>
+					<startLoopPos>100347</startLoopPos>
+					<endLoopPos>208955</endLoopPos>
+				</zone>
+				<transpose>-43</transpose>
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2>
+		<type>sample</type>
+		<loopMode>2</loopMode>
+		<reversed>0</reversed>
+		<timeStretchEnable>0</timeStretchEnable>
+		<timeStretchAmount>0</timeStretchAmount>
+		<sampleRanges>
+			<sampleRange>
+				<rangeTopNote>26</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-C0-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>587282</endSamplePos>
+					<startLoopPos>91097</startLoopPos>
+					<endLoopPos>267951</endLoopPos>
+				</zone>
+				<transpose>36</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>30</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-E0-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>573757</endSamplePos>
+					<startLoopPos>104800</startLoopPos>
+					<endLoopPos>268859</endLoopPos>
+				</zone>
+				<transpose>32</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>34</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-G#0-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>569082</endSamplePos>
+					<startLoopPos>64478</startLoopPos>
+					<endLoopPos>230339</endLoopPos>
+				</zone>
+				<transpose>28</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>38</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-C1-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>575883</endSamplePos>
+					<startLoopPos>81041</startLoopPos>
+					<endLoopPos>182984</endLoopPos>
+				</zone>
+				<transpose>24</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>42</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-E1-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>583615</endSamplePos>
+					<startLoopPos>75075</startLoopPos>
+					<endLoopPos>249416</endLoopPos>
+				</zone>
+				<transpose>20</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>46</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-G#1-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>580331</endSamplePos>
+					<startLoopPos>64552</startLoopPos>
+					<endLoopPos>236664</endLoopPos>
+				</zone>
+				<transpose>16</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>50</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-C2-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>546361</endSamplePos>
+					<startLoopPos>53277</startLoopPos>
+					<endLoopPos>168447</endLoopPos>
+				</zone>
+				<transpose>12</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>54</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-E2-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>584055</endSamplePos>
+					<startLoopPos>54686</startLoopPos>
+					<endLoopPos>278546</endLoopPos>
+				</zone>
+				<transpose>8</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>58</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-G#2-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>575637</endSamplePos>
+					<startLoopPos>108359</startLoopPos>
+					<endLoopPos>243335</endLoopPos>
+				</zone>
+				<transpose>4</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>62</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-C3-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>587487</endSamplePos>
+					<startLoopPos>86248</startLoopPos>
+					<endLoopPos>276924</endLoopPos>
+				</zone>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>66</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-E3-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>570167</endSamplePos>
+					<startLoopPos>98127</startLoopPos>
+					<endLoopPos>262361</endLoopPos>
+				</zone>
+				<transpose>-4</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>70</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-G#3-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>562775</endSamplePos>
+					<startLoopPos>91049</startLoopPos>
+					<endLoopPos>195043</endLoopPos>
+				</zone>
+				<transpose>-8</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>74</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-C4-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>573180</endSamplePos>
+					<startLoopPos>104910</startLoopPos>
+					<endLoopPos>237002</endLoopPos>
+				</zone>
+				<transpose>-12</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>78</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-E4-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>566282</endSamplePos>
+					<startLoopPos>88680</startLoopPos>
+					<endLoopPos>245958</endLoopPos>
+				</zone>
+				<transpose>-16</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>82</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-G#4-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>571472</endSamplePos>
+					<startLoopPos>94149</startLoopPos>
+					<endLoopPos>219957</endLoopPos>
+				</zone>
+				<transpose>-20</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>86</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-C5-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>594455</endSamplePos>
+					<startLoopPos>91896</startLoopPos>
+					<endLoopPos>235309</endLoopPos>
+				</zone>
+				<transpose>-24</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>90</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-E5-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>572987</endSamplePos>
+					<startLoopPos>58612</startLoopPos>
+					<endLoopPos>220735</endLoopPos>
+				</zone>
+				<transpose>-28</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>94</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-G#5-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>547434</endSamplePos>
+					<startLoopPos>44536</startLoopPos>
+					<endLoopPos>154167</endLoopPos>
+				</zone>
+				<transpose>-32</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>98</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-C6-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>538758</endSamplePos>
+					<startLoopPos>82932</startLoopPos>
+					<endLoopPos>182589</endLoopPos>
+				</zone>
+				<transpose>-36</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>101</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-E6-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>506921</endSamplePos>
+					<startLoopPos>89514</startLoopPos>
+					<endLoopPos>195270</endLoopPos>
+				</zone>
+				<transpose>-40</transpose>
+			</sampleRange>
+			<sampleRange>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/String Thing/4/String Thing-G6-102.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>499993</endSamplePos>
+					<startLoopPos>61425</startLoopPos>
+					<endLoopPos>186617</endLoopPos>
+				</zone>
+				<transpose>-43</transpose>
+			</sampleRange>
+		</sampleRanges>
+	</osc2>
+	<polyphonic>poly</polyphonic>
+	<clippingAmount>0</clippingAmount>
+	<voicePriority>1</voicePriority>
+	<lfo1>
+		<type>triangle</type>
+		<syncLevel>0</syncLevel>
+	</lfo1>
+	<lfo2>
+		<type>triangle</type>
+	</lfo2>
+	<mode>subtractive</mode>
+	<unison>
+		<num>1</num>
+		<detune>8</detune>
+	</unison>
+	<compressor>
+		<syncLevel>6</syncLevel>
+		<attack>327244</attack>
+		<release>936</release>
+	</compressor>
+	<lpfMode>24dB</lpfMode>
+	<modFXType>none</modFXType>
+	<delay>
+		<pingPong>1</pingPong>
+		<analog>0</analog>
+		<syncLevel>7</syncLevel>
+	</delay>
+	<defaultParams>
+		<arpeggiatorGate>0x00000000</arpeggiatorGate>
+		<portamento>0x80000000</portamento>
+		<compressorShape>0xDC28F5B2</compressorShape>
+		<oscAVolume>0x7FFFFFFF</oscAVolume>
+		<oscAPulseWidth>0x00000000</oscAPulseWidth>
+		<oscBVolume>0x7FFFFFFF</oscBVolume>
+		<oscBPulseWidth>0x00000000</oscBPulseWidth>
+		<noiseVolume>0x80000000</noiseVolume>
+		<volume>0xB8000000</volume>
+		<pan>0x00000000</pan>
+		<lpfFrequency>0x7FFFFFFF</lpfFrequency>
+		<lpfResonance>0x80000000</lpfResonance>
+		<hpfFrequency>0x80000000</hpfFrequency>
+		<hpfResonance>0x80000000</hpfResonance>
+		<envelope1>
+			<attack>0x84000000</attack>
+			<decay>0xE6666654</decay>
+			<sustain>0x7FFFFFFF</sustain>
+			<release>0x36000000</release>
+		</envelope1>
+		<envelope2>
+			<attack>0x80000000</attack>
+			<decay>0xE6666654</decay>
+			<sustain>0x00000000</sustain>
+			<release>0xE6666654</release>
+		</envelope2>
+		<lfo1Rate>0x1999997E</lfo1Rate>
+		<lfo2Rate>0x00000000</lfo2Rate>
+		<modulator1Amount>0x80000000</modulator1Amount>
+		<modulator1Feedback>0x80000000</modulator1Feedback>
+		<modulator2Amount>0x80000000</modulator2Amount>
+		<modulator2Feedback>0x80000000</modulator2Feedback>
+		<carrier1Feedback>0x80000000</carrier1Feedback>
+		<carrier2Feedback>0x80000000</carrier2Feedback>
+		<modFXRate>0x00000000</modFXRate>
+		<modFXDepth>0x00000000</modFXDepth>
+		<delayRate>0x06000000</delayRate>
+		<delayFeedback>0x80000000</delayFeedback>
+		<reverbAmount>0x80000000</reverbAmount>
+		<arpeggiatorRate>0x00000000</arpeggiatorRate>
+		<patchCables>
+			<patchCable>
+				<source>velocity</source>
+				<destination>volume</destination>
+				<amount>0x3FFFFFE8</amount>
+			</patchCable>
+			<patchCable>
+				<source>velocity</source>
+				<destination>oscAVolume</destination>
+				<amount>0xC0000018</amount>
+			</patchCable>
+			<patchCable>
+				<source>velocity</source>
+				<destination>oscBVolume</destination>
+				<amount>0x3FFFFFE8</amount>
+			</patchCable>
+			<patchCable>
+				<source>random</source>
+				<destination>pitch</destination>
+				<amount>0x0147AE14</amount>
+			</patchCable>
+			<patchCable>
+				<source>envelope2</source>
+				<destination>lpfFrequency</destination>
+				<amount>0x33333320</amount>
+			</patchCable>
+		</patchCables>
+		<stutterRate>0x00000000</stutterRate>
+		<sampleRateReduction>0x80000000</sampleRateReduction>
+		<bitCrush>0x80000000</bitCrush>
+		<equalizer>
+			<bass>0x00000000</bass>
+			<treble>0x00000000</treble>
+			<bassFrequency>0x00000000</bassFrequency>
+			<trebleFrequency>0x00000000</trebleFrequency>
+		</equalizer>
+		<modFXOffset>0x00000000</modFXOffset>
+		<modFXFeedback>0x00000000</modFXFeedback>
+	</defaultParams>
+	<arpeggiator>
+		<mode>off</mode>
+		<numOctaves>2</numOctaves>
+		<syncLevel>7</syncLevel>
+	</arpeggiator>
+	<midiKnobs>
+		<midiKnob
+			channel="15"
+			ccNumber="0"
+			relative="0"
+			controlsParam="env1Attack" />
+		<midiKnob
+			channel="15"
+			ccNumber="1"
+			relative="1"
+			controlsParam="env1Decay" />
+		<midiKnob
+			channel="15"
+			ccNumber="2"
+			relative="0"
+			controlsParam="env1Sustain" />
+		<midiKnob
+			channel="15"
+			ccNumber="3"
+			relative="0"
+			controlsParam="env1Release" />
+		<midiKnob
+			channel="15"
+			ccNumber="4"
+			relative="0"
+			controlsParam="hpfFrequency" />
+		<midiKnob
+			channel="15"
+			ccNumber="5"
+			relative="0"
+			controlsParam="hpfResonance" />
+		<midiKnob
+			channel="15"
+			ccNumber="6"
+			relative="0"
+			controlsParam="lpfResonance" />
+		<midiKnob
+			channel="15"
+			ccNumber="8"
+			relative="0"
+			controlsParam="volumePostFX" />
+		<midiKnob
+			channel="15"
+			ccNumber="9"
+			relative="0"
+			controlsParam="volumePostReverbSend"
+			patchAmountFromSource="compressor" />
+		<midiKnob
+			channel="15"
+			ccNumber="11"
+			relative="0"
+			controlsParam="lfo1Rate" />
+		<midiKnob
+			channel="15"
+			ccNumber="12"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="13"
+			relative="0"
+			controlsParam="reverbAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="14"
+			relative="0"
+			controlsParam="delayFeedback" />
+		<midiKnob
+			channel="15"
+			ccNumber="15"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="16"
+			relative="0"
+			controlsParam="env2Attack" />
+		<midiKnob
+			channel="15"
+			ccNumber="17"
+			relative="0"
+			controlsParam="env2Decay" />
+		<midiKnob
+			channel="15"
+			ccNumber="18"
+			relative="0"
+			controlsParam="env2Sustain" />
+		<midiKnob
+			channel="15"
+			ccNumber="20"
+			relative="0"
+			controlsParam="portamento" />
+		<midiKnob
+			channel="15"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscAPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="22"
+			relative="0"
+			controlsParam="noiseVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="15"
+			ccNumber="31"
+			relative="0"
+			controlsParam="modFXRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXDepth" />
+		<midiKnob
+			channel="15"
+			ccNumber="26"
+			relative="0"
+			controlsParam="arpRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="27"
+			relative="0"
+			controlsParam="arpGate" />
+		<midiKnob
+			channel="15"
+			ccNumber="28"
+			relative="1"
+			controlsParam="compressorShape" />
+		<midiKnob
+			channel="15"
+			ccNumber="29"
+			relative="0"
+			controlsParam="lfo2Rate" />
+		<midiKnob
+			channel="15"
+			ccNumber="7"
+			relative="0"
+			controlsParam="lpfFrequency" />
+		<midiKnob
+			channel="15"
+			ccNumber="24"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="24"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="56"
+			relative="1"
+			controlsParam="oscAVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="57"
+			relative="0"
+			controlsParam="oscBVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="58"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="19"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="envelope2" />
+		<midiKnob
+			channel="15"
+			ccNumber="63"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="lfo1" />
+		<midiKnob
+			channel="15"
+			ccNumber="71"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="71"
+			relative="0"
+			controlsParam="pitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="72"
+			relative="1"
+			controlsParam="pan" />
+		<midiKnob
+			channel="15"
+			ccNumber="59"
+			relative="0"
+			controlsParam="bass" />
+		<midiKnob
+			channel="15"
+			ccNumber="60"
+			relative="1"
+			controlsParam="treble" />
+		<midiKnob
+			channel="15"
+			ccNumber="61"
+			relative="0"
+			controlsParam="oscAPhaseWidth"
+			patchAmountFromSource="random" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="1"
+			ccNumber="50"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo2" />
+		<midiKnob
+			channel="15"
+			ccNumber="62"
+			relative="0"
+			controlsParam="lfo2Rate"
+			patchAmountFromSource="note" />
+		<midiKnob
+			channel="0"
+			ccNumber="1"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo1" />
+	</midiKnobs>
+	<modKnobs>
+		<modKnob>
+			<controlsParam>pan</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>volumePostFX</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lpfResonance</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lpfFrequency</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>env1Release</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>env1Attack</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>delayFeedback</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>delayRate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>reverbAmount</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>volumePostReverbSend</controlsParam>
+			<patchAmountFromSource>compressor</patchAmountFromSource>
+		</modKnob>
+		<modKnob>
+			<controlsParam>pitch</controlsParam>
+			<patchAmountFromSource>lfo1</patchAmountFromSource>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lfo1Rate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>portamento</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>stutterRate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>bitcrushAmount</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>sampleRateReduction</controlsParam>
+		</modKnob>
+	</modKnobs>
+</sound>

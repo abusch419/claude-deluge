@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.0.3-alpha"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="none">
+	<osc1
+		type="sample"
+		loopMode="0"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="36"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-036--c1.wav"
+				transpose="24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616228" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-037--c#1.wav"
+				transpose="23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616310" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-038--d1.wav"
+				transpose="22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616241" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="39"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-039--d#1.wav"
+				transpose="21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616243" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-040--e1.wav"
+				transpose="20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616310" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-041--f1.wav"
+				transpose="19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616336" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-042--f#1.wav"
+				transpose="18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616303" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-043--g1.wav"
+				transpose="17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616265" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-044--g#1.wav"
+				transpose="16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616288" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="45"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-045--a1.wav"
+				transpose="15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616354" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-046--a#1.wav"
+				transpose="14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616331" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-047--h1.wav"
+				transpose="13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616300" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="48"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-048--c2.wav"
+				transpose="12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616343" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-049--c#2.wav"
+				transpose="11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616354" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-050--d2.wav"
+				transpose="10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616348" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-051--d#2.wav"
+				transpose="9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616351" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-052--e2.wav"
+				transpose="8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616334" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-053--f2.wav"
+				transpose="7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616351" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-054--f#2.wav"
+				transpose="6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616334" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-055--g2.wav"
+				transpose="5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616353" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-056--g#2.wav"
+				transpose="4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616368" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="57"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-057--a2.wav"
+				transpose="3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616343" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-058--a#2.wav"
+				transpose="2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616351" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-059--h2.wav"
+				transpose="1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616361" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="60"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-060--c3.wav">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616388" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-061--c#3.wav"
+				transpose="-1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616371" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-062--d3.wav"
+				transpose="-2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616375" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-063--d#3.wav"
+				transpose="-3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616366" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-064--e3.wav"
+				transpose="-4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616364" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-065--f3.wav"
+				transpose="-5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616380" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-066--f#3.wav"
+				transpose="-6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616388" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-067--g3.wav"
+				transpose="-7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616395" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-068--g#3.wav"
+				transpose="-8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616382" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="69"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-069--a3.wav"
+				transpose="-9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616389" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-070--a#3.wav"
+				transpose="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616391" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-071--h3.wav"
+				transpose="-11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616398" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="72"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-072--c4.wav"
+				transpose="-12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616385" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-073--c#4.wav"
+				transpose="-13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616391" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="74"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-074--d4.wav"
+				transpose="-14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616396" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="75"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-075--d#4.wav"
+				transpose="-15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616397" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-076--e4.wav"
+				transpose="-16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616389" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="77"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-077--f4.wav"
+				transpose="-17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616398" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="78"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-078--f#4.wav"
+				transpose="-18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616394" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="79"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-079--g4.wav"
+				transpose="-19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616400" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-080--g#4.wav"
+				transpose="-20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616391" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="81"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-081--a4.wav"
+				transpose="-21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616401" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-082--a#4.wav"
+				transpose="-22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616403" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-083--h4.wav"
+				transpose="-23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616401" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="84"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-084--c5.wav"
+				transpose="-24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616387" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="85"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-085--c#5.wav"
+				transpose="-25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616394" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="86"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-086--d5.wav"
+				transpose="-26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616396" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="87"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-087--d#5.wav"
+				transpose="-27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616400" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="88"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-088--e5.wav"
+				transpose="-28">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616401" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="89"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-089--f5.wav"
+				transpose="-29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616381" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="90"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-090--f#5.wav"
+				transpose="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616399" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="91"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-091--g5.wav"
+				transpose="-31">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616407" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="92"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-092--g#5.wav"
+				transpose="-32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616400" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="93"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-093--a5.wav"
+				transpose="-33">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616390" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="94"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-094--a#5.wav"
+				transpose="-34">
+				<zone
+					startSamplePos="0"
+					endSamplePos="616373" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="95"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-095--h5.wav"
+				transpose="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="615864" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Vibraphone/tal2-18-Fairlight Vibraphone-096--c6.wav"
+				transpose="-36">
+				<zone
+					startSamplePos="0"
+					endSamplePos="608679" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="1" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0xE8000000"
+		pan="0x00000000"
+		lpfFrequency="0x7FFFFFD2"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x26000000"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0xC7AE146E"
+		modFXDepth="0xAE147AD9"
+		delayRate="0xF0000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0xE8000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x1EB851CF">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x66000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="4.1.4-alpha"
+	earliestCompatibleFirmware="4.1.0-alpha"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="24dB"
+	hpfMode="HPLadder"
+	modFXType="none"
+	filterRoute="H2L">
+	<osc1
+		type="sample"
+		loopMode="0"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="20"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele C1.wav"
+				transpose="41"
+				cents="-41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="384163" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="22"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele D1.wav"
+				transpose="39"
+				cents="-45">
+				<zone
+					startSamplePos="0"
+					endSamplePos="413447" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="24"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele E1.wav"
+				transpose="37"
+				cents="-48">
+				<zone
+					startSamplePos="0"
+					endSamplePos="509782" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="27"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele D2.wav"
+				transpose="34"
+				cents="-11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="434293" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="29"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele E2.wav"
+				transpose="32"
+				cents="-9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="487710" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele G2.wav"
+				transpose="29"
+				cents="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="424463" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele E3.wav"
+				transpose="20"
+				cents="-11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="363778" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele F3.wav"
+				transpose="19"
+				cents="-13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="365670" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele G3.wav"
+				transpose="17"
+				cents="-9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263368" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele A3.wav"
+				transpose="15"
+				cents="-11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="361434" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele B3.wav"
+				transpose="13"
+				cents="-16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="319045" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele C4.wav"
+				transpose="12"
+				cents="-19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="318718" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele D4.wav"
+				transpose="10"
+				cents="-13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="270025" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele E4.wav"
+				transpose="8"
+				cents="-11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="305473" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele F4.wav"
+				transpose="7"
+				cents="-7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="327387" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele G4.wav"
+				transpose="5"
+				cents="2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263708" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele A4.wav"
+				transpose="3"
+				cents="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="336803" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele B4.wav"
+				transpose="1"
+				cents="-16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="277769" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele C5.wav"
+				cents="-12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="202182" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele D5.wav"
+				transpose="-2"
+				cents="-8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="279372" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele E5.wav"
+				transpose="-4"
+				cents="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="256812" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele F5.wav"
+				transpose="-5"
+				cents="-9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="247056" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele G5.wav"
+				transpose="-7"
+				cents="-9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="207650" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele A5.wav"
+				transpose="-9"
+				cents="-2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="187657" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele B5.wav"
+				transpose="-11"
+				cents="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="188275" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele C6.wav"
+				transpose="-12"
+				cents="-6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="179522" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="75"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele D6.wav"
+				transpose="-14"
+				cents="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="218896" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele E6.wav"
+				transpose="-16"
+				cents="-15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="194417" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="78"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele F6.wav"
+				transpose="-17"
+				cents="-17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="177424" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele G6.wav"
+				transpose="-19"
+				cents="-22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="162207" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele A6.wav"
+				transpose="-21"
+				cents="-13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="184759" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele B6.wav"
+				transpose="-23"
+				cents="-7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="160592" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="93"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele C7.wav"
+				transpose="-24"
+				cents="-25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="132730" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="104"
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele A0.wav"
+				transpose="-43"
+				cents="-6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="392475" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/MULTISAMPLE/Telecaster/Clean Tele B0.wav"
+				transpose="-45"
+				cents="-27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="373964" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncType="0" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="8" spread="0" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncType="0"
+		syncLevel="7" />
+	<compressor
+		syncType="0"
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscAWavetablePosition="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		oscBWavetablePosition="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0x4CCCCCA8"
+		pan="0x00000000"
+		waveFold="0x80000000"
+		lpfFrequency="0x7FFFFFFF"
+		lpfResonance="0x80000000"
+		lpfMorph="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		hpfMorph="0x80000000"
+		lfo1Rate="0x1999997E"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0x00000000"
+		modFXDepth="0x00000000"
+		delayRate="0x00000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0x80000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x00000000">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x80000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="aftertouch"
+				destination="volume"
+				amount="0x2A3D7094" />
+			<patchCable
+				source="y"
+				destination="lpfFrequency"
+				amount="0x19999990" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncType="0"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

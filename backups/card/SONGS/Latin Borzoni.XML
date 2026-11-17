@@ -1,0 +1,1041 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<song
+	firmwareVersion="4.1.4-alpha"
+	earliestCompatibleFirmware="4.1.0-alpha"
+	previewNumPads="144"
+	preview="00000000000000000000000000000000000000000000000000000000000007070707070707070707070707070707070700FF0600000000000000000000000000000000000000000000000000000000000000000007070707070707070707070707070707070700FF0600000047474F00000047474F00000047474F00000047474F00000047474F00000007070707070707070707070707070707070700FF0600000000000000000000000047474F00000047474F00000047474F00000047474F07070707070707070707070707070707070700FF060000FF47484F47484F47484F00000047484F00000047484F00000047484F00000007070707070707070707070707070707070700FF06000000000000474A4F00000000000000000000000000000000000000000000000007070707070707070707070707070707070700FF0600000000000000000000000000000000000000000000000000000000000000000007070707070707070707070707070707070700FF06000000474E4E474E4E474E4E474E4E474E4E474E4E474E4E474E4E474E4E474E4E07070707070707070707070707070707070700FF06000000"
+	arrangementAutoScrollOn="0"
+	xScroll="0"
+	xZoom="3072"
+	yScrollSongView="-7"
+	songGridScrollX="0"
+	songGridScrollY="0"
+	sessionLayout="0"
+	yScrollArrangementView="-7"
+	xScrollArrangementView="0"
+	xZoomArrangementView="3072"
+	timePerTimerTick="14"
+	timerTickFraction="1526726656"
+	rootNote="0"
+	inputTickMagnitude="6"
+	swingAmount="0"
+	swingInterval="7"
+	affectEntire="0"
+	activeModFunction="1"
+	lpfMode="24dB"
+	hpfMode="HPLadder"
+	modFXType="flanger"
+	filterRoute="H2L"
+	modFXCurrentParam="feedback"
+	currentFilterType="lpf">
+	<modeNotes>
+		<modeNote>0</modeNote>
+		<modeNote>2</modeNote>
+		<modeNote>4</modeNote>
+		<modeNote>5</modeNote>
+		<modeNote>7</modeNote>
+		<modeNote>9</modeNote>
+		<modeNote>11</modeNote>
+	</modeNotes>
+	<reverb
+		roomSize="1288490496"
+		dampening="1546188288"
+		width="2147483647"
+		pan="0">
+		<compressor
+			attack="327244"
+			release="936"
+			volume="-21474836"
+			shape="-601295438"
+			syncLevel="1" />
+	</reverb>
+	<songCompressor
+		attack="167772160"
+		release="335544320"
+		thresh="0"
+		ratio="0"
+		compHPF="1073741823" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncType="0"
+		syncLevel="7" />
+	<compressor
+		syncType="0"
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<songParams
+		reverbAmount="0x80000000"
+		volume="0x3504F334"
+		pan="0x00000000"
+		sidechainCompressorShape="0xDC28F5B2"
+		modFXDepth="0x00000000"
+		modFXRate="0xE0000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x80000000">
+		<delay
+			rate="0x00000000"
+			feedback="0x80000000" />
+		<lpf
+			frequency="0x7FFFFFFF"
+			resonance="0x80000000" />
+		<hpf
+			frequency="0x80000000"
+			resonance="0x80000000" />
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</songParams>
+	<instruments>
+		<sound
+			presetName="Borzoni Piano"
+			presetFolder="SYNTHS"
+			defaultVelocity="64"
+			isArmedForRecording="0"
+			activeModFunction="1"
+			colour="0"
+			polyphonic="poly"
+			voicePriority="1"
+			mode="subtractive"
+			lpfMode="24dB"
+			hpfMode="HPLadder"
+			modFXType="none"
+			filterRoute="H2L">
+			<osc1
+				type="sample"
+				loopMode="0"
+				reversed="0"
+				timeStretchEnable="0"
+				timeStretchAmount="0">
+				<sampleRanges>
+					<sampleRange
+						rangeTopNote="20"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C1.wav"
+						transpose="44"
+						cents="38">
+						<zone
+							startSamplePos="0"
+							endSamplePos="371365" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="24"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C#1.wav"
+						transpose="36"
+						cents="-38">
+						<zone
+							startSamplePos="0"
+							endSamplePos="366942" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="25"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D1.wav"
+						transpose="35"
+						cents="-31">
+						<zone
+							startSamplePos="0"
+							endSamplePos="415721" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="27"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D#1.wav"
+						transpose="33"
+						cents="42">
+						<zone
+							startSamplePos="0"
+							endSamplePos="455259" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="28"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/E1.wav"
+						transpose="32"
+						cents="44">
+						<zone
+							startSamplePos="0"
+							endSamplePos="444395" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="29"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F1.wav"
+						transpose="31"
+						cents="46">
+						<zone
+							startSamplePos="0"
+							endSamplePos="575322" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="30"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F#1.wav"
+						transpose="30"
+						cents="30">
+						<zone
+							startSamplePos="0"
+							endSamplePos="600340" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="31"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G1.wav"
+						transpose="29"
+						cents="39">
+						<zone
+							startSamplePos="0"
+							endSamplePos="626963" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="32"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G#1.wav"
+						transpose="28"
+						cents="24">
+						<zone
+							startSamplePos="0"
+							endSamplePos="585295" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="33"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A1.wav"
+						transpose="27"
+						cents="31">
+						<zone
+							startSamplePos="0"
+							endSamplePos="503465" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="34"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A#1.wav"
+						transpose="26"
+						cents="30">
+						<zone
+							startSamplePos="0"
+							endSamplePos="600858" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="35"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/B1.wav"
+						transpose="25"
+						cents="26">
+						<zone
+							startSamplePos="0"
+							endSamplePos="357607" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="36"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C2.wav"
+						transpose="24"
+						cents="25">
+						<zone
+							startSamplePos="0"
+							endSamplePos="298520" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="37"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C#2.wav"
+						transpose="23"
+						cents="28">
+						<zone
+							startSamplePos="0"
+							endSamplePos="319855" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="38"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D2.wav"
+						transpose="22"
+						cents="33">
+						<zone
+							startSamplePos="0"
+							endSamplePos="404453" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="39"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D#2.wav"
+						transpose="21"
+						cents="14">
+						<zone
+							startSamplePos="0"
+							endSamplePos="439844" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="40"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/E2.wav"
+						transpose="20"
+						cents="17">
+						<zone
+							startSamplePos="0"
+							endSamplePos="405058" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="41"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F2.wav"
+						transpose="19"
+						cents="20">
+						<zone
+							startSamplePos="0"
+							endSamplePos="469862" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="42"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F#2.wav"
+						transpose="18"
+						cents="18">
+						<zone
+							startSamplePos="0"
+							endSamplePos="601628" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="43"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G2.wav"
+						transpose="17"
+						cents="12">
+						<zone
+							startSamplePos="0"
+							endSamplePos="583724" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="44"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G#2.wav"
+						transpose="16"
+						cents="10">
+						<zone
+							startSamplePos="0"
+							endSamplePos="461046" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="45"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A2.wav"
+						transpose="15"
+						cents="8">
+						<zone
+							startSamplePos="0"
+							endSamplePos="393031" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="46"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A#2.wav"
+						transpose="14"
+						cents="11">
+						<zone
+							startSamplePos="0"
+							endSamplePos="600213" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="47"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/B2.wav"
+						transpose="13"
+						cents="11">
+						<zone
+							startSamplePos="0"
+							endSamplePos="472925" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="48"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C3.wav"
+						transpose="12"
+						cents="-5">
+						<zone
+							startSamplePos="0"
+							endSamplePos="238053" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="49"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C#3.wav"
+						transpose="11"
+						cents="13">
+						<zone
+							startSamplePos="0"
+							endSamplePos="295501" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="50"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D3.wav"
+						transpose="10"
+						cents="15">
+						<zone
+							startSamplePos="0"
+							endSamplePos="300893" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="51"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D#3.wav"
+						transpose="9"
+						cents="18">
+						<zone
+							startSamplePos="0"
+							endSamplePos="332925" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="52"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/E3.wav"
+						transpose="8"
+						cents="25">
+						<zone
+							startSamplePos="0"
+							endSamplePos="365039" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="53"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F3.wav"
+						transpose="7"
+						cents="22">
+						<zone
+							startSamplePos="0"
+							endSamplePos="453993" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="54"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F#3.wav"
+						transpose="6"
+						cents="19">
+						<zone
+							startSamplePos="0"
+							endSamplePos="525749" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="55"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G3.wav"
+						transpose="5"
+						cents="17">
+						<zone
+							startSamplePos="0"
+							endSamplePos="382683" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="56"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G#3.wav"
+						transpose="4"
+						cents="12">
+						<zone
+							startSamplePos="0"
+							endSamplePos="396286" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="57"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A3.wav"
+						transpose="3"
+						cents="11">
+						<zone
+							startSamplePos="0"
+							endSamplePos="385568" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="58"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A#3.wav"
+						transpose="2"
+						cents="8">
+						<zone
+							startSamplePos="0"
+							endSamplePos="537413" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="59"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/B3.wav"
+						transpose="1"
+						cents="14">
+						<zone
+							startSamplePos="0"
+							endSamplePos="472921" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="60"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C4.wav"
+						cents="5">
+						<zone
+							startSamplePos="0"
+							endSamplePos="248634" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="61"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C#4.wav"
+						transpose="-1"
+						cents="-1">
+						<zone
+							startSamplePos="0"
+							endSamplePos="294440" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="62"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D4.wav"
+						transpose="-2"
+						cents="3">
+						<zone
+							startSamplePos="0"
+							endSamplePos="214358" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="63"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D#4.wav"
+						transpose="-3"
+						cents="-3">
+						<zone
+							startSamplePos="0"
+							endSamplePos="358354" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="64"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/E4.wav"
+						transpose="-4"
+						cents="1">
+						<zone
+							startSamplePos="0"
+							endSamplePos="328535" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="65"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F4.wav"
+						transpose="-5"
+						cents="1">
+						<zone
+							startSamplePos="0"
+							endSamplePos="461583" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="66"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F#4.wav"
+						transpose="-6"
+						cents="4">
+						<zone
+							startSamplePos="0"
+							endSamplePos="347573" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="67"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G4.wav"
+						transpose="-7"
+						cents="-2">
+						<zone
+							startSamplePos="0"
+							endSamplePos="400300" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="68"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G#4.wav"
+						transpose="-8"
+						cents="-2">
+						<zone
+							startSamplePos="0"
+							endSamplePos="371362" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="69"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A4.wav"
+						transpose="-9"
+						cents="2">
+						<zone
+							startSamplePos="0"
+							endSamplePos="400313" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="70"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A#4.wav"
+						transpose="-10"
+						cents="3">
+						<zone
+							startSamplePos="0"
+							endSamplePos="543730" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="71"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/B4.wav"
+						transpose="-11"
+						cents="5">
+						<zone
+							startSamplePos="0"
+							endSamplePos="423399" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="72"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C5.wav"
+						transpose="-12"
+						cents="7">
+						<zone
+							startSamplePos="0"
+							endSamplePos="240522" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="73"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C#5.wav"
+						transpose="-13"
+						cents="-2">
+						<zone
+							startSamplePos="0"
+							endSamplePos="331974" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="74"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D5.wav"
+						transpose="-14"
+						cents="1">
+						<zone
+							startSamplePos="0"
+							endSamplePos="286538" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="75"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D#5.wav"
+						transpose="-15"
+						cents="13">
+						<zone
+							startSamplePos="0"
+							endSamplePos="276115" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="76"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/E5.wav"
+						transpose="-16"
+						cents="2">
+						<zone
+							startSamplePos="0"
+							endSamplePos="278276" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="77"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F5.wav"
+						transpose="-17">
+						<zone
+							startSamplePos="0"
+							endSamplePos="454683" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="78"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F#5.wav"
+						transpose="-18"
+						cents="-5">
+						<zone
+							startSamplePos="0"
+							endSamplePos="269494" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="79"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G5.wav"
+						transpose="-19">
+						<zone
+							startSamplePos="0"
+							endSamplePos="235756" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="80"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G#5.wav"
+						transpose="-20"
+						cents="-6">
+						<zone
+							startSamplePos="0"
+							endSamplePos="310168" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="81"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A5.wav"
+						transpose="-21"
+						cents="-4">
+						<zone
+							startSamplePos="0"
+							endSamplePos="287067" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="82"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A#5.wav"
+						transpose="-22"
+						cents="-4">
+						<zone
+							startSamplePos="0"
+							endSamplePos="371305" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="83"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/B5.wav"
+						transpose="-23">
+						<zone
+							startSamplePos="0"
+							endSamplePos="386414" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="84"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C6.wav"
+						transpose="-24"
+						cents="-3">
+						<zone
+							startSamplePos="0"
+							endSamplePos="244951" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="85"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C#6.wav"
+						transpose="-25"
+						cents="-3">
+						<zone
+							startSamplePos="0"
+							endSamplePos="308763" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="86"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D6.wav"
+						transpose="-26"
+						cents="-3">
+						<zone
+							startSamplePos="0"
+							endSamplePos="241943" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="87"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D#6.wav"
+						transpose="-27"
+						cents="5">
+						<zone
+							startSamplePos="0"
+							endSamplePos="270181" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="88"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/E6.wav"
+						transpose="-28"
+						cents="-4">
+						<zone
+							startSamplePos="0"
+							endSamplePos="246881" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="89"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F6.wav"
+						transpose="-29"
+						cents="-2">
+						<zone
+							startSamplePos="0"
+							endSamplePos="262874" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="90"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F#6.wav"
+						transpose="-30"
+						cents="-3">
+						<zone
+							startSamplePos="0"
+							endSamplePos="283778" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="91"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G6.wav"
+						transpose="-31"
+						cents="-8">
+						<zone
+							startSamplePos="0"
+							endSamplePos="174545" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="92"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G#6.wav"
+						transpose="-32"
+						cents="-6">
+						<zone
+							startSamplePos="0"
+							endSamplePos="195296" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="93"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A6.wav"
+						transpose="-33"
+						cents="-9">
+						<zone
+							startSamplePos="0"
+							endSamplePos="307930" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="94"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A#6.wav"
+						transpose="-34"
+						cents="-12">
+						<zone
+							startSamplePos="0"
+							endSamplePos="171688" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="95"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/B6.wav"
+						transpose="-35"
+						cents="-8">
+						<zone
+							startSamplePos="0"
+							endSamplePos="219753" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="96"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C7.wav"
+						transpose="-36"
+						cents="-13">
+						<zone
+							startSamplePos="0"
+							endSamplePos="235727" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="97"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/C#7.wav"
+						transpose="-37"
+						cents="-14">
+						<zone
+							startSamplePos="0"
+							endSamplePos="272368" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="98"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D7.wav"
+						transpose="-38"
+						cents="-16">
+						<zone
+							startSamplePos="0"
+							endSamplePos="86648" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="99"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/D#7.wav"
+						transpose="-39"
+						cents="-16">
+						<zone
+							startSamplePos="0"
+							endSamplePos="265403" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="100"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/E7.wav"
+						transpose="-40"
+						cents="-20">
+						<zone
+							startSamplePos="0"
+							endSamplePos="104154" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="101"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F7.wav"
+						transpose="-41"
+						cents="-18">
+						<zone
+							startSamplePos="0"
+							endSamplePos="85554" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="102"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/F#7.wav"
+						transpose="-42"
+						cents="-24">
+						<zone
+							startSamplePos="0"
+							endSamplePos="122173" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="103"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G7.wav"
+						transpose="-43"
+						cents="-30">
+						<zone
+							startSamplePos="0"
+							endSamplePos="100330" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="104"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/G#7.wav"
+						transpose="-44"
+						cents="-38">
+						<zone
+							startSamplePos="0"
+							endSamplePos="113675" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="105"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A7.wav"
+						transpose="-45"
+						cents="-37">
+						<zone
+							startSamplePos="0"
+							endSamplePos="145553" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="106"
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/A#7.wav"
+						transpose="-46"
+						cents="-29">
+						<zone
+							startSamplePos="0"
+							endSamplePos="82824" />
+					</sampleRange>
+					<sampleRange
+						fileName="SAMPLES/MULTISAMPLE/Borzoni/B7.wav"
+						transpose="-47"
+						cents="-39">
+						<zone
+							startSamplePos="0"
+							endSamplePos="85698" />
+					</sampleRange>
+				</sampleRanges>
+			</osc1>
+			<osc2
+				type="square"
+				transpose="0"
+				cents="0"
+				retrigPhase="-1" />
+			<lfo1 type="triangle" syncType="0" syncLevel="0" />
+			<lfo2 type="triangle" />
+			<unison num="1" detune="8" spread="0" />
+			<delay
+				pingPong="1"
+				analog="0"
+				syncType="0"
+				syncLevel="7" />
+			<compressor
+				syncType="0"
+				syncLevel="6"
+				attack="327244"
+				release="936" />
+			<modKnobs>
+				<modKnob controlsParam="pan" />
+				<modKnob controlsParam="volumePostFX" />
+				<modKnob controlsParam="lpfResonance" />
+				<modKnob controlsParam="lpfFrequency" />
+				<modKnob controlsParam="env1Release" />
+				<modKnob controlsParam="env1Attack" />
+				<modKnob controlsParam="delayFeedback" />
+				<modKnob controlsParam="delayRate" />
+				<modKnob controlsParam="reverbAmount" />
+				<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+				<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+				<modKnob controlsParam="lfo1Rate" />
+				<modKnob controlsParam="portamento" />
+				<modKnob controlsParam="stutterRate" />
+				<modKnob controlsParam="bitcrushAmount" />
+				<modKnob controlsParam="sampleRateReduction" />
+			</modKnobs>
+		</sound>
+	</instruments>
+	<sections>
+		<section id="0" numRepeats="0" />
+		<section id="1" numRepeats="0" />
+		<section id="2" numRepeats="0" />
+		<section id="3" numRepeats="0" />
+		<section id="4" numRepeats="0" />
+		<section id="5" numRepeats="0" />
+		<section id="6" numRepeats="0" />
+		<section id="7" numRepeats="0" />
+		<section id="8" numRepeats="0" />
+		<section id="9" numRepeats="0" />
+		<section id="10" numRepeats="0" />
+		<section id="11" numRepeats="0" />
+	</sections>
+	<sessionClips>
+		<instrumentClip
+			inKeyMode="1"
+			yScroll="39"
+			keyboardLayout="0"
+			yScrollKeyboard="50"
+			keyboardRowInterval="5"
+			drumsScrollOffset="0"
+			drumsEdgeSize="4"
+			inKeyScrollOffset="21"
+			inKeyRowInterval="3"
+			instrumentPresetName="Borzoni Piano"
+			instrumentPresetFolder="SYNTHS"
+			isPlaying="1"
+			isSoloing="0"
+			isArmedForRecording="1"
+			length="30720"
+			colourOffset="-48"
+			section="0"
+			beingEdited="1">
+			<soundParams
+				arpeggiatorGate="0x00000000"
+				portamento="0x80000000"
+				compressorShape="0xDC28F5B2"
+				oscAVolume="0x7FFFFFFF"
+				oscAPulseWidth="0x00000000"
+				oscAWavetablePosition="0x00000000"
+				oscBVolume="0x80000000"
+				oscBPulseWidth="0x00000000"
+				oscBWavetablePosition="0x00000000"
+				noiseVolume="0x80000000"
+				volume="0x4CCCCCA8"
+				pan="0x00000000"
+				waveFold="0x80000000"
+				lpfFrequency="0x7FFFFFFF"
+				lpfResonance="0x80000000"
+				lpfMorph="0x80000000"
+				hpfFrequency="0x80000000"
+				hpfResonance="0x80000000"
+				hpfMorph="0x80000000"
+				lfo1Rate="0x1999997E"
+				lfo2Rate="0x00000000"
+				modulator1Amount="0x80000000"
+				modulator1Feedback="0x80000000"
+				modulator2Amount="0x80000000"
+				modulator2Feedback="0x80000000"
+				carrier1Feedback="0x80000000"
+				carrier2Feedback="0x80000000"
+				modFXRate="0x00000000"
+				modFXDepth="0x00000000"
+				delayRate="0x00000000"
+				delayFeedback="0x80000000"
+				reverbAmount="0x80000000"
+				arpeggiatorRate="0x00000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x80000000"
+				bitCrush="0x80000000"
+				modFXOffset="0x00000000"
+				modFXFeedback="0x00000000">
+				<envelope1
+					attack="0x80000000"
+					decay="0xE6666654"
+					sustain="0x7FFFFFFF"
+					release="0x80000000" />
+				<envelope2
+					attack="0xE6666654"
+					decay="0xE6666654"
+					sustain="0xFFFFFFE9"
+					release="0xE6666654" />
+				<patchCables>
+					<patchCable
+						source="velocity"
+						destination="volume"
+						amount="0x3FFFFFE8" />
+					<patchCable
+						source="aftertouch"
+						destination="volume"
+						amount="0x2A3D7094" />
+					<patchCable
+						source="y"
+						destination="lpfFrequency"
+						amount="0x19999990" />
+				</patchCables>
+				<equalizer
+					bass="0x00000000"
+					treble="0x00000000"
+					bassFrequency="0x00000000"
+					trebleFrequency="0x00000000" />
+			</soundParams>
+			<noteRows>
+				<noteRow
+					y="53" />
+				<noteRow
+					y="71"
+					noteDataWithLift="0x00000300000000C1404014000007800000010C40401400001B000000009B40401400001F80000002A340401400003300000000BB404014000037800000018740401400004B000000012840401400004F800000012140401400006300000000B54040140000678000000111404014" />
+				<noteRow
+					y="72"
+					noteDataWithLift="0x00002580000002C440401400002D00000000EC40401400003D8000000169404014000043800000018C404014000055800000014240401400005D00000000B040401400006D800000014240401400007500000000BA404014" />
+				<noteRow
+					y="74"
+					noteDataWithLift="0x00000480000001C940401400000A800000020540401400001080000001AE40401400001C80000001BE404014000034800000018740401400004C80000001E4404014000064800000017F404014" />
+				<noteRow
+					y="76"
+					noteDataWithLift="0x00000D80000001924040140000150000000090404014" />
+				<noteRow
+					y="77" />
+				<noteRow
+					y="79"
+					noteDataWithLift="0x0000000000000114404014000006000000015B4040140000120000000166404014000018000000013F40401400001E0000000165404014000028800000023140401400003000000001FE4040140000360000000139404014000040800000016F404014000048000000012340401400004E000000017B404014000058800000015940401400006000000001334040140000660000000118404014000070800000017F404014" />
+				<noteRow
+					y="81" />
+				<noteRow
+					y="83" />
+				<noteRow
+					y="84"
+					noteDataWithLift="0x000022800000030C40401400002A00000001E340401400003A800000017F40401400004200000000F2404014000052800000015340401400005A000000010240401400006A80000000E0404014000072000000011D404014" />
+			</noteRows>
+		</instrumentClip>
+	</sessionClips>
+</song>

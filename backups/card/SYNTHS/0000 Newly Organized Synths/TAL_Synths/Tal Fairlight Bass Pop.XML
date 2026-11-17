@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.0.3-alpha"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="none">
+	<osc1
+		type="sample"
+		loopMode="0"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="24"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-024--c0.wav"
+				transpose="36"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="77118" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="25"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-025--c#0.wav"
+				transpose="35"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="74538" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="26"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-026--d0.wav"
+				transpose="34"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="71349" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="27"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-027--d#0.wav"
+				transpose="33"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="69166" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="28"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-028--e0.wav"
+				transpose="32"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="67342" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="29"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-029--f0.wav"
+				transpose="31"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="79540" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="30"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-030--f#0.wav"
+				transpose="30"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="71803" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="31"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-031--g0.wav"
+				transpose="29"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="70271" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="32"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-032--g#0.wav"
+				transpose="28"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="71052" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="33"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-033--a0.wav"
+				transpose="27"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="68825" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="34"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-034--a#0.wav"
+				transpose="26"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="71247" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-035--h0.wav"
+				transpose="25"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="66760" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="36"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-036--c1.wav"
+				transpose="24"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="68963" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-037--c#1.wav"
+				transpose="23"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="64905" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-038--d1.wav"
+				transpose="22"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="68923" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="39"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-039--d#1.wav"
+				transpose="21"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="66511" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-040--e1.wav"
+				transpose="20"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="64695" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-041--f1.wav"
+				transpose="19"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="71176" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-042--f#1.wav"
+				transpose="18"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="66417" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-043--g1.wav"
+				transpose="17"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="65213" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-044--g#1.wav"
+				transpose="16"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="63883" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="45"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-045--a1.wav"
+				transpose="15"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="65371" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-046--a#1.wav"
+				transpose="14"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="66715" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-047--h1.wav"
+				transpose="13"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="61005" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="48"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-048--c2.wav"
+				transpose="12"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="65929" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-049--c#2.wav"
+				transpose="11"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="62892" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-050--d2.wav"
+				transpose="10"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="60601" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-051--d#2.wav"
+				transpose="9"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="62345" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-052--e2.wav"
+				transpose="8"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="61586" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-053--f2.wav"
+				transpose="7"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="64861" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-054--f#2.wav"
+				transpose="6"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="59912" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-055--g2.wav"
+				transpose="5"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="58106" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-056--g#2.wav"
+				transpose="4"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="61531" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="57"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-057--a2.wav"
+				transpose="3"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="60421" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-058--a#2.wav"
+				transpose="2"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="60767" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-059--h2.wav"
+				transpose="1"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="58822" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="60"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-060--c3.wav"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="59971" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-061--c#3.wav"
+				transpose="-1"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="58024" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-062--d3.wav"
+				transpose="-2"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="56731" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-063--d#3.wav"
+				transpose="-3"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="58092" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-064--e3.wav"
+				transpose="-4"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="55893" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-065--f3.wav"
+				transpose="-5"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="60344" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-066--f#3.wav"
+				transpose="-6"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="56631" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-067--g3.wav"
+				transpose="-7"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="54688" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-068--g#3.wav"
+				transpose="-8"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="57494" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="69"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-069--a3.wav"
+				transpose="-9"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="55800" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-070--a#3.wav"
+				transpose="-10"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="55979" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-071--h3.wav"
+				transpose="-11"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="55295" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="72"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-072--c4.wav"
+				transpose="-12"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="53913" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Fairlight Bass pop/tal2-01-Fairlight Bass pop-073--c#4.wav"
+				transpose="-13"
+				cents="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="53911" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="1" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0x30000000"
+		pan="0x00000000"
+		lpfFrequency="0x7FFFFFD2"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x26000000"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0xC7AE146E"
+		modFXDepth="0xAE147AD9"
+		delayRate="0xF0000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0x80000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x1EB851CF">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x8A000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

@@ -1,0 +1,1233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.0.3-alpha"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="none">
+	<osc1
+		type="sample"
+		loopMode="2"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="5"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-005--f-2.wav"
+				transpose="55">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262886"
+					startLoopPos="230636"
+					endLoopPos="238707" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="6"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-006--f#-2.wav"
+				transpose="54">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263409"
+					startLoopPos="230141"
+					endLoopPos="237760" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="7"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-007--g-2.wav"
+				transpose="53">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263041"
+					startLoopPos="231595"
+					endLoopPos="238786" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="8"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-008--g#-2.wav"
+				transpose="52">
+				<zone
+					startSamplePos="0"
+					endSamplePos="261870"
+					startLoopPos="227970"
+					endLoopPos="234755" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="9"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-009--a-2.wav"
+				transpose="51">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263125"
+					startLoopPos="231909"
+					endLoopPos="238301" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="10"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-010--a#-2.wav"
+				transpose="50">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263528"
+					startLoopPos="230968"
+					endLoopPos="236986" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="11"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-011--h-2.wav"
+				transpose="49">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262978"
+					startLoopPos="231711"
+					endLoopPos="237408" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="12"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-012--c-1.wav"
+				transpose="48">
+				<zone
+					startSamplePos="0"
+					endSamplePos="261708"
+					startLoopPos="229449"
+					endLoopPos="234828" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="13"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-013--c#-1.wav"
+				transpose="47">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262233"
+					startLoopPos="231801"
+					endLoopPos="241953" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="14"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-014--d-1.wav"
+				transpose="46">
+				<zone
+					startSamplePos="0"
+					endSamplePos="261936"
+					startLoopPos="230760"
+					endLoopPos="240333" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="15"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-015--d#-1.wav"
+				transpose="45">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262995"
+					startLoopPos="231345"
+					endLoopPos="240382" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="16"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-016--e-1.wav"
+				transpose="44">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263219"
+					startLoopPos="231192"
+					endLoopPos="239725" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="17"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-017--f-1.wav"
+				transpose="43">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262548"
+					startLoopPos="230311"
+					endLoopPos="238367" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="18"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-018--f#-1.wav"
+				transpose="42">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263034"
+					startLoopPos="230732"
+					endLoopPos="238318" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="19"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-019--g-1.wav"
+				transpose="41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262656"
+					startLoopPos="229370"
+					endLoopPos="236575" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="20"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-020--g#-1.wav"
+				transpose="40">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263463"
+					startLoopPos="230082"
+					endLoopPos="236868" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="21"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-021--a-1.wav"
+				transpose="39">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262794"
+					startLoopPos="229988"
+					endLoopPos="236395" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="22"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-022--a#-1.wav"
+				transpose="38">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263198"
+					startLoopPos="231738"
+					endLoopPos="237767" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="23"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-023--h-1.wav"
+				transpose="37">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263516"
+					startLoopPos="231341"
+					endLoopPos="237029" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="24"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-024--c0.wav"
+				transpose="36">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263387"
+					startLoopPos="231119"
+					endLoopPos="236494" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="25"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-025--c#0.wav"
+				transpose="35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263237"
+					startLoopPos="231474"
+					endLoopPos="239089" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="26"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-026--d0.wav"
+				transpose="34">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263435"
+					startLoopPos="231717"
+					endLoopPos="238899" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="27"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-027--d#0.wav"
+				transpose="33">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263368"
+					startLoopPos="231683"
+					endLoopPos="238468" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="28"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-028--e0.wav"
+				transpose="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263530"
+					startLoopPos="231495"
+					endLoopPos="238971" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="29"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-029--f0.wav"
+				transpose="31">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263321"
+					startLoopPos="231577"
+					endLoopPos="237622" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="30"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-030--f#0.wav"
+				transpose="30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263298"
+					startLoopPos="231918"
+					endLoopPos="237624" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="31"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-031--g0.wav"
+				transpose="29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262653"
+					startLoopPos="231969"
+					endLoopPos="237345" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="32"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-032--g#0.wav"
+				transpose="28">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263167"
+					startLoopPos="231644"
+					endLoopPos="238426" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="33"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-033--a0.wav"
+				transpose="27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262886"
+					startLoopPos="231689"
+					endLoopPos="238087" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="34"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-034--a#0.wav"
+				transpose="26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263325"
+					startLoopPos="230813"
+					endLoopPos="236845" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-035--h0.wav"
+				transpose="25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263503"
+					startLoopPos="231407"
+					endLoopPos="237134" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="36"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-036--c1.wav"
+				transpose="24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263499"
+					startLoopPos="231915"
+					endLoopPos="237306" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-037--c#1.wav"
+				transpose="23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263351"
+					startLoopPos="232006"
+					endLoopPos="238324" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-038--d1.wav"
+				transpose="22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263549"
+					startLoopPos="231789"
+					endLoopPos="237781" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="39"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-039--d#1.wav"
+				transpose="21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263440"
+					startLoopPos="231501"
+					endLoopPos="237152" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-040--e1.wav"
+				transpose="20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263423"
+					startLoopPos="231414"
+					endLoopPos="236746" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-041--f1.wav"
+				transpose="19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263459"
+					startLoopPos="231749"
+					endLoopPos="238293" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-042--f#1.wav"
+				transpose="18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263403"
+					startLoopPos="231800"
+					endLoopPos="237492" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-043--g1.wav"
+				transpose="17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263466"
+					startLoopPos="231879" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-044--g#1.wav"
+				transpose="16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263434"
+					startLoopPos="230891"
+					endLoopPos="236818" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="45"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-045--a1.wav"
+				transpose="15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263491"
+					startLoopPos="231506"
+					endLoopPos="237104" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-046--a#1.wav"
+				transpose="14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263350"
+					startLoopPos="230155"
+					endLoopPos="235816" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-047--h1.wav"
+				transpose="13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263507"
+					startLoopPos="215267"
+					endLoopPos="222037" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="48"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-048--c2.wav"
+				transpose="12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263628"
+					startLoopPos="231946"
+					endLoopPos="244704" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-049--c#2.wav"
+				transpose="11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263656"
+					startLoopPos="231905"
+					endLoopPos="237619" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-050--d2.wav"
+				transpose="10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="259009"
+					startLoopPos="231737" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-051--d#2.wav"
+				transpose="9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263432"
+					startLoopPos="231918"
+					endLoopPos="237579" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-052--e2.wav"
+				transpose="8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263474"
+					startLoopPos="231634"
+					endLoopPos="236980" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-053--f2.wav"
+				transpose="7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263651"
+					startLoopPos="232010"
+					endLoopPos="237554" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-054--f#2.wav"
+				transpose="6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263489"
+					startLoopPos="231619"
+					endLoopPos="237329" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-055--g2.wav"
+				transpose="5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263532"
+					startLoopPos="231660"
+					endLoopPos="237268" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-056--g#2.wav"
+				transpose="4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263534"
+					startLoopPos="231983"
+					endLoopPos="237490" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="57"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-057--a2.wav"
+				transpose="3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263551"
+					startLoopPos="231958"
+					endLoopPos="237556" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-058--a#2.wav"
+				transpose="2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263640"
+					startLoopPos="231284"
+					endLoopPos="238262" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-059--h2.wav"
+				transpose="1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263585"
+					startLoopPos="231907"
+					endLoopPos="237247" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="60"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-060--c3.wav">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263631"
+					startLoopPos="231848"
+					endLoopPos="237224" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-061--c#3.wav"
+				transpose="-1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263671"
+					startLoopPos="231947"
+					endLoopPos="237359" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-062--d3.wav"
+				transpose="-2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="249230"
+					startLoopPos="229609" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-063--d#3.wav"
+				transpose="-3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263651"
+					startLoopPos="231921" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-064--e3.wav"
+				transpose="-4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263539"
+					startLoopPos="232017"
+					endLoopPos="237348" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-065--f3.wav"
+				transpose="-5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="252645"
+					startLoopPos="231992" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-066--f#3.wav"
+				transpose="-6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263593"
+					startLoopPos="231700"
+					endLoopPos="237178" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-067--g3.wav"
+				transpose="-7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263587"
+					startLoopPos="231943"
+					endLoopPos="245522" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-068--g#3.wav"
+				transpose="-8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="258197"
+					startLoopPos="231936" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="69"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-069--a3.wav"
+				transpose="-9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="259821"
+					startLoopPos="231952" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-070--a#3.wav"
+				transpose="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263485"
+					startLoopPos="229247" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-071--h3.wav"
+				transpose="-11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263639"
+					startLoopPos="231392"
+					endLoopPos="236737" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="72"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-072--c4.wav"
+				transpose="-12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="262342"
+					startLoopPos="231998" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-073--c#4.wav"
+				transpose="-13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="259704"
+					startLoopPos="229782" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="74"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-074--d4.wav"
+				transpose="-14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="259794"
+					startLoopPos="231720" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="75"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-075--d#4.wav"
+				transpose="-15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="259175"
+					startLoopPos="231958" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-076--e4.wav"
+				transpose="-16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="257149"
+					startLoopPos="231996" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="77"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-077--f4.wav"
+				transpose="-17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="255410"
+					startLoopPos="231915" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="78"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-078--f#4.wav"
+				transpose="-18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="254193"
+					startLoopPos="231908" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="79"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-079--g4.wav"
+				transpose="-19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="252332"
+					startLoopPos="231967" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-080--g#4.wav"
+				transpose="-20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="252185"
+					startLoopPos="231905" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="81"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-081--a4.wav"
+				transpose="-21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="250867"
+					startLoopPos="232022" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-082--a#4.wav"
+				transpose="-22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="249218"
+					startLoopPos="231998" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-083--h4.wav"
+				transpose="-23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="249927"
+					startLoopPos="231977" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="84"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-084--c5.wav"
+				transpose="-24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="248068"
+					startLoopPos="231887" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="85"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-085--c#5.wav"
+				transpose="-25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263669"
+					startLoopPos="231866"
+					endLoopPos="247058" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="86"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-086--d5.wav"
+				transpose="-26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="260177"
+					startLoopPos="232017" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="87"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-087--d#5.wav"
+				transpose="-27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263658"
+					startLoopPos="230963"
+					endLoopPos="244214" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="88"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-088--e5.wav"
+				transpose="-28">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263662"
+					startLoopPos="232023"
+					endLoopPos="243796" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="89"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-089--f5.wav"
+				transpose="-29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263667"
+					startLoopPos="231966"
+					endLoopPos="243399" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="90"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-090--f#5.wav"
+				transpose="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263652"
+					startLoopPos="232025"
+					endLoopPos="242754" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="91"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-091--g5.wav"
+				transpose="-31">
+				<zone
+					startSamplePos="0"
+					endSamplePos="252942"
+					startLoopPos="232017" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="92"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-092--g#5.wav"
+				transpose="-32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263667"
+					startLoopPos="231986"
+					endLoopPos="241969" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="93"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-093--a5.wav"
+				transpose="-33">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263652"
+					startLoopPos="231959"
+					endLoopPos="241183" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="94"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-094--a#5.wav"
+				transpose="-34">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263673"
+					startLoopPos="231982"
+					endLoopPos="240597" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="95"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-095--h5.wav"
+				transpose="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263667"
+					startLoopPos="232010"
+					endLoopPos="240182" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="96"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-096--c6.wav"
+				transpose="-36">
+				<zone
+					startSamplePos="0"
+					endSamplePos="255342"
+					startLoopPos="232028" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="97"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-097--c#6.wav"
+				transpose="-37">
+				<zone
+					startSamplePos="0"
+					endSamplePos="253776"
+					startLoopPos="231948" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="98"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-098--d6.wav"
+				transpose="-38">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263662"
+					startLoopPos="232013"
+					endLoopPos="238917" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="99"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-099--d#6.wav"
+				transpose="-39">
+				<zone
+					startSamplePos="0"
+					endSamplePos="251286"
+					startLoopPos="231973" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="100"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-100--e6.wav"
+				transpose="-40">
+				<zone
+					startSamplePos="0"
+					endSamplePos="256438"
+					startLoopPos="232019" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="101"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-101--f6.wav"
+				transpose="-41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263674"
+					startLoopPos="232014"
+					endLoopPos="237698" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="102"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-102--f#6.wav"
+				transpose="-42">
+				<zone
+					startSamplePos="0"
+					endSamplePos="259377"
+					startLoopPos="232023" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="103"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-103--g6.wav"
+				transpose="-43">
+				<zone
+					startSamplePos="0"
+					endSamplePos="257982"
+					startLoopPos="232027" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="104"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-104--g#6.wav"
+				transpose="-44">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263668"
+					startLoopPos="231996"
+					endLoopPos="241707" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="105"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-105--a6.wav"
+				transpose="-45">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263672"
+					startLoopPos="232032"
+					endLoopPos="241200" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="106"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-106--a#6.wav"
+				transpose="-46">
+				<zone
+					startSamplePos="0"
+					endSamplePos="249434"
+					startLoopPos="232026" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="107"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-107--h6.wav"
+				transpose="-47">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263669"
+					startLoopPos="232018"
+					endLoopPos="244406" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="108"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-108--c7.wav"
+				transpose="-48">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263665"
+					startLoopPos="232031"
+					endLoopPos="239789" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="109"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-109--c#7.wav"
+				transpose="-49">
+				<zone
+					startSamplePos="0"
+					endSamplePos="254013"
+					startLoopPos="232012" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="110"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-110--d7.wav"
+				transpose="-50">
+				<zone
+					startSamplePos="0"
+					endSamplePos="256293"
+					startLoopPos="232023" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="111"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-111--d#7.wav"
+				transpose="-51">
+				<zone
+					startSamplePos="0"
+					endSamplePos="257980"
+					startLoopPos="232027" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="112"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-112--e7.wav"
+				transpose="-52">
+				<zone
+					startSamplePos="0"
+					endSamplePos="256712"
+					startLoopPos="232028" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="113"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-113--f7.wav"
+				transpose="-53">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263671"
+					startLoopPos="232024"
+					endLoopPos="243565" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="114"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-114--f#7.wav"
+				transpose="-54">
+				<zone
+					startSamplePos="0"
+					endSamplePos="248146"
+					startLoopPos="231731" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="115"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-115--g7.wav"
+				transpose="-55">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263674"
+					startLoopPos="232009"
+					endLoopPos="247452" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="116"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-116--g#7.wav"
+				transpose="-56">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263673"
+					startLoopPos="232026"
+					endLoopPos="239350" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="117"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-117--a7.wav"
+				transpose="-57">
+				<zone
+					startSamplePos="0"
+					endSamplePos="259613"
+					startLoopPos="232028" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="118"
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-118--a#7.wav"
+				transpose="-58">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263671"
+					startLoopPos="232026"
+					endLoopPos="247255" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/TAL multisamples/SQ piano/TAL-14-TAL SQpiano-119--h7.wav"
+				transpose="-59">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263674"
+					startLoopPos="230874"
+					endLoopPos="241066" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="1" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0xE8000000"
+		pan="0x1E000000"
+		lpfFrequency="0x4CCCCCA8"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x1999997E"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0x00000000"
+		modFXDepth="0x00000000"
+		delayRate="0x00000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0xEC000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x00000000">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x42000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="velocity"
+				destination="lpfFrequency"
+				amount="0x19999990" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

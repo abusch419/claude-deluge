@@ -1,0 +1,858 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<firmwareVersion>3.0.0-alpha</firmwareVersion>
+<earliestCompatibleFirmware>2.1.0</earliestCompatibleFirmware>
+<sound>
+	<osc1>
+		<type>sample</type>
+		<loopMode>2</loopMode>
+		<reversed>0</reversed>
+		<timeStretchEnable>0</timeStretchEnable>
+		<timeStretchAmount>0</timeStretchAmount>
+		<sampleRanges>
+			<sampleRange>
+				<rangeTopNote>23</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-A-1-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>177844</endSamplePos>
+					<startLoopPos>31322</startLoopPos>
+					<endLoopPos>93787</endLoopPos>
+				</zone>
+				<transpose>39</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>27</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-C#0-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>188374</endSamplePos>
+					<startLoopPos>33118</startLoopPos>
+					<endLoopPos>101739</endLoopPos>
+				</zone>
+				<transpose>35</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>31</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-F0-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>188892</endSamplePos>
+					<startLoopPos>32026</startLoopPos>
+					<endLoopPos>100588</endLoopPos>
+				</zone>
+				<transpose>31</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>35</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-A0-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>178709</endSamplePos>
+					<startLoopPos>30519</startLoopPos>
+					<endLoopPos>95320</endLoopPos>
+				</zone>
+				<transpose>27</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>39</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-C#1-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>189041</endSamplePos>
+					<startLoopPos>36262</startLoopPos>
+					<endLoopPos>101643</endLoopPos>
+				</zone>
+				<transpose>23</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>43</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-F1-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>188537</endSamplePos>
+					<startLoopPos>35803</startLoopPos>
+					<endLoopPos>99767</endLoopPos>
+				</zone>
+				<transpose>19</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>47</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-A1-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>189323</endSamplePos>
+					<startLoopPos>32873</startLoopPos>
+					<endLoopPos>96009</endLoopPos>
+				</zone>
+				<transpose>15</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>51</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-C#2-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>178730</endSamplePos>
+					<startLoopPos>32273</startLoopPos>
+					<endLoopPos>91884</endLoopPos>
+				</zone>
+				<transpose>11</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>55</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-F2-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>188495</endSamplePos>
+					<startLoopPos>32656</startLoopPos>
+					<endLoopPos>96060</endLoopPos>
+				</zone>
+				<transpose>7</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>59</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-A2-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>188985</endSamplePos>
+					<startLoopPos>31519</startLoopPos>
+					<endLoopPos>96807</endLoopPos>
+				</zone>
+				<transpose>3</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>63</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-C#3-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>188470</endSamplePos>
+					<startLoopPos>31220</startLoopPos>
+					<endLoopPos>94592</endLoopPos>
+				</zone>
+				<transpose>-1</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>67</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-F3-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>188083</endSamplePos>
+					<startLoopPos>31595</startLoopPos>
+					<endLoopPos>102756</endLoopPos>
+				</zone>
+				<transpose>-5</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>71</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-A3-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>187845</endSamplePos>
+					<startLoopPos>31193</startLoopPos>
+					<endLoopPos>97852</endLoopPos>
+				</zone>
+				<transpose>-9</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>75</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-C#4-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>187846</endSamplePos>
+					<startLoopPos>31862</startLoopPos>
+					<endLoopPos>98134</endLoopPos>
+				</zone>
+				<transpose>-13</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>79</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-F4-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>187231</endSamplePos>
+					<startLoopPos>30897</startLoopPos>
+					<endLoopPos>99261</endLoopPos>
+				</zone>
+				<transpose>-17</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>83</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-A4-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>176117</endSamplePos>
+					<startLoopPos>31495</startLoopPos>
+					<endLoopPos>91538</endLoopPos>
+				</zone>
+				<transpose>-21</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>87</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-C#5-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>174999</endSamplePos>
+					<startLoopPos>31841</startLoopPos>
+					<endLoopPos>92585</endLoopPos>
+				</zone>
+				<transpose>-25</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>91</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-F5-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>183948</endSamplePos>
+					<startLoopPos>31941</startLoopPos>
+					<endLoopPos>93465</endLoopPos>
+				</zone>
+				<transpose>-29</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>94</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-A5-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>183194</endSamplePos>
+					<startLoopPos>30442</startLoopPos>
+					<endLoopPos>97217</endLoopPos>
+				</zone>
+				<transpose>-33</transpose>
+			</sampleRange>
+			<sampleRange>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/1/Demon Arp-C6-20.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>181929</endSamplePos>
+					<startLoopPos>32115</startLoopPos>
+					<endLoopPos>95732</endLoopPos>
+				</zone>
+				<transpose>-36</transpose>
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2>
+		<type>sample</type>
+		<loopMode>2</loopMode>
+		<reversed>0</reversed>
+		<timeStretchEnable>0</timeStretchEnable>
+		<timeStretchAmount>0</timeStretchAmount>
+		<sampleRanges>
+			<sampleRange>
+				<rangeTopNote>25</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-A-1-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>180108</endSamplePos>
+					<startLoopPos>31027</startLoopPos>
+					<endLoopPos>93481</endLoopPos>
+				</zone>
+				<transpose>39</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>31</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-F0-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>180004</endSamplePos>
+					<startLoopPos>30711</startLoopPos>
+					<endLoopPos>96240</endLoopPos>
+				</zone>
+				<transpose>31</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>35</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-A0-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>180544</endSamplePos>
+					<startLoopPos>30039</startLoopPos>
+					<endLoopPos>97224</endLoopPos>
+				</zone>
+				<transpose>27</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>39</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-C#1-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>190100</endSamplePos>
+					<startLoopPos>31819</startLoopPos>
+					<endLoopPos>98458</endLoopPos>
+				</zone>
+				<transpose>23</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>43</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-F1-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>189715</endSamplePos>
+					<startLoopPos>31355</startLoopPos>
+					<endLoopPos>96815</endLoopPos>
+				</zone>
+				<transpose>19</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>47</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-A1-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>190639</endSamplePos>
+					<startLoopPos>34858</startLoopPos>
+					<endLoopPos>97982</endLoopPos>
+				</zone>
+				<transpose>15</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>51</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-C#2-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>189796</endSamplePos>
+					<startLoopPos>32155</startLoopPos>
+					<endLoopPos>102855</endLoopPos>
+				</zone>
+				<transpose>11</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>55</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-F2-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>190583</endSamplePos>
+					<startLoopPos>36681</startLoopPos>
+					<endLoopPos>102087</endLoopPos>
+				</zone>
+				<transpose>7</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>59</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-A2-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>190513</endSamplePos>
+					<startLoopPos>35378</startLoopPos>
+					<endLoopPos>102458</endLoopPos>
+				</zone>
+				<transpose>3</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>63</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-C#3-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>189843</endSamplePos>
+					<startLoopPos>32205</startLoopPos>
+					<endLoopPos>96358</endLoopPos>
+				</zone>
+				<transpose>-1</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>67</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-F3-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>180365</endSamplePos>
+					<startLoopPos>37749</startLoopPos>
+					<endLoopPos>96074</endLoopPos>
+				</zone>
+				<transpose>-5</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>71</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-A3-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>189311</endSamplePos>
+					<startLoopPos>34834</startLoopPos>
+					<endLoopPos>101682</endLoopPos>
+				</zone>
+				<transpose>-9</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>75</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-C#4-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>180347</endSamplePos>
+					<startLoopPos>32126</startLoopPos>
+					<endLoopPos>92538</endLoopPos>
+				</zone>
+				<transpose>-13</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>79</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-F4-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>189053</endSamplePos>
+					<startLoopPos>35575</startLoopPos>
+					<endLoopPos>97146</endLoopPos>
+				</zone>
+				<transpose>-17</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>83</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-A4-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>189730</endSamplePos>
+					<startLoopPos>38847</startLoopPos>
+					<endLoopPos>100423</endLoopPos>
+				</zone>
+				<transpose>-21</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>87</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-C#5-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>179785</endSamplePos>
+					<startLoopPos>30114</startLoopPos>
+					<endLoopPos>90325</endLoopPos>
+				</zone>
+				<transpose>-25</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>91</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-F5-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>189358</endSamplePos>
+					<startLoopPos>32158</startLoopPos>
+					<endLoopPos>97970</endLoopPos>
+				</zone>
+				<transpose>-29</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>94</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-A5-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>188988</endSamplePos>
+					<startLoopPos>37696</startLoopPos>
+					<endLoopPos>102214</endLoopPos>
+				</zone>
+				<transpose>-33</transpose>
+			</sampleRange>
+			<sampleRange>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Demon Arp/3/Demon Arp-C6-103.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>188365</endSamplePos>
+					<startLoopPos>33433</startLoopPos>
+					<endLoopPos>100915</endLoopPos>
+				</zone>
+				<transpose>-36</transpose>
+			</sampleRange>
+		</sampleRanges>
+	</osc2>
+	<polyphonic>legato</polyphonic>
+	<clippingAmount>0</clippingAmount>
+	<voicePriority>1</voicePriority>
+	<lfo1>
+		<type>triangle</type>
+		<syncLevel>0</syncLevel>
+	</lfo1>
+	<lfo2>
+		<type>triangle</type>
+	</lfo2>
+	<mode>subtractive</mode>
+	<unison>
+		<num>1</num>
+		<detune>8</detune>
+	</unison>
+	<compressor>
+		<syncLevel>6</syncLevel>
+		<attack>327244</attack>
+		<release>936</release>
+	</compressor>
+	<lpfMode>12dB</lpfMode>
+	<modFXType>none</modFXType>
+	<delay>
+		<pingPong>1</pingPong>
+		<analog>0</analog>
+		<syncLevel>7</syncLevel>
+	</delay>
+	<defaultParams>
+		<arpeggiatorGate>0x00000000</arpeggiatorGate>
+		<portamento>0x80000000</portamento>
+		<compressorShape>0xDC28F5B2</compressorShape>
+		<oscAVolume>0x7FFFFFFF</oscAVolume>
+		<oscAPulseWidth>0x00000000</oscAPulseWidth>
+		<oscBVolume>0x7FFFFFD2</oscBVolume>
+		<oscBPulseWidth>0x00000000</oscBPulseWidth>
+		<noiseVolume>0x80000000</noiseVolume>
+		<volume>0xF4000000</volume>
+		<pan>0x00000000</pan>
+		<lpfFrequency>0x7FFFFFD2</lpfFrequency>
+		<lpfResonance>0x80000000</lpfResonance>
+		<hpfFrequency>0x80000000</hpfFrequency>
+		<hpfResonance>0x80000000</hpfResonance>
+		<envelope1>
+			<attack>0x8A3D70A2</attack>
+			<decay>0xE6666654</decay>
+			<sustain>0x7FFFFFFF</sustain>
+			<release>0x90000000</release>
+		</envelope1>
+		<envelope2>
+			<attack>0xE6666654</attack>
+			<decay>0xE6666654</decay>
+			<sustain>0xFFFFFFE9</sustain>
+			<release>0xE6666654</release>
+		</envelope2>
+		<lfo1Rate>0x1999997E</lfo1Rate>
+		<lfo2Rate>0x00000000</lfo2Rate>
+		<modulator1Amount>0x80000000</modulator1Amount>
+		<modulator1Feedback>0x80000000</modulator1Feedback>
+		<modulator2Amount>0x80000000</modulator2Amount>
+		<modulator2Feedback>0x80000000</modulator2Feedback>
+		<carrier1Feedback>0x80000000</carrier1Feedback>
+		<carrier2Feedback>0x80000000</carrier2Feedback>
+		<modFXRate>0x00000000</modFXRate>
+		<modFXDepth>0x00000000</modFXDepth>
+		<delayRate>0x00000000</delayRate>
+		<delayFeedback>0x80000000</delayFeedback>
+		<reverbAmount>0x80000000</reverbAmount>
+		<arpeggiatorRate>0x00000000</arpeggiatorRate>
+		<patchCables>
+			<patchCable>
+				<source>velocity</source>
+				<destination>volume</destination>
+				<amount>0x3FFFFFE8</amount>
+			</patchCable>
+			<patchCable>
+				<source>velocity</source>
+				<destination>oscAVolume</destination>
+				<amount>0xC0000018</amount>
+			</patchCable>
+			<patchCable>
+				<source>velocity</source>
+				<destination>oscBVolume</destination>
+				<amount>0x3FFFFFE8</amount>
+			</patchCable>
+			<patchCable>
+				<source>random</source>
+				<destination>pitch</destination>
+				<amount>0x0147AE14</amount>
+			</patchCable>
+		</patchCables>
+		<stutterRate>0x00000000</stutterRate>
+		<sampleRateReduction>0x80000000</sampleRateReduction>
+		<bitCrush>0x80000000</bitCrush>
+		<equalizer>
+			<bass>0x051EB83A</bass>
+			<treble>0x00000000</treble>
+			<bassFrequency>0x00000000</bassFrequency>
+			<trebleFrequency>0x00000000</trebleFrequency>
+		</equalizer>
+		<modFXOffset>0x00000000</modFXOffset>
+		<modFXFeedback>0x00000000</modFXFeedback>
+	</defaultParams>
+	<arpeggiator>
+		<mode>off</mode>
+		<numOctaves>2</numOctaves>
+		<syncLevel>7</syncLevel>
+	</arpeggiator>
+	<midiKnobs>
+		<midiKnob
+			channel="15"
+			ccNumber="0"
+			relative="0"
+			controlsParam="env1Attack" />
+		<midiKnob
+			channel="15"
+			ccNumber="1"
+			relative="1"
+			controlsParam="env1Decay" />
+		<midiKnob
+			channel="15"
+			ccNumber="2"
+			relative="0"
+			controlsParam="env1Sustain" />
+		<midiKnob
+			channel="15"
+			ccNumber="3"
+			relative="0"
+			controlsParam="env1Release" />
+		<midiKnob
+			channel="15"
+			ccNumber="4"
+			relative="0"
+			controlsParam="hpfFrequency" />
+		<midiKnob
+			channel="15"
+			ccNumber="5"
+			relative="0"
+			controlsParam="hpfResonance" />
+		<midiKnob
+			channel="15"
+			ccNumber="6"
+			relative="0"
+			controlsParam="lpfResonance" />
+		<midiKnob
+			channel="15"
+			ccNumber="8"
+			relative="0"
+			controlsParam="volumePostFX" />
+		<midiKnob
+			channel="15"
+			ccNumber="9"
+			relative="0"
+			controlsParam="volumePostReverbSend"
+			patchAmountFromSource="compressor" />
+		<midiKnob
+			channel="15"
+			ccNumber="11"
+			relative="0"
+			controlsParam="lfo1Rate" />
+		<midiKnob
+			channel="15"
+			ccNumber="12"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="13"
+			relative="0"
+			controlsParam="reverbAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="14"
+			relative="0"
+			controlsParam="delayFeedback" />
+		<midiKnob
+			channel="15"
+			ccNumber="15"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="16"
+			relative="0"
+			controlsParam="env2Attack" />
+		<midiKnob
+			channel="15"
+			ccNumber="17"
+			relative="0"
+			controlsParam="env2Decay" />
+		<midiKnob
+			channel="15"
+			ccNumber="18"
+			relative="0"
+			controlsParam="env2Sustain" />
+		<midiKnob
+			channel="15"
+			ccNumber="20"
+			relative="0"
+			controlsParam="portamento" />
+		<midiKnob
+			channel="15"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscAPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="22"
+			relative="0"
+			controlsParam="noiseVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="15"
+			ccNumber="31"
+			relative="0"
+			controlsParam="modFXRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXDepth" />
+		<midiKnob
+			channel="15"
+			ccNumber="26"
+			relative="0"
+			controlsParam="arpRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="27"
+			relative="0"
+			controlsParam="arpGate" />
+		<midiKnob
+			channel="15"
+			ccNumber="28"
+			relative="1"
+			controlsParam="compressorShape" />
+		<midiKnob
+			channel="15"
+			ccNumber="29"
+			relative="0"
+			controlsParam="lfo2Rate" />
+		<midiKnob
+			channel="15"
+			ccNumber="7"
+			relative="0"
+			controlsParam="lpfFrequency" />
+		<midiKnob
+			channel="15"
+			ccNumber="24"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="24"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="56"
+			relative="1"
+			controlsParam="oscAVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="57"
+			relative="0"
+			controlsParam="oscBVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="58"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="19"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="envelope2" />
+		<midiKnob
+			channel="15"
+			ccNumber="63"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="lfo1" />
+		<midiKnob
+			channel="15"
+			ccNumber="71"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="71"
+			relative="0"
+			controlsParam="pitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="72"
+			relative="1"
+			controlsParam="pan" />
+		<midiKnob
+			channel="15"
+			ccNumber="59"
+			relative="0"
+			controlsParam="bass" />
+		<midiKnob
+			channel="15"
+			ccNumber="60"
+			relative="1"
+			controlsParam="treble" />
+		<midiKnob
+			channel="15"
+			ccNumber="61"
+			relative="0"
+			controlsParam="oscAPhaseWidth"
+			patchAmountFromSource="random" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="1"
+			ccNumber="50"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo2" />
+		<midiKnob
+			channel="15"
+			ccNumber="62"
+			relative="0"
+			controlsParam="lfo2Rate"
+			patchAmountFromSource="note" />
+		<midiKnob
+			channel="0"
+			ccNumber="1"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo1" />
+	</midiKnobs>
+	<modKnobs>
+		<modKnob>
+			<controlsParam>pan</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>volumePostFX</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lpfResonance</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lpfFrequency</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>env1Release</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>env1Attack</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>delayFeedback</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>delayRate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>reverbAmount</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>volumePostReverbSend</controlsParam>
+			<patchAmountFromSource>compressor</patchAmountFromSource>
+		</modKnob>
+		<modKnob>
+			<controlsParam>pitch</controlsParam>
+			<patchAmountFromSource>lfo1</patchAmountFromSource>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lfo1Rate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>portamento</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>stutterRate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>bitcrushAmount</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>sampleRateReduction</controlsParam>
+		</modKnob>
+	</modKnobs>
+</sound>

@@ -1,0 +1,1031 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.0.3-alpha"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="none">
+	<osc1
+		type="sample"
+		loopMode="0"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="5"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-005--f-2.wav"
+				transpose="55">
+				<zone
+					startSamplePos="0"
+					endSamplePos="792874" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="6"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-006--f#-2.wav"
+				transpose="54">
+				<zone
+					startSamplePos="0"
+					endSamplePos="789006" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="7"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-007--g-2.wav"
+				transpose="53">
+				<zone
+					startSamplePos="0"
+					endSamplePos="785138" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="8"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-008--g#-2.wav"
+				transpose="52">
+				<zone
+					startSamplePos="0"
+					endSamplePos="781269" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="9"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-009--a-2.wav"
+				transpose="51">
+				<zone
+					startSamplePos="0"
+					endSamplePos="777401" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="10"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-010--a#-2.wav"
+				transpose="50">
+				<zone
+					startSamplePos="0"
+					endSamplePos="773532" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="11"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-011--h-2.wav"
+				transpose="49">
+				<zone
+					startSamplePos="0"
+					endSamplePos="769664" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="12"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-012--c-1.wav"
+				transpose="48">
+				<zone
+					startSamplePos="0"
+					endSamplePos="765795" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="13"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-013--c#-1.wav"
+				transpose="47">
+				<zone
+					startSamplePos="0"
+					endSamplePos="761927" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="14"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-014--d-1.wav"
+				transpose="46">
+				<zone
+					startSamplePos="0"
+					endSamplePos="758059" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="15"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-015--d#-1.wav"
+				transpose="45">
+				<zone
+					startSamplePos="0"
+					endSamplePos="754190" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="16"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-016--e-1.wav"
+				transpose="44">
+				<zone
+					startSamplePos="0"
+					endSamplePos="750322" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="17"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-017--f-1.wav"
+				transpose="43">
+				<zone
+					startSamplePos="0"
+					endSamplePos="746453" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="18"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-018--f#-1.wav"
+				transpose="42">
+				<zone
+					startSamplePos="0"
+					endSamplePos="742585" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="19"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-019--g-1.wav"
+				transpose="41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="738717" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="20"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-020--g#-1.wav"
+				transpose="40">
+				<zone
+					startSamplePos="0"
+					endSamplePos="734848" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="21"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-021--a-1.wav"
+				transpose="39">
+				<zone
+					startSamplePos="0"
+					endSamplePos="730980" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="22"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-022--a#-1.wav"
+				transpose="38">
+				<zone
+					startSamplePos="0"
+					endSamplePos="727111" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="23"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-023--h-1.wav"
+				transpose="37">
+				<zone
+					startSamplePos="0"
+					endSamplePos="723243" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="24"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-024--c0.wav"
+				transpose="36">
+				<zone
+					startSamplePos="0"
+					endSamplePos="719374" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="25"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-025--c#0.wav"
+				transpose="35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="715506" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="26"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-026--d0.wav"
+				transpose="34">
+				<zone
+					startSamplePos="0"
+					endSamplePos="711638" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="27"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-027--d#0.wav"
+				transpose="33">
+				<zone
+					startSamplePos="0"
+					endSamplePos="707769" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="28"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-028--e0.wav"
+				transpose="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="703901" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="29"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-029--f0.wav"
+				transpose="31">
+				<zone
+					startSamplePos="0"
+					endSamplePos="700032" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="30"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-030--f#0.wav"
+				transpose="30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="696164" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="31"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-031--g0.wav"
+				transpose="29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="692295" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="32"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-032--g#0.wav"
+				transpose="28">
+				<zone
+					startSamplePos="0"
+					endSamplePos="688427" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="33"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-033--a0.wav"
+				transpose="27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="684559" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="34"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-034--a#0.wav"
+				transpose="26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="680690" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-035--h0.wav"
+				transpose="25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="676822" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="36"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-036--c1.wav"
+				transpose="24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="672953" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-037--c#1.wav"
+				transpose="23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="669085" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-038--d1.wav"
+				transpose="22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="665217" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="39"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-039--d#1.wav"
+				transpose="21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="661348" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-040--e1.wav"
+				transpose="20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="657480" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-041--f1.wav"
+				transpose="19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="653611" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-042--f#1.wav"
+				transpose="18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="649743" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-043--g1.wav"
+				transpose="17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="645874" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-044--g#1.wav"
+				transpose="16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="642006" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="45"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-045--a1.wav"
+				transpose="15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="638138" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-046--a#1.wav"
+				transpose="14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="634269" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-047--h1.wav"
+				transpose="13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="630401" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="48"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-048--c2.wav"
+				transpose="12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="626532" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-049--c#2.wav"
+				transpose="11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="622664" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-050--d2.wav"
+				transpose="10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="618795" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-051--d#2.wav"
+				transpose="9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="614926" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-052--e2.wav"
+				transpose="8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="611059" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-053--f2.wav"
+				transpose="7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="607190" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-054--f#2.wav"
+				transpose="6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="603322" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-055--g2.wav"
+				transpose="5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="599453" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-056--g#2.wav"
+				transpose="4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="595584" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="57"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-057--a2.wav"
+				transpose="3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="591698" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-058--a#2.wav"
+				transpose="2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="587848" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-059--h2.wav"
+				transpose="1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="583980" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="60"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-060--c3.wav">
+				<zone
+					startSamplePos="0"
+					endSamplePos="580111" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-061--c#3.wav"
+				transpose="-1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="576238" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-062--d3.wav"
+				transpose="-2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="572374" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-063--d#3.wav"
+				transpose="-3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="568506" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-064--e3.wav"
+				transpose="-4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="564631" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-065--f3.wav"
+				transpose="-5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="560769" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-066--f#3.wav"
+				transpose="-6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="556901" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-067--g3.wav"
+				transpose="-7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="553032" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-068--g#3.wav"
+				transpose="-8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="549164" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="69"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-069--a3.wav"
+				transpose="-9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="545295" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-070--a#3.wav"
+				transpose="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="541415" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-071--h3.wav"
+				transpose="-11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="537559" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="72"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-072--c4.wav"
+				transpose="-12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="533690" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-073--c#4.wav"
+				transpose="-13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="529822" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="74"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-074--d4.wav"
+				transpose="-14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="525953" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="75"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-075--d#4.wav"
+				transpose="-15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="522085" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-076--e4.wav"
+				transpose="-16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="518217" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="77"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-077--f4.wav"
+				transpose="-17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="514348" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="78"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-078--f#4.wav"
+				transpose="-18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="510480" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="79"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-079--g4.wav"
+				transpose="-19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="506598" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-080--g#4.wav"
+				transpose="-20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="502735" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="81"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-081--a4.wav"
+				transpose="-21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="498874" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-082--a#4.wav"
+				transpose="-22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="495003" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-083--h4.wav"
+				transpose="-23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="491132" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="84"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-084--c5.wav"
+				transpose="-24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="487266" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="85"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-085--c#5.wav"
+				transpose="-25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483401" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="86"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-086--d5.wav"
+				transpose="-26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="479532" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="87"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-087--d#5.wav"
+				transpose="-27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="475664" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="88"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-088--e5.wav"
+				transpose="-28">
+				<zone
+					startSamplePos="0"
+					endSamplePos="471786" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="89"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-089--f5.wav"
+				transpose="-29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="467927" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="90"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-090--f#5.wav"
+				transpose="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="464059" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="91"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-091--g5.wav"
+				transpose="-31">
+				<zone
+					startSamplePos="0"
+					endSamplePos="460190" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="92"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-092--g#5.wav"
+				transpose="-32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="456322" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="93"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-093--a5.wav"
+				transpose="-33">
+				<zone
+					startSamplePos="0"
+					endSamplePos="452453" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="94"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-094--a#5.wav"
+				transpose="-34">
+				<zone
+					startSamplePos="0"
+					endSamplePos="448585" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="95"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-095--h5.wav"
+				transpose="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="444717" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="96"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-096--c6.wav"
+				transpose="-36">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440848" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="97"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-097--c#6.wav"
+				transpose="-37">
+				<zone
+					startSamplePos="0"
+					endSamplePos="436980" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="98"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-098--d6.wav"
+				transpose="-38">
+				<zone
+					startSamplePos="0"
+					endSamplePos="433111" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="99"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-099--d#6.wav"
+				transpose="-39">
+				<zone
+					startSamplePos="0"
+					endSamplePos="429243" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="100"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-100--e6.wav"
+				transpose="-40">
+				<zone
+					startSamplePos="0"
+					endSamplePos="425374" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="101"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-101--f6.wav"
+				transpose="-41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="421506" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="102"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-102--f#6.wav"
+				transpose="-42">
+				<zone
+					startSamplePos="0"
+					endSamplePos="417638" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="103"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-103--g6.wav"
+				transpose="-43">
+				<zone
+					startSamplePos="0"
+					endSamplePos="413769" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="104"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-104--g#6.wav"
+				transpose="-44">
+				<zone
+					startSamplePos="0"
+					endSamplePos="409901" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="105"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-105--a6.wav"
+				transpose="-45">
+				<zone
+					startSamplePos="0"
+					endSamplePos="406032" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="106"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-106--a#6.wav"
+				transpose="-46">
+				<zone
+					startSamplePos="0"
+					endSamplePos="402164" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="107"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-107--h6.wav"
+				transpose="-47">
+				<zone
+					startSamplePos="0"
+					endSamplePos="398295" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="108"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-108--c7.wav"
+				transpose="-48">
+				<zone
+					startSamplePos="0"
+					endSamplePos="394427" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="109"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-109--c#7.wav"
+				transpose="-49">
+				<zone
+					startSamplePos="0"
+					endSamplePos="390559" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="110"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-110--d7.wav"
+				transpose="-50">
+				<zone
+					startSamplePos="0"
+					endSamplePos="386690" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="111"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-111--d#7.wav"
+				transpose="-51">
+				<zone
+					startSamplePos="0"
+					endSamplePos="382822" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="112"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-112--e7.wav"
+				transpose="-52">
+				<zone
+					startSamplePos="0"
+					endSamplePos="378953" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="113"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-113--f7.wav"
+				transpose="-53">
+				<zone
+					startSamplePos="0"
+					endSamplePos="375085" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="114"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-114--f#7.wav"
+				transpose="-54">
+				<zone
+					startSamplePos="0"
+					endSamplePos="371217" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="115"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-115--g7.wav"
+				transpose="-55">
+				<zone
+					startSamplePos="0"
+					endSamplePos="367348" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="116"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-116--g#7.wav"
+				transpose="-56">
+				<zone
+					startSamplePos="0"
+					endSamplePos="363480" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="117"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-117--a7.wav"
+				transpose="-57">
+				<zone
+					startSamplePos="0"
+					endSamplePos="359611" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/TAL multisamples/Rhodes jitter/TAL-12-TAL Rhodes jitter-118--a#7.wav"
+				transpose="-58">
+				<zone
+					startSamplePos="0"
+					endSamplePos="355743" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="1" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0xE8000000"
+		pan="0x1E000000"
+		lpfFrequency="0x4CCCCCA8"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x1999997E"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0x00000000"
+		modFXDepth="0x00000000"
+		delayRate="0x00000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0xEC000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x00000000">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x42000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="velocity"
+				destination="lpfFrequency"
+				amount="0x19999990" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

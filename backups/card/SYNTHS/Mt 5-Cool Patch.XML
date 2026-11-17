@@ -1,0 +1,569 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.0.0"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="flanger">
+	<osc1
+		type="sample"
+		loopMode="0"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="2"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-1.wav"
+				transpose="59">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="5"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-E-2.wav"
+				transpose="56">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="8"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-G-2.wav"
+				transpose="53">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="11"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-10.wav"
+				transpose="50">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="14"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-13.wav"
+				transpose="47">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="17"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-E-1.wav"
+				transpose="44">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="20"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-G-1.wav"
+				transpose="41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="23"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-22.wav"
+				transpose="38">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="26"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-C#0.wav"
+				transpose="35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="29"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-E0.wav"
+				transpose="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="32"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-G0.wav"
+				transpose="29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-A#0.wav"
+				transpose="26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-C#1.wav"
+				transpose="23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-E1.wav"
+				transpose="20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-G1.wav"
+				transpose="17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-A#1.wav"
+				transpose="14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-C#2.wav"
+				transpose="11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-E2.wav"
+				transpose="8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-G2.wav"
+				transpose="5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-A#2.wav"
+				transpose="2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-C#3.wav"
+				transpose="-1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-E3.wav"
+				transpose="-4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-G3.wav"
+				transpose="-7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-A#3.wav"
+				transpose="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/5-cool/5-cool-C4.wav"
+				transpose="-12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="441000" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="-12"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="8" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<midiKnobs>
+		<midiKnob
+			channel="14"
+			ccNumber="0"
+			relative="0"
+			controlsParam="env1Attack" />
+		<midiKnob
+			channel="14"
+			ccNumber="1"
+			relative="1"
+			controlsParam="env1Decay" />
+		<midiKnob
+			channel="14"
+			ccNumber="2"
+			relative="0"
+			controlsParam="env1Sustain" />
+		<midiKnob
+			channel="14"
+			ccNumber="3"
+			relative="0"
+			controlsParam="env1Release" />
+		<midiKnob
+			channel="14"
+			ccNumber="4"
+			relative="0"
+			controlsParam="hpfFrequency" />
+		<midiKnob
+			channel="14"
+			ccNumber="5"
+			relative="0"
+			controlsParam="hpfResonance" />
+		<midiKnob
+			channel="14"
+			ccNumber="6"
+			relative="0"
+			controlsParam="lpfResonance" />
+		<midiKnob
+			channel="14"
+			ccNumber="8"
+			relative="0"
+			controlsParam="volumePostFX" />
+		<midiKnob
+			channel="14"
+			ccNumber="9"
+			relative="0"
+			controlsParam="volumePostReverbSend"
+			patchAmountFromSource="compressor" />
+		<midiKnob
+			channel="14"
+			ccNumber="11"
+			relative="0"
+			controlsParam="lfo1Rate" />
+		<midiKnob
+			channel="14"
+			ccNumber="12"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="14"
+			ccNumber="13"
+			relative="0"
+			controlsParam="reverbAmount" />
+		<midiKnob
+			channel="14"
+			ccNumber="14"
+			relative="0"
+			controlsParam="delayFeedback" />
+		<midiKnob
+			channel="14"
+			ccNumber="15"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="14"
+			ccNumber="16"
+			relative="0"
+			controlsParam="env2Attack" />
+		<midiKnob
+			channel="14"
+			ccNumber="17"
+			relative="0"
+			controlsParam="env2Decay" />
+		<midiKnob
+			channel="14"
+			ccNumber="18"
+			relative="0"
+			controlsParam="env2Sustain" />
+		<midiKnob
+			channel="14"
+			ccNumber="20"
+			relative="0"
+			controlsParam="portamento" />
+		<midiKnob
+			channel="14"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscAPitch" />
+		<midiKnob
+			channel="14"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="14"
+			ccNumber="22"
+			relative="0"
+			controlsParam="noiseVolume" />
+		<midiKnob
+			channel="14"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="14"
+			ccNumber="31"
+			relative="0"
+			controlsParam="modFXRate" />
+		<midiKnob
+			channel="14"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXDepth" />
+		<midiKnob
+			channel="14"
+			ccNumber="26"
+			relative="0"
+			controlsParam="arpRate" />
+		<midiKnob
+			channel="14"
+			ccNumber="27"
+			relative="0"
+			controlsParam="arpGate" />
+		<midiKnob
+			channel="14"
+			ccNumber="28"
+			relative="1"
+			controlsParam="compressorShape" />
+		<midiKnob
+			channel="14"
+			ccNumber="29"
+			relative="0"
+			controlsParam="lfo2Rate" />
+		<midiKnob
+			channel="14"
+			ccNumber="7"
+			relative="0"
+			controlsParam="lpfFrequency" />
+		<midiKnob
+			channel="14"
+			ccNumber="24"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="14"
+			ccNumber="24"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="14"
+			ccNumber="56"
+			relative="1"
+			controlsParam="oscAVolume" />
+		<midiKnob
+			channel="14"
+			ccNumber="57"
+			relative="0"
+			controlsParam="oscBVolume" />
+		<midiKnob
+			channel="14"
+			ccNumber="58"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="14"
+			ccNumber="19"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="envelope2" />
+		<midiKnob
+			channel="14"
+			ccNumber="63"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="lfo1" />
+		<midiKnob
+			channel="14"
+			ccNumber="71"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="14"
+			ccNumber="71"
+			relative="0"
+			controlsParam="pitch" />
+		<midiKnob
+			channel="14"
+			ccNumber="72"
+			relative="1"
+			controlsParam="pan" />
+		<midiKnob
+			channel="14"
+			ccNumber="59"
+			relative="0"
+			controlsParam="bass" />
+		<midiKnob
+			channel="14"
+			ccNumber="60"
+			relative="1"
+			controlsParam="treble" />
+		<midiKnob
+			channel="14"
+			ccNumber="61"
+			relative="0"
+			controlsParam="oscAPhaseWidth"
+			patchAmountFromSource="random" />
+		<midiKnob
+			channel="14"
+			ccNumber="68"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="14"
+			ccNumber="68"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="14"
+			ccNumber="68"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="1"
+			ccNumber="50"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo2" />
+		<midiKnob
+			channel="14"
+			ccNumber="62"
+			relative="0"
+			controlsParam="lfo2Rate"
+			patchAmountFromSource="note" />
+		<midiKnob
+			channel="2"
+			ccNumber="1"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo1" />
+	</midiKnobs>
+	<defaultParams
+		arpeggiatorGate="0xFC000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0x4C000000"
+		pan="0x00000000"
+		lpfFrequency="0x7FFFFFFF"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x1EB851CF"
+		lfo2Rate="0x2A000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0xC0000000"
+		modFXDepth="0x80000000"
+		delayRate="0x00000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0x80000000"
+		arpeggiatorRate="0x0C000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x80000000">
+		<envelope1
+			attack="0x851EB851"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x86000000" />
+		<envelope2
+			attack="0x80000000"
+			decay="0x7FFFFFFF"
+			sustain="0x80000000"
+			release="0x80000000" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="lfo1"
+				destination="oscAPhaseWidth"
+				amount="0x0147AE14" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

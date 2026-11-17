@@ -1,0 +1,1195 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.0.3-alpha"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="none">
+	<osc1
+		type="sample"
+		loopMode="2"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="5"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-005--f-2.wav"
+				transpose="55">
+				<zone
+					startSamplePos="0"
+					endSamplePos="571951"
+					startLoopPos="503277"
+					endLoopPos="511358" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="6"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-006--f#-2.wav"
+				transpose="54">
+				<zone
+					startSamplePos="0"
+					endSamplePos="568360"
+					startLoopPos="499744"
+					endLoopPos="507362" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="7"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-007--g-2.wav"
+				transpose="53">
+				<zone
+					startSamplePos="0"
+					endSamplePos="565330"
+					startLoopPos="498115"
+					endLoopPos="505311" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="8"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-008--g#-2.wav"
+				transpose="52">
+				<zone
+					startSamplePos="0"
+					endSamplePos="562505"
+					startLoopPos="495283"
+					endLoopPos="502065" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="9"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-009--a-2.wav"
+				transpose="51">
+				<zone
+					startSamplePos="0"
+					endSamplePos="559779"
+					startLoopPos="492456"
+					endLoopPos="498866" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="10"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-010--a#-2.wav"
+				transpose="50">
+				<zone
+					startSamplePos="0"
+					endSamplePos="556333"
+					startLoopPos="489727"
+					endLoopPos="495791" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="11"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-011--h-2.wav"
+				transpose="49">
+				<zone
+					startSamplePos="0"
+					endSamplePos="553727"
+					startLoopPos="487316"
+					endLoopPos="493028" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="12"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-012--c-1.wav"
+				transpose="48">
+				<zone
+					startSamplePos="0"
+					endSamplePos="550317"
+					startLoopPos="482899"
+					endLoopPos="490984" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="13"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-013--c#-1.wav"
+				transpose="47">
+				<zone
+					startSamplePos="0"
+					endSamplePos="547429"
+					startLoopPos="481250"
+					endLoopPos="488888" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="14"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-014--d-1.wav"
+				transpose="46">
+				<zone
+					startSamplePos="0"
+					endSamplePos="544300"
+					startLoopPos="478993"
+					endLoopPos="486201" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="15"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-015--d#-1.wav"
+				transpose="45">
+				<zone
+					startSamplePos="0"
+					endSamplePos="540931"
+					startLoopPos="476360"
+					endLoopPos="483161" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="16"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-016--e-1.wav"
+				transpose="44">
+				<zone
+					startSamplePos="0"
+					endSamplePos="537999"
+					startLoopPos="473173"
+					endLoopPos="479592" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="17"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-017--f-1.wav"
+				transpose="43">
+				<zone
+					startSamplePos="0"
+					endSamplePos="534879"
+					startLoopPos="470854"
+					endLoopPos="476916" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="18"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-018--f#-1.wav"
+				transpose="42">
+				<zone
+					startSamplePos="0"
+					endSamplePos="531984"
+					startLoopPos="468252"
+					endLoopPos="475875" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="19"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-019--g-1.wav"
+				transpose="41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="529006"
+					startLoopPos="465331"
+					endLoopPos="479674" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="20"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-020--g#-1.wav"
+				transpose="40">
+				<zone
+					startSamplePos="0"
+					endSamplePos="525924"
+					startLoopPos="462581"
+					endLoopPos="477809" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="21"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-021--a-1.wav"
+				transpose="39">
+				<zone
+					startSamplePos="0"
+					endSamplePos="522857"
+					startLoopPos="460099"
+					endLoopPos="476068" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="22"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-022--a#-1.wav"
+				transpose="38">
+				<zone
+					startSamplePos="0"
+					endSamplePos="519430"
+					startLoopPos="456900"
+					endLoopPos="473483" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="23"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-023--h-1.wav"
+				transpose="37">
+				<zone
+					startSamplePos="0"
+					endSamplePos="516641"
+					startLoopPos="454029"
+					endLoopPos="463988" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="24"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-024--c0.wav"
+				transpose="36">
+				<zone
+					startSamplePos="0"
+					endSamplePos="513563"
+					startLoopPos="451780"
+					endLoopPos="458493" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="25"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-025--c#0.wav"
+				transpose="35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="510297"
+					startLoopPos="448852"
+					endLoopPos="458990" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="26"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-026--d0.wav"
+				transpose="34">
+				<zone
+					startSamplePos="0"
+					endSamplePos="507097"
+					startLoopPos="446404"
+					endLoopPos="463153" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="27"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-027--d#0.wav"
+				transpose="33">
+				<zone
+					startSamplePos="0"
+					endSamplePos="504095"
+					startLoopPos="443606"
+					endLoopPos="457155" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="28"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-028--e0.wav"
+				transpose="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="501079"
+					startLoopPos="440819"
+					endLoopPos="451481" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="29"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-029--f0.wav"
+				transpose="31">
+				<zone
+					startSamplePos="0"
+					endSamplePos="497864"
+					startLoopPos="438250"
+					endLoopPos="453338" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="30"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-030--f#0.wav"
+				transpose="30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="494880"
+					startLoopPos="435488"
+					endLoopPos="448781" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="31"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-031--g0.wav"
+				transpose="29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="491695"
+					startLoopPos="432385"
+					endLoopPos="444931" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="32"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-032--g#0.wav"
+				transpose="28">
+				<zone
+					startSamplePos="0"
+					endSamplePos="488622"
+					startLoopPos="430099"
+					endLoopPos="441943" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="33"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-033--a0.wav"
+				transpose="27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="485594"
+					startLoopPos="427303"
+					endLoopPos="440075" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="34"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-034--a#0.wav"
+				transpose="26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="482478"
+					startLoopPos="424651"
+					endLoopPos="436708" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-035--h0.wav"
+				transpose="25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="479387"
+					startLoopPos="421454"
+					endLoopPos="437816" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="36"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-036--c1.wav"
+				transpose="24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="476334"
+					startLoopPos="419083"
+					endLoopPos="429152" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-037--c#1.wav"
+				transpose="23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="473339"
+					startLoopPos="416484"
+					endLoopPos="431694" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-038--d1.wav"
+				transpose="22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="470092"
+					startLoopPos="413261"
+					endLoopPos="422834" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="39"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-039--d#1.wav"
+				transpose="21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="467017"
+					startLoopPos="410950"
+					endLoopPos="421676" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-040--e1.wav"
+				transpose="20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="463975"
+					startLoopPos="407915"
+					endLoopPos="427102" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-041--f1.wav"
+				transpose="19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="460873"
+					startLoopPos="405537"
+					endLoopPos="414593" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-042--f#1.wav"
+				transpose="18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="457781"
+					startLoopPos="402904"
+					endLoopPos="419045" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-043--g1.wav"
+				transpose="17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="454692"
+					startLoopPos="400140"
+					endLoopPos="414926" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-044--g#1.wav"
+				transpose="16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="451670"
+					startLoopPos="397444"
+					endLoopPos="422899" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="45"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-045--a1.wav"
+				transpose="15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="448569"
+					startLoopPos="394735"
+					endLoopPos="420363" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-046--a#1.wav"
+				transpose="14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="422129"
+					startLoopPos="391887" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-047--h1.wav"
+				transpose="13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="442315"
+					startLoopPos="389295"
+					endLoopPos="414271" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="48"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-048--c2.wav"
+				transpose="12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="422104"
+					startLoopPos="386408" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-049--c#2.wav"
+				transpose="11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="430232"
+					startLoopPos="383828" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-050--d2.wav"
+				transpose="10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="427776"
+					startLoopPos="381110" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-051--d#2.wav"
+				transpose="9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="425846"
+					startLoopPos="378409" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-052--e2.wav"
+				transpose="8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="418195"
+					startLoopPos="375556" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-053--f2.wav"
+				transpose="7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="420245"
+					startLoopPos="372960" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-054--f#2.wav"
+				transpose="6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="417686"
+					startLoopPos="370202" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-055--g2.wav"
+				transpose="5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="413502"
+					startLoopPos="367481" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-056--g#2.wav"
+				transpose="4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="410457"
+					startLoopPos="364692" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="57"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-057--a2.wav"
+				transpose="3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="411426"
+					startLoopPos="362063"
+					endLoopPos="385662" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-058--a#2.wav"
+				transpose="2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="394816"
+					startLoopPos="359324" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-059--h2.wav"
+				transpose="1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="405248"
+					startLoopPos="356600"
+					endLoopPos="378334" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="60"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-060--c3.wav">
+				<zone
+					startSamplePos="0"
+					endSamplePos="382511"
+					startLoopPos="353889" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-061--c#3.wav"
+				transpose="-1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="393395"
+					startLoopPos="351121" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-062--d3.wav"
+				transpose="-2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="393590"
+					startLoopPos="348441" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-063--d#3.wav"
+				transpose="-3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="380836"
+					startLoopPos="345727" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-064--e3.wav"
+				transpose="-4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="375587"
+					startLoopPos="342987" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-065--f3.wav"
+				transpose="-5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="379234"
+					startLoopPos="340269" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-066--f#3.wav"
+				transpose="-6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="363499"
+					startLoopPos="337438" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-067--g3.wav"
+				transpose="-7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="378839"
+					startLoopPos="334806" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-068--g#3.wav"
+				transpose="-8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="377373"
+					startLoopPos="332035"
+					endLoopPos="336167" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="69"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-069--a3.wav"
+				transpose="-9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="372601"
+					startLoopPos="329374" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-070--a#3.wav"
+				transpose="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="369448"
+					startLoopPos="326658" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-071--h3.wav"
+				transpose="-11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="364855"
+					startLoopPos="323937" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="72"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-072--c4.wav"
+				transpose="-12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="362619"
+					startLoopPos="321222" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-073--c#4.wav"
+				transpose="-13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="354885"
+					startLoopPos="318437" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="74"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-074--d4.wav"
+				transpose="-14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="350181"
+					startLoopPos="315776" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="75"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-075--d#4.wav"
+				transpose="-15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="352737"
+					startLoopPos="313049" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-076--e4.wav"
+				transpose="-16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="348922"
+					startLoopPos="310328" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="77"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-077--f4.wav"
+				transpose="-17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="340784"
+					startLoopPos="307594" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="78"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-078--f#4.wav"
+				transpose="-18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="344011"
+					startLoopPos="304855" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="79"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-079--g4.wav"
+				transpose="-19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="338447"
+					startLoopPos="302159" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-080--g#4.wav"
+				transpose="-20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="340252"
+					startLoopPos="299419"
+					endLoopPos="317815" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="81"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-081--a4.wav"
+				transpose="-21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="334023"
+					startLoopPos="296700" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-082--a#4.wav"
+				transpose="-22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="327496"
+					startLoopPos="293972" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-083--h4.wav"
+				transpose="-23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="328629"
+					startLoopPos="291240" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="84"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-084--c5.wav"
+				transpose="-24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="327886"
+					startLoopPos="288519"
+					endLoopPos="301883" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="85"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-085--c#5.wav"
+				transpose="-25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="321870"
+					startLoopPos="285810" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="86"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-086--d5.wav"
+				transpose="-26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="318610"
+					startLoopPos="283086" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="87"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-087--d#5.wav"
+				transpose="-27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="312494"
+					startLoopPos="280368" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="88"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-088--e5.wav"
+				transpose="-28">
+				<zone
+					startSamplePos="0"
+					endSamplePos="309283"
+					startLoopPos="277639" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="89"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-089--f5.wav"
+				transpose="-29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="307125"
+					startLoopPos="274925" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="90"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-090--f#5.wav"
+				transpose="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="305501"
+					startLoopPos="272196" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="91"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-091--g5.wav"
+				transpose="-31">
+				<zone
+					startSamplePos="0"
+					endSamplePos="303660"
+					startLoopPos="269472" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="92"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-092--g#5.wav"
+				transpose="-32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="301619"
+					startLoopPos="266749" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="93"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-093--a5.wav"
+				transpose="-33">
+				<zone
+					startSamplePos="0"
+					endSamplePos="294509"
+					startLoopPos="264022" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="94"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-094--a#5.wav"
+				transpose="-34">
+				<zone
+					startSamplePos="0"
+					endSamplePos="292366"
+					startLoopPos="261300" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="95"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-095--h5.wav"
+				transpose="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="292893"
+					startLoopPos="258585" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="96"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-096--c6.wav"
+				transpose="-36">
+				<zone
+					startSamplePos="0"
+					endSamplePos="290010"
+					startLoopPos="255858" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="97"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-097--c#6.wav"
+				transpose="-37">
+				<zone
+					startSamplePos="0"
+					endSamplePos="277310"
+					startLoopPos="253136" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="98"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-098--d6.wav"
+				transpose="-38">
+				<zone
+					startSamplePos="0"
+					endSamplePos="282696"
+					startLoopPos="250412" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="99"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-099--d#6.wav"
+				transpose="-39">
+				<zone
+					startSamplePos="0"
+					endSamplePos="278598"
+					startLoopPos="247689" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="100"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-100--e6.wav"
+				transpose="-40">
+				<zone
+					startSamplePos="0"
+					endSamplePos="277206"
+					startLoopPos="244962" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="101"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-101--f6.wav"
+				transpose="-41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="272480"
+					startLoopPos="242245" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="102"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-102--f#6.wav"
+				transpose="-42">
+				<zone
+					startSamplePos="0"
+					endSamplePos="264929"
+					startLoopPos="239519" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="103"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-103--g6.wav"
+				transpose="-43">
+				<zone
+					startSamplePos="0"
+					endSamplePos="263917"
+					startLoopPos="236797" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="104"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-104--g#6.wav"
+				transpose="-44">
+				<zone
+					startSamplePos="0"
+					endSamplePos="265990"
+					startLoopPos="234070"
+					endLoopPos="243513" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="105"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-105--a6.wav"
+				transpose="-45">
+				<zone
+					startSamplePos="0"
+					endSamplePos="256723"
+					startLoopPos="231347" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="106"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-106--a#6.wav"
+				transpose="-46">
+				<zone
+					startSamplePos="0"
+					endSamplePos="259805"
+					startLoopPos="228625"
+					endLoopPos="238371" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="107"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-107--h6.wav"
+				transpose="-47">
+				<zone
+					startSamplePos="0"
+					endSamplePos="253203"
+					startLoopPos="225900" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="108"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-108--c7.wav"
+				transpose="-48">
+				<zone
+					startSamplePos="0"
+					endSamplePos="249251"
+					startLoopPos="223181" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="109"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-109--c#7.wav"
+				transpose="-49">
+				<zone
+					startSamplePos="0"
+					endSamplePos="247085"
+					startLoopPos="220457" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="110"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-110--d7.wav"
+				transpose="-50">
+				<zone
+					startSamplePos="0"
+					endSamplePos="236857"
+					startLoopPos="217731" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="111"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-111--d#7.wav"
+				transpose="-51">
+				<zone
+					startSamplePos="0"
+					endSamplePos="241004"
+					startLoopPos="215011" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="112"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-112--e7.wav"
+				transpose="-52">
+				<zone
+					startSamplePos="0"
+					endSamplePos="237756"
+					startLoopPos="212285" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="113"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-113--f7.wav"
+				transpose="-53">
+				<zone
+					startSamplePos="0"
+					endSamplePos="238141"
+					startLoopPos="209560"
+					endLoopPos="216836" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="114"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-114--f#7.wav"
+				transpose="-54">
+				<zone
+					startSamplePos="0"
+					endSamplePos="228600"
+					startLoopPos="206838" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="115"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-115--g7.wav"
+				transpose="-55">
+				<zone
+					startSamplePos="0"
+					endSamplePos="222593"
+					startLoopPos="204116" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="116"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-116--g#7.wav"
+				transpose="-56">
+				<zone
+					startSamplePos="0"
+					endSamplePos="225224"
+					startLoopPos="201394" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="117"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-117--a7.wav"
+				transpose="-57">
+				<zone
+					startSamplePos="0"
+					endSamplePos="224051"
+					startLoopPos="198670" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/TAL multisamples/Piano GD/TAL-11-TAL Piano GD-118--a#7.wav"
+				transpose="-58">
+				<zone
+					startSamplePos="0"
+					endSamplePos="218745"
+					startLoopPos="195944" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="1" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0xCCCCCCBF"
+		pan="0x1E000000"
+		lpfFrequency="0x4CCCCCA8"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x1999997E"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0x00000000"
+		modFXDepth="0x00000000"
+		delayRate="0x00000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0xEC000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x00000000">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x42000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="velocity"
+				destination="lpfFrequency"
+				amount="0x19999990" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

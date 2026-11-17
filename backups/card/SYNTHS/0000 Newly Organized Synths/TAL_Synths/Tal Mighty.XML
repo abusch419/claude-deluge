@@ -1,0 +1,1217 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="3.0.3-alpha"
+	earliestCompatibleFirmware="3.0.0"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="12dB"
+	modFXType="none">
+	<osc1
+		type="sample"
+		loopMode="2"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="5"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-005--f-2.wav"
+				transpose="55">
+				<zone
+					startSamplePos="0"
+					endSamplePos="394888"
+					startLoopPos="327487"
+					endLoopPos="335592" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="6"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-006--f#-2.wav"
+				transpose="54">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395736"
+					startLoopPos="347434"
+					endLoopPos="362744" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="7"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-007--g-2.wav"
+				transpose="53">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395222"
+					startLoopPos="348122"
+					endLoopPos="362519" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="8"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-008--g#-2.wav"
+				transpose="52">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395925"
+					startLoopPos="348247"
+					endLoopPos="361865" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="9"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-009--a-2.wav"
+				transpose="51">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395169"
+					startLoopPos="320891"
+					endLoopPos="333756" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="10"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-010--a#-2.wav"
+				transpose="50">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395707"
+					startLoopPos="321094"
+					endLoopPos="333235" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="11"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-011--h-2.wav"
+				transpose="49">
+				<zone
+					startSamplePos="0"
+					endSamplePos="394798"
+					startLoopPos="348164"
+					endLoopPos="359625" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="12"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-012--c-1.wav"
+				transpose="48">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395728"
+					startLoopPos="348153"
+					endLoopPos="358946" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="13"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-013--c#-1.wav"
+				transpose="47">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395429"
+					startLoopPos="348057"
+					endLoopPos="358239" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="14"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-014--d-1.wav"
+				transpose="46">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395815"
+					startLoopPos="347762"
+					endLoopPos="357372" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="15"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-015--d#-1.wav"
+				transpose="45">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395126"
+					startLoopPos="348408"
+					endLoopPos="357475" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="16"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-016--e-1.wav"
+				transpose="44">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395494"
+					startLoopPos="348375"
+					endLoopPos="356937" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="17"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-017--f-1.wav"
+				transpose="43">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395735"
+					startLoopPos="347910"
+					endLoopPos="355907" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="18"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-018--f#-1.wav"
+				transpose="42">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395941"
+					startLoopPos="347409"
+					endLoopPos="358841" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="19"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-019--g-1.wav"
+				transpose="41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395958"
+					startLoopPos="348301"
+					endLoopPos="359137" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="20"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-020--g#-1.wav"
+				transpose="40">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395747"
+					startLoopPos="313937"
+					endLoopPos="324131" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="21"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-021--a-1.wav"
+				transpose="39">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395706"
+					startLoopPos="348211"
+					endLoopPos="357836" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="22"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-022--a#-1.wav"
+				transpose="38">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395932"
+					startLoopPos="348313"
+					endLoopPos="357388" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="23"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-023--h-1.wav"
+				transpose="37">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395854"
+					startLoopPos="348167"
+					endLoopPos="356766" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="24"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-024--c0.wav"
+				transpose="36">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395866"
+					startLoopPos="348366"
+					endLoopPos="356479" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="25"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-025--c#0.wav"
+				transpose="35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395574"
+					startLoopPos="348199"
+					endLoopPos="358372" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="26"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-026--d0.wav"
+				transpose="34">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395709"
+					startLoopPos="348197"
+					endLoopPos="357815" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="27"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-027--d#0.wav"
+				transpose="33">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395965"
+					startLoopPos="341488"
+					endLoopPos="350559" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="28"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-028--e0.wav"
+				transpose="32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395271"
+					startLoopPos="348289"
+					endLoopPos="356833" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="29"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-029--f0.wav"
+				transpose="31">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395301"
+					startLoopPos="348341"
+					endLoopPos="356419" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="30"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-030--f#0.wav"
+				transpose="30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395539"
+					startLoopPos="315865"
+					endLoopPos="325404" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="31"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-031--g0.wav"
+				transpose="29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395720"
+					startLoopPos="335963"
+					endLoopPos="344980" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="32"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-032--g#0.wav"
+				transpose="28">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395929"
+					startLoopPos="343290"
+					endLoopPos="351784" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="33"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-033--a0.wav"
+				transpose="27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395954"
+					startLoopPos="348178"
+					endLoopPos="356203" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="34"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-034--a#0.wav"
+				transpose="26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395863"
+					startLoopPos="324088"
+					endLoopPos="333185" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-035--h0.wav"
+				transpose="25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395858"
+					startLoopPos="348307"
+					endLoopPos="356872" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="36"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-036--c1.wav"
+				transpose="24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395851"
+					startLoopPos="348237"
+					endLoopPos="356348" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-037--c#1.wav"
+				transpose="23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395921"
+					startLoopPos="320875"
+					endLoopPos="329774" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-038--d1.wav"
+				transpose="22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395835"
+					startLoopPos="348410"
+					endLoopPos="356830" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="39"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-039--d#1.wav"
+				transpose="21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395926"
+					startLoopPos="321667"
+					endLoopPos="329611" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-040--e1.wav"
+				transpose="20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395842"
+					startLoopPos="348292"
+					endLoopPos="356846" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-041--f1.wav"
+				transpose="19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395834"
+					startLoopPos="348384"
+					endLoopPos="356457" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-042--f#1.wav"
+				transpose="18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395611"
+					startLoopPos="348436"
+					endLoopPos="357012" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-043--g1.wav"
+				transpose="17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395922"
+					startLoopPos="348185"
+					endLoopPos="356278" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-044--g#1.wav"
+				transpose="16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395931"
+					startLoopPos="348189"
+					endLoopPos="356715" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="45"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-045--a1.wav"
+				transpose="15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395889"
+					startLoopPos="343440"
+					endLoopPos="351477" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-046--a#1.wav"
+				transpose="14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395820"
+					startLoopPos="348448"
+					endLoopPos="356770" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-047--h1.wav"
+				transpose="13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395827"
+					startLoopPos="348180"
+					endLoopPos="356772" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="48"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-048--c2.wav"
+				transpose="12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395927"
+					startLoopPos="327285"
+					endLoopPos="335395" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-049--c#2.wav"
+				transpose="11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395881"
+					startLoopPos="348420"
+					endLoopPos="356717" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-050--d2.wav"
+				transpose="10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395794"
+					startLoopPos="348277"
+					endLoopPos="356676" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-051--d#2.wav"
+				transpose="9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395676"
+					startLoopPos="348302" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-052--e2.wav"
+				transpose="8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395893"
+					startLoopPos="319168"
+					endLoopPos="327212" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-053--f2.wav"
+				transpose="7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395971"
+					startLoopPos="348346"
+					endLoopPos="356448" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-054--f#2.wav"
+				transpose="6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395900"
+					startLoopPos="348207"
+					endLoopPos="356308" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-055--g2.wav"
+				transpose="5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395908"
+					startLoopPos="344862"
+					endLoopPos="352978" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-056--g#2.wav"
+				transpose="4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395833"
+					startLoopPos="336792"
+					endLoopPos="344874" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="57"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-057--a2.wav"
+				transpose="3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395948"
+					startLoopPos="346677"
+					endLoopPos="354710" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-058--a#2.wav"
+				transpose="2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395929"
+					startLoopPos="335259"
+					endLoopPos="343223" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-059--h2.wav"
+				transpose="1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395854"
+					startLoopPos="347587"
+					endLoopPos="355823" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="60"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-060--c3.wav">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395889"
+					startLoopPos="330233"
+					endLoopPos="338320" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-061--c#3.wav"
+				transpose="-1">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395881"
+					startLoopPos="348360"
+					endLoopPos="356315" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-062--d3.wav"
+				transpose="-2">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395873"
+					startLoopPos="341849"
+					endLoopPos="349978" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-063--d#3.wav"
+				transpose="-3">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395949"
+					startLoopPos="339545"
+					endLoopPos="347477" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-064--e3.wav"
+				transpose="-4">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395956"
+					startLoopPos="348412"
+					endLoopPos="356459" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-065--f3.wav"
+				transpose="-5">
+				<zone
+					startSamplePos="0"
+					endSamplePos="376468"
+					startLoopPos="348449" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-066--f#3.wav"
+				transpose="-6">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395956"
+					startLoopPos="340371"
+					endLoopPos="348473" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-067--g3.wav"
+				transpose="-7">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395938"
+					startLoopPos="322536"
+					endLoopPos="330631" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-068--g#3.wav"
+				transpose="-8">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395955"
+					startLoopPos="335606"
+					endLoopPos="343695" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="69"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-069--a3.wav"
+				transpose="-9">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395961"
+					startLoopPos="339783"
+					endLoopPos="347995" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-070--a#3.wav"
+				transpose="-10">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395927"
+					startLoopPos="344529"
+					endLoopPos="352460" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-071--h3.wav"
+				transpose="-11">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395914"
+					startLoopPos="347930"
+					endLoopPos="355981" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="72"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-072--c4.wav"
+				transpose="-12">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395960"
+					startLoopPos="333194"
+					endLoopPos="341130" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-073--c#4.wav"
+				transpose="-13">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395919"
+					startLoopPos="344571"
+					endLoopPos="352543" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="74"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-074--d4.wav"
+				transpose="-14">
+				<zone
+					startSamplePos="0"
+					endSamplePos="389377"
+					startLoopPos="332213" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="75"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-075--d#4.wav"
+				transpose="-15">
+				<zone
+					startSamplePos="0"
+					endSamplePos="392001"
+					startLoopPos="336487" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-076--e4.wav"
+				transpose="-16">
+				<zone
+					startSamplePos="0"
+					endSamplePos="380369"
+					startLoopPos="329572" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="77"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-077--f4.wav"
+				transpose="-17">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395969"
+					startLoopPos="338415"
+					endLoopPos="346378" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="78"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-078--f#4.wav"
+				transpose="-18">
+				<zone
+					startSamplePos="0"
+					endSamplePos="390764"
+					startLoopPos="347310" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="79"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-079--g4.wav"
+				transpose="-19">
+				<zone
+					startSamplePos="0"
+					endSamplePos="376323"
+					startLoopPos="335643" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-080--g#4.wav"
+				transpose="-20">
+				<zone
+					startSamplePos="0"
+					endSamplePos="378759"
+					startLoopPos="338982" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="81"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-081--a4.wav"
+				transpose="-21">
+				<zone
+					startSamplePos="0"
+					endSamplePos="371351"
+					startLoopPos="333407" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-082--a#4.wav"
+				transpose="-22">
+				<zone
+					startSamplePos="0"
+					endSamplePos="374832"
+					startLoopPos="341192" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-083--h4.wav"
+				transpose="-23">
+				<zone
+					startSamplePos="0"
+					endSamplePos="383455"
+					startLoopPos="348393" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="84"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-084--c5.wav"
+				transpose="-24">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395960"
+					startLoopPos="345796"
+					endLoopPos="353713" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="85"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-085--c#5.wav"
+				transpose="-25">
+				<zone
+					startSamplePos="0"
+					endSamplePos="373767"
+					startLoopPos="343077" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="86"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-086--d5.wav"
+				transpose="-26">
+				<zone
+					startSamplePos="0"
+					endSamplePos="377046"
+					startLoopPos="348394" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="87"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-087--d#5.wav"
+				transpose="-27">
+				<zone
+					startSamplePos="0"
+					endSamplePos="371424"
+					startLoopPos="344948" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="88"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-088--e5.wav"
+				transpose="-28">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395974"
+					startLoopPos="347198"
+					endLoopPos="371518" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="89"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-089--f5.wav"
+				transpose="-29">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395972"
+					startLoopPos="344867"
+					endLoopPos="369152" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="90"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-090--f#5.wav"
+				transpose="-30">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395969"
+					startLoopPos="348171"
+					endLoopPos="370734" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="91"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-091--g5.wav"
+				transpose="-31">
+				<zone
+					startSamplePos="0"
+					endSamplePos="388153"
+					startLoopPos="348303" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="92"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-092--g#5.wav"
+				transpose="-32">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395967"
+					startLoopPos="347028"
+					endLoopPos="364698" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="93"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-093--a5.wav"
+				transpose="-33">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395957"
+					startLoopPos="348425"
+					endLoopPos="366795" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="94"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-094--a#5.wav"
+				transpose="-34">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395967"
+					startLoopPos="343884"
+					endLoopPos="361506" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="95"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-095--h5.wav"
+				transpose="-35">
+				<zone
+					startSamplePos="0"
+					endSamplePos="378663"
+					startLoopPos="346993" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="96"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-096--c6.wav"
+				transpose="-36">
+				<zone
+					startSamplePos="0"
+					endSamplePos="378372"
+					startLoopPos="348438" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="97"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-097--c#6.wav"
+				transpose="-37">
+				<zone
+					startSamplePos="0"
+					endSamplePos="388046"
+					startLoopPos="345727" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="98"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-098--d6.wav"
+				transpose="-38">
+				<zone
+					startSamplePos="0"
+					endSamplePos="385481"
+					startLoopPos="345500" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="99"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-099--d#6.wav"
+				transpose="-39">
+				<zone
+					startSamplePos="0"
+					endSamplePos="384540"
+					startLoopPos="345990" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="100"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-100--e6.wav"
+				transpose="-40">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395974"
+					startLoopPos="346679"
+					endLoopPos="359410" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="101"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-101--f6.wav"
+				transpose="-41">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395965"
+					startLoopPos="348421"
+					endLoopPos="364392" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="102"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-102--f#6.wav"
+				transpose="-42">
+				<zone
+					startSamplePos="0"
+					endSamplePos="379411"
+					startLoopPos="347677" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="103"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-103--g6.wav"
+				transpose="-43">
+				<zone
+					startSamplePos="0"
+					endSamplePos="386632"
+					startLoopPos="345945" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="104"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-104--g#6.wav"
+				transpose="-44">
+				<zone
+					startSamplePos="0"
+					endSamplePos="376105"
+					startLoopPos="347913" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="105"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-105--a6.wav"
+				transpose="-45">
+				<zone
+					startSamplePos="0"
+					endSamplePos="387639"
+					startLoopPos="348379" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="106"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-106--a#6.wav"
+				transpose="-46">
+				<zone
+					startSamplePos="0"
+					endSamplePos="382149"
+					startLoopPos="348435" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="107"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-107--h6.wav"
+				transpose="-47">
+				<zone
+					startSamplePos="0"
+					endSamplePos="372300"
+					startLoopPos="348437" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="108"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-108--c7.wav"
+				transpose="-48">
+				<zone
+					startSamplePos="0"
+					endSamplePos="378891"
+					startLoopPos="348390" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="109"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-109--c#7.wav"
+				transpose="-49">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395973"
+					startLoopPos="346552"
+					endLoopPos="367771" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="110"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-110--d7.wav"
+				transpose="-50">
+				<zone
+					startSamplePos="0"
+					endSamplePos="374436"
+					startLoopPos="347641" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="111"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-111--d#7.wav"
+				transpose="-51">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395974"
+					startLoopPos="346748"
+					endLoopPos="365616" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="112"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-112--e7.wav"
+				transpose="-52">
+				<zone
+					startSamplePos="0"
+					endSamplePos="372596"
+					startLoopPos="348422" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="113"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-113--f7.wav"
+				transpose="-53">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395971"
+					startLoopPos="348442"
+					endLoopPos="370910" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="114"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-114--f#7.wav"
+				transpose="-54">
+				<zone
+					startSamplePos="0"
+					endSamplePos="385712"
+					startLoopPos="348413" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="115"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-115--g7.wav"
+				transpose="-55">
+				<zone
+					startSamplePos="0"
+					endSamplePos="388714"
+					startLoopPos="348451" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="116"
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-116--g#7.wav"
+				transpose="-56">
+				<zone
+					startSamplePos="0"
+					endSamplePos="395973"
+					startLoopPos="348440"
+					endLoopPos="367321" />
+			</sampleRange>
+			<sampleRange
+				fileName="SAMPLES/Multisamples/TAL multisamples/Mighty/TAL-05-TAL Mighty-117--a7.wav"
+				transpose="-57">
+				<zone
+					startSamplePos="0"
+					endSamplePos="379689"
+					startLoopPos="348288" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="1" />
+	<compressor
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0x40000000"
+		pan="0x1E000000"
+		lpfFrequency="0x4CCCCCA8"
+		lpfResonance="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		lfo1Rate="0x1999997E"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0x00000000"
+		modFXDepth="0x00000000"
+		delayRate="0x00000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0xDC000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x00000000">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x88000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="velocity"
+				destination="lpfFrequency"
+				amount="0x19999990" />
+			<patchCable
+				source="random"
+				destination="pitch"
+				amount="0x0147AE14" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

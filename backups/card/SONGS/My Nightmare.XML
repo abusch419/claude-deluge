@@ -1,0 +1,2044 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<song
+	firmwareVersion="c1.1.1"
+	earliestCompatibleFirmware="4.1.0-alpha"
+	previewNumPads="144"
+	preview="0000000000000000000000000000000000000000000000000B1603000000000000000000000000000000000000000000000000000000000000509B15000000162C06509B15000000162C0600000060B91A000000000000070D01000000000000000000050A0100000000000060B91A60B91A60B91A60B91A60B91A44831260B91A60B91A60B91A44831225480A60B91A25480A60B91A25480A60B91A00000000000060B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A00000000000060B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A60B91A0000000000000E1C0360B91A407C1160B91A60B91A22430960B91A407C1160B91A2243090E1C03407C11407C1160B91A02050060B91A00000000000000000060B91A000000152805152805000000060B0100000060B91A0000000000000000000000000000000000000102000000000000000000000102000000000000000000000000000000000000000A1402000000000000000000000000000000000000000000000000000000"
+	arrangementAutoScrollOn="0"
+	xScroll="0"
+	xZoom="12288"
+	yScrollSongView="-3"
+	yScrollArrangementView="-5"
+	xScrollArrangementView="0"
+	xZoomArrangementView="3072"
+	timePerTimerTick="30"
+	timerTickFraction="-1523933184"
+	rootNote="0"
+	inputTickMagnitude="6"
+	swingAmount="0"
+	swingInterval="7"
+	affectEntire="1"
+	activeModFunction="4"
+	modFXCurrentParam="feedback"
+	currentFilterType="lpf"
+	modFXType="none"
+	lpfMode="24dB"
+	hpfMode="HPLadder"
+	filterRoute="H2L"
+	midiLoopback="0"
+	songGridScrollX="0"
+	songGridScrollY="0"
+	sessionLayout="0">
+	<modeNotes>
+		<modeNote>0</modeNote>
+		<modeNote>2</modeNote>
+		<modeNote>4</modeNote>
+		<modeNote>5</modeNote>
+		<modeNote>6</modeNote>
+		<modeNote>7</modeNote>
+		<modeNote>9</modeNote>
+		<modeNote>10</modeNote>
+	</modeNotes>
+	<reverb
+		roomSize="687194752"
+		dampening="1245540480"
+		width="2147483647"
+		pan="0"
+		model="1">
+		<compressor
+			attack="327244"
+			release="936"
+			volume="-21474836"
+			shape="-601295438"
+			syncLevel="1" />
+	</reverb>
+	<delay
+		pingPong="1"
+		analog="0"
+		syncLevel="7"
+		syncType="0" />
+	<sidechain
+		attack="327244"
+		release="936"
+		syncLevel="6"
+		syncType="0" />
+	<audioCompressor
+		attack="83886080"
+		release="83886080"
+		thresh="1207959552"
+		ratio="1073741824"
+		compHPF="0" />
+	<songParams
+		reverbAmount="0x80000000"
+		volume="0x3504F334"
+		pan="0x00000000"
+		sidechainCompressorShape="0xDC28F5B2"
+		modFXDepth="0x00000000"
+		modFXRate="0xE0000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x80000000"
+		compressorThreshold="0x00000000"
+		lpfMorph="0x80000000"
+		hpfMorph="0x80000000">
+		<delay
+			rate="0x00000000"
+			feedback="0x80000000" />
+		<lpf
+			frequency="0x7FFFFFFF"
+			resonance="0x80000000" />
+		<hpf
+			frequency="0x80000000"
+			resonance="0x80000000" />
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</songParams>
+	<instruments>
+		<audioTrack
+			name="AUDIO3"
+			echoingInput="1"
+			inputChannel="left"
+			isArmedForRecording="0"
+			activeModFunction="0"
+			colour="0"
+			modFXCurrentParam="feedback"
+			currentFilterType="lpf"
+			modFXType="none"
+			lpfMode="24dB"
+			hpfMode="HPLadder"
+			filterRoute="H2L">
+			<delay
+				pingPong="1"
+				analog="0"
+				syncLevel="7"
+				syncType="0" />
+			<sidechain
+				attack="327244"
+				release="936"
+				syncLevel="6"
+				syncType="0" />
+			<audioCompressor
+				attack="83886080"
+				release="83886080"
+				thresh="0"
+				ratio="1073741824"
+				compHPF="0" />
+		</audioTrack>
+		<sound
+			presetName="114 Sootheerio"
+			presetFolder="SYNTHS/0000 Newly Organized Synths/Pads"
+			defaultVelocity="64"
+			isArmedForRecording="0"
+			activeModFunction="0"
+			colour="0"
+			inputMidiChannel="0"
+			polyphonic="poly"
+			voicePriority="1"
+			mode="fm"
+			modFXType="none"
+			lpfMode="24dB"
+			hpfMode="HPLadder"
+			filterRoute="H2L"
+			maxVoices="8">
+			<osc1
+				transpose="-5"
+				cents="0"
+				retrigPhase="-1" />
+			<osc2
+				transpose="0"
+				cents="0"
+				retrigPhase="-1" />
+			<lfo1 type="sine" syncLevel="0" syncType="0" />
+			<lfo2 type="sine" />
+			<modulator1
+				transpose="2"
+				cents="0"
+				retrigPhase="0" />
+			<modulator2
+				transpose="-12"
+				cents="0"
+				retrigPhase="0"
+				toModulator1="0" />
+			<unison num="1" detune="3" spread="0" />
+			<modKnobs>
+				<modKnob controlsParam="pan" />
+				<modKnob controlsParam="volumePostFX" />
+				<modKnob controlsParam="modulator2Volume" />
+				<modKnob controlsParam="modulator1Volume" />
+				<modKnob controlsParam="env1Release" />
+				<modKnob controlsParam="env1Attack" />
+				<modKnob controlsParam="delayFeedback" />
+				<modKnob controlsParam="delayRate" />
+				<modKnob controlsParam="reverbAmount" />
+				<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+				<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+				<modKnob controlsParam="lfo1Rate" />
+				<modKnob controlsParam="portamento" />
+				<modKnob controlsParam="stutterRate" />
+				<modKnob controlsParam="carrier2Feedback" />
+				<modKnob controlsParam="carrier1Feedback" />
+			</modKnobs>
+			<delay
+				pingPong="1"
+				analog="1"
+				syncLevel="7"
+				syncType="0" />
+			<sidechain
+				attack="327244"
+				release="936"
+				syncLevel="6"
+				syncType="0" />
+			<audioCompressor
+				attack="83886080"
+				release="83886080"
+				thresh="0"
+				ratio="1073741824"
+				compHPF="0" />
+			<inputMidiDevice port="din" />
+		</sound>
+		<audioTrack
+			name="AUDIO2"
+			inputChannel="left"
+			isArmedForRecording="0"
+			activeModFunction="7"
+			colour="0"
+			modFXCurrentParam="feedback"
+			currentFilterType="lpf"
+			modFXType="none"
+			lpfMode="24dB"
+			hpfMode="HPLadder"
+			filterRoute="H2L">
+			<delay
+				pingPong="1"
+				analog="0"
+				syncLevel="7"
+				syncType="0" />
+			<sidechain
+				attack="327244"
+				release="936"
+				syncLevel="6"
+				syncType="0" />
+			<audioCompressor
+				attack="83886080"
+				release="83886080"
+				thresh="0"
+				ratio="1073741824"
+				compHPF="0" />
+		</audioTrack>
+		<sound
+			presetName="024 Warble Bass Pluck"
+			presetFolder="SYNTHS/0000 Newly Organized Synths/Bass"
+			defaultVelocity="64"
+			isArmedForRecording="0"
+			activeModFunction="1"
+			colour="0"
+			polyphonic="poly"
+			voicePriority="1"
+			mode="subtractive"
+			transpose="-12"
+			modFXType="none"
+			lpfMode="24dB"
+			hpfMode="HPLadder"
+			filterRoute="H2L"
+			maxVoices="8">
+			<osc1
+				type="saw"
+				transpose="0"
+				cents="0"
+				retrigPhase="596523200" />
+			<osc2
+				type="square"
+				transpose="-12"
+				cents="0"
+				retrigPhase="-1" />
+			<lfo1 type="sine" syncLevel="0" syncType="0" />
+			<lfo2 type="sine" />
+			<unison num="4" detune="10" spread="0" />
+			<modKnobs>
+				<modKnob controlsParam="pan" />
+				<modKnob controlsParam="volumePostFX" />
+				<modKnob controlsParam="lpfResonance" />
+				<modKnob controlsParam="lpfFrequency" />
+				<modKnob controlsParam="env1Release" />
+				<modKnob controlsParam="env1Attack" />
+				<modKnob controlsParam="delayFeedback" />
+				<modKnob controlsParam="delayRate" />
+				<modKnob controlsParam="reverbAmount" />
+				<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+				<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+				<modKnob controlsParam="lfo1Rate" />
+				<modKnob controlsParam="portamento" />
+				<modKnob controlsParam="stutterRate" />
+				<modKnob controlsParam="oscBVolume" />
+				<modKnob controlsParam="env2Decay" />
+			</modKnobs>
+			<delay
+				pingPong="1"
+				analog="1"
+				syncLevel="7"
+				syncType="0" />
+			<sidechain
+				attack="327244"
+				release="936"
+				syncLevel="6"
+				syncType="0" />
+			<audioCompressor
+				attack="83886080"
+				release="83886080"
+				thresh="0"
+				ratio="1073741824"
+				compHPF="0" />
+		</sound>
+		<kit
+			presetName="Tub"
+			presetFolder="KITS"
+			defaultVelocity="64"
+			isArmedForRecording="0"
+			activeModFunction="0"
+			colour="0"
+			modFXCurrentParam="feedback"
+			currentFilterType="lpf"
+			modFXType="none"
+			lpfMode="24dB"
+			hpfMode="HPLadder"
+			filterRoute="H2L">
+			<delay
+				pingPong="1"
+				analog="0"
+				syncLevel="7"
+				syncType="0" />
+			<sidechain
+				attack="327244"
+				release="936"
+				syncLevel="6"
+				syncType="0" />
+			<audioCompressor
+				attack="83886080"
+				release="83886080"
+				thresh="0"
+				ratio="1073741824"
+				compHPF="0" />
+			<soundSources>
+				<sound
+					name="1 knock kick"
+					polyphonic="auto"
+					voicePriority="1"
+					sideChainSend="2147483647"
+					mode="subtractive"
+					modFXType="none"
+					lpfMode="24dB"
+					hpfMode="HPLadder"
+					filterRoute="H2L"
+					path=""
+					maxVoices="8">
+					<osc1
+						type="sample"
+						loopMode="1"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0"
+						fileName="SAMPLES/Busch Samples Updated 2023.04.03/One Shots/Tubthumpin/01 knock kick.wav">
+						<zone
+							startSamplePos="0"
+							endSamplePos="9325" />
+					</osc1>
+					<osc2
+						type="sample"
+						loopMode="0"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0">
+					</osc2>
+					<lfo1 type="triangle" syncLevel="0" syncType="0" />
+					<lfo2 type="triangle" />
+					<unison num="1" detune="8" spread="0" />
+					<arpeggiator
+						mode="off"
+						numOctaves="2"
+						syncLevel="7"
+						syncType="0"
+						arpMode="off"
+						noteMode="up"
+						octaveMode="up"
+						mpeVelocity="off" />
+					<modKnobs>
+						<modKnob controlsParam="pan" />
+						<modKnob controlsParam="volumePostFX" />
+						<modKnob controlsParam="lpfResonance" />
+						<modKnob controlsParam="lpfFrequency" />
+						<modKnob controlsParam="env1Release" />
+						<modKnob controlsParam="env1Attack" />
+						<modKnob controlsParam="delayFeedback" />
+						<modKnob controlsParam="delayRate" />
+						<modKnob controlsParam="reverbAmount" />
+						<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+						<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+						<modKnob controlsParam="lfo1Rate" />
+						<modKnob controlsParam="pitch" />
+						<modKnob controlsParam="stutterRate" />
+						<modKnob controlsParam="bitcrushAmount" />
+						<modKnob controlsParam="sampleRateReduction" />
+					</modKnobs>
+					<delay
+						pingPong="1"
+						analog="0"
+						syncLevel="7"
+						syncType="0" />
+					<sidechain
+						attack="327244"
+						release="936"
+						syncLevel="6"
+						syncType="0" />
+					<audioCompressor
+						attack="83886080"
+						release="83886080"
+						thresh="0"
+						ratio="1073741824"
+						compHPF="0" />
+				</sound>
+				<sound
+					name="2 high smack splash"
+					polyphonic="auto"
+					voicePriority="1"
+					mode="subtractive"
+					modFXType="none"
+					lpfMode="24dB"
+					hpfMode="HPLadder"
+					filterRoute="H2L"
+					path=""
+					maxVoices="8">
+					<osc1
+						type="sample"
+						loopMode="1"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0"
+						fileName="SAMPLES/Busch Samples Updated 2023.04.03/One Shots/Tubthumpin/02 high smack splash.wav">
+						<zone
+							startSamplePos="0"
+							endSamplePos="32009" />
+					</osc1>
+					<osc2
+						type="sample"
+						loopMode="0"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0">
+					</osc2>
+					<lfo1 type="triangle" syncLevel="0" syncType="0" />
+					<lfo2 type="triangle" />
+					<unison num="1" detune="8" spread="0" />
+					<arpeggiator
+						mode="off"
+						numOctaves="2"
+						syncLevel="7"
+						syncType="0"
+						arpMode="off"
+						noteMode="up"
+						octaveMode="up"
+						mpeVelocity="off" />
+					<modKnobs>
+						<modKnob controlsParam="pan" />
+						<modKnob controlsParam="volumePostFX" />
+						<modKnob controlsParam="lpfResonance" />
+						<modKnob controlsParam="lpfFrequency" />
+						<modKnob controlsParam="env1Release" />
+						<modKnob controlsParam="env1Attack" />
+						<modKnob controlsParam="delayFeedback" />
+						<modKnob controlsParam="delayRate" />
+						<modKnob controlsParam="reverbAmount" />
+						<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+						<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+						<modKnob controlsParam="lfo1Rate" />
+						<modKnob controlsParam="pitch" />
+						<modKnob controlsParam="stutterRate" />
+						<modKnob controlsParam="bitcrushAmount" />
+						<modKnob controlsParam="sampleRateReduction" />
+					</modKnobs>
+					<delay
+						pingPong="1"
+						analog="0"
+						syncLevel="7"
+						syncType="0" />
+					<sidechain
+						attack="327244"
+						release="936"
+						syncLevel="6"
+						syncType="0" />
+					<audioCompressor
+						attack="83886080"
+						release="83886080"
+						thresh="0"
+						ratio="1073741824"
+						compHPF="0" />
+				</sound>
+				<sound
+					name="3 low smack splash"
+					polyphonic="auto"
+					voicePriority="1"
+					mode="subtractive"
+					modFXType="none"
+					lpfMode="24dB"
+					hpfMode="HPLadder"
+					filterRoute="H2L"
+					path=""
+					maxVoices="8">
+					<osc1
+						type="sample"
+						loopMode="1"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0"
+						fileName="SAMPLES/Busch Samples Updated 2023.04.03/One Shots/Tubthumpin/03 low smack splash.wav">
+						<zone
+							startSamplePos="0"
+							endSamplePos="21339" />
+					</osc1>
+					<osc2
+						type="sample"
+						loopMode="0"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0">
+					</osc2>
+					<lfo1 type="triangle" syncLevel="0" syncType="0" />
+					<lfo2 type="triangle" />
+					<unison num="1" detune="8" spread="0" />
+					<arpeggiator
+						mode="off"
+						numOctaves="2"
+						syncLevel="7"
+						syncType="0"
+						arpMode="off"
+						noteMode="up"
+						octaveMode="up"
+						mpeVelocity="off" />
+					<modKnobs>
+						<modKnob controlsParam="pan" />
+						<modKnob controlsParam="volumePostFX" />
+						<modKnob controlsParam="lpfResonance" />
+						<modKnob controlsParam="lpfFrequency" />
+						<modKnob controlsParam="env1Release" />
+						<modKnob controlsParam="env1Attack" />
+						<modKnob controlsParam="delayFeedback" />
+						<modKnob controlsParam="delayRate" />
+						<modKnob controlsParam="reverbAmount" />
+						<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+						<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+						<modKnob controlsParam="lfo1Rate" />
+						<modKnob controlsParam="pitch" />
+						<modKnob controlsParam="stutterRate" />
+						<modKnob controlsParam="bitcrushAmount" />
+						<modKnob controlsParam="sampleRateReduction" />
+					</modKnobs>
+					<delay
+						pingPong="1"
+						analog="0"
+						syncLevel="7"
+						syncType="0" />
+					<sidechain
+						attack="327244"
+						release="936"
+						syncLevel="6"
+						syncType="0" />
+					<audioCompressor
+						attack="83886080"
+						release="83886080"
+						thresh="0"
+						ratio="1073741824"
+						compHPF="0" />
+				</sound>
+				<sound
+					name="4 hard smack double splash"
+					polyphonic="auto"
+					voicePriority="1"
+					mode="subtractive"
+					modFXType="none"
+					lpfMode="24dB"
+					hpfMode="HPLadder"
+					filterRoute="H2L"
+					path=""
+					maxVoices="8">
+					<osc1
+						type="sample"
+						loopMode="1"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0"
+						fileName="SAMPLES/Busch Samples Updated 2023.04.03/One Shots/Tubthumpin/04 hard smack double splash.wav">
+						<zone
+							startSamplePos="0"
+							endSamplePos="35486" />
+					</osc1>
+					<osc2
+						type="sample"
+						loopMode="0"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0">
+					</osc2>
+					<lfo1 type="triangle" syncLevel="0" syncType="0" />
+					<lfo2 type="triangle" />
+					<unison num="1" detune="8" spread="0" />
+					<arpeggiator
+						mode="off"
+						numOctaves="2"
+						syncLevel="7"
+						syncType="0"
+						arpMode="off"
+						noteMode="up"
+						octaveMode="up"
+						mpeVelocity="off" />
+					<modKnobs>
+						<modKnob controlsParam="pan" />
+						<modKnob controlsParam="volumePostFX" />
+						<modKnob controlsParam="lpfResonance" />
+						<modKnob controlsParam="lpfFrequency" />
+						<modKnob controlsParam="env1Release" />
+						<modKnob controlsParam="env1Attack" />
+						<modKnob controlsParam="delayFeedback" />
+						<modKnob controlsParam="delayRate" />
+						<modKnob controlsParam="reverbAmount" />
+						<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+						<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+						<modKnob controlsParam="lfo1Rate" />
+						<modKnob controlsParam="pitch" />
+						<modKnob controlsParam="stutterRate" />
+						<modKnob controlsParam="bitcrushAmount" />
+						<modKnob controlsParam="sampleRateReduction" />
+					</modKnobs>
+					<delay
+						pingPong="1"
+						analog="0"
+						syncLevel="7"
+						syncType="0" />
+					<sidechain
+						attack="327244"
+						release="936"
+						syncLevel="6"
+						syncType="0" />
+					<audioCompressor
+						attack="83886080"
+						release="83886080"
+						thresh="0"
+						ratio="1073741824"
+						compHPF="0" />
+				</sound>
+				<sound
+					name="5 soft smack double splash"
+					polyphonic="auto"
+					voicePriority="1"
+					mode="subtractive"
+					modFXType="none"
+					lpfMode="24dB"
+					hpfMode="HPLadder"
+					filterRoute="H2L"
+					path=""
+					maxVoices="8">
+					<osc1
+						type="sample"
+						loopMode="1"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0"
+						fileName="SAMPLES/Busch Samples Updated 2023.04.03/One Shots/Tubthumpin/05 soft smack double splash.wav">
+						<zone
+							startSamplePos="0"
+							endSamplePos="40425" />
+					</osc1>
+					<osc2
+						type="sample"
+						loopMode="0"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0">
+					</osc2>
+					<lfo1 type="triangle" syncLevel="0" syncType="0" />
+					<lfo2 type="triangle" />
+					<unison num="1" detune="8" spread="0" />
+					<arpeggiator
+						mode="off"
+						numOctaves="2"
+						syncLevel="7"
+						syncType="0"
+						arpMode="off"
+						noteMode="up"
+						octaveMode="up"
+						mpeVelocity="off" />
+					<modKnobs>
+						<modKnob controlsParam="pan" />
+						<modKnob controlsParam="volumePostFX" />
+						<modKnob controlsParam="lpfResonance" />
+						<modKnob controlsParam="lpfFrequency" />
+						<modKnob controlsParam="env1Release" />
+						<modKnob controlsParam="env1Attack" />
+						<modKnob controlsParam="delayFeedback" />
+						<modKnob controlsParam="delayRate" />
+						<modKnob controlsParam="reverbAmount" />
+						<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+						<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+						<modKnob controlsParam="lfo1Rate" />
+						<modKnob controlsParam="pitch" />
+						<modKnob controlsParam="stutterRate" />
+						<modKnob controlsParam="bitcrushAmount" />
+						<modKnob controlsParam="sampleRateReduction" />
+					</modKnobs>
+					<delay
+						pingPong="1"
+						analog="0"
+						syncLevel="7"
+						syncType="0" />
+					<sidechain
+						attack="327244"
+						release="936"
+						syncLevel="6"
+						syncType="0" />
+					<audioCompressor
+						attack="83886080"
+						release="83886080"
+						thresh="0"
+						ratio="1073741824"
+						compHPF="0" />
+				</sound>
+				<sound
+					name="6 big water move"
+					polyphonic="auto"
+					voicePriority="1"
+					mode="subtractive"
+					modFXType="none"
+					lpfMode="24dB"
+					hpfMode="HPLadder"
+					filterRoute="H2L"
+					path=""
+					maxVoices="8">
+					<osc1
+						type="sample"
+						loopMode="1"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0"
+						fileName="SAMPLES/Busch Samples Updated 2023.04.03/One Shots/Tubthumpin/06 big water move.wav">
+						<zone
+							startSamplePos="0"
+							endSamplePos="25058" />
+					</osc1>
+					<osc2
+						type="sample"
+						loopMode="0"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0">
+					</osc2>
+					<lfo1 type="triangle" syncLevel="0" syncType="0" />
+					<lfo2 type="triangle" />
+					<unison num="1" detune="8" spread="0" />
+					<arpeggiator
+						mode="off"
+						numOctaves="2"
+						syncLevel="7"
+						syncType="0"
+						arpMode="off"
+						noteMode="up"
+						octaveMode="up"
+						mpeVelocity="off" />
+					<modKnobs>
+						<modKnob controlsParam="pan" />
+						<modKnob controlsParam="volumePostFX" />
+						<modKnob controlsParam="lpfResonance" />
+						<modKnob controlsParam="lpfFrequency" />
+						<modKnob controlsParam="env1Release" />
+						<modKnob controlsParam="env1Attack" />
+						<modKnob controlsParam="delayFeedback" />
+						<modKnob controlsParam="delayRate" />
+						<modKnob controlsParam="reverbAmount" />
+						<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+						<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+						<modKnob controlsParam="lfo1Rate" />
+						<modKnob controlsParam="pitch" />
+						<modKnob controlsParam="stutterRate" />
+						<modKnob controlsParam="bitcrushAmount" />
+						<modKnob controlsParam="sampleRateReduction" />
+					</modKnobs>
+					<delay
+						pingPong="1"
+						analog="0"
+						syncLevel="7"
+						syncType="0" />
+					<sidechain
+						attack="327244"
+						release="936"
+						syncLevel="6"
+						syncType="0" />
+					<audioCompressor
+						attack="83886080"
+						release="83886080"
+						thresh="0"
+						ratio="1073741824"
+						compHPF="0" />
+				</sound>
+				<sound
+					name="7 small water move"
+					polyphonic="auto"
+					voicePriority="1"
+					mode="subtractive"
+					modFXType="none"
+					lpfMode="24dB"
+					hpfMode="HPLadder"
+					filterRoute="H2L"
+					path=""
+					maxVoices="8">
+					<osc1
+						type="sample"
+						loopMode="1"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0"
+						fileName="SAMPLES/Busch Samples Updated 2023.04.03/One Shots/Tubthumpin/07 small water move.wav">
+						<zone
+							startSamplePos="0"
+							endSamplePos="38587" />
+					</osc1>
+					<osc2
+						type="sample"
+						loopMode="0"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0">
+					</osc2>
+					<lfo1 type="triangle" syncLevel="0" syncType="0" />
+					<lfo2 type="triangle" />
+					<unison num="1" detune="8" spread="0" />
+					<arpeggiator
+						mode="off"
+						numOctaves="2"
+						syncLevel="7"
+						syncType="0"
+						arpMode="off"
+						noteMode="up"
+						octaveMode="up"
+						mpeVelocity="off" />
+					<modKnobs>
+						<modKnob controlsParam="pan" />
+						<modKnob controlsParam="volumePostFX" />
+						<modKnob controlsParam="lpfResonance" />
+						<modKnob controlsParam="lpfFrequency" />
+						<modKnob controlsParam="env1Release" />
+						<modKnob controlsParam="env1Attack" />
+						<modKnob controlsParam="delayFeedback" />
+						<modKnob controlsParam="delayRate" />
+						<modKnob controlsParam="reverbAmount" />
+						<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+						<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+						<modKnob controlsParam="lfo1Rate" />
+						<modKnob controlsParam="pitch" />
+						<modKnob controlsParam="stutterRate" />
+						<modKnob controlsParam="bitcrushAmount" />
+						<modKnob controlsParam="sampleRateReduction" />
+					</modKnobs>
+					<delay
+						pingPong="1"
+						analog="0"
+						syncLevel="7"
+						syncType="0" />
+					<sidechain
+						attack="327244"
+						release="936"
+						syncLevel="6"
+						syncType="0" />
+					<audioCompressor
+						attack="83886080"
+						release="83886080"
+						thresh="0"
+						ratio="1073741824"
+						compHPF="0" />
+				</sound>
+				<sound
+					name="8 splash"
+					polyphonic="auto"
+					voicePriority="1"
+					mode="subtractive"
+					modFXType="none"
+					lpfMode="24dB"
+					hpfMode="HPLadder"
+					filterRoute="H2L"
+					path=""
+					maxVoices="8">
+					<osc1
+						type="sample"
+						loopMode="1"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0"
+						fileName="SAMPLES/Busch Samples Updated 2023.04.03/One Shots/Tubthumpin/08 splash.wav">
+						<zone
+							startSamplePos="0"
+							endSamplePos="22256" />
+					</osc1>
+					<osc2
+						type="sample"
+						loopMode="0"
+						reversed="0"
+						timeStretchEnable="0"
+						timeStretchAmount="0">
+					</osc2>
+					<lfo1 type="triangle" syncLevel="0" syncType="0" />
+					<lfo2 type="triangle" />
+					<unison num="1" detune="8" spread="0" />
+					<arpeggiator
+						mode="off"
+						numOctaves="2"
+						syncLevel="7"
+						syncType="0"
+						arpMode="off"
+						noteMode="up"
+						octaveMode="up"
+						mpeVelocity="off" />
+					<modKnobs>
+						<modKnob controlsParam="pan" />
+						<modKnob controlsParam="volumePostFX" />
+						<modKnob controlsParam="lpfResonance" />
+						<modKnob controlsParam="lpfFrequency" />
+						<modKnob controlsParam="env1Release" />
+						<modKnob controlsParam="env1Attack" />
+						<modKnob controlsParam="delayFeedback" />
+						<modKnob controlsParam="delayRate" />
+						<modKnob controlsParam="reverbAmount" />
+						<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+						<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+						<modKnob controlsParam="lfo1Rate" />
+						<modKnob controlsParam="pitch" />
+						<modKnob controlsParam="stutterRate" />
+						<modKnob controlsParam="bitcrushAmount" />
+						<modKnob controlsParam="sampleRateReduction" />
+					</modKnobs>
+					<delay
+						pingPong="1"
+						analog="0"
+						syncLevel="7"
+						syncType="0" />
+					<sidechain
+						attack="327244"
+						release="936"
+						syncLevel="6"
+						syncType="0" />
+					<audioCompressor
+						attack="83886080"
+						release="83886080"
+						thresh="0"
+						ratio="1073741824"
+						compHPF="0" />
+				</sound>
+			</soundSources>
+			<selectedDrumIndex>5</selectedDrumIndex>
+		</kit>
+	</instruments>
+	<sections>
+		<section id="0" numRepeats="0" />
+		<section id="1" numRepeats="0" />
+		<section id="2" numRepeats="0" />
+		<section id="3" numRepeats="0" />
+		<section id="4" numRepeats="0" />
+		<section id="5" numRepeats="0" />
+		<section id="6" numRepeats="0" />
+		<section id="7" numRepeats="0" />
+		<section id="8" numRepeats="0" />
+		<section id="9" numRepeats="0" />
+		<section id="10" numRepeats="0" />
+		<section id="11" numRepeats="0" />
+	</sections>
+	<sessionClips>
+		<audioClip
+			trackName="AUDIO3"
+			filePath="SAMPLES/CLIPS/REC00109.WAV"
+			startSamplePos="2086"
+			endSamplePos="6027174"
+			pitchSpeedIndependent="1"
+			attack="-1546188233"
+			priority="1"
+			overdubsShouldCloneAudioTrack="1"
+			isPlaying="1"
+			isSoloing="0"
+			isArmedForRecording="1"
+			length="196608"
+			colourOffset="57"
+			section="0"
+			beingEdited="1">
+			<params
+				reverbAmount="0x80000000"
+				volume="0xCC000000"
+				pan="0x80000000"
+				sidechainCompressorShape="0xDC28F5B2"
+				modFXDepth="0x00000000"
+				modFXRate="0xE0000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x80000000"
+				bitCrush="0x80000000"
+				modFXOffset="0x00000000"
+				modFXFeedback="0x80000000"
+				compressorThreshold="0x00000000"
+				lpfMorph="0x80000000"
+				hpfMorph="0x80000000">
+				<delay
+					rate="0x00000000"
+					feedback="0x80000000" />
+				<lpf
+					frequency="0x50000000"
+					resonance="0x80000000" />
+				<hpf
+					frequency="0x80000000"
+					resonance="0x80000000" />
+				<equalizer
+					bass="0x00000000"
+					treble="0x00000000"
+					bassFrequency="0x00000000"
+					trebleFrequency="0x00000000" />
+			</params>
+		</audioClip>
+		<instrumentClip
+			inKeyMode="1"
+			yScroll="42"
+			yScrollKeyboard="50"
+			instrumentPresetName="114 Sootheerio"
+			instrumentPresetFolder="SYNTHS/0000 Newly Organized Synths/Pads"
+			isPlaying="1"
+			isSoloing="0"
+			isArmedForRecording="1"
+			length="196608"
+			colourOffset="8"
+			section="0"
+			keyboardLayout="0"
+			keyboardRowInterval="5"
+			drumsScrollOffset="0"
+			drumsEdgeSize="4"
+			inKeyScrollOffset="21"
+			inKeyRowInterval="3">
+			<arpeggiator
+				mode="off"
+				syncLevel="2"
+				numOctaves="2"
+				syncType="0"
+				arpMode="off"
+				noteMode="up"
+				octaveMode="up"
+				mpeVelocity="off" />
+			<soundParams
+				arpeggiatorGate="0x00000000"
+				portamento="0x80000000"
+				compressorShape="0xDC28F5B2"
+				oscAVolume="0x5C28F59B"
+				oscAPulseWidth="0x00000000"
+				oscAWavetablePosition="0x00000000"
+				oscBVolume="0x28F5C271"
+				oscBPulseWidth="0x00000000"
+				oscBWavetablePosition="0x00000000"
+				noiseVolume="0x80000000"
+				volume="0xE6000000"
+				pan="0x2A000000"
+				lpfFrequency="0x7FFFFFFF"
+				lpfResonance="0x80000000"
+				hpfFrequency="0x80000000"
+				hpfResonance="0x80000000"
+				lfo1Rate="0x1999997E"
+				lfo2Rate="0x00000000"
+				modulator1Amount="0x8F5C28F3"
+				modulator1Feedback="0x80000000"
+				modulator2Amount="0x80000000"
+				modulator2Feedback="0x80000000"
+				carrier1Feedback="0xB333332A"
+				carrier2Feedback="0x8F5C28F3"
+				modFXRate="0x00000000"
+				modFXDepth="0x00000000"
+				delayRate="0xDC28F5B2"
+				delayFeedback="0xAE147AD9"
+				reverbAmount="0x9A000000"
+				arpeggiatorRate="0x00000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x80000000"
+				bitCrush="0x80000000"
+				modFXOffset="0x00000000"
+				modFXFeedback="0x00000000"
+				compressorThreshold="0x00000000"
+				lpfMorph="0x80000000"
+				hpfMorph="0x80000000"
+				waveFold="0x80000000"
+				ratchetProbability="0x80000000"
+				ratchetAmount="0x80000000"
+				sequenceLength="0x80000000"
+				rhythm="0x80000000">
+				<envelope1
+					attack="0x3D70A3B5"
+					decay="0x3D70A3B5"
+					sustain="0x7FFFFFD2"
+					release="0xB851EB7B" />
+				<envelope2
+					attack="0xE6666654"
+					decay="0xE6666654"
+					sustain="0xFFFFFFE9"
+					release="0xE6666654" />
+				<patchCables>
+					<patchCable
+						source="velocity"
+						destination="volume"
+						amount="0x3FFFFFE8" />
+					<patchCable
+						source="aftertouch"
+						destination="volume"
+						amount="0x2A3D7094" />
+					<patchCable
+						source="envelope1"
+						destination="env1Attack"
+						amount="0x03D70A3C" />
+					<patchCable
+						source="lfo1"
+						destination="pitch"
+						amount="0xF999999C">
+						<depthControlledBy>
+							<patchCable
+								source="lfo1"
+								amount="0x2B851EA8" />
+						</depthControlledBy>
+					</patchCable>
+					<patchCable
+						source="lfo2"
+						destination="carrier1Feedback"
+						amount="0x15C28F54" />
+					<patchCable
+						source="lfo1"
+						destination="carrier1Feedback"
+						amount="0x0E147ADC" />
+					<patchCable
+						source="envelope1"
+						destination="oscAPitch"
+						amount="0x06666664" />
+					<patchCable
+						source="y"
+						destination="modulator1Volume"
+						amount="0x1333332C" />
+				</patchCables>
+				<equalizer
+					bass="0xD1EB8510"
+					treble="0xBD70A3CC"
+					bassFrequency="0x00000000"
+					trebleFrequency="0x00000000" />
+			</soundParams>
+			<expressionData
+				pressure="0x000000000000000000000000050000000000342C0B0000008000343010000000800034331300000080003437150000008000343B160000008000343E17000000800034421800000080003446190000008000344D1A0000008000345C1B000000800034761A000000800034C019000000800034D618000000800034E917000000800034F4160000008000350315000000800035151600000080003524150000008000353A140000008000353E110000008000354210000000800035460F0000008000354A0E0000008000354D0D000000800035550C0000008000355C0B000000800035760C0000008000359B0B000000800035A30C000000800035A60D000000800035AE08000000800035B10A000000800035B50B000000800035B90C000000800035BD00000000800035C408000000800035CB0A000000800035CF0B000000800035D30A000000800035F00B000000800035F40C0000008000361A0D000000800036250F0000008000362A110000008000362D1400000080003631160000008000363417000000800036391800000080003640190000008000368A18000000800036DF14000000800036E612000000800036EA11000000800036EE10000000800036F90F000000800036FD0E000000800037040D0000008000370F0C000000800037130B00000080003717000000008000371A0400000000003ACE0700000080003AD10900000080003AD50000000080003AE00800000080003B680A00000080003B6C0E00000080003B701100000080003B731200000080003B771300000080003B7B1200000080003B7F1300000080003B8A1400000080003B8E1500000080003B951600000080003B991500000080003BA81400000080003BAF1300000080003BB71200000080003BBA1100000080003BBE1000000080003BC20E00000080003BC60D00000080003BC90C00000080003BCD0B00000080003BD40D00000080003BF20F00000080003BF61000000080003C020D00000080003C0A0B00000080003C0D0800000080003C110000000080003C150500000000004B220600000080004B290900000080004B2D0A00000080004B310C00000080004B340D00000080004B3C0E00000080004B4E0D00000080004B520C00000080004B5D0B00000080004B650900000080004B680800000080004B6C0700000080004B700600000080004B740A00000080004B9C0B00000080004BA00C00000080004BA41100000080004BA71300000080004BAB1600000080004BB31700000080004BBA1900000080004BC51800000080004BC91900000080004BCC1800000080004BF21700000080004C011800000080004C051900000080004C131800000080004C381700000080004C591600000080004C6C1500000080004CB31600000080004CC51700000080004CFC1600000080004D001700000080004D1D1800000080004D251900000080004D341A00000080004D4A1B00000080004D4E1C00000080004D561D00000080004D591E00000080004D911F00000080004DA02000000080004DA32200000080004DA72300000080004DAB2400000080004DB22500000080004DC82400000080004E052300000080004E1B2200000080004E272100000080004E2A1F00000080004E2E1E00000080004E361D00000080004E481C00000080004E4F1B00000080004E531900000080004E571700000080004E5B1600000080004E5E1500000080004E661300000080004E6A1200000080004E6D1100000080004E751000000080004E830F00000080004E9E0E00000080004EA90D00000080004EAC0C00000080004EBF0D00000080004EEB0E00000080004EEF0D00000080004F230A00000080004F2A0700000080004F2E0600000080004F320000000080004F3507000000000065D908000000800065DC09000000800065E008000000800065EF07000000800065F306000000800065F70000000080006607060000000000697409000000800069780A0000008000697B0B0000008000697F0C000000800069830E00000080006987100000008000698B120000008000698E14000000800069921500000080006995160000008000699D17000000800069A418000000800069B019000000800069B718000000800069D519000000800069E71A000000800069FD1900000080006A261800000080006A2E1700000080006A351600000080006A3C1500000080006A401400000080006A481000000080006A4B0E00000080006A4F0D00000080006A530C00000080006A570800000080006A5A0000000080006A5E070000000000724A0C0000008000724E1000000080007252120000008000725513000000800072591400000080007264150000008000726C160000008000726F1700000080007285180000008000728D19000000800072911A0000008000729F1B000000800072A71C000000800072B61D000000800072C51C000000000073CB1B000000800073E21A000000800073FF1900000080007424180000008000743A170000008000744616000000800074491400000080007451130000008000745511000000800074580D0000008000745C0700000080007460000000008000746405000000000078950E00000080007899130000008000789D16000000800078A119000000800078A41A000000800078A81B000000800078AC1C000000800078AF1F000000800078B321000000800078B722000000800078BA25000000800078BE26000000800078C227000000800078C628000000800078C929000000800078D12A000000800078E02B000000800078EF2C000000800078F62D000000800078FA2E000000800078FE2F00000080007901300000008000790C31000000800079103200000080007914330000008000791B3400000080007923350000008000792A36000000800079363700000080007940380000008000794C39000000800079573A0000008000795E3B000000800079623D000000800079663E000000800079693F0000008000796D400000008000797141000000800079754200000080007978430000008000798044000000800079884500000080007996460000008000799E47000000800079A548000000800079A949000000800079B04A000000800079B44B000000800079BB4C000000800079CA4D00000080007A054E00000080007A534D00000080007A5A4C00000080007AB04B00000080007AC94A00000080007AD14900000080007AD54800000080007AD84700000080007ADC4600000080007AE44500000080007AEB4400000080007AF24300000080007B034200000080007B074000000080007B0A3E00000080007B0E3C00000080007B123A00000080007B153900000080007B1D3800000080007B203700000080007B283600000080007B2F3500000080007B3B3400000080007B423300000080007B463200000080007B493000000080007B4D2F00000080007B512E00000080007B5C2F00000080007B602E00000080007B672F00000080007BB53000000080007BBC3100000080007BC43200000080007BCB3300000080007BD63200000080007BE23300000080007BED3200000080007BF43100000080007C0E3200000080007C153100000080007C193200000080007C2F3300000080007C5C3400000080007C813500000080007C933600000080007CB53700000080007CC03800000080007CC73900000080007CCB3A00000080007CCE3B00000080007CD23C00000080007CD63B00000080007D153A00000080007D203900000080007D273800000080007D373700000080007D503600000080007D6E3500000080007D793400000080007D813300000080007D883200000080007D8C3100000080007D902F00000080007D932E00000080007D9E2D00000080007DB82C00000080007DDA2B00000080007DE12A00000080007DE52900000080007DF02800000080007E252700000080007E3F2600000080007E4A2500000080007E4E2400000080007E522300000080007E552200000080007E5A2100000080007E5D1E00000080007E611C00000080007E651B00000080007E6C1A00000080007E701900000080007E771800000080007E7B1500000080007E7E1200000080007E821000000080007E860E00000080007E8A0C00000080007E8E0A00000080007E910800000080007E950000000080007E9907000000000085050A000000800085090C0000008000850C0D000000800085100E000000800085180F0000008000851F10000000800085391100000080008548130000008000854F14000000800085531500000080008557160000008000855A170000008000855E1800000080008566190000008000856D1A000000800085801B000000800085841C000000800085871D0000008000858B1E000000800085961F000000800085B420000000800085D521000000800085D922000000800085DD23000000800085E124000000800085F6250000008000860D260000008000862E2700000080008678280000008000868A29000000800086922A0000008000869A2B000000800086B02C000000800086D92B000000800087192A0000008000874D290000008000875C2800000080008763270000000000883A2700000080008956260000008000895D25000000800089AF24000000800089D423000000800089E721000000800089EA20000000800089EE1F000000800089F21E000000800089F61D00000080008A061C00000080008A0A1B00000080008A0D1900000080008A111800000080008A191700000080008A201600000080008A241500000080008A271300000080008A2B1200000080008A2F1100000080008A321000000080008A360F00000080008A3E0B00000080008A410800000080008A450700000080008A490600000080008A4D0500000080008A540000000080008A5804000000000093D909000000800093DD0B000000800093E00C000000800093E40D000000800093EF11000000800093F313000000800093F714000000800093FA16000000800093FE17000000800094021800000080009405190000008000940D1A000000800094101B0000008000941C1C000000800094321D000000800094481E0000008000944F1F000000800094532000000080009457230000008000945A250000008000945E26000000800094622700000080009466280000008000946D29000000800094792A000000800094802B000000800094842C0000008000948B2D000000800094962E0000008000949E2F000000800094A530000000800094A931000000800094AD32000000800094B133000000800094B834000000800094BC35000000800094C336000000800094C737000000800094D238000000800094D9390000008000950D380000008000951539000000800095183A0000008000952B3B000000800095323C000000800095363D0000008000953A3E00000080009541400000008000954541000000800095494200000080009550410000008000956E4200000080009584430000008000959644000000800095A245000000800095B046000000800095C04500000080009603440000008000960E43000000800096194200000080009621410000008000962C40000000800096303F000000800096343E000000800096433D000000800096593E000000800096603D000000800096733C000000800096763A0000008000967A390000008000967E38000000800096823700000080009694380000008000969C37000000800096A338000000800096DB3700000080009719380000008000971D390000008000972F3A000000800097333B0000008000973A3C000000800097463D000000800097513E000000800097673D000000800097903C0000008000979F3B000000800097A339000000800097AA38000000800097B535000000800097C030000000800097C431000000800097CB32000000800097CF33000000800097D334000000800097D635000000800097DA34000000800097DE35000000800097E534000000800097ED35000000800097F4360000008000981637000000800098283800000080009855370000008000985C3800000080009860370000008000987D3800000080009881390000008000990B3A000000800099133B0000008000991A3C000000800099293D0000008000992D3E000000800099343F0000008000993B400000008000994A410000008000995D40000000800099863F000000800099C140000000800099CF3F000000800099DA40000000800099ED3F000000800099F14000000080009A213F00000080009A303E00000080009A603F00000080009A643E00000080009A6E3F00000080009A723E00000080009A813F00000080009A853E00000080009A8C3D00000080009A9F3C00000080009AAE3B00000080009AB53A00000080009AC03900000080009AC43800000080009ACB3700000080009AE23800000080009B123900000080009B193A00000080009B1D3B00000080009B243C00000080009B283D00000080009B363E00000080009B463D00000080009B7D3E00000080009B813F00000080009BA93E00000080009BD63D00000080009C043B00000080009C073900000080009C0B3700000080009C0F3800000080009C223900000080009C283B00000080009C2D3D00000080009C343E00000080009C3B3F00000080009C4E3E00000080009C853F00000080009C894000000080009CA33F00000080009CA73E00000080009CC84000000080009CE64100000080009CED4200000080009CF84300000080009D0E4400000080009D1D4500000080009D3B4600000080009D424500000080009D554400000080009D5C4500000080009D604400000080009D724300000080009D894200000080009D9B4100000080009DAE4200000080009DB94100000080009DBD4000000080009DC43E00000080009DCB3C00000080009DCF3B00000080009DD33C00000080009DDA3D00000080009DDE3C00000080009DE23B00000080009DED3900000080009DF13700000080009DF53600000080009DFC3500000080009E033400000080009E073200000080009E0B3100000080009E163000000080009E252F00000080009E2D2E00000080009E682D00000080009EA32E00000080009EE22F00000080009F102E00000080009F132F00000080009F382E00000080009F3C2F00000080009FD32E0000008000A0462F0000008000A0592E0000008000A0602D0000008000A0D32E0000008000A0E22D0000008000A0E92E0000008000A0F02D0000008000A1062E0000008000A10A2D0000008000A1842C0000008000A1932B0000008000A1A22A0000008000A1A9290000008000A1AD280000008000A1B5290000008000A2162A0000008000A21A290000008000A259280000008000A260290000008000A268280000008000A26B270000008000A29F260000008000A2A6250000008000A2AE240000008000A2B2230000008000A2B5220000008000A2BD210000008000A2C1200000008000A2C81F0000008000A2CC1D0000008000A2CF1C0000008000A2D71B0000008000A2E91A0000008000A30F190000008000A321180000008000A34E170000008000A35C140000008000A360130000008000A364120000008000A368110000008000A36C100000008000A3770F0000008000A3820E0000008000A3940C0000008000A3A30A0000008000A3AB090000008000A3B2080000008000A3B6060000008000A3B9000000008000A3BD060000000000A8DB090000008000A8DE0A0000008000A8E20C0000008000A8E60D0000008000A8ED0F0000008000A8F8100000008000A8FF110000008000A907120000008000A916140000008000A928150000008000A92C160000008000A930190000008000A9341C0000008000A9371D0000008000A93B1E0000008000A93F210000008000A946220000008000A94A230000008000A94E240000008000A951230000008000A973220000008000A976210000008000A97A200000008000A9801E0000008000A9811D0000008000A9891C0000008000A9911B0000008000A99C1C0000008000A9A01B0000008000A9A31C0000008000A9AA1D0000008000A9BD1F0000008000A9C4200000008000A9C8210000008000A9CC220000008000A9D0230000008000A9D7240000008000A9DB250000008000A9E9260000008000A9F8290000008000AA3F2A0000008000AA432B0000008000AA472A0000008000AA55290000008000AA59280000008000AA5D290000008000AA61280000008000AA6C290000008000AA7E2A0000008000AA892B0000008000AAB62C0000008000AB1F2B0000008000AB5E2C0000008000AB612B0000008000AB692A0000008000AB86280000008000AB8A270000008000AB92290000008000AC222A0000008000AC252B0000008000AC292C0000008000AC3C2A0000008000AC702B0000008000AC772A0000008000AC7F290000008000AC822A0000008000AC862B0000008000AC8A2A0000008000AC8D290000008000AC912B0000008000ACD72D0000008000ACDB2E0000008000ACE32D0000008000AD2D2C0000008000AD342B0000008000AD432A0000008000AD4A290000008000AD4E280000008000AD56270000008000AD73260000008000AD91250000008000AD94260000008000AD98270000008000ADA0260000008000ADAB270000008000ADB2280000008000ADCC290000008000ADD7280000008000ADDB270000008000ADE2280000008000AE0C290000008000AE112A0000008000AE142B0000008000AE1B2C0000008000AE232D0000008000AE322E0000008000AE392F0000008000AE41310000008000AE4C320000008000AE4F340000008000AE53350000008000AE57360000008000AE5B370000008000AE6A380000008000AE7C370000008000AE80380000008000AE84370000008000AE87380000008000AE8B390000008000AEA93A0000008000AEAD3B0000008000AEB03C0000008000AEBB3D0000008000AEE03E0000008000AEEB3F0000008000AEFA400000008000AF143F0000008000AF18400000008000AF1C410000008000AF53400000008000AF5B410000008000AF62400000008000AF66410000008000AF6A420000008000AF92430000008000AFD8440000008000B01F430000008000B023440000008000B026430000008000B02E420000008000B0C1410000008000B0E7400000008000B118410000008000B187400000008000B18A410000008000B19D400000008000B1A13F0000008000B1AC3E0000008000B1B03C0000008000B1B33B0000008000B1B73A0000008000B1BB3B0000008000B1CD3A0000008000B1D13B0000008000B1D43A0000008000B1FD390000008000B2103A0000008000B2443B0000008000B2563C0000008000B2693D0000008000B2AF3E0000008000B2BA3F0000008000B2BE400000008000B2C9410000008000B2D4420000008000B2E3430000008000B317440000008000B331450000008000B34F460000008000B365470000008000B3A4480000008000B3B2490000008000B3BE4A0000008000B3C54B0000008000B3CC4C0000008000B3E74D0000008000B4024C0000008000B40A4B0000008000B4184A0000008000B41C490000008000B427480000008000B42F470000008000B43D460000008000B445450000008000B448440000008000B450430000008000B454410000008000B45B3D0000008000B45F3B0000008000B463380000008000B467320000008000B46A2E0000008000B46E2B0000008000B472290000008000B476280000008000B479270000008000B47D260000008000B480250000008000B484230000008000B488210000008000B48C1F0000008000B48F120000008000B4930B0000008000B497090000008000B49B070000008000B49E060000008000B4A2000000008000B4A6050000008000B4C00B0000008000B4C3180000008000B4C71F0000008000B4CB230000008000B4CF260000008000B4D3270000008000B4D6260000008000B4E1240000008000B4E9220000008000B4ED210000008000B4F0200000008000B4F41F0000008000B4FB1E0000008000B4FF190000008000B503170000008000B507160000008000B50B150000008000B512140000008000B516130000008000B519110000008000B51D100000008000B5210F0000008000B524100000008000B555120000008000B55C140000008000B560150000008000B56B140000008000B56F130000008000B572120000008000B576110000008000B581100000008000B5850F0000008000B590100000008000B594110000008000B598100000008000B5BD0F0000008000B5C4100000008000B624110000008000B62C120000008000B63A130000008000B63E140000008000B642150000008000B64A140000008000B667130000008000B66F120000008000B672110000008000B685100000008000B6980F0000008000B6A2100000008000B6AE110000008000B6B2100000008000B6DA0F0000008000B6E20E0000008000B6F40D0000008000B7080C0000008000B7130B0000008000B717090000008000B71B070000008000B71E050000008000B722000000008000B726080000000000BAA20C0000008000BAA60D0000008000BAA90E0000008000BAAD0F0000008000BAB8100000008000BABC110000008000BACF100000008000BADA110000008000BADE100000008000BAF00F0000008000BB0E0E0000008000BB1C0D0000008000BB5B0A0000008000BB63000000008000BB66050000000000C006060000008000C00E070000008000C012090000008000C0160B0000008000C0190D0000008000C01D0E0000008000C0210F0000008000C028100000008000C033110000008000C055120000008000C06B140000008000C07A150000008000C07E170000008000C081190000008000C0851A0000008000C0891B0000008000C08C1C0000008000C0941D0000008000C09B1E0000008000C0AA1F0000008000C0B5200000008000C0CC210000008000C0D7220000008000C0E2230000008000C0F1240000008000C10B250000008000C125260000008000C143270000008000C151280000008000C168270000008000C16C280000008000C19F270000008000C1A6280000008000C1B5290000008000C276280000008000C2AD270000008000C2CB260000008000C329250000008000C32D230000008000C330220000008000C334210000008000C3371F0000008000C33C1D0000008000C33F1C0000008000C3461B0000008000C34A1A0000008000C352190000008000C355170000008000C359160000008000C35D150000008000C361140000008000C368130000008000C377110000008000C37B0F0000008000C37E0D0000008000C382090000008000C386080000008000C38A070000008000C38D060000008000C398000000008000C3A0080000000000CC0D0D0000008000CC110F0000008000CC14110000008000CC18120000008000CC1C130000008000CC23140000008000CC27160000008000CC2B180000008000CC2F190000008000CC321A0000008000CC361B0000008000CC411C0000008000CC541D0000008000CC6E1E0000008000CC921F0000008000CC97200000008000CC9A210000008000CC9E220000008000CCA1230000008000CCA5240000008000CCA9250000008000CCBF260000008000CD11270000008000CD20260000008000CD74270000008000CD78260000008000CD80270000008000CD83270000008000CE9F260000008000CEA0250000008000CEAF240000008000CEB3230000008000CEB6220000008000CEBA210000008000CEBE1F0000008000CEC21E0000008000CEC61D0000008000CEC91E0000008000CEE71F0000008000CEEA200000008000CEEE210000008000CEF6200000008000CF1C1E0000008000CF271D0000008000CF2F1C0000008000CF361B0000008000CF3E1A0000008000CFBB190000008000CFC6180000008000CFCE170000008000CFD5160000008000CFD9150000008000CFDD140000008000CFE1130000008000CFE4120000008000CFF7130000008000CFFA120000008000CFFE140000008000D023150000008000D02F160000008000D032170000008000D03A180000008000D049190000008000D05F1A0000008000D0931B0000008000D0B01C0000008000D0DD1D0000008000D0EF1E0000008000D0F71F0000008000D0FA200000008000D0FE220000008000D102230000008000D109240000008000D111250000008000D124260000008000D180270000008000D1AC280000008000D1CA290000008000D1E02A0000008000D2202B0000008000D24D2C0000008000D2632D0000008000D29B2C0000008000D3362B0000008000D3452A0000008000D39E290000008000D3BF280000008000D3D9270000008000D3E8260000008000D3EF250000008000D3F3230000008000D3F7220000008000D3FA200000008000D3FE1E0000008000D4021D0000008000D40A1C0000008000D41C1B0000008000D42B1A0000008000D43A190000008000D441150000008000D449130000008000D44C110000008000D4500F0000008000D4540D0000008000D4580B0000008000D45C090000008000D45F080000008000D463070000008000D46A000000008000D46E050000008000D4B4040000008000D4E1000000008000D4E5050000000000D9E8090000008000D9EC0B0000008000D9EF0E0000008000D9F3110000008000D9F7130000008000D9FA140000008000D9FE150000008000DA02160000008000DA09170000008000DA15160000008000DA32150000008000DA3A160000008000DA48170000008000DA75180000008000DA80190000008000DA881A0000008000DA8F1B0000008000DA9A1A0000008000DAD5190000008000DADD180000008000DAE4170000008000DAEC160000008000DAF0140000008000DAF3100000008000DAF70D0000008000DB040C0000008000DB070B0000008000DB0B0A0000008000DB0E000000008000DB12050000000000E40B060000008000E40F070000008000E413080000008000E41A090000008000E41E0A0000008000E4210B0000008000E4250C0000008000E4300E0000008000E43B0F0000008000E443100000008000E44E110000008000E45D120000008000E46F130000008000E47B140000008000E47E150000008000E482160000008000E486180000008000E48A1A0000008000E48D1B0000008000E4911C0000008000E4951D0000008000E4991E0000008000E4A01F0000008000E4AB200000008000E4B6210000008000E4BA220000008000E4BE230000008000E4C5240000008000E4D4250000008000E4E7260000008000E4F9270000008000E50C280000008000E513290000008000E51E2A0000008000E538290000008000E552280000008000E56C270000008000E577270000008000E693260000008000E69F250000008000E708220000008000E7161E0000008000E71A1A0000008000E71E180000008000E722170000008000E725160000008000E72D150000008000E740130000008000E743120000008000E747110000008000E752100000008000E75D0F0000008000E7690E0000008000E76C0D0000008000E7700B0000008000E774000000008000E777050000000000FB86080000008000FB8A0A0000008000FB8E0B0000008000FB910C0000008000FB950D0000008000FB9C0E0000008000FBA00F0000008000FBA4120000008000FBAB150000008000FBAF160000008000FBB3170000008000FBB7180000008000FBC5190000008000FBE01A0000008000FBE71B0000008000FBEB1C0000008000FBEF1D0000008000FBF21E0000008000FC021F0000008000FC06200000008000FC0D210000008000FC1C220000008000FC2B230000008000FC3A240000008000FC41250000008000FC45260000008000FC49270000008000FC50280000008000FC7D290000008000FC9E2A0000008000FCC32B0000008000FCD62C0000008000FCDA2D0000008000FCE52E0000008000FCFF2F0000008000FD0D300000008000FD20310000008000FD27320000008000FD2F330000008000FD41340000008000FD54350000008000FD75340000008000FD9E330000008000FDB1320000008000FDC0310000008000FDCA300000008000FDD62F0000008000FDE12E0000008000FE112F0000008000FE5F2E0000008000FE622D0000008000FEE42C0000008000FF242B0000008000FF2C2A0000008000FF2F290000008000FF332A0000008000FF512B0000008000FF582C0000008000FF602B0000008000FF672A0000008000FF6B290000008000FF722A000000800100242B000000800100272C000000800100332D000000800100502E000000000101622F000000800101AF30000000800101D531000000800101D832000000800101E033000000800101F6320000008001022F310000008001026E3200000080010271330000008001027932000000800102803300000080010284340000008001029A35000000800102BF34000000800102C635000000800102CB36000000800103363700000080010380380000008001038B390000008001039A38000000800103CA39000000800103FA3A000000800104053B000000800104083C000000800104103D0000008001041B3E0000008001042A3F00000080010444400000008001046D3F0000008001047140000000800104833F000000800104863E0000008001049D3D000000800104A53C000000800104A83B000000800104AF3A000000800104B339000000800104BB38000000800104BE37000000800104C236000000800104CE35000000800105063400000080010557330000008001055F3200000080010563300000008001056A2F0000008001056E2E0000008001058C2F0000000001068A2E000000800106922F000000800106993000000080010761310000008001076C300000008001079131000000800107953000000080010799310000008001079C32000000800107A433000000800107AB34000000800107AF35000000800107B336000000800107B637000000800107BA38000000800107C139000000800107D83A000000800107E33B000000800107E73C000000800107EA3D000000800107EE3E000000800107F23F000000800108024000000080010806410000008001080D420000008001082B410000008001082E4200000080010836430000008001085B440000008001087D45000000800108884600000080010892470000008001089E48000000800108B049000000800108D948000000800108F7490000008001091F48000000800109234700000080010950460000008001095E450000008001098744000000800109BB43000000800109CD44000000800109D543000000800109F64200000080010A384100000080010A524000000080010A703F00000080010A8A3E00000080010A953D00000080010AAB3C00000080010AB33B00000080010AB73A00000080010ABA3900000080010ABE3800000080010ACD3700000080010AD83800000080010AEE3700000080010AF23800000080010B023900000080010B0A3A00000080010B183900000080010B3E3800000080010B413700000080010B483600000080010B503500000080010B6E3400000080010B963300000080010BA63200000080010BB83100000080010BBF3000000080010BC32F00000080010BC73000000080010C272F00000080010C2A3000000080010C663100000080010C6D3200000080010C753300000080010C803400000080010CA53500000080010CB73600000080010CC33800000080010CC63900000080010CCA3A00000080010CCE3C00000080010CD93D00000080010CE43C00000080010CFA3D00000080010D233E00000080010D2E3F00000080010D393E00000080010D3D3F00000080010D414000000080010D444100000080010D574000000080010D5B4100000080010D5E4200000080010D994100000080010DD54200000080010DE04100000080010DF64200000080010E024100000080010E0A4200000080010E0E4100000080010E114200000080010E154300000080010E724400000080010E8F4500000080010EAD4600000080010ECE4500000080010ED24400000080010F324300000080010F654400000080010F924300000080010F964200000080010FA44300000080010FAC4200000080010FBE4100000080010FE740000000800110403E000000800110473D0000008001104B3C0000008001104F3B000000800110533A0000008001105A390000008001105D3800000080011061370000008001106D36000000800110A437000000800110AC36000000800111143500000080011120340000008001112E330000008001113A320000008001113D310000008001114130000000800111452F000000800111492E000000000112232D0000008001123D2C000000800112442B0000008001124C2A0000008001124F2900000080011253280000008001125727000000800112622600000080011269230000008001126D2200000080011271210000008001127820000000800112801F000000800112831D000000800112871C0000008001128B1B000000800112921A0000008001129D19000000800112A915000000800112AC13000000800112B010000000800112B40E000000800112B70F000000800112C210000000800112C60F000000800112DD10000000800112FA0F000000800112FE0E000000800113050C000000800113090D000000800113140E000000800113180D0000008001131F0C000000800113230B0000008001132700000000800113530500000000011439080000008001143D0A000000800114410B000000800114480C0000008001148A0D0000008001148E0E000000800114920F0000008001149910000000800114D10F0000008001153C100000008001154F0F00000080011556100000008001155E1100000080011561120000008001158E1400000080011591150000008001159514000000800115A411000000800115A813000000800115AF14000000800115B315000000800115B616000000800115BE17000000800115C618000000800115D419000000800115F21A0000008001160C1C0000008001161F1E0000008001162221000000800116262300000080011638250000008001163C2600000080011644250000008001164B2600000080011653270000008001165A2800000080011670290000008001169D2A000000800116A02B000000800116A829000000800116AC2A000000800116B02B000000800116B32C000000800116BA2D000000800116F22E0000008001172B2D0000008001172E2E000000800117362D000000800117A22C000000800117C62B000000800117EC2A000000800117F329000000800117F728000000800117FE27000000800118062600000080011809250000008001180D240000008001181123000000800118152200000080011820210000008001182E20000000800118711F000000800118781E000000800118801D000000800118841C0000008001188F1B000000800118A51A000000800118B419000000800118CA18000000800118D217000000800118D516000000800118DD15000000800118EC160000008001191F15000000800119361400000080011944130000008001195414000000800119570F0000008001195B100000008001195E1100000080011962100000008001196D0E000000800119790C0000008001197D0A000000800119800800000080011984070000008001198B000000008001198F040000008001199E05000000800119A500000000800119A905000000800119BF06000000800119C607000000800119CE08000000800119D60B000000800119D90C000000800119DD0D000000800119E10E000000800119E50F000000800119E810000000800119EC11000000800119F013000000800119F71400000080011A031500000080011A0B1600000080011A161700000080011A211800000080011A301900000080011A471A00000080011A561C00000080011A681D00000080011A6F1E00000080011A771F00000080011A7E2000000080011A862100000080011A982200000080011AAB2300000080011AC12400000080011AC52500000080011ACC2600000080011AD02700000080011AE32800000080011AF12900000080011AFD2A00000080011B082B00000080011B122C00000080011B212D00000080011BBD2C00000080011BC42D00000080011BCC2E00000080011C042D00000080011CB12C00000080011CC72B00000080011CDA2A00000080011CE92900000080011D042800000080011D0F2700000080011D302600000080011D3C2500000080011D3F2400000080011D432200000080011D472100000080011D522000000080011D771E00000080011D821D00000080011D861C00000080011D8A1B00000080011D951A00000080011D9D1900000080011DA41800000080011DA81700000080011DB31500000080011DB71200000080011DBA1100000080011DBE1000000080011DC20F00000080011DC90E00000080011DCD0D00000080011DD80C00000080011DDC0B00000080011DE40A00000080011E080900000080011E100800000080011E130600000080011E170000000080011E1B04000000000123AE08000000800123B20B000000800123B50C000000800123BD0D000000800123C00C000000800123DE00000000800123E60800000080012471000000008001247D0700000080012488050000008001248B000000008001248F07000000800124B809000000800124BC0B000000800124C00C000000800124D20D000000800124DD0E000000800124E40F000000800124EC0E000000800124FE0D000000800125020C000000800125110B0000008001251C0A00000080012527090000008001252B080000008001252F070000008001253308000000800125360000000080012542070000008001258F09000000800125930A000000800125960B0000008001259A0C0000008001259E0D000000800125A20E000000800125A50F000000800125A910000000800125B411000000800125BB12000000800125BF15000000800125C316000000800125C718000000800125CB19000000800125D21A000000800125D91B000000800125DD1D000000800125E11E000000800125E41F000000800125E82000000080012607210000008001260F2300000080012616240000008001261A260000008001261D2700000080012625280000008001263029000000800126552A0000008001266F2B000000800126732C0000008001267A2D000000800126942E000000800126AB2F000000800126BD31000000800126C532000000800126C833000000800126CC34000000800126D036000000800126D438000000800126D739000000800126DB3A000000800126DF3B000000800126E23C000000800126E63D000000800126EE3E000000800126F53F000000800126F940000000800126FD4100000080012701420000008001270B4300000080012729440000008001273C450000008001274E46000000800127524700000080012756480000008001275D49000000800127614A000000800127644B000000800127704C000000800127774D0000008001278D4E000000800127954F000000800127DF4E000000800127E24F000000800128214E000000800128254F0000008001282950000000800128384F000000800128F44E000000800129294D0000008001294B4C000000800129654B000000800129684A0000008001296C490000008001297048000000800129744700000080012977460000008001297B450000008001297F44000000800129824300000080012986420000008001298A410000008001298E40000000800129913E000000800129953F0000008001299940000000800129A041000000800129C942000000800129DC44000000800129DF46000000800129E348000000800129E74A000000800129EA4B000000800129EE4C000000800129F24D000000800129F94E00000080012A014F00000080012A085000000080012A105100000080012A1E5000000080012A355100000080012A405000000080012A475100000080012A565000000080012A5A5100000080012A5D5000000080012A705100000080012A8A5000000080012AA04F00000080012AAF4E00000080012AD44D00000080012AF54C00000080012AFC4B00000080012B014A00000080012B044900000080012B1A4800000080012B224700000080012B294600000080012B2D4700000080012B344600000080012B384700000080012B3C4800000080012B524700000080012B7B4800000080012BD04700000080012BD74800000080012C054900000080012C1B4A00000080012C264B00000080012C2D4C00000080012C394D00000080012C484C00000080012C9D4A00000080012CA84900000080012CAB4800000080012CCD4700000080012CD44800000080012CD84700000080012CDC4600000080012CE74500000080012CEE4400000080012CF94200000080012D014000000080012D054100000080012D084300000080012D0C4200000080012D103D00000080012D143A00000080012D173800000080012D1B3700000080012D1F3800000080012D313900000080012D3C3800000080012D403900000080012D803A00000080012D833B00000080012D8A3C00000080012D953D00000080012D993E00000080012D9D3F00000080012DA43E00000080012DAB3D00000080012DAF3C00000080012DB33B00000080012DBA3900000080012DC93800000080012DCD3700000080012DD83800000080012DDC3600000080012DE03500000080012DE73300000080012DEB3100000080012DEE3000000080012DF22F00000080012DF63000000000012EDF2F00000080012EE22E00000080012F3D2F00000080012F402E00000080012FB32D00000080012FD42C00000080012FF62B0000008001300C2A0000008001302A2B0000008001303C2C000000800130522D000000800130912C000000800130952D000000800130992E000000800131472D000000800131902E000000800131942D0000000001326C2E000000800132702D000000800133332C000000800133512B000000800133602A0000008001336F29000000800133722800000080013380270000008001339426000000800133A625000000800133AE24000000800133B123000000800133B922000000800133BD21000000800133C420000000800133DE1F000000800133E61D000000800133E91C000000800133F11B0000008001344A1A000000800134581900000080013460180000008001346B170000008001347A150000008001347E14000000800134811200000080013485110000008001348C10000000800134900F000000800134B20E000000800134C40D000000800134CC0B000000800134CF0A000000800134D307000000800134D700000000800134DA08000000000139220A000000800139260C0000008001392A0E0000008001392D0F0000008001393110000000800139381100000080013940120000008001394B130000008001396114000000800139651500000080013969180000008001396D1A000000800139701C000000800139741D000000800139781E00000080013980210000008001398122000000800139832300000080013987240000008001398A250000008001399226000000800139A127000000800139C229000000800139C62A000000800139CA2B000000800139D12C000000800139E72D00000080013A4F2E00000080013A562F00000080013A652E00000080013AA82D00000080013AB72C00000080013ABB2B00000080013ABE2A00000080013AC62900000080013ACD2800000080013B022700000080013B362600000080013B7D2500000080013B962600000080013C322500000080013C712600000080013C842500000080013CBF2600000080013CEF2700000080013D052800000080013D182900000080013D1F2A00000080013D232B00000080013D2A2C00000080013D3D2D00000080013D532C00000080013D782B00000080013D8E2A00000080013DC22900000080013DCA2A00000080013DF62B00000080013E0E2C00000080013E202D00000080013E2B2E00000080013E452F00000080013E5F3000000080013E903100000080013EA23200000080013EA93300000080013EAD3400000080013EB53500000080013EB93600000080013EBC3700000080013EC03800000080013ED63700000080013EDA3600000080013EE83500000080013EEC3400000080013EF43300000080013F113200000080013F1D3100000080013F203000000080013F282F00000080013F332E00000080013F762D00000080013FA22C00000080013FAD2B00000080013FB52A00000080013FC82900000080013FD6280000008001400E270000008001405F260000008001408C25000000800140DD240000008001413B250000008001414A2400000080014167230000008001417E220000008001418C20000000800141941F000000800141981E0000008001419C1D000000800141A71C000000800141AE1A000000800141B217000000800141B516000000800141B915000000800141CC14000000800141E613000000800141F51200000080014200110000008001421D10000000800142680F000000800142810E0000008001429B0D000000800142A30C000000800142BD0D000000800142D70E000000800143210F0000008001432F0E0000008001433B0F0000008001435110000000800143600F0000008001438C0E000000800143940D0000008001439F0E0000000001447E0F00000080014482100000008001448D11000000800144B210000000000145A20F000000800146570E000000800146840D000000800146870C000000800146960B000000800146A20A000000800146A509000000800146A906000000800146AD00000000800146B00800000000015B630900000080015B670A00000080015B6A0B00000080015B720C00000080015B840D00000080015B880F00000080015B8C1200000080015B8F1500000080015B931600000080015B971700000080015B9B1800000080015B9E1900000080015BA61A00000080015BB11900000080015BCB1800000080015BD61900000080015BEC1A00000080015C071C00000080015C261E00000080015C2D2000000080015C312200000080015C342300000080015C382400000080015C3B2500000080015C3F2600000080015C432800000080015C472A00000080015C4B2B00000080015C522C00000080015C562D00000080015C612E00000080015C652F00000080015C683000000080015C6C3100000080015C703200000080015C743300000080015C7B3400000080015C863500000080015CA03400000080015CA43300000080015D083000000080015D252E00000080015D292D00000080015D302C00000080015D432B00000080015D472A00000080015D4A2900000080015D522A00000080015D732B00000080015D772900000080015D7B2A00000080015D822B00000080015D8A2C00000080015D952B00000080015D982A00000080015DA32900000080015DA82800000080015DAB2700000080015DB32600000080015DBD2400000080015DC12300000080015DC52200000080015DCD2100000080015DDB1F00000080015DDF1D00000080015DE31C00000080015DEA1B00000080015DF91C00000080015E3C1D00000080015E471F00000080015E4A2000000080015E4E2100000080015E522200000080015E5D2400000080015E612600000080015E652700000080015E682600000080015E772500000080015E7B2300000080015E7F2200000080015E8A2100000080015E912000000080015E9C1D00000080015EA01C00000080015EA41B00000080015EA81A00000080015EB31900000080015EC21800000080015EC51700000080015ECC1500000080015ED11300000080015ED41200000080015EDC1100000080015EF21000000080015F2B0F00000080015F320D00000080015F360B00000080015F390500000080015F3E0000000080015F4107000000000167F309000000800168000B000000800168030C000000800168070E0000008001680B100000008001680F1200000080016816140000008001681A150000008001681E16000000800168211700000080016830180000008001684619000000800168521A000000800168611B000000800168731C000000800168911D0000008001689C1E0000008001689F1F000000800168A320000000800168AB21000000800168C422000000800168D324000000800168D725000000800168DB26000000800168E227000000800168EA28000000800168F8270000008001696426000000800169FF2500000080016A072400000080016A0A2200000080016A0E2000000080016A121E00000080016A161D00000080016A191C00000080016A241B00000080016A9E1A00000080016AAA1900000080016AAD1800000080016AB51700000080016AB81600000080016ABC1200000080016AC01000000080016AC40F00000080016AC80D00000080016ACB0C00000080016ACF0900000080016AD20000000080016AD60700000000017EF10D00000080017EF51400000080017EF91900000080017EFC1B00000080017F001D00000080017F041E00000080017F071D00000080017F1E1C00000080017F251B00000080017F291600000080017F2D1400000080017F301200000080017F341000000080017F380F00000080017F4A0D00000080017F560000000080017F5908000000000182210C000000800182250F00000080018229110000008001822C120000008001823013000000800182341400000080018237150000008001823B1B0000008001823F1F000000800182432100000080018247220000008001824A230000008001824E240000008001825225000000800182592600000080018260250000008001828626000000800182AA2500000080018308240000008001831F23000000800183312200000080018340210000008001835E2200000080018369210000008001839D20000000800183A11F000000800183A41E000000800183A81F000000800183CD20000000800183D821000000800183EB22000000800183FA23000000800183FD24000000800184052500000080018410260000008001841729000000800184222B000000800184262C0000008001842A2D0000008001842E2E000000800184392F00000080018440300000008001844B310000008001844F320000008001845A3300000080018462340000008001846535000000800184693600000080018474370000008001847C3800000080018483390000008001848B3A0000008001849A3B000000800184A83C000000800184B33D000000800184C33C000000800184D13B000000800185013A0000008001851039000000800185143800000080018518370000008001851B360000008001851F34000000800185233200000080018527310000008001852A300000008001852E2F000000800185322E000000800185392C0000008001853D2B000000800185402A000000800185442800000080018548270000008001854C260000008001854F250000008001856623000000800185712200000080018575210000008001857C200000008001858F210000008001859A20000000800185A121000000800185A820000000800185AC21000000800185B023000000800185C224000000800185C625000000800185CE26000000800185D928000000800185E429000000800185E82A000000800185EC2B000000800185EF2C000000800185F32D000000800185F72E000000800186072F0000008001861D3100000080018637320000008001863B340000008001863F35000000800186423600000080018646370000008001864A380000008001864E39000000800186593A000000800186643B0000008001866F3C0000008001867A3B000000800186CF3A000000800186E539000000800186E936000000800186ED35000000800186F134000000800186F8330000008001870B340000008001870E330000008001871232000000800187193100000080018725300000008001872C2F000000800187302E000000800187372D0000008001873F2C000000800187432B000000800187512A000000800187772B000000800187812A00000080018785290000008001879B28000000800187A327000000800187AE26000000800187B2250000008001881924000000800188302200000080018837210000008001883B20000000800188421F000000800188671E000000800188761D000000800188811C0000008001888C1B000000800188981A0000008001889B170000008001889F14000000800188A313000000800188A710000000800188AA0F000000800188AE0E000000800188B20D000000800188B90C000000800188BD0B000000800188C50A000000800188DE07000000800188E205000000800188E600000000800188ED0800000000018B590B00000080018B5D0F00000080018B601300000080018B641600000080018B681800000080018B6C1900000080018B6F1A00000080018B731B00000080018B771C00000080018B7B1D00000080018B821E00000080018B851F00000080018B8A2000000080018B912100000080018B982300000080018BA02500000080018BA42700000080018BA72900000080018BAB2B00000080018BAE2C00000080018BB22E00000080018BB62F00000080018BBA3100000080018BBD3200000080018BC13300000080018BC53400000080018BDF3500000080018BE23600000080018BE63700000080018BEA3800000080018BEE3900000080018BF53A00000080018C063B00000080018C093C00000080018C103D00000080018C183E00000080018C233D00000080018C923E00000080018C963D00000080018C9A3E00000080018CE03D00000080018D3C3C00000080018D4F3B00000080018D5A3A00000080018D5E3900000080018D613800000080018D653700000080018D693600000080018D6D3500000080018D713300000080018D742F00000080018D782E00000080018D802D00000080018D832C00000080018D872B00000080018D8A2A00000080018D922B00000080018DAC2C00000080018DB42B00000080018DCA2A00000080018DD12900000080018DE32800000080018DEB2600000080018DEF2400000080018DF22300000080018DF62200000080018DFA2100000080018E0D2000000080018E1B1F00000080018E231E00000080018E351D00000080018E411C00000080018E561B00000080018E661A00000080018E6D1900000080018E711800000080018E741400000080018E791200000080018E7C1100000080018E801000000080018E830F00000080018E8F0E00000080018E9A0A00000080018EA10000000080018EA50A000000000197C612000000800197CA18000000800197CE1D000000800197D21F000000800197D520000000800197D921000000800197DD22000000800197E023000000800197E424000000800197EB25000000800197F327000000800197F728000000800198032700000080019821260000008001982C2400000080019833230000008001983B24000000800198422500000080019849260000008001984D2700000080019855280000008001985C290000008001986F2A00000080019885290000008001989428000000800198AE2700000080019946260000008001994D23000000800199511F000000800199551D000000800199581A0000008001995C1900000080019960160000008001996311000000800199670E0000008001996B000000008001996F0A00000000019ADB0E00000080019ADF1400000080019AE21700000080019AE61900000080019AEA1A00000080019AEE1B00000080019AF21C00000080019B051D00000080019B231F00000080019B262100000080019B2A2300000080019B2E2400000080019B322500000080019B362600000080019B442500000080019B572400000080019B622500000080019B662600000080019B802700000080019B872800000080019B8F2900000080019B9A2A00000080019BA12B00000080019BA52D00000080019BA92F00000080019BAC3100000080019BB03200000080019BB43400000080019BB83500000080019BBF3600000080019BC33800000080019BC73900000080019BCA3A00000080019BCE3B00000080019BD23C00000080019BD53D00000080019BE43E00000080019BFF3F00000080019C153E00000080019C233D00000080019C483C00000080019C573900000080019C5F3600000080019C623400000080019C663100000080019C6A2F00000080019C6D2E00000080019C712D00000080019C792C00000080019C802B00000080019C932A00000080019CAC2900000080019CB02700000080019CB42600000080019CB82500000080019CBC2400000080019CBF2200000080019CC31C00000080019CC71900000080019CCB1800000080019CCE1700000080019CD21600000080019CE81700000080019D491A00000080019D4C1C00000080019D501E00000080019D542000000080019D572200000080019D5B2300000080019D5F2400000080019D632500000080019D662600000080019D802500000080019D842400000080019D932200000080019D9A1E00000080019D9E1C00000080019DA21700000080019DA51400000080019DA91200000080019DAD1100000080019DB01000000080019DB40D00000080019DB80900000080019DBC0700000080019DC00600000080019DC30000000080019DC7040000000001A4CC080000008001A4CF0A0000008001A4D30B0000008001A4D70C0000008001A4DA0D0000008001A4DE0C0000008001A51D0D0000008001A5300C0000008001A5810B0000008001A5940A0000008001A59F090000008001A5A6080000008001A5AA050000008001A5AE000000008001A5B1060000000001BDA80A0000008001BDAC0C0000008001BDAF0F0000008001BDB3100000008001BDB7110000008001BDBA120000008001BDC2150000008001BDD4160000008001BDD8170000008001BDDC180000008001BDE0190000008001BDE31A0000008001BE051B0000008001BE0C1A0000008001BE171B0000008001BE3D1C0000008001BE441D0000008001BE4B1E0000008001BE5E1F0000008001BE69200000008001BE70210000008001BE78220000008001BE83240000008001BE8A260000008001BE8E270000008001BE95280000008001BEA8290000008001BEBE2A0000008001BEE42B0000008001BEEB2C0000008001BEEE2D0000008001BEF62E0000008001BF0A2F0000008001BF11300000008001BF19310000008001BF1C320000008001BF24330000008001BF3E340000008001BF5C350000008001BF79360000008001BF8C370000008001BF9B380000008001BF9E390000008001BFA23A0000008001BFA93B0000008001BFB13A0000008001BFB83B0000008001BFC03A0000008001BFCB3B0000008001BFD63A0000008001BFDD3B0000008001BFE13A0000008001BFE93B0000008001BFEC3C0000008001C0203D0000008001C0363F0000008001C03A400000008001C03E410000008001C045420000008001C04D430000008001C054440000008001C067430000008001C0B8420000008001C102400000008001C10D3F0000008001C1113E0000008001C1143D0000008001C12B3E0000008001C12E3F0000008001C149400000008001C153430000008001C15B450000008001C15F460000008001C162480000008001C166490000008001C16A4A0000008001C16E4B0000008001C1754C0000008001C1794D0000008001C1804C0000008001C1A94B0000008001C1BC4A0000008001C1C64B0000008001C1E14A0000008001C1F04B0000008001C2074C0000008001C2124B0000008001C2164A0000008001C2194B0000008001C21D4C0000008001C2214D0000008001C2284C0000008001C2304B0000008001C24A4A0000008001C251490000008001C255480000008001C25C470000008001C260460000008001C26B450000008001C26F440000008001C273430000008001C277410000008001C27A420000008001C285410000008001C29F400000008001C2A33E0000008001C2AB3D0000008001C2AE3C0000008001C2B63B0000008001C2BD390000008001C2C1360000008001C2C4350000008001C2C8340000008001C2CC320000008001C2D0310000008001C2D3300000008001C2D72F0000008001C2DB320000008001C2F1370000008001C2F5390000008001C2F9360000008001C300320000008001C304300000008001C3072F0000008001C30B300000008001C33F310000008001C343320000008001C347330000008001C34A340000008001C352350000008001C360360000008001C373350000008001C39F340000008001C3AE330000008001C3B5320000008001C3C1330000008001C3CC340000008001C3D7330000008001C3DB320000008001C3DE300000008001C3EA2F0000008001C3ED2E0000008001C4292D0000000001C5382C0000008001C54E2D0000008001C5822E0000008001C5982D0000008001C5DB2C0000008001C5E62A0000008001C5E9290000008001C5ED280000008001C5F1270000008001C5F5250000008001C5FC230000008001C600210000008001C603200000008001C6071D0000008001C60B1C0000008001C60F1B0000008001C6121A0000008001C616190000008001C61E160000008001C621140000008001C625130000008001C629120000008001C62C110000008001C630100000008001C6380F0000008001C6430D0000008001C64A0C0000008001C64E090000008001C652000000008001C656080000000001C87A120000008001C87C170000008001C8801A0000008001C8831E0000008001C887200000008001C88B210000008001C88F220000008001C892230000008001C8C2240000008001C8CD250000008001C8EB260000008001C8EF270000008001C8F2280000008001C8F6290000008001C8FA2A0000008001C9052B0000008001C9322C0000008001C9AF2D0000008001C9B32E0000008001C9B72F0000008001C9BE300000008001C9C9310000008001C9D1300000008001C9E02F0000008001C9E32E0000008001C9EB2D0000008001C9EE2C0000008001C9F22B0000008001C9F62A0000008001C9FE290000008001CA092A0000008001CA10290000008001CA142A0000008001CA22290000008001CA95280000008001CA9D230000008001CAA0200000008001CAA41D0000008001CAA81A0000008001CAAC160000008001CAAF120000008001CAB3100000008001CAB70D0000008001CABA000000008001CABE050000000001CED6060000008001CEDA090000008001CEE20A0000008001CEE50B0000008001CEE90C0000008001CEED0E0000008001CEF00F0000008001CEF8100000008001CEFB110000008001CEFF130000008001CF03150000008001CF07160000008001CF0B170000008001CF0E180000008001CF12190000008001CF191A0000008001CF251B0000008001CF2C1C0000008001CF331D0000008001CF3B1F0000008001CF3F210000008001CF42230000008001CF46240000008001CF4A250000008001CF4D260000008001CF51270000008001CF60280000008001CF80290000008001CF902A0000008001CFC12B0000008001CFF82C0000008001D0002D0000008001D0072E0000008001D0122F0000008001D021300000008001D025320000008001D029330000008001D02C350000008001D030360000008001D034370000008001D03B380000008001D043390000008001D0463A0000008001D04A3B0000008001D04E3C0000008001D0513D0000008001D0553E0000008001D05C3F0000008001D06C400000008001D08D3F0000008001D091400000008001D09C3F0000008001D0A3400000008001D0A63F0000008001D1103E0000008001D12D3D0000008001D13C3C0000008001D14F3B0000008001D156390000008001D15A380000008001D15E370000008001D165350000008001D169330000008001D16C320000008001D170310000008001D174300000008001D17F2F0000008001D1872E0000008001D1952D0000008001D1A82C0000008001D1B32B0000008001D1BB2A0000008001D1F6290000008001D217280000008001D231270000008001D244240000008001D248230000008001D24B220000008001D24F210000008001D253200000008001D2561F0000008001D25A1E0000008001D25E1D0000008001D2621C0000008001D2651A0000008001D269180000008001D26D140000008001D271120000008001D274110000008001D278100000008001D2830F0000008001D28E0D0000008001D2920B0000008001D296080000008001D29A070000008001D29D060000008001D2A1000000008001D2A5080000000001D59C0C0000008001D5A00E0000008001D5A40F0000008001D5A8100000008001D5AF110000008001D5BA120000008001D5D4140000008001D5F2170000008001D5F5190000008001D5F91B0000008001D5FD1C0000008001D6011D0000008001D6051E0000008001D60F1F0000008001D61E200000008001D626210000008001D62D220000008001D635230000008001D63C240000008001D640250000008001D643260000008001D64B270000008001D652280000008001D665290000008001D6742A0000008001D6A0290000008001D7532A0000008001D75E290000008001D7662A0000008001D76D2B0000008001D7922C0000008001D7992D0000008001D7A52E0000008001D81B2F0000008001D8B6300000008001D8D4310000008001D8D8320000008001D8DF330000008001D8EA340000008001D8F6350000008001D908360000008001D931370000008001D947380000008001D95E390000008001D9743A0000008001D9833B0000008001D9AB3A0000008001D9AF3B0000008001D9B33A0000008001D9D43B0000008001D9DB3A0000008001DA353B0000008001DA393A0000008001DA623B0000008001DA653C0000008001DA8A3D0000008001DABA3E0000008001DAD53F0000008001DAE7400000008001DAFE410000008001DB01420000008001DB08430000008001DB10440000008001DB23450000008001DB2A460000008001DB39470000008001DB4F480000008001DB61470000008001DB65460000008001DB8A450000008001DBA0470000008001DBA8460000008001DBAC450000008001DBC6460000008001DBC9450000008001DBCD440000008001DBE0430000008001DBE7420000008001DBF2410000008001DBFE400000008001DC053F0000008001DC093E0000008001DC143D0000008001DC1F3C0000008001DC313B0000008001DC4F3C0000008001DC533B0000008001DC5A3A0000008001DC71390000008001DC83380000008001DC96370000008001DC9D350000008001DCA5310000008001DCA82F0000008001DCAC2E0000008001DCB32D0000008001DCCA2C0000008001DCD12D0000008001DD022C0000008001DD062B0000008001DD1C2A0000008001DD24290000008001DD28280000008001DD2F270000008001DD36260000008001DD42250000008001DD45220000008001DD49200000008001DD4D1D0000008001DD51190000008001DD54170000008001DD58130000008001DD5C110000008001DD600F0000008001DD630D0000008001DD670C0000008001DD6B0D0000008001DD72100000008001DD7A130000008001DD7E140000008001DD81150000008001DD85140000008001DD88130000008001DD8D100000008001DD900F0000008001DD940D0000008001DD980B0000008001DD9B090000008001DD9F070000008001DDA3060000008001DDAA050000008001DDBD000000008001DDC0070000000001E0FA0B0000008001E0FE0F0000008001E102110000008001E106130000008001E109170000008001E10D1A0000008001E1111B0000008001E1151C0000008001E1181D0000008001E11C1E0000008001E1201F0000008001E123200000008001E12B220000008001E12E240000008001E132250000008001E136260000008001E13D270000008001E145280000008001E148290000008001E14C2B0000008001E1542C0000008001E1572D0000008001E15B2E0000008001E15F2F0000008001E166300000008001E16E320000008001E171330000008001E179320000008001E184330000008001E19A340000008001E1A2350000008001E1A9360000008001E1B0370000008001E1B8380000008001E1C3390000008001E1CE3A0000008001E1D63B0000008001E1E13C0000008001E1F03D0000008001E2023E0000008001E2113F0000008001E219400000008001E224410000008001E233400000008001E23E410000008001E241420000008001E249430000008001E251440000008001E26A450000008001E288440000008001E293450000008001E29A440000008001E319450000008001E31D440000008001E321450000008001E325440000008001E328430000008001E33E440000008001E342430000008001E34A420000008001E36F430000008001E39B440000008001E3B5450000008001E3C7440000008001E3F8450000008001E3FF440000008001E415450000008001E419440000008001E424450000008001E428440000008001E42C450000008001E433440000008001E442430000008001E467420000008001E488430000008001E4A6440000008001E4E1450000008001E4FB440000008001E4FF450000008001E50D440000008001E511450000008001E518440000008001E51C450000008001E580460000008001E5BF470000008001E5CE480000008001E5D9490000008001E5EF4A0000008001E6194B0000008001E62F4C0000008001E63B4B0000008001E65F4C0000008001E66B4D0000008001E68C4E0000008001E6C74F0000008001E6F7500000008001E71D4F0000008001E727500000008001E72B4F0000008001E72F500000008001E7504F0000008001E754500000008001E7624F0000008001E766500000008001E79E4F0000008001E7A2500000008001E7A94F0000008001E7B0500000008001E7B84F0000008001E7BB500000008001E7D24F0000008001E7D9500000008001E7E84F0000008001E7EF500000008001E7F74F0000008001E814500000008001E81C4F0000008001E82A500000008001E8394F0000008001E848500000008001E84C4F0000008001E853500000008001E8574F0000008001E85E500000008001E8EE4F0000008001E8F24E0000008001E9114D0000008001E92E4E0000008001E93A4D0000008001E9414C0000008001E97C4B0000008001E9A84A0000008001E9BF490000008001E9CE480000008001E9D1470000008001E9D9460000008001E9EF470000008001E9F3460000008001E9FA450000008001EA35440000008001EA41430000008001EA48420000008001EA4F410000008001EA57400000008001EA5B3F0000008001EA5E3E0000008001EA6D3D0000008001EACA3E0000008001EACD3D0000008001EAF23E0000008001EAF63D0000008001EAFA3E0000008001EB013F0000008001EB40400000008001EB44410000008001EB47420000008001EB4F430000008001EB69420000008001EB8A430000008001EBB3440000008001EBF6450000008001EC09460000008001EC14470000008001EC18480000008001EC1F490000008001EC274A0000008001EC504B0000008001EC784C0000008001EC844D0000008001EC964C0000008001ECAD4D0000008001ECB04C0000008001ED054B0000008001ED394A0000008001ED5A4B0000008001ED654A0000008001ED744B0000008001ED784A0000008001ED86490000008001ED99480000008001ED9D470000008001EDA1460000008001EDB3450000008001EDF5440000008001EE10430000008001EE1F420000008001EE2A410000008001EE35400000008001EE523F0000008001EE563E0000008001EE5E3D0000008001EE613C0000008001EE703B0000008001EE783A0000008001EE7F390000008001EE8A380000008001EE92370000008001EE95350000008001EE99340000008001EE9D330000008001EEA1320000008001EEA4310000008001EEAF300000008001EEB72F0000008001EEBE2E0000008001EED52D0000008001EEEF2C0000008001EF032B0000008001EF0A290000008001EF0E270000008001EF11240000008001EF15220000008001EF19210000008001EF20200000008001EF2C1F0000008001EF4D1E0000008001EF6A1D0000008001EFCA1C0000008001F0111D0000008001F01C1C0000008001F0201D0000008001F04C1C0000008001F0531D0000008001F0571E0000008001F0B01F0000008001F0D91E0000008001F18A1D0000008001F1DB1E0000008001F1EE1D0000008001F2061E0000008001F20D1D0000008001F2321E0000008001F2361D0000008001F23A1C0000008001F24C1B0000008001F2541A0000008001F257190000008001F25B170000008001F25F160000008001F263150000008001F266140000008001F2A1130000008001F2C3120000008001F2EB130000008001F2F0120000008001F2F3110000008001F2FA100000008001F3020F0000008001F3090E0000008001F3180A0000008001F320050000008001F323000000008001F327080000000001F7EB0B0000008001F7EF0D0000008001F7F20E0000008001F7F60F0000008001F802140000008001F806170000008001F80A180000008001F80E190000008001F8111C0000008001F8191E0000008001F81C200000008001F820210000008001F828220000008001F833210000008001F845200000008001F8511F0000008001F8541C0000008001F8581B0000008001F85C1A0000008001F863190000008001F86A180000008001F872170000008001F879140000008001F87D120000008001F8810F0000008001F8840E0000008001F8880D0000008001F88C0C0000008001F8930B0000008001F8B80A0000008001F8DA090000008001F8DE000000008001F8E1060000008001F924080000008001F9270A0000008001F92B0C0000008001F9330D0000008001F93A0E0000008001F93E110000008001F942130000008001F945150000008001F949160000008001F94D170000008001F954180000008001F95C190000008001F96A180000008001F988170000008001F993130000008001F99E120000008001F9A2100000008001F9A60E0000008001F9AA0C0000008001F9AD0B0000008001F9B5090000008001F9BC000000008001F9C4080000008001F9FB0A0000008001F9FF0B0000008001FA020C0000008001FA0A0D0000008001FA0E0E0000008001FA150D0000008001FA330C0000008001FA3A0B0000008001FA3E000000008001FA41050000000001FC64090000008001FC670C0000008001FC6B0E0000008001FC6F110000008001FC73140000008001FC76160000008001FC7A170000008001FC7E160000008001FC85150000008001FC89140000008001FC8C110000008001FC90100000008001FC940F0000008001FC9F0D0000008001FCBD090000008001FCC0070000008001FCC4060000008001FCCC080000008001FCFC0B0000008001FD000E0000008001FD030F0000008001FD07120000008001FD0B140000008001FD0F150000008001FD12160000008001FD16170000008001FD21160000008001FD25150000008001FD3F140000008001FD51130000008001FD55120000008001FD59110000008001FD5C100000008001FD600F0000008001FD900E0000008001FD9F0D0000008001FDA70B0000008001FDAA080000008001FDAE0C0000008001FDB2120000008001FDB6170000008001FDB91C0000008001FDBD1E0000008001FDC11F0000008001FDC5200000008001FDD3220000008001FDD7230000008001FDDB240000008001FDE2230000008001FE0D220000008001FE10210000008001FE14200000008001FE181F0000008001FE231E0000008001FE2E1B0000008001FE321A0000008001FE36190000008001FE39170000008001FE3D150000008001FE410F0000008001FE440A0000008001FE48080000008001FE4C070000008001FE50060000008001FE62000000008001FE75040000000001FF4E050000008001FF52060000008001FF56080000008001FF5D0A0000008001FF610B0000008001FF640C0000008001FF680D0000008001FF730C0000008001FF7B0B0000008001FF82080000008001FF86000000008001FF8A0500000080020012060000008002001908000000800200280B0000008002002C0D0000008002002F12000000800200331500000080020037170000008002003B190000008002003F1B000000800200421C000000800200461D0000008002004A1E000000800200511D000000800200671E0000008002006F1D000000800200761E0000008002007A1F0000008002008120000000800200852100000080020089220000008002008D200000008002009F1F000000800200A320000000800200B621000000800200B922000000800200C023000000800200CC24000000800200E625000000800200F5240000008002014F2300000080020174220000008002017B210000008002017F20000000800201831F000000800201861E0000008002018A1D000000800201951C0000008002019D1B000000800201A11C000000800201B31D000000800201C21E000000800201D81D000000800202701C000000800202771B0000008002027B1A00000080020280190000008002028318000000800202BA17000000800202DF16000000800202E315000000800202E613000000800202EA11000000800202EE100000008002031A110000008002031E10000000800203221100000080020338120000008002034E13000000800203521400000080020356150000008002035D1600000080020370170000008002038D18000000800203911A000000800203951B000000800203991C0000008002039C1D000000800203A01F000000800203A421000000800203A822000000800203AB23000000800203B324000000800203BE25000000800203DF260000008002042A2700000080020441280000008002047929000000800204962A0000008002049A2B000000800204A52C000000800204B72D000000800204D22C0000008002056D2D000000800205992E000000800205B72D000000000206C12C000000800206D02B000000800207012A00000080020753290000008002075E280000008002076C290000008002077C2A000000800207922A000000800208AE29000000800208C528000000800208CC27000000800208D025000000800208D724000000800208DF23000000800208E622000000800208ED21000000800208F120000000800208F51F000000800209041E0000008002090B1A0000008002090F18000000800209131700000080020917160000008002092215000000800209471400000080020960120000008002096410000000800209680F000000800209700E0000008002097B0D0000008002098200000000800209860400000000021A3F0D00000080021A421100000080021A461300000080021A4A1500000080021A4D1600000080021A511700000080021A551800000080021A591900000080021A5D1800000080021A891600000080021A8C1500000080021A901600000080021A9C1500000080021AA71200000080021AAE0E00000080021AB11000000080021AB61300000080021AB91500000080021ABD1400000080021ACF1300000080021AD31400000080021AD71500000080021ADA1600000080021ADE1700000080021AE21600000080021AF51500000080021B071300000080021B0B1400000080021B121500000080021B161400000080021B251500000080021B421600000080021B611700000080021B6F1600000080021B7A1700000080021B7E1600000080021B821400000080021B851200000080021B891000000080021B8D0F00000080021B910E00000080021B940D00000080021B980C00000080021BA00B00000080021BB20000000080021BB60800000080021BC90B00000080021BCC0E00000080021BD01200000080021BD31500000080021BD81700000080021BDB1800000080021BDE1900000080021C271800000080021C3C1400000080021C481200000080021C4C1100000080021C531000000080021C691100000080021C6D1000000080021C751100000080021C7C1000000080021C961100000080021C991300000080021CBB1600000080021CBE1700000080021CC21800000080021CC61900000080021CCE1A00000080021CDC1900000080021CFD1800000080021D0C1400000080021D141200000080021D181000000080021D1B0F00000080021D1F0D00000080021D220C00000080021D270B00000080021D2A0A00000080021D8E0900000080021D920800000080021D950000000080021D990500000080021DF50900000080021DF90C00000080021DFD0D00000080021E000C00000080021E080000000080021E100600000080021EC00800000080021EC40900000080021EC70A00000080021ECB0900000080021ED30500000080021ED60000000080021EDA0500000000022C080800000080022C0C0B00000080022C100D00000080022C130E00000080022C170F00000080022C1F1300000080022C221500000080022C261600000080022C2A1700000080022C2D1800000080022C311900000080022C381A00000080022C401C00000080022C4B1D00000080022C4F1E00000080022C531F00000080022C5A2100000080022C702200000080022C742300000080022C782400000080022C7F2300000080022CB32400000080022CB72500000080022CD42600000080022D1B2500000080022D4B2600000080022D4F2700000080022D8A2800000080022DA82900000080022DB32A00000080022DBA2B00000080022DEE2A00000080022E2E2900000080022E362800000080022E3A2900000080022E412800000080022E662700000080022E802800000080022E8B2900000080022EA52A00000080022EB42B00000080022EB82C00000080022ECA2D00000080022EE02E00000080022EEC2F00000080022EF63000000080022EFE3200000080022F023300000080022F063400000080022F093500000080022F113600000080022F183700000080022F203800000080022F273900000080022F2B3A00000080022F323900000080022F623A00000080022F663900000080022F753800000080022FC23700000080022FE03600000080022FEC3500000080022FF3360000008002302E3700000080023044380000008002304F390000008002305E3A0000008002308A39000000800230B738000000800230EA37000000800231023600000080023118350000008002312B340000008002312F3200000080023136300000008002313A2F0000008002313E2E000000800231572D0000008002315F2C0000008002318B2C000000800232A72B000000800232BB2A000000800232C229000000800232C62A000000800233082B000000800233172C000000800233262D000000800233952C000000800233992D0000008002339C2C000000800233D42B000000800234142C0000008002341F2D000000800234662E000000800234802D0000008002348A2C000000800234B02D000000800234BF2C000000800234C22D0000008002355A2C0000008002361A2D000000800236222C0000008002363B2D0000008002363F2C000000800236472B000000800236592A00000080023668290000008002366C2800000080023673270000008002367B260000008002368A250000008002368D2300000080023691210000008002369520000000800236981F0000008002369C1C000000800236A019000000800236A418000000800236A717000000800236AB160000008002371F170000008002372316000000800237271500000080023778130000008002377C110000008002377F10000000800237830A00000080023787080000008002378B070000008002378E06000000800237920500000080023796000000008002379D05000000000238F404000000800238F705000000800238FB060000008002390A070000008002390E0A000000800239110D000000800239150F000000800239191000000080023920110000008002393312000000800239501300000080023954140000008002395B1500000080023963160000008002399718000000800239B11A000000800239B41B000000800239B81D000000800239BC1E000000800239C01F000000800239CB20000000800239F42100000080023A1A2300000080023A1E2400000080023A222500000080023A252600000080023A292700000080023A2D2800000080023A312900000080023A342A00000080023A402B00000080023A702C00000080023A7F2D00000080023A952E00000080023AAF2F00000080023AB33000000080023AB63200000080023ABA3300000080023ABE3500000080023AC13600000080023AC93700000080023ACD3800000080023AD43900000080023ADF3800000080023B1A3700000080023B293600000080023B343700000080023B383600000080023B3C3500000080023B433400000080023B523200000080023B652F00000080023B682E00000080023B6C2D00000080023B702C00000080023B772B00000080023B802A00000080023B822800000080023B862400000080023B8A2200000080023B8D2000000080023B911C00000080023B951800000080023B991700000080023B9C1500000080023BA01100000080023BA40E00000080023BA80A00000080023BAC0600000080023BAF0800000080023BB70A00000080023BBA0500000080023BBE0000000080023BC20B00000080023BC91000000080023BCD0B00000080023BD40800000080023BD80000000080023BDC0500000000023D420600000080023D4D0500000080023D6B0000000080023D720400000080023DC00500000080023DC40000000080023DFB0700000000024B8F1100000080024B931800000080024B961D00000080024B9B1F00000080024B9E2100000080024BA22300000080024BA52400000080024BB12500000080024BB82600000080024BBC2700000080024BC02800000080024BC72900000080024BCF2800000080024C252900000080024C342800000080024C5C2900000080024C812C00000080024CC42F00000080024CC83100000080024CCC3300000080024CD03400000080024CD63500000080024CDA3600000080024CE23700000080024CE53A00000080024CE93C00000080024CED3D00000080024CF53E00000080024D033D00000080024D073C00000080024D163B00000080024D1D3A00000080024D213900000080024D253500000080024D293100000080024D2C2F00000080024D302E00000080024D3F2D00000080024D4E2B00000080024D512A00000080024D552900000080024D592800000080024D602A00000080024D7A2C00000080024D802D00000080024D822E00000080024D942F00000080024DB23000000080024DB93100000080024DBD3200000080024DC13300000080024DC53400000080024DC83500000080024DD83600000080024DDB3700000080024DDF3800000080024DEA3900000080024DFC3B00000080024E0F3D00000080024E133E00000080024E1A3F00000080024E224000000080024E383F00000080024E594000000080024E643F00000080024E6C4000000080024E7B3F00000080024E7E4000000080024E864100000080024E894200000080024E8D4300000080024EA44200000080024EAB4000000080024EB23F00000080024EB63E00000080024EBA3C00000080024EBD3A00000080024EC13900000080024EC53800000080024EC93700000080024ED43600000080024EDF3500000080024EF13400000080024F023300000080024F093200000080024F103100000080024F142F00000080024F1F2E00000080024F232D00000080024F272C00000080024F2E2B00000080024F412A00000080024F452900000080024F4C2B00000080024F502C00000080024F572D00000080024F7C2C00000080024FC62B00000080024FCE2A00000080024FD12900000080024FD52800000080024FE427000000800250012800000080025044290000008002505E2A0000008002506D2B000000800250712C000000800250752D000000800250872C000000800250BF2D000000800250C62C000000800250D12D000000800250D92C000000800250E02B000000800250F72A0000008002510529000000800251092A0000008002511B29000000800251232A000000800251322B000000800251362A0000008002514F29000000800251532700000080025157260000008002515E270000008002516626000000800251752500000080025178240000008002517C2500000080025180260000008002518424000000800251B423000000800251B822000000800251BB21000000800251CA20000000800251CE2100000080025207220000008002522824000000800252332500000080025237260000008002523E27000000800252AD28000000800252CB29000000800252CF2A000000800252D22B000000800252DD2A000000800252E529000000800252F428000000800252F8270000008002538C26000000800253A527000000800253D926000000800253F327000000800253F72600000080025402270000008002542A2600000080025478240000008002547C2300000080025480220000008002548420000000800254871F0000008002548B1D0000008002548F1B000000800254921A0000008002549619000000800254A118000000800254A516000000800254A914000000800254AC13000000800254B412000000800254BB11000000800254CE10000000800254F70F0000008002551D0E000000800255250C000000800255280B0000008002552C0800000080025537050000008002553B000000008002553F0700000080025546090000008002554A0A0000008002554D0700000080025576050000008002557A000000008002557E090000000002586E0C000000800258710E000000800258751200000080025879140000008002587D160000008002588117000000800258851800000080025888190000008002588C1A000000800258901B000000800258931C000000800258971D0000008002589B1E0000008002589E20000000800258A221000000800258A622000000800258AA23000000800258AE27000000800258B12A000000800258B52D000000800258B92F000000800258BC30000000800258C032000000800258C434000000800258C736000000800258CB37000000800258CF38000000800258D339000000800258D73A000000800258DE3C000000800258E53D000000800258E93F000000800258ED40000000800258F441000000800258FC4200000080025903430000008002590F44000000800259124500000080025916460000008002591D48000000800259244A000000800259294B000000800259344C0000008002593F4D0000008002595D4C000000800259894D0000008002598C4C000000800259974D0000008002599B4C000000800259A24D000000800259A64C000000800259FF4B00000080025A2B4A00000080025A3A4900000080025A494700000080025A544500000080025A584400000080025A5C4300000080025A634200000080025A674100000080025A724000000080025A763F00000080025A843E00000080025A8C3C00000080025A943A00000080025A973900000080025A9B3800000080025AA23700000080025AAD3600000080025AB53500000080025ABD3300000080025AC03200000080025AC43100000080025AC83000000080025ACB2F00000080025ACF2E00000080025AD32D00000080025AE22C00000080025AED2B00000080025AF12900000080025AF42800000080025B012700000080025B042500000080025B082300000080025B0C2200000080025B102100000080025B1F1E00000080025B2A1D00000080025B2D1C00000080025B351B00000080025B441A00000080025B4F1900000080025B5A1800000080025B5E1700000080025B651200000080025B691000000080025B6D0F00000080025B710E00000080025B740D00000080025B780B00000080025B7C0A00000080025B7F0000000080025B830600000000025D360A00000080025D390C00000080025D3D0E00000080025D400F00000080025D441000000080025D4F1200000080025D691400000080025D6D1600000080025D711700000080025D741800000080025D7C1900000080025D801A00000080025D871900000080025D961800000080025D9E1700000080025DA11300000080025DA51100000080025DA81000000080025DAC0F00000080025DB40B00000080025DBB0800000080025DBF0700000080025DC30600000080025DC60500000080025DCE0000000080025DD60400000080025E030500000080025E070A00000080025E0E0C00000080025E120E00000080025E160F00000080025E210E00000080025E6B0F00000080025E6F0E00000080025E850F00000080025EA21000000080025EAE1100000080025EB51300000080025EB91400000080025EBC1300000080025EC41200000080025EC71100000080025ECB1000000080025EE50F00000080025EF00D00000080025EF80900000080025EFC0700000080025EFF0600000080025F030500000080025F0E0000000080025F1207000000000263970A0000008002639B0D0000008002639E0E000000800263A20F000000800263A610000000800263C011000000800263C712000000800263D213000000800263E514000000800263E915000000800263EC16000000800263F018000000800263F41E0000008002640022000000800264042400000080026408260000008002640C2700000080026417280000008002641A29000000800264312A000000800264382B000000800264402C0000008002644B2D000000800264772E0000008002647F2F00000080026486310000008002648E33000000800264953500000080026499360000008002649C3A000000800264A03C000000800264A43D000000800264A83E000000800264AB3F000000800264B340000000800264DB41000000800264EB40000000800264F241000000800264F6420000008002650F430000008002651E44000000800265314500000080026540440000008002655D4300000080026586420000008002658A430000008002659140000000800265A03F000000800265A43D000000800265A83C000000800265AF3D000000800265B23E0000008002660B3F0000008002660F3D000000800266133C000000800266163F0000008002661A400000008002661E410000008002662240000000800266383F0000008002665D40000000800266613F00000080026668400000008002666C3F000000800266703E0000008002667E3B000000800266823A00000080026686390000008002668D38000000800266AB37000000800266AF36000000800266B234000000800266B633000000800266BA31000000800266BD30000000800266C12F000000800266C92E000000800266DB2D000000800266E62C000000800267022A000000800267052900000080026709280000008002670D2700000080026711260000008002671C25000000800267202300000080026727220000008002672B210000008002672F20000000800267321F000000800267661E0000008002676A1F0000008002677820000000800267961F000000800267A91E000000800267AD1A000000800267B018000000800267B417000000800267B816000000800267BF15000000800267C613000000800267CA11000000800267CE10000000800267D211000000800267F313000000800267F714000000800267FA1500000080026802160000008002680D1700000080026862160000008002686A170000008002687516000000800268801700000080026887160000008002688B17000000800268961C0000008002689E1E000000800268A120000000800268A521000000800268A923000000800268AC24000000800268B023000000800268C622000000800268D521000000800268DD20000000800268EC1F000000800268F31B000000800268FA19000000800268FE1700000080026902180000008002692E1A000000800269321B000000800269361C0000008002693A1D0000008002693D1E000000800269411F00000080026948200000008002695021000000800269622200000080026966230000008002696D2400000080026971250000008002697D260000008002698427000000800269A928000000800269F62700000080026A462600000080026A672500000080026A6F2400000080026A762300000080026A7A2200000080026A7E2100000080026A811E00000080026A851B00000080026A891900000080026A8C1700000080026A901800000080026AA31900000080026AB21A00000080026AB51B00000080026AB91D00000080026ABD1E00000080026AC11F00000080026AC42000000080026ACC2100000080026AD32200000080026ADB2300000080026ADE2400000080026AF82300000080026B282200000080026B3B2100000080026B3E2000000080026B461E00000080026B4A1D00000080026B4E1B00000080026B511A00000080026B551900000080026B591800000080026B641700000080026B6F1600000080026B761500000080026BA61400000080026BAA1300000080026BAE1200000080026BB61100000080026BB90E00000080026BBD0B00000080026BC10800000080026BC50700000080026BC80600000080026BD70000000080026BE607000000000271360B0000008002713A0D0000008002713E0E000000800271420F000000800271461000000080027149110000008002715110000000800271601100000080027181100000008002719E11000000800271C312000000800271C713000000800271CB12000000800271E811000000800271F010000000800271FB0E000000800272020D000000800272060C0000008002720A080000008002720E0700000080027211060000008002721D0700000080027241080000008002724509000000800272490A0000008002724D090000008002725C080000008002725F0700000080027263060000008002726A0500000080027297000000008002729E0500000000027D400000000080027D4F08000000000280340F00000080028038170000008002803B1B0000008002803F1D000000800280431E000000800280461F0000008002804A200000008002804E21000000800280522200000080028055210000008002806C20000000800280821F000000800280891E000000800280951D000000800280981B0000008002809C16000000800280A011000000800280A30E000000800280A700000000800280AB08000000000287AE15000000800287B11B000000800287B721000000800287B924000000800287BD25000000800287C026000000800287C428000000800287C82A000000800287CC2B000000800287CF2D000000800287DA31000000800287DE35000000800287E237000000800287E638000000800287EA39000000800288003800000080028809350000008002880C36000000800288143700000080028818360000008002881B350000008002881F3400000080028823350000008002882E34000000800288352F00000080028839310000008002884034000000800288443500000080028848360000008002884B370000008002885039000000800288573A0000008002885A3B0000008002885E3C000000800288623D000000800288663E000000800288713F00000080028875400000008002887C410000008002888B420000008002888F43000000800288924500000080028896460000008002889A470000008002889E48000000800288A14A000000800288A54C000000800288A94D000000800288AD4E000000800288B04F000000800288B850000000800288BB5100000080028914520000008002892E51000000800289325200000080028936530000008002895B54000000800289655500000080028969560000008002896D5700000080028980580000008002899259000000800289A858000000800289B759000000800289BB58000000800289BF57000000800289D956000000800289E755000000800289EB54000000800289EF53000000800289F65200000080028A055100000080028A0C5000000080028A1F4F00000080028A2E4E00000080028A324D00000080028A3D4C00000080028A574B00000080028A5B4900000080028A5E4700000080028A624500000080028A664300000080028A6A4200000080028A6D3F00000080028A713E00000080028A753D00000080028A783C00000080028A7C3B00000080028A803900000080028A843600000080028A873500000080028A8B3400000080028A8F3300000080028A933200000080028A963100000080028A9E3000000080028AA12F00000080028AA52E00000080028AB12D00000080028AB82B00000080028ABC2A00000080028ABF2900000080028AC32800000080028AC72500000080028ACA2400000080028ACE2300000080028AD92200000080028B042000000080028B071F00000080028B0B1E00000080028B0F1D00000080028B1A1A00000080028B1E1700000080028B211500000080028B251400000080028B291300000080028B301200000080028B341100000080028B3B1000000080028B3F0F00000080028B430E00000080028B4A0000000080028B520500000080028BC80A00000080028BCB0C00000080028BCF0D00000080028BD30E00000080028BD70F00000080028BDE0E00000080028BE50B00000080028BFC0000000080028BFF050000000002A59D060000008002A5A1070000008002A5A5090000008002A5A80B0000008002A5AC0E0000008002A5B0110000008002A5B4130000008002A5B7140000008002A5BB150000008002A5C2160000008002A5CA170000008002A5DC160000008002A5E4170000008002A5E8160000008002A61D150000008002A630140000008002A633130000008002A637110000008002A63B0F0000008002A63E0E0000008002A6420D0000008002A6460C0000008002A64D0D0000008002A6510C0000008002A6550D0000008002A6630F0000008002A667110000008002A66B120000008002A66F130000008002A672140000008002A676130000008002A689120000008002A6AA110000008002A6AE0E0000008002A6B20D0000008002A6B50C0000008002A6B90B0000008002A6BD090000008002A6C1080000008002A6C4090000008002A6C80A0000008002A6CF0B0000008002A6D70C0000008002A6ED0D0000008002A6F00E0000008002A6F40F0000008002A6FC100000008002A700110000008002A707120000008002A70B130000008002A712140000008002A719150000008002A729160000008002A737170000008002A74A180000008002A76B190000008002A7811A0000008002A7981B0000008002A7E51A0000008002A7E9190000008002A83B180000008002A858170000008002A876160000008002A88C150000008002A89F140000008002A8A6120000008002A8AA0F0000008002A8AE0E0000008002A8B10D0000008002A8B50C0000008002A8B90B0000008002A8BD0A0000008002A8C0090000008002A8C40A0000008002A8CF0B0000008002A8D30C0000008002A8D70D0000008002A8E20E0000008002A9050D0000008002A9090E0000008002A9340D0000008002A9380B0000008002A9520A0000008002A956090000008002A95A080000008002A9A4070000008002A9BA000000008002A9C1050000000002AB69070000008002AB6D080000008002AB700A0000008002AB740F0000008002AB77120000008002AB7B140000008002AB7F150000008002AB83160000008002AB87170000008002AB8A180000008002AB8E190000008002AB991A0000008002ABA81B0000008002ABAC1D0000008002ABB01E0000008002ABB31F0000008002ABBB200000008002ABC6210000008002ABD5220000008002ABD9240000008002ABDC260000008002ABE0270000008002ABE4280000008002ABE7290000008002ABEF2A0000008002ABF62B0000008002AC0E2C0000008002AC202D0000008002AC2C2E0000008002AC552F0000008002AC5C310000008002AC64330000008002AC67350000008002AC6A360000008002AC6F380000008002AC72390000008002AC763A0000008002AC7D3B0000008002AC853C0000008002ACA63D0000008002ACBC3E0000008002ACD63F0000008002ACDA410000008002ACDE430000008002ACE2450000008002ACE5460000008002ACE9470000008002ACED480000008002ACF4490000008002ACF84A0000008002ACFF4B0000008002AD0B4C0000008002AD154B0000008002ADB14A0000008002ADD2490000008002ADE1480000008002ADE8470000008002ADF0440000008002ADF4410000008002ADF73E0000008002ADFB3B0000008002ADFF370000008002AE02350000008002AE06340000008002AE0A320000008002AE0E300000008002AE112F0000008002AE152E0000008002AE192D0000008002AE1D2C0000008002AE2C2B0000008002AE3A2A0000008002AE49290000008002AE552A0000008002AE5F290000008002AE72280000008002AE79260000008002AE7D250000008002AE85240000008002AE93230000008002AECF210000008002AED6200000008002AEDA1F0000008002AEE51E0000008002AEE91C0000008002AEED1B0000008002AF041A0000008002AF291D0000008002AF6C1E0000008002AF701F0000008002AF77200000008002AF86210000008002AF91220000008002AF95240000008002AF98250000008002AF9C260000008002AFA0250000008002AFC1240000008002AFC5230000008002AFD0220000008002AFD8210000008002AFDB200000008002AFE71F0000008002AFF51E0000008002AFFC1D0000008002B0041B0000008002B008190000008002B00C170000008002B00F120000008002B013100000008002B0170F0000008002B01A0D0000008002B0220B0000008002B0260A0000008002B02D090000008002B038080000008002B044070000008002B04B060000008002B04F050000008002B052000000008002B056050000000002B22B060000008002B22F070000008002B232080000008002B23A090000008002B2500A0000008002B267090000008002B26A0A0000008002B2C30B0000008002B2C60C0000008002B2CA0D0000008002B2E40E0000008002B2EF0F0000008002B2FB110000008002B2FE120000008002B302130000008002B306140000008002B30A150000008002B30D160000008002B341170000008002B349180000008002B357190000008002B36A1A0000008002B3CE190000008002B3D11A0000008002B3E4190000008002B3E81A0000008002B3FA190000008002B3FE1A0000008002B4C9190000008002B4E7180000000002B5C6170000008002B5E0160000008002B5FE170000008002B62A160000008002B64F150000008002B65E130000008002B665110000008002B669100000008002B66D0F0000008002B6740E0000008002B67C0C0000008002B6BB0B0000008002B6BF0A0000008002B6D5090000008002B6EF080000008002B6FA070000008002B6FE050000008002B701000000008002B705050000000002B8EC0A0000008002B8F00C0000008002B8F4110000008002B8F8160000008002B8FB190000008002B8FF1A0000008002B9031B0000008002B9061C0000008002B90A1D0000008002B90E1E0000008002B9111F0000008002B919210000008002B91C230000008002B920240000008002B924250000008002B92C260000008002B937270000008002B946280000008002B988290000008002B98C2A0000008002B9902B0000008002B9932C0000008002B9972D0000008002B99B2E0000008002B9A22F0000008002B9B5300000008002B9DE2F0000008002BA152E0000008002BA582D0000008002BA672C0000008002BA6A2A0000008002BA6E280000008002BA72270000008002BA75260000008002BA7D250000008002BA85240000008002BA88250000008002BAA2240000008002BAF4230000008002BB0F220000008002BB16210000008002BB1A200000008002BB1E1F0000008002BB221E0000008002BBAA1D0000008002BBBD1C0000008002BBD31B0000008002BBE21A0000008002BBE9190000008002BBF1180000008002BBF5170000008002BBF8150000008002BBFC140000008002BC00130000008002BC0B120000008002BC1A130000008002BC37120000008002BCAA110000008002BCBC100000008002BCC80F0000008002BCED0E0000008002BD840F0000008002BD880E0000008002BD9E0D0000008002BDCB0C0000008002BDE10D0000008002BE000E0000008002BE0F0F0000008002BE1E100000008002BE22110000008002BE25130000008002BE29140000008002BE2D150000008002BE31160000008002BE3F170000008002BE52180000008002BE59190000008002BE611A0000008002BE6C190000008002BE731A0000008002BE771B0000008002BED01C0000008002BEEE1B0000008002BF731A0000008002BF98190000008002BFAB180000008002BFB2170000008002BFB6160000008002BFBD130000008002BFC1110000008002BFC4100000008002BFC80F0000008002BFCC0E0000008002BFCF0D0000008002BFD3000000008002BFD7080000000002C2130A0000008002C2170B0000008002C21B0C0000008002C21E0D0000008002C2220E0000008002C22D0D0000008002C2C50B0000008002C2C90A0000008002C2CC090000008002C2D0080000008002C2D4090000008002C2DE0A0000008002C2E20B0000008002C2E60C0000008002C2EE0B0000008002C2F90A0000008002C2FD080000008002C304060000008002C308040000008002C30F000000008002C313060000000002C715080000008002C7190A0000008002C71C0B0000008002C7200C0000008002C7240D0000008002C72B0E0000008002C7420F0000008002C7750E0000008002C7D50F0000008002C7D90E0000008002C7EC0D0000008002C8020B0000008002C806060000008002C80A000000008002C80D070000000002D05D0A0000008002D061110000008002D064150000008002D068190000008002D06C1A0000008002D0701B0000008002D0741A0000008002D08A190000008002D091130000008002D095100000008002D0990E0000008002D09D0C0000008002D0A0060000008002D0A4000000008002D0A7050000008002D129090000008002D12C0A0000008002D1300B0000008002D1340C0000008002D13B0D0000008002D13F0E0000008002D14E0F0000008002D159100000008002D16F130000008002D17A160000008002D180170000008002D182180000008002D185190000008002D1891A0000008002D1941C0000008002D19C1D0000008002D1A01E0000008002D1A41F0000008002D1A7200000008002D1AB210000008002D1B2220000008002D1C5210000008002D1F5200000008002D20F1F0000008002D23F1E0000008002D24A1D0000008002D24E1C0000008002D2521B0000008002D2591A0000008002D26C190000008002D27B180000008002D286170000008002D28D130000008002D291110000008002D295100000008002D2980F0000008002D2A00E0000008002D2A40D0000008002D2AB0C0000008002D2B20B0000008002D2DF0C0000008002D2E30D0000008002D3110E0000008002D3480D0000008002D34C0C0000008002D35A0B0000008002D3620C0000008002D3870D0000008002D38E100000008002D396130000008002D39A150000008002D39D160000008002D3A1170000008002D3A5130000008002D3D9110000008002D3DC100000008002D3E40F0000008002D3EB0E0000008002D3EF0D0000008002D3F30C0000008002D3F60B0000008002D3FE0A0000008002D405080000008002D409000000008002D40D080000008002D45E090000008002D4620A0000008002D4650B0000008002D4690C0000008002D4780D0000008002D48B0C0000008002D4A10B0000008002D4B30C0000008002D4DC0D0000008002D4E40E0000008002D4EF0F0000008002D4FA0E0000008002D5140D0000008002D5260C0000008002D52A0B0000008002D531000000008002D535090000000002D65A0E0000008002D65D100000008002D661130000008002D665170000008002D669190000008002D66C1A0000008002D6701B0000008002D6741C0000008002D6771E0000008002D68A1F0000008002D68D200000008002D6A0220000008002D6A4230000008002D6A8240000008002D6B3250000008002D6B7260000008002D6BE270000008002D6CD280000008002D6E3270000000002D7FF260000008002D828250000008002D851240000008002D860230000008002D867220000008002D86B210000008002D86F200000008002D8721F0000008002D89B1E0000008002D8B11D0000008002D8B51A0000008002D8B9170000008002D8BD130000008002D8C1120000008002D8C4110000008002D8C8100000008002D8CC0F0000008002D8D30E0000008002D8D70D0000008002D8DB0A0000008002D8DE080000008002D8E2070000008002D8E6060000008002D901050000008002D93C000000008002D947050000000002DB8D000000008002DB910E0000008002DBDE140000008002DBE2170000008002DBE6190000008002DBEA1B0000008002DBED1C0000008002DBF11D0000008002DBF41E0000008002DC021F0000008002DC05200000008002DC091F0000008002DC141D0000008002DC2E1B0000008002DC311A0000008002DC351C0000008002DC391E0000008002DC3D200000008002DC40230000008002DC44260000008002DC48280000008002DC4C290000008002DC4F2A0000008002DC5B2B0000008002DC662D0000008002DC712E0000008002DC742F0000008002DC7C300000008002DC8F310000008002DC9A330000008002DCA1350000008002DCA5370000008002DCA9380000008002DCAC390000008002DCB03B0000008002DCB43D0000008002DCB83F0000008002DCBC400000008002DCBF410000008002DCC2420000008002DCCA430000008002DCD9440000008002DCE8450000008002DCFA460000008002DD2E470000008002DD3A480000008002DD41490000008002DD504A0000008002DDDC490000008002DDE04A0000008002DE01490000008002DE05480000008002DE26470000008002DE52480000008002DE5A470000008002DE5D460000008002DE70450000008002DE78440000008002DE7B430000008002DE7F420000008002DE83410000008002DE863F0000008002DE8A3E0000008002DE8E3D0000008002DE923C0000008002DEA13B0000008002DEA83A0000008002DECD390000008002DEE43A0000008002DEEE390000008002DEF6380000008002DF1C370000008002DF2B360000008002DF3A350000008002DF58340000008002DF5F330000008002DF66320000008002DF6E310000008002DF762F0000008002DF792E0000008002DF842D0000008002DF9E2C0000008002DFCB2D0000008002DFCE2C0000008002DFF32D0000008002DFF72C0000008002E0112B0000008002E0152A0000008002E019290000008002E01C280000008002E032270000008002E03E260000008002E045240000008002E04C230000008002E050220000008002E054210000008002E05B200000008002E0801F0000008002E08F1E0000008002E09B1D0000008002E0AD1C0000008002E0B11B0000008002E0B41A0000008002E0B8190000008002E0BF180000008002E0C4170000008002E0CB160000008002E0E1150000008002E106140000008002E10D130000008002E111110000008002E115100000008002E1190E0000008002E1200C0000008002E124080000008002E127060000008002E12C050000008002E12F000000008002E133110000000002E7DE050000008002E7E1000000008002E7E5070000008002E81E0B0000008002E824000000008002E826050000008002E8550A0000008002E8590D0000008002E85D120000008002E861170000008002E864180000008002E868190000008002E86C1A0000008002E86F1B0000008002E8731C0000008002E87A1D0000008002E87E1E0000008002E8821F0000008002E886220000008002E88D240000008002E891250000008002E894260000008002E899270000008002E8A0290000008002E8A32C0000008002E8A72F0000008002E8AB320000008002E8AF350000008002E8B2360000008002E8B6380000008002E8BA390000008002E8BD3A0000008002E8D03B0000008002E8D83C0000008002E8E63B0000008002E9083A0000008002E929390000008002E92D3A0000008002E9303B0000008002E96B3C0000008002E9773D0000008002E9823E0000008002E9943D0000008002E99C3E0000008002E9A03D0000008002E9A73E0000008002E9AE3D0000008002E9B23C0000008002E9D03B0000008002E9F13C0000008002EA373D0000008002EA6B3E0000008002EA8C3D0000008002EA903C0000008002EA9B3B0000008002EACC3C0000008002EAD33B0000008002EAD63A0000008002EB14390000008002EB22380000008002EB26370000008002EB31360000008002EB3C350000008002EB44330000008002EB47320000008002EB4B310000008002EB5A300000008002EB702F0000008002EB7B2E0000008002EB862D0000008002EBA72C0000008002EBAB2B0000008002EBAF2A0000008002EBB3280000008002EBB7270000008002EBBA260000008002EBBE250000008002EBC2240000008002EBC9220000008002EBCD210000008002EBD4200000008002EBDC1F0000008002EBF21E0000000002ED001D0000008002ED1E1C0000008002EDE21B0000008002EDED1A0000008002EDF0180000008002EDF4150000008002EE01140000008002EE05130000008002EE08120000008002EE0C110000008002EE13100000008002EE170F0000008002EE1B0E0000008002EE230C0000008002EE2A000000008002EE2E" />
+			<bendRange>2</bendRange>
+			<bendRangeMPE>48</bendRangeMPE>
+			<noteRows>
+				<noteRow
+					y="60"
+					noteDataWithLift="0x00028500000002B67653140002E50000000322304714" />
+				<noteRow
+					y="62"
+					noteDataWithLift="0x00017D00000017E8522E140001E000000014BD6135140002808000000421353B1400028800000018004040140002B800000018004040140002E80000001800404014" />
+				<noteRow
+					y="64"
+					noteDataWithLift="0x0001C800000006004040140001DA00000003004040140001DD000000030040401400027000000003EE66471400027C000000042F3031140002A000000018004040140002DC000000096E672A14" />
+				<noteRow
+					y="65"
+					noteDataWithLift="0x00004500000003084B331400008100000001A56E2C140000A6800000018C4E37140000B8800000015E7033140000BE800000199A3547140000E100000001724C3714000136800000017250331400017100000002BC4C361400017B80000002076730140001CE0000000600404014000210000000120040401400022680000001903A2E14000261000000026250321400027300000004605C31140002DA800000018D653114" />
+				<noteRow
+					y="66" />
+				<noteRow
+					y="67"
+					noteDataWithLift="0x000043800000027E66241400004800000017B366381400007F80000001B9662A140000828000000B9F4B33140000A5000000017B3829140000A80000001018492E140000BA00000002E2702B140000DE0000000316753E140000E28000000A2F5235140000F780000001A84A1A1400013680000000A1493A14000138000000181765451400016E00000003146E291400017400000002C95D4314000178800000031970351400019B00000015025C37140001D400000006004040140001FB000000150061321400022380000002EC57311400022B00000014F244311400025C80000004475736140002628000000D675C1B140002778000000437662A140002D00000000C00404014" />
+				<noteRow
+					y="69"
+					noteDataWithLift="0x00002D00000002CE4A3B140000330000001145441D140000630000001312692B1400007800000007FE472B1400008E800000014330311400009300000011F53B2B140000BD00000001C76E2B140000D800000006025F2A140000ED00000002EB6C2C140000F4800000031B6A2D140000F900000027243D2A14000123000000139E30371400015000000006556C32140001590000001496592D1400017700000001F9501F1400019500000001CC4C341400019800000002982A43140001B0000000048C3F32140001BA8000000DF92D26140001F500000001BF5747140001F8000000031D5F361400022800000002D2762D14000240000000046D55481400024A8000000C4435241400025800000004D0552414" />
+				<noteRow
+					y="70"
+					noteDataWithLift="0x00015600000001985D38140001B480000003C17C1B1400024480000003C7695C14" />
+				<noteRow
+					y="72"
+					noteDataWithLift="0x00015780000001B76925140001B780000003CA663C1400024780000003D74D4E14" />
+				<noteRow
+					y="74"
+					noteDataWithLift="0x0000300000000303373514000060000000031370321400009000000002EF4A31140000F0000000046C48361400012000000003164E3214" />
+			</noteRows>
+		</instrumentClip>
+		<audioClip
+			trackName="AUDIO2"
+			filePath="SAMPLES/RESAMPLE/REC00069.WAV"
+			startSamplePos="0"
+			endSamplePos="6025087"
+			pitchSpeedIndependent="1"
+			attack="-2147483648"
+			priority="1"
+			overdubsShouldCloneAudioTrack="1"
+			onAutomationInstrumentClipView="1"
+			lastSelectedParamID="5"
+			lastSelectedParamKind="3"
+			lastSelectedParamShortcutX="6"
+			lastSelectedParamShortcutY="5"
+			lastSelectedParamArrayPosition="18"
+			isPlaying="1"
+			isSoloing="0"
+			isArmedForRecording="1"
+			length="196608"
+			colourOffset="57"
+			section="0">
+			<params
+				reverbAmount="0xEE000000"
+				volume="0xE0000000"
+				pan="0x30000000"
+				sidechainCompressorShape="0xDC28F5B2"
+				modFXDepth="0x00000000"
+				modFXRate="0xE0000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x8000000080000000000000008000000000000BFD8000000000000C0080000000000017FD800000000000180080000000000023FD80000000000024008000000000002FFD800000000000300080000000000060008000000000009000800000000000C000800000000000F00080000000000120008000000000015000800000000001800080000000000197FD80000000000198008000000000019DFD8000000000019E00800000000001A3FD800000000001A400800000000001A9FD800000000001AA00800000000001AFFD800000000001B000800000000001B600800000000001B603800000000001BBFD800000000001BC00800000000001C1FD800000000001C200800000000001C7FD800000000001C800800000000001CDFD800000000001CE00800000000001D400800000000001DA00"
+				bitCrush="0x800000008000000000000000800000000000300080000000000060008000000000008FFD8000000000009000800000000000BFFD800000000000C000800000000000EFFD800000000000F000800000000000FC00800000000001080080000000000114008000000000011FFDEE000000000120008000000000012C008000000000014FFD80000000000150008000000000017FFD800000000001800080000000000197FDCA00000000019800800000000001A400800000000001AFFD800000000001B000800000000001DFFD800000000001E0008000000000020FFD80000000000210008000000000023FFD80000000000240008000000000024BFD8000000000024C0080000000000257FDCA00000000025800CA000000000263FD8000000000026400800000000002700080000000000287FDCA0000000002880080000000000294008000000000029FFDA40000000002A000A40000000002ABFDCA0000000002AC00CA0000000002B7FDA40000000002B800A40000000002C3FD800000000002C400800000000002CFFDCA0000000002D000CA0000000002DBFDA40000000002DC00A40000000002E7FDCA0000000002E800CA0000000002F3FDA40000000002F400"
+				modFXOffset="0x00000000"
+				modFXFeedback="0x80000000"
+				compressorThreshold="0x00000000"
+				lpfMorph="0x80000000"
+				hpfMorph="0x80000000">
+				<delay
+					rate="0x00000000"
+					feedback="0x80000000" />
+				<lpf
+					frequency="0x7FFFFFFF"
+					resonance="0x80000000" />
+				<hpf
+					frequency="0x80000000"
+					resonance="0x80000000" />
+				<equalizer
+					bass="0x00000000"
+					treble="0x00000000"
+					bassFrequency="0x00000000"
+					trebleFrequency="0x00000000" />
+			</params>
+		</audioClip>
+		<instrumentClip
+			inKeyMode="1"
+			yScroll="29"
+			yScrollKeyboard="50"
+			instrumentPresetName="024 Warble Bass Pluck"
+			instrumentPresetFolder="SYNTHS/0000 Newly Organized Synths/Bass"
+			isPlaying="1"
+			isSoloing="0"
+			isArmedForRecording="1"
+			length="6144"
+			colourOffset="6"
+			section="0"
+			keyboardLayout="0"
+			keyboardRowInterval="5"
+			drumsScrollOffset="0"
+			drumsEdgeSize="4"
+			inKeyScrollOffset="21"
+			inKeyRowInterval="3">
+			<arpeggiator
+				mode="off"
+				syncLevel="2"
+				numOctaves="2"
+				syncType="0"
+				arpMode="off"
+				noteMode="up"
+				octaveMode="up"
+				mpeVelocity="off" />
+			<soundParams
+				arpeggiatorGate="0x00000000"
+				portamento="0x80000000"
+				compressorShape="0xDC28F5B2"
+				oscAVolume="0x428F5C06"
+				oscAPulseWidth="0x00000000"
+				oscAWavetablePosition="0x00000000"
+				oscBVolume="0x50000000"
+				oscBPulseWidth="0x00000000"
+				oscBWavetablePosition="0x00000000"
+				noiseVolume="0x80000000"
+				volume="0x38000000"
+				pan="0x00000000"
+				lpfFrequency="0xD6000000"
+				lpfResonance="0xD6000000"
+				hpfFrequency="0x00000000"
+				hpfResonance="0x80000000"
+				lfo1Rate="0x1999997E"
+				lfo2Rate="0x00000000"
+				modulator1Amount="0x80000000"
+				modulator1Feedback="0x80000000"
+				modulator2Amount="0x80000000"
+				modulator2Feedback="0x80000000"
+				carrier1Feedback="0x80000000"
+				carrier2Feedback="0x80000000"
+				modFXRate="0x00000000"
+				modFXDepth="0x00000000"
+				delayRate="0x00000000"
+				delayFeedback="0xBC000000"
+				reverbAmount="0x80000000"
+				arpeggiatorRate="0x00000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x80000000"
+				bitCrush="0x80000000"
+				modFXOffset="0x00000000"
+				modFXFeedback="0x00000000"
+				compressorThreshold="0x00000000"
+				lpfMorph="0x80000000"
+				hpfMorph="0x80000000"
+				waveFold="0x80000000"
+				ratchetProbability="0x80000000"
+				ratchetAmount="0x80000000"
+				sequenceLength="0x80000000"
+				rhythm="0x80000000">
+				<envelope1
+					attack="0x80000000"
+					decay="0xE6666654"
+					sustain="0x7FFFFFFF"
+					release="0x3D70A3B5" />
+				<envelope2
+					attack="0x8F5C28F3"
+					decay="0x30000000"
+					sustain="0xA3D70A37"
+					release="0x0A3D708B" />
+				<patchCables>
+					<patchCable
+						source="velocity"
+						destination="volume"
+						amount="0x3FFFFFE8" />
+					<patchCable
+						source="aftertouch"
+						destination="volume"
+						amount="0x2A3D7094" />
+					<patchCable
+						source="envelope2"
+						destination="hpfFrequency"
+						amount="0xC8F5C2A4" />
+					<patchCable
+						source="lfo1"
+						destination="pitch"
+						amount="0x051EB850" />
+					<patchCable
+						source="envelope2"
+						destination="lfo2Rate"
+						amount="0x1AE147A4" />
+					<patchCable
+						source="lfo1"
+						destination="lfo2Rate"
+						amount="0x051EB850" />
+					<patchCable
+						source="velocity"
+						destination="lpfFrequency"
+						amount="0x0F5C28F0" />
+					<patchCable
+						source="lfo2"
+						destination="lpfFrequency"
+						amount="0x028F5C28" />
+					<patchCable
+						source="envelope2"
+						destination="lpfFrequency"
+						amount="0x0A3D70A0" />
+					<patchCable
+						source="note"
+						destination="lpfFrequency"
+						amount="0x08F5C28C" />
+					<patchCable
+						source="y"
+						destination="lpfFrequency"
+						amount="0x19999990" />
+					<patchCable
+						source="envelope2"
+						destination="oscAVolume"
+						amount="0x3FFFFFE8" />
+				</patchCables>
+				<equalizer
+					bass="0x00000000"
+					treble="0x00000000"
+					bassFrequency="0x00000000"
+					trebleFrequency="0x00000000" />
+			</soundParams>
+			<noteRows>
+				<noteRow
+					y="45"
+					noteDataWithLift="0x000000000000018040401400000A800000018040401400000C000000018040401400000F0000000180404014" />
+			</noteRows>
+		</instrumentClip>
+		<instrumentClip
+			inKeyMode="1"
+			yScroll="0"
+			yScrollKeyboard="50"
+			affectEntire="0"
+			instrumentPresetName="Tub"
+			instrumentPresetFolder="KITS"
+			isPlaying="1"
+			isSoloing="0"
+			isArmedForRecording="1"
+			length="12288"
+			colourOffset="-60"
+			section="0"
+			keyboardLayout="0"
+			keyboardRowInterval="5"
+			drumsScrollOffset="0"
+			drumsEdgeSize="4"
+			inKeyScrollOffset="21"
+			inKeyRowInterval="3">
+			<kitParams
+				reverbAmount="0xBA000000"
+				volume="0x3504F334"
+				pan="0x00000000"
+				sidechainCompressorShape="0xDC28F5B2"
+				modFXDepth="0x00000000"
+				modFXRate="0xE0000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x80000000"
+				bitCrush="0x80000000"
+				modFXOffset="0x00000000"
+				modFXFeedback="0x80000000"
+				compressorThreshold="0x00000000"
+				lpfMorph="0x80000000"
+				hpfMorph="0x80000000">
+				<delay
+					rate="0x00000000"
+					feedback="0x8A000000" />
+				<lpf
+					frequency="0x52000000"
+					resonance="0x80000000" />
+				<hpf
+					frequency="0x80000000"
+					resonance="0x80000000" />
+				<equalizer
+					bass="0x00000000"
+					treble="0x00000000"
+					bassFrequency="0x00000000"
+					trebleFrequency="0x00000000" />
+			</kitParams>
+			<noteRows>
+				<noteRow
+					colourOffset="54"
+					noteDataWithLift="0x000000000000018040401400000A800000018040401400000C0000000180404014000018000000018040401400002280000001804040140000240000000180404014"
+					drumIndex="0">
+					<soundParams
+						arpeggiatorGate="0x00000000"
+						portamento="0x80000000"
+						compressorShape="0xDC28F5B2"
+						oscAVolume="0x7FFFFFFF"
+						oscAPulseWidth="0x00000000"
+						oscAWavetablePosition="0x00000000"
+						oscBVolume="0x80000000"
+						oscBPulseWidth="0x00000000"
+						oscBWavetablePosition="0x00000000"
+						noiseVolume="0x80000000"
+						volume="0x4CCCCCA8"
+						pan="0x00000000"
+						lpfFrequency="0x7FFFFFFF"
+						lpfResonance="0x80000000"
+						hpfFrequency="0x80000000"
+						hpfResonance="0x80000000"
+						lfo1Rate="0x1999997E"
+						lfo2Rate="0x00000000"
+						modulator1Amount="0x80000000"
+						modulator1Feedback="0x80000000"
+						modulator2Amount="0x80000000"
+						modulator2Feedback="0x80000000"
+						carrier1Feedback="0x80000000"
+						carrier2Feedback="0x80000000"
+						modFXRate="0x00000000"
+						modFXDepth="0x00000000"
+						delayRate="0x00000000"
+						delayFeedback="0x80000000"
+						reverbAmount="0xCE000000"
+						arpeggiatorRate="0x00000000"
+						stutterRate="0x00000000"
+						sampleRateReduction="0x80000000"
+						bitCrush="0x80000000"
+						modFXOffset="0x00000000"
+						modFXFeedback="0x00000000"
+						compressorThreshold="0x00000000"
+						lpfMorph="0x80000000"
+						hpfMorph="0x80000000"
+						waveFold="0x80000000"
+						ratchetProbability="0x80000000"
+						ratchetAmount="0x80000000"
+						sequenceLength="0x80000000"
+						rhythm="0x80000000">
+						<envelope1
+							attack="0xAE000000"
+							decay="0xE6666654"
+							sustain="0x7FFFFFD2"
+							release="0x80000000" />
+						<envelope2
+							attack="0xE6666654"
+							decay="0xE6666654"
+							sustain="0xFFFFFFE9"
+							release="0xE6666654" />
+						<patchCables>
+							<patchCable
+								source="velocity"
+								destination="volume"
+								amount="0x3FFFFFE8" />
+							<patchCable
+								source="aftertouch"
+								destination="volume"
+								amount="0x2A3D7094" />
+							<patchCable
+								source="y"
+								destination="lpfFrequency"
+								amount="0x19999990" />
+						</patchCables>
+						<equalizer
+							bass="0x00000000"
+							treble="0x00000000"
+							bassFrequency="0x00000000"
+							trebleFrequency="0x00000000" />
+					</soundParams>
+				</noteRow>
+				<noteRow
+					colourOffset="27"
+					drumIndex="1">
+					<soundParams
+						arpeggiatorGate="0x00000000"
+						portamento="0x80000000"
+						compressorShape="0xDC28F5B2"
+						oscAVolume="0x7FFFFFFF"
+						oscAPulseWidth="0x00000000"
+						oscAWavetablePosition="0x00000000"
+						oscBVolume="0x80000000"
+						oscBPulseWidth="0x00000000"
+						oscBWavetablePosition="0x00000000"
+						noiseVolume="0x80000000"
+						volume="0x4CCCCCA8"
+						pan="0x00000000"
+						lpfFrequency="0x7FFFFFFF"
+						lpfResonance="0x80000000"
+						hpfFrequency="0x80000000"
+						hpfResonance="0x80000000"
+						lfo1Rate="0x1999997E"
+						lfo2Rate="0x00000000"
+						modulator1Amount="0x80000000"
+						modulator1Feedback="0x80000000"
+						modulator2Amount="0x80000000"
+						modulator2Feedback="0x80000000"
+						carrier1Feedback="0x80000000"
+						carrier2Feedback="0x80000000"
+						modFXRate="0x00000000"
+						modFXDepth="0x00000000"
+						delayRate="0x00000000"
+						delayFeedback="0x80000000"
+						reverbAmount="0x80000000"
+						arpeggiatorRate="0x00000000"
+						stutterRate="0x00000000"
+						sampleRateReduction="0x80000000"
+						bitCrush="0x80000000"
+						modFXOffset="0x00000000"
+						modFXFeedback="0x00000000"
+						compressorThreshold="0x00000000"
+						lpfMorph="0x80000000"
+						hpfMorph="0x80000000"
+						waveFold="0x80000000"
+						ratchetProbability="0x80000000"
+						ratchetAmount="0x80000000"
+						sequenceLength="0x80000000"
+						rhythm="0x80000000">
+						<envelope1
+							attack="0x80000000"
+							decay="0xE6666654"
+							sustain="0x7FFFFFD2"
+							release="0x80000000" />
+						<envelope2
+							attack="0xE6666654"
+							decay="0xE6666654"
+							sustain="0xFFFFFFE9"
+							release="0xE6666654" />
+						<patchCables>
+							<patchCable
+								source="velocity"
+								destination="volume"
+								amount="0x3FFFFFE8" />
+							<patchCable
+								source="aftertouch"
+								destination="volume"
+								amount="0x2A3D7094" />
+							<patchCable
+								source="y"
+								destination="lpfFrequency"
+								amount="0x19999990" />
+						</patchCables>
+						<equalizer
+							bass="0x00000000"
+							treble="0x00000000"
+							bassFrequency="0x00000000"
+							trebleFrequency="0x00000000" />
+					</soundParams>
+				</noteRow>
+				<noteRow
+					colourOffset="3"
+					noteDataWithLift="0x0000060000000180404014"
+					drumIndex="2">
+					<soundParams
+						arpeggiatorGate="0x00000000"
+						portamento="0x80000000"
+						compressorShape="0xDC28F5B2"
+						oscAVolume="0x7FFFFFFF"
+						oscAPulseWidth="0x00000000"
+						oscAWavetablePosition="0x00000000"
+						oscBVolume="0x80000000"
+						oscBPulseWidth="0x00000000"
+						oscBWavetablePosition="0x00000000"
+						noiseVolume="0x80000000"
+						volume="0x4CCCCCA8"
+						pan="0x00000000"
+						lpfFrequency="0x7FFFFFFF"
+						lpfResonance="0x80000000"
+						hpfFrequency="0x80000000"
+						hpfResonance="0x80000000"
+						lfo1Rate="0x1999997E"
+						lfo2Rate="0x00000000"
+						modulator1Amount="0x80000000"
+						modulator1Feedback="0x80000000"
+						modulator2Amount="0x80000000"
+						modulator2Feedback="0x80000000"
+						carrier1Feedback="0x80000000"
+						carrier2Feedback="0x80000000"
+						modFXRate="0x00000000"
+						modFXDepth="0x00000000"
+						delayRate="0x00000000"
+						delayFeedback="0x80000000"
+						reverbAmount="0x80000000"
+						arpeggiatorRate="0x00000000"
+						stutterRate="0x00000000"
+						sampleRateReduction="0x80000000"
+						bitCrush="0x80000000"
+						modFXOffset="0x00000000"
+						modFXFeedback="0x00000000"
+						compressorThreshold="0x00000000"
+						lpfMorph="0x80000000"
+						hpfMorph="0x80000000"
+						waveFold="0x80000000"
+						ratchetProbability="0x80000000"
+						ratchetAmount="0x80000000"
+						sequenceLength="0x80000000"
+						rhythm="0x80000000">
+						<envelope1
+							attack="0x80000000"
+							decay="0xE6666654"
+							sustain="0x7FFFFFD2"
+							release="0x80000000" />
+						<envelope2
+							attack="0xE6666654"
+							decay="0xE6666654"
+							sustain="0xFFFFFFE9"
+							release="0xE6666654" />
+						<patchCables>
+							<patchCable
+								source="velocity"
+								destination="volume"
+								amount="0x3FFFFFE8" />
+							<patchCable
+								source="aftertouch"
+								destination="volume"
+								amount="0x2A3D7094" />
+							<patchCable
+								source="y"
+								destination="lpfFrequency"
+								amount="0x19999990" />
+						</patchCables>
+						<equalizer
+							bass="0x00000000"
+							treble="0x00000000"
+							bassFrequency="0x00000000"
+							trebleFrequency="0x00000000" />
+					</soundParams>
+				</noteRow>
+				<noteRow
+					colourOffset="71"
+					noteDataWithLift="0x000012000000018040401400001E0000000180404014"
+					drumIndex="3">
+					<soundParams
+						arpeggiatorGate="0x00000000"
+						portamento="0x80000000"
+						compressorShape="0xDC28F5B2"
+						oscAVolume="0x7FFFFFFF"
+						oscAPulseWidth="0x00000000"
+						oscAWavetablePosition="0x00000000"
+						oscBVolume="0x80000000"
+						oscBPulseWidth="0x00000000"
+						oscBWavetablePosition="0x00000000"
+						noiseVolume="0x80000000"
+						volume="0x4CCCCCA8"
+						pan="0x00000000"
+						lpfFrequency="0x7FFFFFFF"
+						lpfResonance="0x80000000"
+						hpfFrequency="0x80000000"
+						hpfResonance="0x80000000"
+						lfo1Rate="0x1999997E"
+						lfo2Rate="0x00000000"
+						modulator1Amount="0x80000000"
+						modulator1Feedback="0x80000000"
+						modulator2Amount="0x80000000"
+						modulator2Feedback="0x80000000"
+						carrier1Feedback="0x80000000"
+						carrier2Feedback="0x80000000"
+						modFXRate="0x00000000"
+						modFXDepth="0x00000000"
+						delayRate="0x00000000"
+						delayFeedback="0x80000000"
+						reverbAmount="0x80000000"
+						arpeggiatorRate="0x00000000"
+						stutterRate="0x00000000"
+						sampleRateReduction="0x80000000"
+						bitCrush="0x80000000"
+						modFXOffset="0x00000000"
+						modFXFeedback="0x00000000"
+						compressorThreshold="0x00000000"
+						lpfMorph="0x80000000"
+						hpfMorph="0x80000000"
+						waveFold="0x80000000"
+						ratchetProbability="0x80000000"
+						ratchetAmount="0x80000000"
+						sequenceLength="0x80000000"
+						rhythm="0x80000000">
+						<envelope1
+							attack="0x80000000"
+							decay="0xE6666654"
+							sustain="0x7FFFFFD2"
+							release="0x80000000" />
+						<envelope2
+							attack="0xE6666654"
+							decay="0xE6666654"
+							sustain="0xFFFFFFE9"
+							release="0xE6666654" />
+						<patchCables>
+							<patchCable
+								source="velocity"
+								destination="volume"
+								amount="0x3FFFFFE8" />
+							<patchCable
+								source="aftertouch"
+								destination="volume"
+								amount="0x2A3D7094" />
+							<patchCable
+								source="y"
+								destination="lpfFrequency"
+								amount="0x19999990" />
+						</patchCables>
+						<equalizer
+							bass="0x00000000"
+							treble="0x00000000"
+							bassFrequency="0x00000000"
+							trebleFrequency="0x00000000" />
+					</soundParams>
+				</noteRow>
+				<noteRow
+					colourOffset="26"
+					noteDataWithLift="0x00000A800000018040401400002A0000000180404014"
+					drumIndex="4">
+					<soundParams
+						arpeggiatorGate="0x00000000"
+						portamento="0x80000000"
+						compressorShape="0xDC28F5B2"
+						oscAVolume="0x7FFFFFFF"
+						oscAPulseWidth="0x00000000"
+						oscAWavetablePosition="0x00000000"
+						oscBVolume="0x80000000"
+						oscBPulseWidth="0x00000000"
+						oscBWavetablePosition="0x00000000"
+						noiseVolume="0x80000000"
+						volume="0x4CCCCCA8"
+						pan="0x00000000"
+						lpfFrequency="0x7FFFFFFF"
+						lpfResonance="0x80000000"
+						hpfFrequency="0x80000000"
+						hpfResonance="0x80000000"
+						lfo1Rate="0x1999997E"
+						lfo2Rate="0x00000000"
+						modulator1Amount="0x80000000"
+						modulator1Feedback="0x80000000"
+						modulator2Amount="0x80000000"
+						modulator2Feedback="0x80000000"
+						carrier1Feedback="0x80000000"
+						carrier2Feedback="0x80000000"
+						modFXRate="0x00000000"
+						modFXDepth="0x00000000"
+						delayRate="0x00000000"
+						delayFeedback="0x80000000"
+						reverbAmount="0x80000000"
+						arpeggiatorRate="0x00000000"
+						stutterRate="0x00000000"
+						sampleRateReduction="0x80000000"
+						bitCrush="0x80000000"
+						modFXOffset="0x00000000"
+						modFXFeedback="0x00000000"
+						compressorThreshold="0x00000000"
+						lpfMorph="0x80000000"
+						hpfMorph="0x80000000"
+						waveFold="0x80000000"
+						ratchetProbability="0x80000000"
+						ratchetAmount="0x80000000"
+						sequenceLength="0x80000000"
+						rhythm="0x80000000">
+						<envelope1
+							attack="0x80000000"
+							decay="0xE6666654"
+							sustain="0x7FFFFFD2"
+							release="0x80000000" />
+						<envelope2
+							attack="0xE6666654"
+							decay="0xE6666654"
+							sustain="0xFFFFFFE9"
+							release="0xE6666654" />
+						<patchCables>
+							<patchCable
+								source="velocity"
+								destination="volume"
+								amount="0x3FFFFFE8" />
+							<patchCable
+								source="aftertouch"
+								destination="volume"
+								amount="0x2A3D7094" />
+							<patchCable
+								source="y"
+								destination="lpfFrequency"
+								amount="0x19999990" />
+						</patchCables>
+						<equalizer
+							bass="0x00000000"
+							treble="0x00000000"
+							bassFrequency="0x00000000"
+							trebleFrequency="0x00000000" />
+					</soundParams>
+				</noteRow>
+				<noteRow
+					colourOffset="23"
+					noteDataWithLift="0x00002D0000000180404014"
+					drumIndex="5">
+					<soundParams
+						arpeggiatorGate="0x00000000"
+						portamento="0x80000000"
+						compressorShape="0xDC28F5B2"
+						oscAVolume="0x7FFFFFFF"
+						oscAPulseWidth="0x00000000"
+						oscAWavetablePosition="0x00000000"
+						oscBVolume="0x80000000"
+						oscBPulseWidth="0x00000000"
+						oscBWavetablePosition="0x00000000"
+						noiseVolume="0x80000000"
+						volume="0xF8000000"
+						pan="0x00000000"
+						lpfFrequency="0x7FFFFFFF"
+						lpfResonance="0x80000000"
+						hpfFrequency="0x80000000"
+						hpfResonance="0x80000000"
+						lfo1Rate="0x1999997E"
+						lfo2Rate="0x00000000"
+						modulator1Amount="0x80000000"
+						modulator1Feedback="0x80000000"
+						modulator2Amount="0x80000000"
+						modulator2Feedback="0x80000000"
+						carrier1Feedback="0x80000000"
+						carrier2Feedback="0x80000000"
+						modFXRate="0x00000000"
+						modFXDepth="0x00000000"
+						delayRate="0x00000000"
+						delayFeedback="0x80000000"
+						reverbAmount="0x80000000"
+						arpeggiatorRate="0x00000000"
+						stutterRate="0x00000000"
+						sampleRateReduction="0x80000000"
+						bitCrush="0x80000000"
+						modFXOffset="0x00000000"
+						modFXFeedback="0x00000000"
+						compressorThreshold="0x00000000"
+						lpfMorph="0x80000000"
+						hpfMorph="0x80000000"
+						waveFold="0x80000000"
+						ratchetProbability="0x80000000"
+						ratchetAmount="0x80000000"
+						sequenceLength="0x80000000"
+						rhythm="0x80000000">
+						<envelope1
+							attack="0x80000000"
+							decay="0xE6666654"
+							sustain="0x7FFFFFD2"
+							release="0x80000000" />
+						<envelope2
+							attack="0xE6666654"
+							decay="0xE6666654"
+							sustain="0xFFFFFFE9"
+							release="0xE6666654" />
+						<patchCables>
+							<patchCable
+								source="velocity"
+								destination="volume"
+								amount="0x3FFFFFE8" />
+							<patchCable
+								source="aftertouch"
+								destination="volume"
+								amount="0x2A3D7094" />
+							<patchCable
+								source="y"
+								destination="lpfFrequency"
+								amount="0x19999990" />
+						</patchCables>
+						<equalizer
+							bass="0x00000000"
+							treble="0x00000000"
+							bassFrequency="0x00000000"
+							trebleFrequency="0x00000000" />
+					</soundParams>
+				</noteRow>
+				<noteRow
+					colourOffset="24"
+					noteDataWithLift="0x0000000000000180404014"
+					drumIndex="6">
+					<soundParams
+						arpeggiatorGate="0x00000000"
+						portamento="0x80000000"
+						compressorShape="0xDC28F5B2"
+						oscAVolume="0x7FFFFFFF"
+						oscAPulseWidth="0x00000000"
+						oscAWavetablePosition="0x00000000"
+						oscBVolume="0x80000000"
+						oscBPulseWidth="0x00000000"
+						oscBWavetablePosition="0x00000000"
+						noiseVolume="0x80000000"
+						volume="0x4CCCCCA8"
+						pan="0x00000000"
+						lpfFrequency="0x7FFFFFFF"
+						lpfResonance="0x80000000"
+						hpfFrequency="0x80000000"
+						hpfResonance="0x80000000"
+						lfo1Rate="0x1999997E"
+						lfo2Rate="0x00000000"
+						modulator1Amount="0x80000000"
+						modulator1Feedback="0x80000000"
+						modulator2Amount="0x80000000"
+						modulator2Feedback="0x80000000"
+						carrier1Feedback="0x80000000"
+						carrier2Feedback="0x80000000"
+						modFXRate="0x00000000"
+						modFXDepth="0x00000000"
+						delayRate="0x00000000"
+						delayFeedback="0x80000000"
+						reverbAmount="0x80000000"
+						arpeggiatorRate="0x00000000"
+						stutterRate="0x00000000"
+						sampleRateReduction="0x80000000"
+						bitCrush="0x80000000"
+						modFXOffset="0x00000000"
+						modFXFeedback="0x00000000"
+						compressorThreshold="0x00000000"
+						lpfMorph="0x80000000"
+						hpfMorph="0x80000000"
+						waveFold="0x80000000"
+						ratchetProbability="0x80000000"
+						ratchetAmount="0x80000000"
+						sequenceLength="0x80000000"
+						rhythm="0x80000000">
+						<envelope1
+							attack="0x80000000"
+							decay="0xE6666654"
+							sustain="0x7FFFFFD2"
+							release="0x80000000" />
+						<envelope2
+							attack="0xE6666654"
+							decay="0xE6666654"
+							sustain="0xFFFFFFE9"
+							release="0xE6666654" />
+						<patchCables>
+							<patchCable
+								source="velocity"
+								destination="volume"
+								amount="0x3FFFFFE8" />
+							<patchCable
+								source="aftertouch"
+								destination="volume"
+								amount="0x2A3D7094" />
+							<patchCable
+								source="y"
+								destination="lpfFrequency"
+								amount="0x19999990" />
+						</patchCables>
+						<equalizer
+							bass="0x00000000"
+							treble="0x00000000"
+							bassFrequency="0x00000000"
+							trebleFrequency="0x00000000" />
+					</soundParams>
+				</noteRow>
+				<noteRow
+					muted="1"
+					colourOffset="1"
+					drumIndex="7">
+					<soundParams
+						arpeggiatorGate="0x00000000"
+						portamento="0x80000000"
+						compressorShape="0xDC28F5B2"
+						oscAVolume="0x7FFFFFFF"
+						oscAPulseWidth="0x00000000"
+						oscAWavetablePosition="0x00000000"
+						oscBVolume="0x80000000"
+						oscBPulseWidth="0x00000000"
+						oscBWavetablePosition="0x00000000"
+						noiseVolume="0x80000000"
+						volume="0x4CCCCCA8"
+						pan="0x00000000"
+						lpfFrequency="0x7FFFFFFF"
+						lpfResonance="0x80000000"
+						hpfFrequency="0x80000000"
+						hpfResonance="0x80000000"
+						lfo1Rate="0x1999997E"
+						lfo2Rate="0x00000000"
+						modulator1Amount="0x80000000"
+						modulator1Feedback="0x80000000"
+						modulator2Amount="0x80000000"
+						modulator2Feedback="0x80000000"
+						carrier1Feedback="0x80000000"
+						carrier2Feedback="0x80000000"
+						modFXRate="0x00000000"
+						modFXDepth="0x00000000"
+						delayRate="0x00000000"
+						delayFeedback="0x80000000"
+						reverbAmount="0x80000000"
+						arpeggiatorRate="0x00000000"
+						stutterRate="0x00000000"
+						sampleRateReduction="0x80000000"
+						bitCrush="0x80000000"
+						modFXOffset="0x00000000"
+						modFXFeedback="0x00000000"
+						compressorThreshold="0x00000000"
+						lpfMorph="0x80000000"
+						hpfMorph="0x80000000"
+						waveFold="0x80000000"
+						ratchetProbability="0x80000000"
+						ratchetAmount="0x80000000"
+						sequenceLength="0x80000000"
+						rhythm="0x80000000">
+						<envelope1
+							attack="0x80000000"
+							decay="0xE6666654"
+							sustain="0x7FFFFFD2"
+							release="0x80000000" />
+						<envelope2
+							attack="0xE6666654"
+							decay="0xE6666654"
+							sustain="0xFFFFFFE9"
+							release="0xE6666654" />
+						<patchCables>
+							<patchCable
+								source="velocity"
+								destination="volume"
+								amount="0x3FFFFFE8" />
+							<patchCable
+								source="aftertouch"
+								destination="volume"
+								amount="0x2A3D7094" />
+							<patchCable
+								source="y"
+								destination="lpfFrequency"
+								amount="0x19999990" />
+						</patchCables>
+						<equalizer
+							bass="0x00000000"
+							treble="0x00000000"
+							bassFrequency="0x00000000"
+							trebleFrequency="0x00000000" />
+					</soundParams>
+				</noteRow>
+			</noteRows>
+		</instrumentClip>
+	</sessionClips>
+</song>

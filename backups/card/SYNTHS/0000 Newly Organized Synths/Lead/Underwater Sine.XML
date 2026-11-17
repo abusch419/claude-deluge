@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="4.1.4-alpha"
+	earliestCompatibleFirmware="4.1.0-alpha"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="24dBDrive"
+	hpfMode="HPLadder"
+	modFXType="none"
+	filterRoute="H2L">
+	<osc1
+		type="sine"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<osc2
+		type="triangle"
+		transpose="10"
+		cents="0"
+		oscillatorSync="1"
+		retrigPhase="-1" />
+	<lfo1 type="sine" syncType="0" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="8" spread="0" />
+	<delay
+		pingPong="1"
+		analog="1"
+		syncType="19"
+		syncLevel="8" />
+	<compressor
+		syncType="0"
+		syncLevel="6"
+		attack="327244"
+		release="1120" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x5C28F59B"
+		oscAPulseWidth="0x00000000"
+		oscAWavetablePosition="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		oscBWavetablePosition="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0x4CCCCCA8"
+		pan="0x00000000"
+		waveFold="0xD70A3D61"
+		lpfFrequency="0x0C000000"
+		lpfResonance="0xCE000000"
+		lpfMorph="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		hpfMorph="0x80000000"
+		lfo1Rate="0x30000000"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0xD1EB8510"
+		modFXDepth="0x4CCCCCA8"
+		delayRate="0xFC000000"
+		delayFeedback="0xCC000000"
+		reverbAmount="0x80000000"
+		arpeggiatorRate="0x10000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x851EB851"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x51EB84F9">
+		<envelope1
+			attack="0xDC28F5B2"
+			decay="0x147AE12D"
+			sustain="0x7FFFFFFF"
+			release="0xF0A3D6F6" />
+		<envelope2
+			attack="0xEB851EA5"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0x1EB851CF" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="aftertouch"
+				destination="volume"
+				amount="0x2A3D7094" />
+			<patchCable
+				source="lfo1"
+				destination="oscAVolume"
+				amount="0x2C800000" />
+			<patchCable
+				source="lfo1"
+				destination="lpfFrequency"
+				amount="0x40000000" />
+			<patchCable
+				source="envelope2"
+				destination="lpfFrequency"
+				amount="0x19999999" />
+			<patchCable
+				source="y"
+				destination="lpfFrequency"
+				amount="0x19999999" />
+			<patchCable
+				source="compressor"
+				destination="volumePostReverbSend"
+				amount="0x251EB851" />
+		</patchCables>
+		<equalizer
+			bass="0x147AE12D"
+			treble="0xFE000000"
+			bassFrequency="0xFFFFFFE9"
+			trebleFrequency="0xFFFFFFE9" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncType="0"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="oscAVolume" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="lpfFrequency" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="oscAVolume" patchAmountFromSource="lfo1" />
+	</modKnobs>
+</sound>

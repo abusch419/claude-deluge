@@ -1,0 +1,680 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<firmwareVersion>3.0.0-alpha</firmwareVersion>
+<earliestCompatibleFirmware>2.1.0</earliestCompatibleFirmware>
+<sound>
+	<osc1>
+		<type>sample</type>
+		<loopMode>2</loopMode>
+		<reversed>0</reversed>
+		<timeStretchEnable>0</timeStretchEnable>
+		<timeStretchAmount>0</timeStretchAmount>
+		<sampleRanges>
+			<sampleRange>
+				<rangeTopNote>13</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-C-1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>154885</endSamplePos>
+					<startLoopPos>76569</startLoopPos>
+				</zone>
+				<transpose>48</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>16</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-D#-1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>151754</endSamplePos>
+					<startLoopPos>44876</startLoopPos>
+				</zone>
+				<transpose>45</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>19</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-F#-1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>173576</endSamplePos>
+					<startLoopPos>33715</startLoopPos>
+					<endLoopPos>98751</endLoopPos>
+				</zone>
+				<transpose>42</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>22</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-A-1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>154596</endSamplePos>
+					<startLoopPos>77456</startLoopPos>
+				</zone>
+				<transpose>39</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>25</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-C0-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>145943</endSamplePos>
+					<startLoopPos>58100</startLoopPos>
+				</zone>
+				<transpose>36</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>28</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-D#0-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>174949</endSamplePos>
+					<startLoopPos>77054</startLoopPos>
+					<endLoopPos>95226</endLoopPos>
+				</zone>
+				<transpose>33</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>31</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-F#0-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>167437</endSamplePos>
+					<startLoopPos>37624</startLoopPos>
+					<endLoopPos>100671</endLoopPos>
+				</zone>
+				<transpose>30</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>34</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-A0-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>137773</endSamplePos>
+					<startLoopPos>110455</startLoopPos>
+				</zone>
+				<transpose>27</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>37</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-C1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>162865</endSamplePos>
+					<startLoopPos>104819</startLoopPos>
+					<endLoopPos>127783</endLoopPos>
+				</zone>
+				<transpose>24</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>40</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-D#1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>172200</endSamplePos>
+					<startLoopPos>125326</startLoopPos>
+					<endLoopPos>144057</endLoopPos>
+				</zone>
+				<transpose>21</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>43</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-F#1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>161947</endSamplePos>
+					<startLoopPos>106271</startLoopPos>
+					<endLoopPos>122503</endLoopPos>
+				</zone>
+				<transpose>18</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>46</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-A1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>162717</endSamplePos>
+					<startLoopPos>90800</startLoopPos>
+					<endLoopPos>104448</endLoopPos>
+				</zone>
+				<transpose>15</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>49</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-C2-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>162352</endSamplePos>
+					<startLoopPos>65714</startLoopPos>
+					<endLoopPos>76846</endLoopPos>
+				</zone>
+				<transpose>12</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>52</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-D#2-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>151104</endSamplePos>
+					<startLoopPos>132095</startLoopPos>
+				</zone>
+				<transpose>9</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>55</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-F#2-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>162055</endSamplePos>
+					<startLoopPos>134058</startLoopPos>
+					<endLoopPos>142169</endLoopPos>
+				</zone>
+				<transpose>6</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>58</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-A2-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>173305</endSamplePos>
+					<startLoopPos>138141</startLoopPos>
+					<endLoopPos>145162</endLoopPos>
+				</zone>
+				<transpose>3</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>61</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-C3-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>162845</endSamplePos>
+					<startLoopPos>131529</startLoopPos>
+					<endLoopPos>142995</endLoopPos>
+				</zone>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>64</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-D#3-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>162178</endSamplePos>
+					<startLoopPos>128156</startLoopPos>
+					<endLoopPos>143188</endLoopPos>
+				</zone>
+				<transpose>-3</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>67</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-F#3-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>162458</endSamplePos>
+					<startLoopPos>128343</startLoopPos>
+					<endLoopPos>140981</endLoopPos>
+				</zone>
+				<transpose>-6</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>70</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-A3-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>148026</endSamplePos>
+					<startLoopPos>85746</startLoopPos>
+				</zone>
+				<transpose>-9</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>73</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-C4-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>152253</endSamplePos>
+					<startLoopPos>82368</startLoopPos>
+				</zone>
+				<transpose>-12</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>76</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-D#4-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>150132</endSamplePos>
+					<startLoopPos>92712</startLoopPos>
+				</zone>
+				<transpose>-15</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>79</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-F#4-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>162695</endSamplePos>
+					<startLoopPos>38736</startLoopPos>
+					<endLoopPos>98696</endLoopPos>
+				</zone>
+				<transpose>-18</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>82</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-A4-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>124478</endSamplePos>
+					<startLoopPos>81583</startLoopPos>
+				</zone>
+				<transpose>-21</transpose>
+			</sampleRange>
+			<sampleRange>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Blitzkrieg (clean)/Blitzkrieg (clean)-C5-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>144602</endSamplePos>
+					<startLoopPos>96067</startLoopPos>
+				</zone>
+				<transpose>-24</transpose>
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2>
+		<type>square</type>
+		<transpose>0</transpose>
+		<cents>0</cents>
+		<retrigPhase>-1</retrigPhase>
+	</osc2>
+	<polyphonic>poly</polyphonic>
+	<clippingAmount>0</clippingAmount>
+	<voicePriority>1</voicePriority>
+	<lfo1>
+		<type>triangle</type>
+		<syncLevel>0</syncLevel>
+	</lfo1>
+	<lfo2>
+		<type>triangle</type>
+	</lfo2>
+	<mode>subtractive</mode>
+	<unison>
+		<num>1</num>
+		<detune>8</detune>
+	</unison>
+	<compressor>
+		<syncLevel>6</syncLevel>
+		<attack>327244</attack>
+		<release>936</release>
+	</compressor>
+	<lpfMode>12dB</lpfMode>
+	<modFXType>none</modFXType>
+	<delay>
+		<pingPong>1</pingPong>
+		<analog>0</analog>
+		<syncLevel>7</syncLevel>
+	</delay>
+	<defaultParams>
+		<arpeggiatorGate>0x00000000</arpeggiatorGate>
+		<portamento>0x80000000</portamento>
+		<compressorShape>0xDC28F5B2</compressorShape>
+		<oscAVolume>0x7FFFFFFF</oscAVolume>
+		<oscAPulseWidth>0x00000000</oscAPulseWidth>
+		<oscBVolume>0x80000000</oscBVolume>
+		<oscBPulseWidth>0x00000000</oscBPulseWidth>
+		<noiseVolume>0x80000000</noiseVolume>
+		<volume>0x10000000</volume>
+		<pan>0x00000000</pan>
+		<lpfFrequency>0x7FFFFFD2</lpfFrequency>
+		<lpfResonance>0x80000000</lpfResonance>
+		<hpfFrequency>0x80000000</hpfFrequency>
+		<hpfResonance>0x80000000</hpfResonance>
+		<envelope1>
+			<attack>0x80000000</attack>
+			<decay>0xE6666654</decay>
+			<sustain>0x7FFFFFFF</sustain>
+			<release>0x80000000</release>
+		</envelope1>
+		<envelope2>
+			<attack>0xE6666654</attack>
+			<decay>0xE6666654</decay>
+			<sustain>0xFFFFFFE9</sustain>
+			<release>0xE6666654</release>
+		</envelope2>
+		<lfo1Rate>0x1999997E</lfo1Rate>
+		<lfo2Rate>0x00000000</lfo2Rate>
+		<modulator1Amount>0x80000000</modulator1Amount>
+		<modulator1Feedback>0x80000000</modulator1Feedback>
+		<modulator2Amount>0x80000000</modulator2Amount>
+		<modulator2Feedback>0x80000000</modulator2Feedback>
+		<carrier1Feedback>0x80000000</carrier1Feedback>
+		<carrier2Feedback>0x80000000</carrier2Feedback>
+		<modFXRate>0x00000000</modFXRate>
+		<modFXDepth>0x00000000</modFXDepth>
+		<delayRate>0x00000000</delayRate>
+		<delayFeedback>0x80000000</delayFeedback>
+		<reverbAmount>0x80000000</reverbAmount>
+		<arpeggiatorRate>0x00000000</arpeggiatorRate>
+		<patchCables>
+			<patchCable>
+				<source>velocity</source>
+				<destination>volume</destination>
+				<amount>0x3FFFFFE8</amount>
+			</patchCable>
+			<patchCable>
+				<source>random</source>
+				<destination>pitch</destination>
+				<amount>0x0147AE14</amount>
+			</patchCable>
+		</patchCables>
+		<stutterRate>0x00000000</stutterRate>
+		<sampleRateReduction>0x80000000</sampleRateReduction>
+		<bitCrush>0x80000000</bitCrush>
+		<equalizer>
+			<bass>0x00000000</bass>
+			<treble>0x00000000</treble>
+			<bassFrequency>0x00000000</bassFrequency>
+			<trebleFrequency>0x00000000</trebleFrequency>
+		</equalizer>
+		<modFXOffset>0x00000000</modFXOffset>
+		<modFXFeedback>0x00000000</modFXFeedback>
+	</defaultParams>
+	<arpeggiator>
+		<mode>off</mode>
+		<numOctaves>2</numOctaves>
+		<syncLevel>7</syncLevel>
+	</arpeggiator>
+	<midiKnobs>
+		<midiKnob
+			channel="15"
+			ccNumber="0"
+			relative="0"
+			controlsParam="env1Attack" />
+		<midiKnob
+			channel="15"
+			ccNumber="1"
+			relative="1"
+			controlsParam="env1Decay" />
+		<midiKnob
+			channel="15"
+			ccNumber="2"
+			relative="0"
+			controlsParam="env1Sustain" />
+		<midiKnob
+			channel="15"
+			ccNumber="3"
+			relative="0"
+			controlsParam="env1Release" />
+		<midiKnob
+			channel="15"
+			ccNumber="4"
+			relative="0"
+			controlsParam="hpfFrequency" />
+		<midiKnob
+			channel="15"
+			ccNumber="5"
+			relative="0"
+			controlsParam="hpfResonance" />
+		<midiKnob
+			channel="15"
+			ccNumber="6"
+			relative="0"
+			controlsParam="lpfResonance" />
+		<midiKnob
+			channel="15"
+			ccNumber="8"
+			relative="0"
+			controlsParam="volumePostFX" />
+		<midiKnob
+			channel="15"
+			ccNumber="9"
+			relative="0"
+			controlsParam="volumePostReverbSend"
+			patchAmountFromSource="compressor" />
+		<midiKnob
+			channel="15"
+			ccNumber="11"
+			relative="0"
+			controlsParam="lfo1Rate" />
+		<midiKnob
+			channel="15"
+			ccNumber="12"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="13"
+			relative="0"
+			controlsParam="reverbAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="14"
+			relative="0"
+			controlsParam="delayFeedback" />
+		<midiKnob
+			channel="15"
+			ccNumber="15"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="16"
+			relative="0"
+			controlsParam="env2Attack" />
+		<midiKnob
+			channel="15"
+			ccNumber="17"
+			relative="0"
+			controlsParam="env2Decay" />
+		<midiKnob
+			channel="15"
+			ccNumber="18"
+			relative="0"
+			controlsParam="env2Sustain" />
+		<midiKnob
+			channel="15"
+			ccNumber="20"
+			relative="0"
+			controlsParam="portamento" />
+		<midiKnob
+			channel="15"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscAPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="22"
+			relative="0"
+			controlsParam="noiseVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="15"
+			ccNumber="31"
+			relative="0"
+			controlsParam="modFXRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXDepth" />
+		<midiKnob
+			channel="15"
+			ccNumber="26"
+			relative="0"
+			controlsParam="arpRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="27"
+			relative="0"
+			controlsParam="arpGate" />
+		<midiKnob
+			channel="15"
+			ccNumber="28"
+			relative="1"
+			controlsParam="compressorShape" />
+		<midiKnob
+			channel="15"
+			ccNumber="29"
+			relative="0"
+			controlsParam="lfo2Rate" />
+		<midiKnob
+			channel="15"
+			ccNumber="7"
+			relative="0"
+			controlsParam="lpfFrequency" />
+		<midiKnob
+			channel="15"
+			ccNumber="24"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="24"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="56"
+			relative="1"
+			controlsParam="oscAVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="57"
+			relative="0"
+			controlsParam="oscBVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="58"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="19"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="envelope2" />
+		<midiKnob
+			channel="15"
+			ccNumber="63"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="lfo1" />
+		<midiKnob
+			channel="15"
+			ccNumber="71"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="71"
+			relative="0"
+			controlsParam="pitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="72"
+			relative="1"
+			controlsParam="pan" />
+		<midiKnob
+			channel="15"
+			ccNumber="59"
+			relative="0"
+			controlsParam="bass" />
+		<midiKnob
+			channel="15"
+			ccNumber="60"
+			relative="1"
+			controlsParam="treble" />
+		<midiKnob
+			channel="15"
+			ccNumber="61"
+			relative="0"
+			controlsParam="oscAPhaseWidth"
+			patchAmountFromSource="random" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="1"
+			ccNumber="50"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo2" />
+		<midiKnob
+			channel="15"
+			ccNumber="62"
+			relative="0"
+			controlsParam="lfo2Rate"
+			patchAmountFromSource="note" />
+		<midiKnob
+			channel="0"
+			ccNumber="1"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo1" />
+	</midiKnobs>
+	<modKnobs>
+		<modKnob>
+			<controlsParam>pan</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>volumePostFX</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lpfResonance</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lpfFrequency</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>env1Release</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>env1Attack</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>delayFeedback</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>delayRate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>reverbAmount</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>volumePostReverbSend</controlsParam>
+			<patchAmountFromSource>compressor</patchAmountFromSource>
+		</modKnob>
+		<modKnob>
+			<controlsParam>pitch</controlsParam>
+			<patchAmountFromSource>lfo1</patchAmountFromSource>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lfo1Rate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>portamento</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>stutterRate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>bitcrushAmount</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>sampleRateReduction</controlsParam>
+		</modKnob>
+	</modKnobs>
+</sound>

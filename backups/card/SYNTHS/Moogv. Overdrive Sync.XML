@@ -1,0 +1,651 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<firmwareVersion>3.0.0-alpha</firmwareVersion>
+<earliestCompatibleFirmware>2.1.0</earliestCompatibleFirmware>
+<sound>
+	<osc1>
+		<type>sample</type>
+		<loopMode>2</loopMode>
+		<reversed>0</reversed>
+		<timeStretchEnable>0</timeStretchEnable>
+		<timeStretchAmount>0</timeStretchAmount>
+		<sampleRanges>
+			<sampleRange>
+				<rangeTopNote>21</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-G-1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>164718</endSamplePos>
+					<startLoopPos>103829</startLoopPos>
+					<endLoopPos>132608</endLoopPos>
+				</zone>
+				<transpose>41</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>25</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-B-1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163881</endSamplePos>
+					<startLoopPos>103161</startLoopPos>
+					<endLoopPos>131705</endLoopPos>
+				</zone>
+				<transpose>37</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>29</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-D#0-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>164093</endSamplePos>
+					<startLoopPos>103761</startLoopPos>
+					<endLoopPos>132072</endLoopPos>
+				</zone>
+				<transpose>33</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>33</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-G0-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>180043</endSamplePos>
+					<startLoopPos>114290</startLoopPos>
+					<endLoopPos>144839</endLoopPos>
+				</zone>
+				<transpose>29</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>37</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-B0-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163862</endSamplePos>
+					<startLoopPos>104892</startLoopPos>
+					<endLoopPos>131985</endLoopPos>
+				</zone>
+				<transpose>25</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>41</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-D#1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163702</endSamplePos>
+					<startLoopPos>103905</startLoopPos>
+					<endLoopPos>130491</endLoopPos>
+				</zone>
+				<transpose>21</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>45</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-G1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>164158</endSamplePos>
+					<startLoopPos>103265</startLoopPos>
+					<endLoopPos>131989</endLoopPos>
+				</zone>
+				<transpose>17</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>49</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-B1-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163837</endSamplePos>
+					<startLoopPos>102882</startLoopPos>
+					<endLoopPos>131371</endLoopPos>
+				</zone>
+				<transpose>13</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>53</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-D#2-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>164042</endSamplePos>
+					<startLoopPos>103857</startLoopPos>
+					<endLoopPos>131831</endLoopPos>
+				</zone>
+				<transpose>9</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>57</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-G2-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163990</endSamplePos>
+					<startLoopPos>103340</startLoopPos>
+					<endLoopPos>130696</endLoopPos>
+				</zone>
+				<transpose>5</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>61</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-B2-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>164293</endSamplePos>
+					<startLoopPos>104305</startLoopPos>
+					<endLoopPos>130822</endLoopPos>
+				</zone>
+				<transpose>1</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>65</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-D#3-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163821</endSamplePos>
+					<startLoopPos>93256</startLoopPos>
+					<endLoopPos>115852</endLoopPos>
+				</zone>
+				<transpose>-3</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>69</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-G3-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163636</endSamplePos>
+					<startLoopPos>95059</startLoopPos>
+					<endLoopPos>115567</endLoopPos>
+				</zone>
+				<transpose>-7</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>73</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-B3-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>173946</endSamplePos>
+					<startLoopPos>17808</startLoopPos>
+					<endLoopPos>49563</endLoopPos>
+				</zone>
+				<transpose>-11</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>77</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-D#4-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163781</endSamplePos>
+					<startLoopPos>8744</startLoopPos>
+					<endLoopPos>41921</endLoopPos>
+				</zone>
+				<transpose>-15</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>81</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-G4-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163731</endSamplePos>
+					<startLoopPos>89426</startLoopPos>
+					<endLoopPos>119949</endLoopPos>
+				</zone>
+				<transpose>-19</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>85</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-B4-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>131026</endSamplePos>
+					<startLoopPos>95734</startLoopPos>
+				</zone>
+				<transpose>-23</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>89</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-D#5-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>164283</endSamplePos>
+					<startLoopPos>91528</startLoopPos>
+					<endLoopPos>119006</endLoopPos>
+				</zone>
+				<transpose>-27</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>93</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-G5-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>130616</endSamplePos>
+					<startLoopPos>83332</startLoopPos>
+				</zone>
+				<transpose>-31</transpose>
+			</sampleRange>
+			<sampleRange>
+				<rangeTopNote>95</rangeTopNote>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-B5-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163949</endSamplePos>
+					<startLoopPos>67864</startLoopPos>
+					<endLoopPos>94330</endLoopPos>
+				</zone>
+				<transpose>-35</transpose>
+			</sampleRange>
+			<sampleRange>
+				<fileName>SAMPLES/Multisamples/Moog Voyager/Overdriven Sync/Overdriven Sync-C6-127.wav</fileName>
+				<zone>
+					<startSamplePos>0</startSamplePos>
+					<endSamplePos>163992</endSamplePos>
+					<startLoopPos>86968</startLoopPos>
+					<endLoopPos>115535</endLoopPos>
+				</zone>
+				<transpose>-36</transpose>
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2>
+		<type>square</type>
+		<transpose>0</transpose>
+		<cents>0</cents>
+		<retrigPhase>-1</retrigPhase>
+	</osc2>
+	<polyphonic>poly</polyphonic>
+	<clippingAmount>0</clippingAmount>
+	<voicePriority>1</voicePriority>
+	<lfo1>
+		<type>triangle</type>
+		<syncLevel>0</syncLevel>
+	</lfo1>
+	<lfo2>
+		<type>triangle</type>
+	</lfo2>
+	<mode>subtractive</mode>
+	<unison>
+		<num>1</num>
+		<detune>8</detune>
+	</unison>
+	<compressor>
+		<syncLevel>6</syncLevel>
+		<attack>327244</attack>
+		<release>936</release>
+	</compressor>
+	<lpfMode>24dBDrive</lpfMode>
+	<modFXType>none</modFXType>
+	<delay>
+		<pingPong>1</pingPong>
+		<analog>0</analog>
+		<syncLevel>7</syncLevel>
+	</delay>
+	<defaultParams>
+		<arpeggiatorGate>0x00000000</arpeggiatorGate>
+		<portamento>0x80000000</portamento>
+		<compressorShape>0xDC28F5B2</compressorShape>
+		<oscAVolume>0x7FFFFFFF</oscAVolume>
+		<oscAPulseWidth>0x00000000</oscAPulseWidth>
+		<oscBVolume>0x80000000</oscBVolume>
+		<oscBPulseWidth>0x00000000</oscBPulseWidth>
+		<noiseVolume>0x80000000</noiseVolume>
+		<volume>0xDC000000</volume>
+		<pan>0x00000000</pan>
+		<lpfFrequency>0x30000000</lpfFrequency>
+		<lpfResonance>0x80000000</lpfResonance>
+		<hpfFrequency>0x80000000</hpfFrequency>
+		<hpfResonance>0x80000000</hpfResonance>
+		<envelope1>
+			<attack>0x8A3D70A2</attack>
+			<decay>0xE6666654</decay>
+			<sustain>0x7FFFFFFF</sustain>
+			<release>0x90000000</release>
+		</envelope1>
+		<envelope2>
+			<attack>0x23D70A20</attack>
+			<decay>0x947AE144</decay>
+			<sustain>0xD70A3D61</sustain>
+			<release>0xE6666654</release>
+		</envelope2>
+		<lfo1Rate>0x1999997E</lfo1Rate>
+		<lfo2Rate>0x00000000</lfo2Rate>
+		<modulator1Amount>0x80000000</modulator1Amount>
+		<modulator1Feedback>0x80000000</modulator1Feedback>
+		<modulator2Amount>0x80000000</modulator2Amount>
+		<modulator2Feedback>0x80000000</modulator2Feedback>
+		<carrier1Feedback>0x80000000</carrier1Feedback>
+		<carrier2Feedback>0x80000000</carrier2Feedback>
+		<modFXRate>0x00000000</modFXRate>
+		<modFXDepth>0x00000000</modFXDepth>
+		<delayRate>0x06000000</delayRate>
+		<delayFeedback>0x80000000</delayFeedback>
+		<reverbAmount>0x80000000</reverbAmount>
+		<arpeggiatorRate>0x00000000</arpeggiatorRate>
+		<patchCables>
+			<patchCable>
+				<source>velocity</source>
+				<destination>volume</destination>
+				<amount>0x3FFFFFE8</amount>
+			</patchCable>
+			<patchCable>
+				<source>random</source>
+				<destination>pitch</destination>
+				<amount>0x0147AE14</amount>
+			</patchCable>
+			<patchCable>
+				<source>envelope2</source>
+				<destination>lpfFrequency</destination>
+				<amount>0x33333320</amount>
+			</patchCable>
+		</patchCables>
+		<stutterRate>0x00000000</stutterRate>
+		<sampleRateReduction>0x80000000</sampleRateReduction>
+		<bitCrush>0x80000000</bitCrush>
+		<equalizer>
+			<bass>0x051EB83A</bass>
+			<treble>0x00000000</treble>
+			<bassFrequency>0x00000000</bassFrequency>
+			<trebleFrequency>0x00000000</trebleFrequency>
+		</equalizer>
+		<modFXOffset>0x00000000</modFXOffset>
+		<modFXFeedback>0x00000000</modFXFeedback>
+	</defaultParams>
+	<arpeggiator>
+		<mode>off</mode>
+		<numOctaves>2</numOctaves>
+		<syncLevel>7</syncLevel>
+	</arpeggiator>
+	<midiKnobs>
+		<midiKnob
+			channel="15"
+			ccNumber="0"
+			relative="0"
+			controlsParam="env1Attack" />
+		<midiKnob
+			channel="15"
+			ccNumber="1"
+			relative="1"
+			controlsParam="env1Decay" />
+		<midiKnob
+			channel="15"
+			ccNumber="2"
+			relative="0"
+			controlsParam="env1Sustain" />
+		<midiKnob
+			channel="15"
+			ccNumber="3"
+			relative="0"
+			controlsParam="env1Release" />
+		<midiKnob
+			channel="15"
+			ccNumber="4"
+			relative="0"
+			controlsParam="hpfFrequency" />
+		<midiKnob
+			channel="15"
+			ccNumber="5"
+			relative="0"
+			controlsParam="hpfResonance" />
+		<midiKnob
+			channel="15"
+			ccNumber="6"
+			relative="0"
+			controlsParam="lpfResonance" />
+		<midiKnob
+			channel="15"
+			ccNumber="8"
+			relative="0"
+			controlsParam="volumePostFX" />
+		<midiKnob
+			channel="15"
+			ccNumber="9"
+			relative="0"
+			controlsParam="volumePostReverbSend"
+			patchAmountFromSource="compressor" />
+		<midiKnob
+			channel="15"
+			ccNumber="11"
+			relative="0"
+			controlsParam="lfo1Rate" />
+		<midiKnob
+			channel="15"
+			ccNumber="12"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="13"
+			relative="0"
+			controlsParam="reverbAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="14"
+			relative="0"
+			controlsParam="delayFeedback" />
+		<midiKnob
+			channel="15"
+			ccNumber="15"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="16"
+			relative="0"
+			controlsParam="env2Attack" />
+		<midiKnob
+			channel="15"
+			ccNumber="17"
+			relative="0"
+			controlsParam="env2Decay" />
+		<midiKnob
+			channel="15"
+			ccNumber="18"
+			relative="0"
+			controlsParam="env2Sustain" />
+		<midiKnob
+			channel="15"
+			ccNumber="20"
+			relative="0"
+			controlsParam="portamento" />
+		<midiKnob
+			channel="15"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscAPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="21"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="22"
+			relative="0"
+			controlsParam="noiseVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="15"
+			ccNumber="31"
+			relative="0"
+			controlsParam="modFXRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="23"
+			relative="0"
+			controlsParam="modFXDepth" />
+		<midiKnob
+			channel="15"
+			ccNumber="26"
+			relative="0"
+			controlsParam="arpRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="27"
+			relative="0"
+			controlsParam="arpGate" />
+		<midiKnob
+			channel="15"
+			ccNumber="28"
+			relative="1"
+			controlsParam="compressorShape" />
+		<midiKnob
+			channel="15"
+			ccNumber="29"
+			relative="0"
+			controlsParam="lfo2Rate" />
+		<midiKnob
+			channel="15"
+			ccNumber="7"
+			relative="0"
+			controlsParam="lpfFrequency" />
+		<midiKnob
+			channel="15"
+			ccNumber="24"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="24"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="56"
+			relative="1"
+			controlsParam="oscAVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="57"
+			relative="0"
+			controlsParam="oscBVolume" />
+		<midiKnob
+			channel="15"
+			ccNumber="58"
+			relative="0"
+			controlsParam="oscBPitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="19"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="envelope2" />
+		<midiKnob
+			channel="15"
+			ccNumber="63"
+			relative="0"
+			controlsParam="lpfFrequency"
+			patchAmountFromSource="lfo1" />
+		<midiKnob
+			channel="15"
+			ccNumber="71"
+			relative="0"
+			controlsParam="delayRate" />
+		<midiKnob
+			channel="15"
+			ccNumber="71"
+			relative="0"
+			controlsParam="pitch" />
+		<midiKnob
+			channel="15"
+			ccNumber="72"
+			relative="1"
+			controlsParam="pan" />
+		<midiKnob
+			channel="15"
+			ccNumber="59"
+			relative="0"
+			controlsParam="bass" />
+		<midiKnob
+			channel="15"
+			ccNumber="60"
+			relative="1"
+			controlsParam="treble" />
+		<midiKnob
+			channel="15"
+			ccNumber="61"
+			relative="0"
+			controlsParam="oscAPhaseWidth"
+			patchAmountFromSource="random" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="sampleRateReduction" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="bitcrushAmount" />
+		<midiKnob
+			channel="15"
+			ccNumber="68"
+			relative="0"
+			controlsParam="modFXFeedback" />
+		<midiKnob
+			channel="1"
+			ccNumber="50"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo2" />
+		<midiKnob
+			channel="15"
+			ccNumber="62"
+			relative="0"
+			controlsParam="lfo2Rate"
+			patchAmountFromSource="note" />
+		<midiKnob
+			channel="0"
+			ccNumber="1"
+			relative="0"
+			controlsParam="pitch"
+			patchAmountFromSource="lfo1" />
+	</midiKnobs>
+	<modKnobs>
+		<modKnob>
+			<controlsParam>pan</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>volumePostFX</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lpfResonance</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lpfFrequency</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>env1Release</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>env1Attack</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>delayFeedback</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>delayRate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>reverbAmount</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>volumePostReverbSend</controlsParam>
+			<patchAmountFromSource>compressor</patchAmountFromSource>
+		</modKnob>
+		<modKnob>
+			<controlsParam>pitch</controlsParam>
+			<patchAmountFromSource>lfo1</patchAmountFromSource>
+		</modKnob>
+		<modKnob>
+			<controlsParam>lfo1Rate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>portamento</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>stutterRate</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>bitcrushAmount</controlsParam>
+		</modKnob>
+		<modKnob>
+			<controlsParam>sampleRateReduction</controlsParam>
+		</modKnob>
+	</modKnobs>
+</sound>
