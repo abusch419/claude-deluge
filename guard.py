@@ -33,6 +33,9 @@ def panic(why):
     for c in range(16):
         o.send_message([0xB0 | c, 120, 0])
         o.send_message([0xB0 | c, 123, 0])
+        for n in range(128):
+            o.send_message([0x80 | c, n, 0])
+        time.sleep(0.01)
 
 
 def demo():
