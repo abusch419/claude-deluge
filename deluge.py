@@ -12,8 +12,38 @@ SCREEN_HDR = [0xF0, 0x00, 0x21, 0x7B, 0x01, 0x02, 0x40, 0x00, 0x00]
 W, H = 128, 48
 
 
+KNOBS = ("SELECT", "TEMPO", "X", "Y", "MOD_ENCODER_0", "MOD_ENCODER_1")
+KNOB_BUTTONS = {"X": "X_ENC", "Y": "Y_ENC", "TEMPO": "TEMPO_ENC"}
+
+
 def press_msg(button):
     return {"press": {"button": button.upper()}}
+
+
+def input_msg(target, **flags):
+    if "," in target:
+        x, y = (int(v) for v in target.split(","))
+        msg = pad_msg(x, y)
+    else:
+        b = target.upper()
+        msg = press_msg(KNOB_BUTTONS.get(b, b))
+    next(iter(msg.values())).update(flags)
+    return msg
+
+
+def combo_msgs(held, pressed):
+    return input_msg(held, down=1), input_msg(pressed), input_msg(held, up=1)
+
+
+def combo(d, held, pressed):
+    down, tap, up = combo_msgs(held, pressed)
+    run(d, down)
+    try:
+        r = d.call(tap)
+    finally:
+        run(d, up)
+    if "err" in r:
+        sys.exit(r["err"])
 
 
 def pad_msg(x, y):
@@ -25,8 +55,8 @@ def pad_msg(x, y):
 def knob_msg(name, turn=0, press=False):
     if press and turn:
         sys.exit("knob takes a press or a turn, not both")
-    if name.upper() not in ("SELECT", "TEMPO", "X", "Y"):
-        sys.exit("knob must be SELECT, TEMPO, X or Y")
+    if name.upper() not in KNOBS:
+        sys.exit("knob must be one of " + ", ".join(KNOBS))
     args = {"name": name.upper(), "turn": turn}
     if press:
         args["press"] = 1
@@ -135,7 +165,18 @@ def test():
             raise AssertionError(bad)
         except SystemExit:
             pass
-    for args in [("x", 2, True), ("mod1", 2), ("MOD_ENCODER_0", 1)]:
+    assert knob_msg("mod_encoder_1", -2) == {"knob": {"name": "MOD_ENCODER_1", "turn": -2}}
+    assert knob_msg("MOD_ENCODER_0", 0, True) == {"knob": {"name": "MOD_ENCODER_0", "turn": 0, "press": 1}}
+    assert input_msg("shift", down=1) == {"press": {"button": "SHIFT", "down": 1}}
+    assert input_msg("shift", up=1) == {"press": {"button": "SHIFT", "up": 1}}
+    assert input_msg("x", down=1) == {"press": {"button": "X_ENC", "down": 1}}
+    assert input_msg("3,4", down=1) == {"pad": {"x": 3, "y": 4, "down": 1}}
+    assert input_msg("record") == {"press": {"button": "RECORD"}}
+    assert combo_msgs("shift", "3,4") == ({"press": {"button": "SHIFT", "down": 1}}, {"pad": {"x": 3, "y": 4}},
+                                          {"press": {"button": "SHIFT", "up": 1}})
+    assert combo_msgs("17,2", "load") == ({"pad": {"x": 17, "y": 2, "down": 1}}, {"press": {"button": "LOAD"}},
+                                          {"pad": {"x": 17, "y": 2, "up": 1}})
+    for args in [("x", 2, True), ("mod1", 2), ("GOLD", 1)]:
         try:
             knob_msg(*args)
             raise AssertionError(args)
@@ -167,7 +208,10 @@ def test():
 
 USAGE = """usage: deluge.py press <BUTTON>
        deluge.py pad <x 0-17> <y 0-7>
-       deluge.py knob <SELECT|TEMPO|X|Y> <turn> [--press]
+       deluge.py hold <BUTTON|x,y>          (releases itself after 10 s)
+       deluge.py release <BUTTON|x,y>
+       deluge.py combo <HELD> <PRESSED>     (BUTTON or x,y each)
+       deluge.py knob <SELECT|TEMPO|X|Y|MOD_ENCODER_0|MOD_ENCODER_1> <turn> [--press]
        deluge.py load <SONGS/.../NAME.XML>
        deluge.py screen [out.png]
        deluge.py --test"""
@@ -180,6 +224,12 @@ if __name__ == "__main__":
         run(Deluge(), press_msg(a[1]))
     elif a[:1] == ["pad"] and len(a) == 3:
         run(Deluge(), pad_msg(int(a[1]), int(a[2])))
+    elif a[:1] == ["hold"] and len(a) == 2:
+        run(Deluge(), input_msg(a[1], down=1))
+    elif a[:1] == ["release"] and len(a) == 2:
+        run(Deluge(), input_msg(a[1], up=1))
+    elif a[:1] == ["combo"] and len(a) == 3:
+        combo(Deluge(), a[1], a[2])
     elif a[:1] == ["knob"] and len(a) in (3, 4) and a[3:] in ([], ["--press"]):
         run(Deluge(), knob_msg(a[1], int(a[2]), len(a) == 4))
     elif a[:1] == ["load"] and len(a) == 2:
