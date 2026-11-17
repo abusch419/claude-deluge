@@ -31,9 +31,15 @@ Results of hands-on checks run on Alex's Deluge over USB. Each line says what wa
 | 51 | Save and load a pattern | SAVE + X_ENC press, type a name, enter; LOAD + X_ENC press, LOAD | `PATTERNS/MELODIC/Zz Pattern.XML` (435 bytes) written; after clearing the clip the load brought back all 7 notes with their probability and iterance |
 | 52 | Sample browser on a kit row | hold audition + LOAD, turn SELECT, BACK until out | browser opened on the last recording; `drumName` followed each previewed file and kept the last one after backing out. Whether the row's sound changed was not settled by ear |
 
+| 53 | Kit arpeggiator | AFFECT ENTIRE on, SELECT press, KIT ARPEGGIATOR, SELECT press on ENABLED | checkbox on and off; BASIC and PATTERN pages below it |
+| 54 | Song view layout | hold SESSION_VIEW + turn SELECT | `layout` rows to grid and back (grid put the 13 clips on one row, one column per track) |
+| 55 | Multisample load menu | in a synth, hold audition + LOAD, long-press SELECT | context menu LOAD FILE(S): MULTISAMPLES, BASIC. Opened only, nothing loaded |
+| 56 | New kit from a sample | SHIFT + KIT on a new clip | clip became kit KIT1 with the sample browser open on the last recording |
+| 57 | Slicer | in that browser pick a file, long-press SELECT, SLICE, set the count, SELECT | menu SAMPLE(S): LOAD ALL, SLICE; `ui` slicer; with 8 slices the kit came back with 8 drum rows named 1 to 8 |
+
 Files this session added to the card: `SONGS/CLAUDE/ZZ SCRATCH.XML`, `SONGS/CLAUDE/ZZ SCRATCH B.XML`, `PATTERNS/MELODIC/Zz Pattern.XML`, `SAMPLES/RESAMPLE/ZZ SCRATCH/output_000.wav`, `SAMPLES/CLIPS/TEMP/ZZ SCRATCH/IntMic_000.wav`, `SAMPLES/RECORD/ZZ SCRATCH/IntMic_000.wav` (59 MB, from the lock-up), and `deluge-claude-r15.bin` in the card root.
 
-Still not done: slicer, multisample load, kit arp enable, grid layout switch, stem export (opening its menu is safe; running it writes one WAV per track), threshold recording and per-track MIDI Follow (settings, Alex's), USB host (cable).
+Still not done: sampling into a kit row and stem export (both wait for the lock-up fix in r16; stem export also writes one WAV per track), threshold recording and per-track MIDI Follow (settings, Alex's), USB host (cable).
 
 ## 2026-11-17, firmware r15 (1.3.0-dev-8db70422): the remote can see, full hands-on pass
 
