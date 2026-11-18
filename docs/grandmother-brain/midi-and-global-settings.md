@@ -46,7 +46,7 @@ Hold **HOLD + Osc 1 SYNC** (about 1 s; support says 3 s [video: 3pBYufb4088]) un
 
 ## Group 3 (hold A#2): functions [rn110 p.9; gs113 p.7]
 - **3.1 Load default settings: A#2 + F#0.** Resets all globals at once, LHC buttons blink, exits global mode [gs113 p.7]. The 1.1.0 notes print A#2 + F#0 for both 3.1 and 3.2 in the key column [rn110 p.9]; 1.1.3 corrects 3.2 to A#2 + G#0 [gs113 p.7].
-- **3.2 Show firmware version: A#2 + G#0.** PLAY blinks the major number, HOLD the minor, TAP the bugfix [gs113 p.7]; 1.1.3 shows 1, 1, 3 [forum: moog 21617#2]. Read-only and safe, but one key from 3.1. If nothing blinks, the unit is older than 1.1.0 (`[inferred]`).
+- **3.2 Show firmware version: A#2 + G#0.** PLAY blinks the major number, HOLD the minor, TAP the bugfix [gs113 p.7]; 1.1.3 shows 1, 1, 3 [forum: moog 21617#2]. Read-only and safe, but one key from 3.1. If nothing blinks after two or three tries, the unit is probably older than 1.1.0 (`[inferred]`); one 1.1.3 unit also showed nothing at first and then worked [forum: moog 21617#1, #3].
 
 ## SysEx (1.1.0+) [rn110 p.10-12; gs113 p.8-10]
 - Set: `F0 04 16 23 [ID] [MSB] [LSB] 00 00 00 00 00 00 00 00 [Unit ID] F7`; the byte before Unit ID must be 0. Request: `F0 04 16 3E [ID] 00 ... 00 [Unit ID] F7`; the reply is a set message with that byte = 1. Unit ID 0 default, 7F = any [rn110 p.10].
@@ -104,3 +104,4 @@ Also RPN 0 bend range, RPN 1 fine tune, RPN 2 coarse tune [std p.43].
 ## Pass notes
 - Second pass: official v1.1.0 notes (Wayback copy of Moog's PDF) and the v1.1.3 Global Settings PDF read in full; firmware table, groups 2-3, all 48 SysEx parameters and the official defaults replace the third-party editor list.
 - Fourth pass: forum bugs per version, update failures, calibration procedure and its warnings.
+- Pass 6 (Fable check): groups 0-3 and their key combos, all 48 SysEx parameters and defaults, the firmware update steps, the CC table and the Local Off wording re-read against re-fetched copies of the 2018 and 2019 manuals, the v1.1.0 notes and the v1.1.3 Global Settings PDF; all matched. Softened "no blinks = older than 1.1.0" after re-reading forum 21617.

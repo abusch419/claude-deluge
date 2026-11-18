@@ -34,6 +34,7 @@ Written 2026-11-18 for any agent working with Alex's Moog Grandmother (semi-modu
 - Never put the sequencer in REC (MODE switch or CC 91 = 85) and then send a note while it is stopped: that erases the sequence [std p.31, p.33, p.43].
 - Deluge gate switch on 5 V when any Deluge gate goes into the Grandmother (TRIGGER IN max 8 V, CLOCK IN max 5 V) [std p.41-42; deluge guide p.268].
 - Gate type V-trig, not S-trig [std p.20; deluge guide p.268].
+- Do not set pitch bend range (global 0.5, D#1) to 0 on firmware older than 1.1.0: a 2019 unit went silent and needed two reflashes and a pot calibration [forum: moog 20292#8]. The 1.0.2 manual lists 1-12 only [std p.38]; 0 is official from 1.1.0 [rn110 p.4].
 
 ## Pass history
 - Pass 1 (draft, 2026-11-18): Dark manual, 15 transcripts, search snippets.
@@ -41,3 +42,4 @@ Written 2026-11-18 for any agent working with Alex's Moog Grandmother (semi-modu
 - Pass 3: 91 more transcripts (106 total) read word for word.
 - Pass 4: 136 Moog forum threads and the Elektronauts thread read in full.
 - Pass 5: verification of every file against its sources; corrections listed in sources.md.
+- Pass 6 (Fable check, 2026-11-18): adversarial re-check by a second model. The five Moog PDFs were re-fetched from Wayback and Korn (MD5s matched the pass 2 copies), every citation in driving-from-deluge, patch-bay, envelope-and-vca and midi-and-global-settings was read on its cited page, about 40 claims in the other files, 36 video citations against transcripts, 9 forum threads via Discourse JSON, Deluge guidebook p.267-271 and the three cited firmware source locations. Nothing that could hurt the synth or the set was wrong. Small fixes listed in sources.md.

@@ -50,6 +50,8 @@ Diffed sentence by sentence (script over PyMuPDF text). Layout-only changes (hea
 | CC 75 Osc 2 octave | 32'/16'/8'/4' | same: both print the Osc 1 values |
 Unchanged in both: GATE OUT +8 V, KB OUT -5/+5 V, KB VEL OUT 0/+5 V, PITCH IN -5/+5 V 1 V/oct, ON/OFF > 2.5 V, VCA AMT IN ranges, CC table, specs.
 
+Manuals vs firmware notes: KB VEL OUT is 0 to +5 V in both manuals [std p.39; dark p.31] but Global 1.5 / SysEx 46 give a default of -5 to +5 V with a 0 to 10 V option [rn110 p.6, p.12]. Unresolved; see patch-bay.md row 35.
+
 ## Videos (106 transcripts)
 Searches (yt-dlp ytsearch25 / ytsearch10): "moog grandmother" + tutorial, loopop, sonicstate, sequencer, arpeggiator, patching, eurorack, midi, global settings, firmware, cv gate, review, dark, spring reverb, sound design, patch tips, external sequencer, mother 32 dfam, calibration, multi trig, explained, beginner, deep dive; creator names Starsky Carr, Red Means Recording, Benn Jordan, Patch & Tweak, Ricky Tinez, Synthmind, Mylar Melodies; Moog Music and inMusic Brands Support channel searches. **No Grandmother video found** from Red Means Recording, Benn Jordan, Patch & Tweak (book only, cited by Moog videos) or Synthmind.
 
@@ -192,7 +194,7 @@ No subtitles, title only: Gob Instruments "Arp/Seq LFO Sync" (7qLK3jI8UXw), Staz
 
 ## On the device (needs Alex at the synth; firmware version unknown)
 Do these in order; none sends anything from the Mac.
-1. **Firmware version:** HOLD + SYNC until SYNC blinks, then hold A#2 and press G#0; count PLAY / HOLD / TAP blinks [gs113 p.7]. **A#2 + F#0, one key to the left, resets all globals.** No blinks = older than 1.1.0. This decides rows 3-6.
+1. **Firmware version:** HOLD + SYNC until SYNC blinks, then hold A#2 and press G#0; count PLAY / HOLD / TAP blinks [gs113 p.7]. **A#2 + F#0, one key to the left, resets all globals.** No blinks after two or three tries = probably older than 1.1.0 (one 1.1.3 unit showed nothing at first [forum: moog 21617#1, #3]). This decides rows 3-6.
 2. Standard or Dark edition (panel colour), for which manual applies.
 3. TRIGGER IN: does the Deluge gate (5 V) fire it; does a held gate hold sustain and release on gate off; does a held Grandmother key or MIDI note still hold the envelope with the cable in [forum: moog 20415#1].
 4. Clock in/out PPQN defaults (2 or 4) and MIDI clock out default, if globals were never changed.
@@ -207,6 +209,26 @@ Do these in order; none sends anything from the Mac.
 13. Legato glide combo: HOLD + GLIDE vs SHIFT + GLIDE; which button is "SHIFT" (creators say HOLD).
 14. Does incoming MIDI velocity appear at KB VEL OUT.
 15. TRIGGER IN at 12 V: do not test. Stay at 5 V.
+
+## Pass 6 (Fable check, 2026-11-18)
+Independent adversarial re-check by a second model; nothing was rewritten from scratch.
+
+Checked:
+- Re-fetched the May 2018 manual, July 2019 Version 2, Dark manual, v1.1.0 notes and v1.1.3 Global Settings from the URLs above (Wayback `id_` copies and cdn.korn.eu). MD5s matched the pass 2 copies byte for byte. Re-ran the 2018 vs 2019 sentence diff: only the sync "higher/lower" sentence, the pulse-wave "odd harmonics" sentence and the copyright page differ, as the table says. Dark page mapping (PDF = printed - 1 from page 7) confirmed on pages 9, 14, 22, 24, 31, 37, 41, 58.
+- Every `[std]`, `[dark]`, `[rn110]`, `[gs113]`, `[deluge guide]` and `[src]` citation in driving-from-deluge.md, patch-bay.md, envelope-and-vca.md and midi-and-global-settings.md read on the cited page: all 41 jack ranges and impedances, both TRIGGER IN thresholds (1.2 V p.20 and p.41; 2.3 V dark p.22) and the 0 to +8 V range, RESET / CLOCK / SYNC / PWM / ON-OFF ranges, VCA AMT IN multiplied vs summed, groups 0-3 and every key combo, the rn110 p.9 key-column error for 3.2, all 48 SysEx parameters and defaults, the firmware update steps and troubleshooting text, the full CC table including CC 90 and CC 107/108/119 value tables, the sequencer erase warnings [std p.27, p.31, p.33], Local Off wording in all three documents, Deluge guidebook p.267-271 (0-10 V CV, 5 V / 12 V switch on the top surface near the rear, V-trig / S-trig text, gate 1 follows CV 1, gate 3 run and gate 4 clock, 5 V warning) and firmware v1.3.0 `flash_storage.cpp`, `cv_engine.cpp`, `cv/transpose.h`.
+- About 40 claims in README, arp-and-seq and reverb-and-audio (RATE range, TAP behaviour, accent at KB VEL OUT, panic combo, octave transpose, legato glide combos, reverb and INSTRUMENT IN text, EURORACK OUT position, mixer distortion point, LFO range, filter range, specs).
+- 36 video citations against transcripts (3pBYufb4088, KJSW6TGqP2w, DEabVlgjKlQ, 8gfde4S5DRY, fsuUEmAHekE, LXiyp6mFY4A, Jr8PLQLkgQk, qPdtNzmypg8, ciVigeCZiXA, zWQORiL1Isw, k77NItmUD5U, 7GM15i7BwbI, GHw-uiS_cyM, VvwOc1uxp4w, eWOvGcl0pss, adDPR7ueHEA, Ev8atRQNvqM, Anqe0nm6CBk, ENPPuo5jTCc, DlWIsSBE6Zo, 0GFqHZlC70w, _0Ojd1Db0eo, lCxJ4cLqvGs, Tpak0VElIAw, dTJL0DD2CMk, Dnal_BjpwU0, VVtC8dbMARg, yomIbwRvJQc, Hp_HF086ySE, 7D41hjQjpwg, gh1TCKrT-kE, uO89qobpo4Q, OwjAxXwGXWk, z9y_iw_p7Kw, rB7rDnY-zcY, ZtgceU2DG0g). All supported their claims; two were worded more strongly than the transcript (below).
+- 9 Moog forum threads re-read via Discourse JSON: 20030, 20292, 20415, 20597, 21099, 21464, 21617, 22564, 23204. All matched.
+
+Changed:
+1. driving-from-deluge.md: loopop does not play the two oscillators separately himself; he says you can with more CV sources. Solarj scales the Beatstep Pro's velocity CV down to about 4 V before SYNC IN, citing long-term wear, not gates. cv_engine.cpp range widened to 283-304 (the 0 V clamp). "C0" octave name dropped; read it from the Deluge screen.
+2. midi-and-global-settings.md and the on-device list: "no blinks = older than 1.1.0" softened; a 1.1.3 unit showed nothing on first tries [forum: moog 21617].
+3. envelope-and-vca.md: the velocity range option is Global 1.5 from 1.1.0, not a 1.1.3 feature.
+4. patch-bay.md row 35 and this file: KB VEL OUT range flagged as a manuals-vs-firmware-notes conflict.
+5. arp-and-seq.md: panic and octave-reset share the three-button gesture.
+6. README top rules: pitch bend range 0 on pre-1.1.0 firmware added, after re-reading forum 20292#8 (a March 2019 unit, two reflashes and a pot calibration to recover).
+
+Dangerous-claim audit: TRIGGER IN (threshold, range, V-trig, 5 V not 12 V), every input range, the A#2 + F#0 reset vs A#2 + G#0 version combos, the firmware update sequence and the REC-while-stopped erase trap were all correct as written. No correction in this pass changes what Alex should or should not do at the synth, except the new pitch-bend-0 rule.
 
 ## Final gaps
 - What 1.1.1 fixed (no official text found); 1.1.2 changes are second-hand.

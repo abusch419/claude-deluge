@@ -37,7 +37,7 @@
 | 32 | OUTPUT | Attenuator | Out | 5 ohm, set by knob, 12 o'clock = 0 | -8 to +8 V [dark p.28] | Bipolar: CW normal, CCW inverted. No CV control of the knob [video: qgfW-Rw6t48] |
 | 33 | GATE OUT | Arp/Seq | Out | 5 ohm, +8 V gate | +8 V [dark p.31] | Key gate, or arp/seq gate while running |
 | 34 | KB OUT | Arp/Seq | Out | 5 ohm, -5 to +5 V | -5 to +5 V, 1 V/oct [dark p.31]; 0-10 V option Global 0.9 | Key pitch, or arp/seq pitch |
-| 35 | KB VEL OUT | Arp/Seq | Out | 5 ohm, 0 to +5 V | 0 to +5 V [dark p.31]; Global 1.5 offers -5/+5 (default) or 0-10 V [rn110 p.6] | Velocity from keys/arp; accent envelope while the sequencer plays |
+| 35 | KB VEL OUT | Arp/Seq | Out | 5 ohm, 0 to +5 V | 0 to +5 V [dark p.31] | Velocity from keys/arp; accent envelope while the sequencer plays. **Source conflict:** both manuals print 0 to +5 V, but Global 1.5 (1.1.0+) says the default range is -5 to +5 V with a 0 to 10 V option [rn110 p.6]; a user test found 0 to +5 V on a 2018 unit [forum: moog 20030#2]. Which applies to Alex's unit: `[device-check]` |
 | 36 | EURORACK OUT | Rear | Out | 2K, -5 to +5 V AC, peaks to ±8 V; after REVERB MIX, before VOLUME | 10 V p-p [dark p.36] | Copy of main out |
 | 37 | REVERB OUT | Rear | Out | 1K, 10 V p-p AC | 10 V p-p [dark p.37] | Spring only, always 100 % wet |
 | 38 | CLOCK IN | Rear | In | 100K, **-5 to +5 V** | **0 to +5 V**, sync pulse > 3 V [dark p.37] | Clock or Step-Advance (Global 0.6), PPQN Global 0.7 |
@@ -69,3 +69,4 @@ Osc 1 + Osc 2 + Noise (or INSTRUMENT IN) → Mixer → LPF INPUT → LPF OUTPUT 
 ## Pass notes
 - Second pass: added the standard manual's patch point index; six ranges disagree between manuals (PWM IN, SYNC IN, CLOCK IN, RESET IN, ENV OUTs, TRIGGER IN threshold) and VCA AMT IN wording disagrees inside the standard manual.
 - Third pass: normalling behaviour of MIXER OUT, REVERB IN bypassing the VCA, and patch recipes from the transcripts.
+- Pass 6 (Fable check): all 41 rows re-read against the re-fetched standard patch point index [std p.39-42] and the Dark per-jack spec lines; every range, impedance and threshold matched. Flagged the KB VEL OUT range as a manual-vs-firmware-notes conflict instead of listing both as consistent.
