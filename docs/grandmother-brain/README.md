@@ -34,7 +34,7 @@ Written 2026-11-18 for any agent working with Alex's Moog Grandmother (semi-modu
 - Never put the sequencer in REC (MODE switch or CC 91 = 85) and then send a note while it is stopped: that erases the sequence [std p.31, p.33, p.43].
 - Deluge gate switch on 5 V when any Deluge gate goes into the Grandmother (TRIGGER IN max 8 V, CLOCK IN max 5 V) [std p.41-42; deluge guide p.268].
 - Gate type V-trig, not S-trig [std p.20; deluge guide p.268].
-- Do not set pitch bend range (global 0.5, D#1) to 0 on firmware older than 1.1.0: a 2019 unit went silent and needed two reflashes and a pot calibration [forum: moog 20292#8]. The 1.0.2 manual lists 1-12 only [std p.38]; 0 is official from 1.1.0 [rn110 p.4].
+- On firmware older than 1.1.0, never press F0 as the value for pitch bend range (global 0.5: D#1, then F0). The 1.0.2 manual prints F0 as "1 semitone" [std p.38], but a March 2019 unit went silent on F0 and needed two reflashes and a pot calibration [forum: moog 20292#8]. From 1.1.0 F0 is officially 0 semitones [rn110 p.4].
 
 ## Pass history
 - Pass 1 (draft, 2026-11-18): Dark manual, 15 transcripts, search snippets.

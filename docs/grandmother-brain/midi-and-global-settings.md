@@ -29,7 +29,7 @@ Hold **HOLD + Osc 1 SYNC** (about 1 s; support says 3 s [video: 3pBYufb4088]) un
 | 0.2 | G#0 | MIDI clock input | F0 follow clock + start/stop (**default** [rn110 p.11]), G0 clock only, A0 ignore |
 | 0.3 | A#0 | MIDI clock output | F0 send clock + start/stop, G0 clock only, A0 none (**none from 1.1.0** [rn110 p.2]) |
 | 0.4 | C#1 | Note priority | Low / High / Last (**Last**) |
-| 0.5 | D#1 | Pitch bend range | std: 1-12, F0-C2 [std p.38]; 1.1.0+: 0-12, F0-D2 [rn110 p.4] (**2**). Setting 0 silenced one unit until reflash [forum: moog 20292#8] |
+| 0.5 | D#1 | Pitch bend range | std: 1-12, F0-C2 [std p.38]; 1.1.0+: 0-12, F0-D2 [rn110 p.4] (**2**). Pressing F0 (printed as 1 semitone in the 1.0.2 manual) silenced one March 2019 unit until two reflashes and a pot calibration [forum: moog 20292#8] |
 | 0.6 | F#1 | External clock mode | Clock (**default**) / Step-Advance |
 | 0.7 | G#1 | Clock in PPQN | 1-12, 24, 48 (**4 from 1.1.0, 2 before**) |
 | 0.8 | A#1 | Clock out PPQN | same (**4 / 2**) |

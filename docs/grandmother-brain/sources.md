@@ -186,7 +186,7 @@ No subtitles, title only: Gob Instruments "Arp/Seq LFO Sync" (7qLK3jI8UXw), Staz
 7. Multi Trig: draft took "v1.1.0" from a search snippet; confirmed in the notes, with Moog's own video saying 1.1.3 and the Reset Speed setting added in 1.1.3. The forum "multi trig does nothing at full sustain" report is explained by the 4 ms fast reset.
 8. VCA AMT IN: the standard manual contradicts itself (multiplied / summed); a user test says multiplied.
 9. Local Off: jack behaviour differs between manuals (draft gave only the Dark version).
-10. Pitch bend range 0-12 is post-1.0.2; 1.0.2 was 1-12.
+10. Pitch bend range 0-12 is post-1.0.2; the 1.0.2 manual printed 1-12, though a March 2019 unit treated F0 as 0 and went silent [forum: moog 20292#8].
 11. Envelope "Matriarch 2 ms to 10 s" aside removed.
 12. "Firmware 1.3": no such release found; the files are 1.1.3.
 13. CC 75 typo: present in both manuals, not a Dark typo.
