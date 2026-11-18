@@ -120,3 +120,11 @@ Second batch, same session (a throwaway clip made on an empty row, deleted after
 **Per-track MIDI Follow numbering (from code, not run on the device).** Only outputs with an active clip count; inactive tracks are skipped and the rest renumbered (`midi_follow.cpp:475-503`). Menu: Settings > MIDI > MIDI-Follow > Channel Track.
 
 **Deluge plays the Grandmother over DIN MIDI, r16, 2026-11-18.** Deluge MIDI out to Moog Grandmother MIDI in; Grandmother audio is on QU-16 channel 16. New MIDI clip (song view: tap an empty row, then MIDI) defaults to channel 1, which the Grandmother answers. Held audition pad: note at about -15 dB on ch 16, silent on release. Four-note clip soloed (hold X knob + mute pad) and played about 9 s: -14.5 dB on ch 16, Deluge's own channel silent, ch 16 silent after stop. Alex confirmed by ear. USB host check skipped: Alex has no USB-only MIDI devices.
+
+**Sampling the Grandmother through line in, r16, 2026-11-18.** QU-16 Mix 1 out to the Deluge line in (XLR to jack). Mix 1 fed only by input 16 (Grandmother); Deluge inputs 7-8 taken off Mix 1 so the Deluge never hears itself. Line-in takes are mono 24-bit.
+- Mix 1 send level: at 0 dB (VA 0x62) the Deluge showed "clipping occurred" (25,376 full-scale samples); at VA 0x40, 76; at VA 0x34 no warning on screen. Keep 0x34.
+- Kit row (hold audition + RECORD while the Grandmother clip plays): works, stop with remote BACK.
+- Audio clip loop: audio clip must not be muted by another clip's solo (solo it too). RECORD, PLAY, wait the count-in, tap the clip's launch pad once and let the loop close by itself; a second tap threw the take away. Waveform on the row, played back at -9 dB.
+- Resample output (SHIFT + RECORD while playing, RECORD to stop): `SAMPLES/RESAMPLE/ZZ SCRATCH/output_002.wav`.
+- Threshold (Medium) from line in: screen shows WAITING in silence; the file started when the Grandmother came in (about 4 s of an 8 s take). So threshold works with a real input; the built-in mic is just too noisy.
+- Sample browser (hold audition + LOAD, then RECORD): recorder opens, BACK stops, sample lands on the row (REC9).
