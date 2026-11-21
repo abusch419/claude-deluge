@@ -47,7 +47,7 @@ def phrase():
     p = random.choice(PHRASES)
     shift = random.choice([0, 0, -1, 1])
     v = max(30, min(60, int(25 + loud[0] * 0.5)))
-    threading.Thread(target=qu.throw, kwargs=dict(top=90, hold=sum(b for _, b in p) * BEAT, fall=5, chans=qu.DELUGE), daemon=True).start()
+    threading.Thread(target=qu.throw, kwargs=dict(top=118, hold=sum(b for _, b in p) * BEAT, fall=9, chans=qu.DELUGE), daemon=True).start()
     prev = None
     for idx, beats in p:
         n = NOTES[max(0, min(len(NOTES) - 1, idx + shift))]
