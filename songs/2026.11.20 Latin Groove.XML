@@ -38,7 +38,7 @@
 		<modeNote>10</modeNote>
 	</modeNotes>
 	<reverb
-		roomSize="1288490496"
+		roomSize="1932735283"
 		dampening="1546188288"
 		width="2147483647"
 		hpf="0"
@@ -2819,7 +2819,7 @@
 				modFXDepth="0x00000000"
 				delayRate="0x00000000"
 				delayFeedback="0x80000000"
-				reverbAmount="0x80000000"
+				reverbAmount="0x30000000"
 				arpeggiatorRate="0x00000000"
 				stutterRate="0x00000000"
 				sampleRateReduction="0x80000000"
