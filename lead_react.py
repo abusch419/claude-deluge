@@ -1,9 +1,10 @@
 import random, sys, threading, time, rtmidi
+import snare_throw as qu
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
 CH = 12
 BPM = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 96
-BEAT = 60 / BPM * 1.5
+BEAT = 60 / BPM
 NOTES = [64, 66, 67, 69, 71, 74, 76]
 PHRASES = [
     [(4, 2), (3, 1), (4, 5)],
@@ -45,13 +46,22 @@ def rate():
 def phrase():
     p = random.choice(PHRASES)
     shift = random.choice([0, 0, -1, 1])
-    v = max(40, min(80, int(35 + loud[0] * 0.8)))
+    v = max(30, min(60, int(25 + loud[0] * 0.5)))
+    threading.Thread(target=qu.throw, kwargs=dict(top=90, hold=sum(b for _, b in p) * BEAT, fall=5, chans=qu.DELUGE), daemon=True).start()
+    prev = None
     for idx, beats in p:
         n = NOTES[max(0, min(len(NOTES) - 1, idx + shift))]
         o.send_message([0x90 + CH, n, v])
-        time.sleep(beats * BEAT * 0.95)
-        o.send_message([0x80 + CH, n, 0])
-        time.sleep(beats * BEAT * 0.05)
+        o.send_message([0x90 + CH, n - 12, int(v * 0.85)])
+        if prev:
+            time.sleep(0.4)
+            o.send_message([0x80 + CH, prev, 0])
+            o.send_message([0x80 + CH, prev - 12, 0])
+        time.sleep(beats * BEAT)
+        prev = n
+    time.sleep(0.5)
+    o.send_message([0x80 + CH, prev, 0])
+    o.send_message([0x80 + CH, prev - 12, 0])
 
 
 ins = []
