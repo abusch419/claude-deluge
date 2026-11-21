@@ -31,3 +31,4 @@ Alex: BMSR + Tobacco + Phish + trance, something to play for 30 minutes that sta
 - Big playing (more than 3.5 drum hits a second over 8 s) in build/breakdown moves on early.
 - Channel bytes in that song all sound (tested 2026-11-20). Peak section measured -8 dBFS on the Deluge: no clipping.
 - Logic MIDI inputs (Settings > MIDI > Inputs): Deluge Ports 1-3 unchecked 2026-11-20, so notes the Deluge echoes to USB (e.g. Grandmother bass on ch 14) stop playing Logic's Simmons kit. Simmons SD350 stays on.
+- 2026-11-20: the 'shaker cha cha' in Latin Groove was RIDE SIZZLE (ch byte 3): its noise oscillator stays on under the cowbell sample, HF 30 dB above the congas. Don't drive ch 3 in that song.
