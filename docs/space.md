@@ -15,3 +15,11 @@ Run: Ether 2 loaded, 68 BPM, then `python3 -u space.py` in the background. One s
 - `python3 -u modes.py` in the background: each pad loads a song and presses PLAY (stop, load, play: a short gap). Pads: 1 Ether, 2 Ether 2, 3 Brent Drone 4, 4 Raga Drone 6, 5 Psych Pop 2, 6 Psych Dream, 7 Latin Psych 1, 8 Psych Fury, 9 Psych Run 1 (stand-in for a Pink Floyd mode still to build).
 - Simmons = extension of the acoustic kit, no Mac reactions.
 - Alex never touches the Deluge: the Mac presses PLAY.
+
+## react.py: drums shape any mode through the mixer (2026-11-20)
+Works the same in every mode because it only moves QU-16 sends. Run alongside modes.py.
+- Snare trigger accent (velocity > 28; his snare trigger runs 18 median, 35 max) = echo throw on Deluge + snare, 4 s cooldown.
+- 4 tom trigger hits within 1.5 s (a fill) = long echo throw on Deluge + kit.
+- Simmons cymbal = 5 s echo tail on the Deluge.
+- Overhead loudness (slow average): above -52 dB Deluge +4 dB in Mix 5-6 (0x6C), below -66 dB down to 0x58, else 0x62 (0 dB).
+- SPD-SX pads now: 1 Brent Drone 4, 2 Raga Drone 6, 3 Psych Pop 2, 4 Psych Dream, 5 Latin Psych 1, 6 Psych Fury, 7 Psych Run 1; 8-9 unused. Ether 1/2 off the pads until Alex says they're ready.
