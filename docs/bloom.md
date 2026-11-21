@@ -29,3 +29,8 @@ Alex's ask: "a heavily blooming thing ... when i hit the cymbals it should rock 
 - Order he played: crash ~18-47 s, hats ~48-70 s, Simmons ~78-89 s, Roland ~89-107 s.
 - Take 2 (19:30:40): the big section was softer (peak -58), so it bloomed in 2 s bursts; the hat section hit -64 and bloomed falsely twice; Simmons crash/ride triggered cleanly. Changed to hold 4 s, up -57. Loudness alone barely separates crash from busy hats (a few dB): a trigger on the crash cymbal is the reliable fix.
 - Take 3 (19:34:25): big/small/Simmons/SPD-SX. Full-band replay blooms 14-49 s (the whole big section) and stays calm after. Current settings.
+
+## Rock mode (2026-11-20, after Alex: "its just boring")
+- Calm = drone, pulse, bells, hat only. Bloom unmutes session rows 1 (toms), 2 (ride), 4 (Stars pad) by tapping mute pads x=16, throws the Deluge channels into the QU-16 FX2 echo (snare_throw.throw, 3 s fall), adds the saw chord and opens the drone filter. Calm mutes them again.
+- Session row map for Ether 2: 0 drone, 1 toms, 2 ride, 3 hat, 4 pad, 5 bells, 6 pulse, 7 saw (muted clip). Check with `deluge.py pads` (mute column R = muted, G = playing).
+- On exit it unmutes everything if it was calm.

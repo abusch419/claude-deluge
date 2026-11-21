@@ -1,7 +1,9 @@
-import math, subprocess, sys, time, array, rtmidi
+import math, subprocess, sys, time, array, threading, rtmidi
+import snare_throw as qu
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
 SAW, DRONE = 11, 1
+ROCK_ROWS = (1, 2, 4)
 CHORD = [42, 49, 54, 61, 66]
 RATE, WIN = 24000, 1200
 UP_DB, DOWN_DB, HOLD = -58, -66, 3
@@ -20,7 +22,15 @@ def cc(ch, n, v):
     o.send_message([0xB0 + ch, n, int(v)])
 
 
+def mutes():
+    for y in ROCK_ROWS:
+        subprocess.run([sys.executable, "deluge.py", "pad", "16", str(y)], capture_output=True)
+
+
 def bloom(on):
+    threading.Thread(target=mutes).start()
+    if on:
+        threading.Thread(target=qu.throw, kwargs={"top": 90, "hold": 0.5, "fall": 3, "chans": qu.DELUGE}).start()
     for n in CHORD:
         o.send_message([(0x90 if on else 0x80) + SAW, n, 90 if on else 0])
     print("BLOOM" if on else "calm", flush=True)
@@ -31,6 +41,7 @@ def main():
                            "-af", "pan=mono|c0=0.5*c2+0.5*c3", "-ar", str(RATE), "-f", "s16le", "-"],
                           stdout=subprocess.PIPE)
     level, filt, state, last_loud = -90.0, 60.0, False, 0
+    mutes()
     try:
         while True:
             buf = array.array("h", ff.stdout.read(WIN * 2))
@@ -52,6 +63,8 @@ def main():
                 print("%.1f %s" % (level, state), flush=True)
     finally:
         ff.terminate()
+        if not state:
+            mutes()
         for n in CHORD:
             o.send_message([0x80 + SAW, n, 0])
         cc(DRONE, 74, 60)
