@@ -68,7 +68,7 @@ def run():
                 time.sleep(max(0, t0 - time.time()))
                 continue
             if not GMA or s % 2 == 0:
-                hit(HAT, 60 if step_n % st["hat_open"] else 64, v * (0.3 if GMA else 1))
+                hit(HAT, 60 if step_n % st["hat_open"] else 64, v * (0.15 if GMA else 1))
             tumbao = {4: (64, 80), 7: (52, 65), 12: (64, 85), 14: (52, 70), 15: (52, 55)} if GMA else {0: (57, 40), 2: (57, 30), 4: (64, 85), 6: (57, 45), 7: (52, 70), 8: (57, 38), 10: (57, 30), 11: (52, 60), 12: (64, 90), 14: (52, 75), 15: (52, 65)}
             if layer >= 2 and s in tumbao and random.random() < 0.92:
                 n, v = tumbao[s]
