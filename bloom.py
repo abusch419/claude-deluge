@@ -1,0 +1,54 @@
+import math, subprocess, sys, time, array, rtmidi
+import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
+
+SAW, DRONE = 11, 1
+CHORD = [42, 49, 54, 61, 66]
+RATE, WIN = 8000, 400
+UP_DB, DOWN_DB, HOLD = -68, -76, 1.5
+
+o = rtmidi.MidiOut()
+o.open_port(o.get_ports().index("Deluge Port 1"))
+
+
+def cc(ch, n, v):
+    o.send_message([0xB0 + ch, n, int(v)])
+
+
+def bloom(on):
+    for n in CHORD:
+        o.send_message([(0x90 if on else 0x80) + SAW, n, 90 if on else 0])
+    print("BLOOM" if on else "calm", flush=True)
+
+
+def main():
+    ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-f", "avfoundation", "-i", ":5",
+                           "-af", "pan=mono|c0=0.5*c2+0.5*c3,highpass=f=6000,highpass=f=6000", "-ar", str(RATE), "-f", "s16le", "-"],
+                          stdout=subprocess.PIPE)
+    level, filt, state, last_loud = -90.0, 60.0, False, 0
+    try:
+        while True:
+            buf = array.array("h", ff.stdout.read(WIN * 2))
+            rms = math.sqrt(sum(s * s for s in buf) / len(buf)) or 1
+            db = 20 * math.log10(rms / 32768)
+            level = max(db, level * 0.97 + db * 0.03)
+            loud = level > UP_DB
+            if loud:
+                last_loud = time.time()
+            if loud and not state:
+                state = True
+                bloom(True)
+            elif state and level < DOWN_DB and time.time() - last_loud > HOLD:
+                state = False
+                bloom(False)
+            filt += ((120 if state else 60) - filt) * 0.08
+            cc(DRONE, 74, filt)
+            if len(sys.argv) > 1:
+                print("%.1f %s" % (level, state), flush=True)
+    finally:
+        ff.terminate()
+        for n in CHORD:
+            o.send_message([0x80 + SAW, n, 0])
+        cc(DRONE, 74, 60)
+
+
+main()
