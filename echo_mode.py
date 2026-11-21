@@ -5,7 +5,7 @@ import snare_throw as qu
 COOL = 4.0
 last = {"snare": 0.0, "crash": 0.0, "fill": 0.0}
 toms = []
-deluge_db = [0x62]
+deluge_db = [0x54]
 
 
 def throw(kind, **kw):
@@ -47,14 +47,14 @@ def energy():
             level = level * 0.995 + db * 0.005
             cur = deluge_db[0]
             target = cur
-            if level > -58 and cur != 0x6C:
-                target = 0x6C
-            elif level < -62 and cur == 0x6C:
-                target = 0x62
-            elif level < -70 and cur == 0x62:
-                target = 0x58
-            elif level > -66 and cur == 0x58:
-                target = 0x62
+            if level > -58 and cur != 0x5E:
+                target = 0x5E
+            elif level < -62 and cur == 0x5E:
+                target = 0x54
+            elif level < -70 and cur == 0x54:
+                target = 0x4A
+            elif level > -66 and cur == 0x4A:
+                target = 0x54
             if target != cur:
                 deluge_db[0] = target
                 print(time.strftime("%T"), "deluge level", hex(target), "%.0f dB" % level, flush=True)
@@ -63,7 +63,7 @@ def energy():
     finally:
         ff.terminate()
         for c in (0x26, 0x27):
-            qu.send(0x62, (c, 0x20, 0x04))
+            qu.send(0x54, (c, 0x20, 0x04))
 
 
 TABLE = [(100, 0x44 * 128 + 0x31), (200, 0x54 * 128 + 0x22), (400, 0x64 * 128 + 0x05), (800, 0x73 * 128 + 0x70), (1360, 16383)]
