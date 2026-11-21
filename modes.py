@@ -2,13 +2,14 @@ import subprocess, sys, threading, time, rtmidi
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
 MODES = {
-    60: "2026.11.12 Brent Drone 4",
+    60: "2026.11.13 Steady Drone 1",
     61: "2026.11.13 Raga Drone 6",
     62: "2026.11.13 Psych Pop 2",
     63: "2026.11.14 Psych Dream",
     64: "2026.11.14 Latin Psych 1",
     65: "2026.11.14 Psych Fury",
     66: "2026.11.13 Psych Run 1",
+    67: "2026.11.12 Dub Machine Play 6",
 }
 busy = threading.Lock()
 current = [None]
