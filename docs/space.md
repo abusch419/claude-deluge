@@ -21,5 +21,5 @@ Works the same in every mode because it only moves QU-16 sends. Run alongside mo
 - Snare trigger accent (velocity > 28; his snare trigger runs 18 median, 35 max) = echo throw on Deluge + snare, 4 s cooldown.
 - 4 tom trigger hits within 1.5 s (a fill) = long echo throw on Deluge + kit.
 - Simmons cymbal = 5 s echo tail on the Deluge.
-- Overhead loudness (slow average): above -52 dB Deluge +4 dB in Mix 5-6 (0x6C), below -66 dB down to 0x58, else 0x62 (0 dB).
+- Overhead loudness (slow average) with hysteresis: >-58 up to +4 dB (0x6C), back to 0 dB below -62; <-70 down to 0x58, back up above -66. (First run flapped 13 times at a single -66 line.)
 - SPD-SX pads now: 1 Steady Drone 1 (Brent Drone 4 has no notes: silent without drone.py), 2 Raga Drone 6, 3 Psych Pop 2, 4 Psych Dream, 5 Latin Psych 1, 6 Psych Fury, 7 Psych Run 1, 8 Dub Machine Play 6; 9 unused. Ether 1/2 off the pads until Alex says they're ready.

@@ -45,8 +45,17 @@ def energy():
             buf = array.array("h", ff.stdout.read(2400))
             db = 20 * math.log10((math.sqrt(sum(s * s for s in buf) / len(buf)) or 1) / 32768)
             level = level * 0.995 + db * 0.005
-            target = 0x6C if level > -52 else 0x62 if level > -66 else 0x58
-            if target != deluge_db[0]:
+            cur = deluge_db[0]
+            target = cur
+            if level > -58 and cur != 0x6C:
+                target = 0x6C
+            elif level < -62 and cur == 0x6C:
+                target = 0x62
+            elif level < -70 and cur == 0x62:
+                target = 0x58
+            elif level > -66 and cur == 0x58:
+                target = 0x62
+            if target != cur:
                 deluge_db[0] = target
                 print(time.strftime("%T"), "deluge level", hex(target), "%.0f dB" % level, flush=True)
                 for c in (0x26, 0x27):
