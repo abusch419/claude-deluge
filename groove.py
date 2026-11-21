@@ -3,6 +3,9 @@ import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(Sy
 
 DRONE, TOMS, RIDE, HAT, BELL, BASS, SAW = 1, 2, 3, 4, 7, 10, 11
 DAFT = "daft" in sys.argv
+GMA = "gma" in sys.argv
+if GMA:
+    BASS = 13
 BPM = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 100
 STEP = 60 / BPM / 4
 VAMP = [(40, [64, 67, 71, 74]), (40, [64, 67, 71, 74]), (45, [61, 64, 67, 71]), (45, [61, 64, 67, 71])]
@@ -42,7 +45,7 @@ def run():
             st = roll()
             print(time.strftime("%T"), "bar", bar, "new variation", st["line"], st["tom_len"], flush=True)
         root, chord = VAMP[bar % 4]
-        if bar % 4 == 0:
+        if bar % 4 == 0 and not GMA:
             hit(DRONE, root + 12, 40, gate=STEP * 16 * 4 * 0.95)
         line = BASSLINES[st["line"]]
         sweep = 0.5 - 0.5 * __import__("math").cos(2 * 3.14159 * (bar % 8 + 0.5) / 8)
@@ -58,11 +61,15 @@ def run():
                 hit(BASS, root + iv, v * 0.82 + random.randint(-5, 5), gate=STEP * g * 2)
             v = (70, 30, 48, 34)[s % 4] + random.randint(-6, 6)
             hit(HAT, 60 if step_n % st["hat_open"] else 64, v)
-            if st["tom"][step_n % st["tom_len"]] and s % 2:
-                hit(TOMS, random.choice([52, 55, 59, 62]), random.randint(35, 62))
-            if step_n % st["ride_len"] == 0 and random.random() < 0.5:
-                hit(RIDE, 60, random.randint(25, 40))
-            if st["stab"] and s in (6, 14) and random.random() < 0.6:
+            tumbao = {0: (57, 40), 2: (57, 30), 4: (64, 85), 6: (57, 45), 7: (52, 70), 8: (57, 38), 10: (57, 30), 11: (52, 60), 12: (64, 90), 14: (52, 75), 15: (52, 65)}
+            if s in tumbao and random.random() < 0.92:
+                n, v = tumbao[s]
+                hit(TOMS, n, v + random.randint(-8, 8))
+            elif st["tom"][step_n % st["tom_len"]] and s % 2 and random.random() < 0.3:
+                hit(TOMS, random.choice([60, 64]), random.randint(30, 55))
+            if s in (0, 3, 6, 10, 12) and random.random() < 0.55:
+                hit(RIDE, 60, random.randint(22, 38))
+            if st["stab"] and not GMA and s in (6, 14) and random.random() < 0.6:
                 for n in chord[1:]:
                     hit(BELL, n, 42, gate=STEP * 0.8)
             step_n += 1
