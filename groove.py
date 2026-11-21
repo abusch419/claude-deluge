@@ -47,7 +47,7 @@ def run():
         for s in range(16):
             if s in line:
                 iv, v, g = line[s]
-                hit(BASS, root + iv, v + random.randint(-5, 5), gate=STEP * g * 2)
+                hit(BASS, root + iv, v * 0.82 + random.randint(-5, 5), gate=STEP * g * 2)
             v = (70, 30, 48, 34)[s % 4] + random.randint(-6, 6)
             hit(HAT, 60 if step_n % st["hat_open"] else 64, v)
             if st["tom"][step_n % st["tom_len"]] and s % 2:
