@@ -4,6 +4,7 @@ import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(Sy
 DRONE, TOMS, RIDE, HAT, BELL, BASS, SAW = 1, 2, 3, 4, 7, 10, 11
 DAFT = "daft" in sys.argv
 GMA = "gma" in sys.argv
+PERC = "perc" in sys.argv or not ("gma" in sys.argv)
 if GMA:
     BASS = 13
 BPM = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 100
@@ -58,8 +59,13 @@ def run():
                     hit(SAW, root + iv + 12, (25 + 45 * sweep) * pump, gate=STEP * 1.2)
             elif s in line:
                 iv, v, g = line[s]
-                hit(BASS, root + iv, v * 0.82 + random.randint(-5, 5), gate=STEP * g * 2)
+                hit(BASS, root + iv - (12 if GMA else 0), v * 0.82 + random.randint(-5, 5), gate=STEP * g * 2)
             v = (70, 30, 48, 34)[s % 4] + random.randint(-6, 6)
+            if not PERC:
+                step_n += 1
+                t0 += STEP * (1.08 if s % 2 == 0 else 0.92)
+                time.sleep(max(0, t0 - time.time()))
+                continue
             if not GMA or s % 2 == 0:
                 hit(HAT, 60 if step_n % st["hat_open"] else 64, v)
             tumbao = {4: (64, 80), 7: (52, 65), 12: (64, 85), 14: (52, 70), 15: (52, 55)} if GMA else {0: (57, 40), 2: (57, 30), 4: (64, 85), 6: (57, 45), 7: (52, 70), 8: (57, 38), 10: (57, 30), 11: (52, 60), 12: (64, 90), 14: (52, 75), 15: (52, 65)}
