@@ -210,78 +210,233 @@
 				pingPong="0" />
 		</sound>
 		<sound
-			presetName="100 Noise Lead"
+			presetName="Prophet 1 Lead"
 			presetFolder="SYNTHS"
 			defaultVelocity="64"
 			isArmedForRecording="0"
-			activeModFunction="1"
+			activeModFunction="0"
 			colour="0"
 			inputMidiChannel="12"
 			polyphonic="poly"
 			voicePriority="1"
 			mode="subtractive"
-			modFXType="none"
 			lpfMode="24dB"
 			hpfMode="HPLadder"
-			filterRoute="H2L"
-			maxVoices="8">
-			<osc1
-				type="square"
-				transpose="0"
-				cents="0"
-				retrigPhase="-1" />
-			<osc2
-				type="square"
-				transpose="0"
-				cents="0"
-				retrigPhase="-1" />
-			<lfo1 type="sine" syncLevel="0" syncType="0" />
-			<lfo2 type="sine" syncLevel="0" syncType="0" />
-			<lfo3 type="triangle" syncLevel="0" syncType="0" />
-			<lfo4 type="triangle" syncLevel="0" syncType="0" />
-			<unison num="1" detune="8" spread="0" />
-			<modKnobs>
-				<modKnob controlsParam="pan" />
-				<modKnob controlsParam="volumePostFX" />
-				<modKnob controlsParam="lpfResonance" />
-				<modKnob controlsParam="lpfFrequency" />
-				<modKnob controlsParam="env1Release" />
-				<modKnob controlsParam="env1Attack" />
-				<modKnob controlsParam="delayFeedback" />
-				<modKnob controlsParam="delayRate" />
-				<modKnob controlsParam="reverbAmount" />
-				<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
-				<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
-				<modKnob controlsParam="lfo1Rate" />
-				<modKnob controlsParam="portamento" />
-				<modKnob controlsParam="stutterRate" />
-				<modKnob controlsParam="bitcrushAmount" />
-				<modKnob controlsParam="sampleRateReduction" />
-			</modKnobs>
-			<midiOutput
-				channel="255"
-				noteForDrum="255" />
-			<delay
-				pingPong="1"
-				analog="0"
-				syncLevel="6"
-				syncType="0" />
-			<sidechain
-				attack="327244"
-				release="936"
-				syncLevel="6"
-				syncType="0" />
-			<audioCompressor
-				attack="83886080"
-				release="83886080"
-				thresh="0"
-				ratio="1073741824"
-				compHPF="0"
-				compBlend="2147483647" />
-			<stutter
-				quantized="1"
-				reverse="0"
-				pingPong="0" />
+			modFXType="none"
+			filterRoute="H2L">
+		<osc1
+			type="sample"
+			loopMode="2"
+			reversed="0"
+			timeStretchEnable="0"
+			timeStretchAmount="0">
+			<sampleRanges>
+				<sampleRange
+					rangeTopNote="39"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-036 C1.WAV"
+					transpose="24">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="2088" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="45"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-042 Gb1.WAV"
+					transpose="18">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="2277" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="51"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-048 C2.WAV"
+					transpose="12">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1949" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="57"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-054 Gb2.WAV"
+					transpose="6">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1920" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="63"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-060 C3.WAV">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1893" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="69"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-066 Gb3.WAV"
+					transpose="-6">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1985" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="75"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-072 C4.WAV"
+					transpose="-12">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1853" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="81"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-078 Gb4.WAV"
+					transpose="-18">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1904" />
+				</sampleRange>
+				<sampleRange
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-084 C5.WAV"
+					transpose="-24">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1872" />
+				</sampleRange>
+			</sampleRanges>
+		</osc1>
+		<osc2
+			type="sample"
+			loopMode="2"
+			reversed="0"
+			timeStretchEnable="0"
+			timeStretchAmount="0">
+			<sampleRanges>
+				<sampleRange
+					rangeTopNote="39"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-036 C1.WAV"
+					transpose="24">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="2088" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="45"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-042 Gb1.WAV"
+					transpose="18">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="2277" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="51"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-048 C2.WAV"
+					transpose="12">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1949" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="57"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-054 Gb2.WAV"
+					transpose="6">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1920" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="63"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-060 C3.WAV">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1893" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="69"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-066 Gb3.WAV"
+					transpose="-6">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1985" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="75"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-072 C4.WAV"
+					transpose="-12">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1853" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="81"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-078 Gb4.WAV"
+					transpose="-18">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1904" />
+				</sampleRange>
+				<sampleRange
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-084 C5.WAV"
+					transpose="-24">
+					<zone
+						startSamplePos="0"
+						endSamplePos="926099"
+						startLoopPos="1872" />
+				</sampleRange>
+			</sampleRanges>
+		</osc2>
+		<lfo1 type="triangle" syncType="0" syncLevel="0" />
+		<lfo2 type="triangle" />
+		<unison num="1" detune="8" spread="0" />
+		<delay
+			pingPong="1"
+			analog="0"
+			syncType="0"
+			syncLevel="7" />
+		<compressor
+			syncType="0"
+			syncLevel="6"
+			attack="327244"
+			release="936" />
+
+		<arpeggiator
+			mode="off"
+			numOctaves="2"
+			syncType="0"
+			syncLevel="7" />
+		<modKnobs>
+			<modKnob controlsParam="pan" />
+			<modKnob controlsParam="volumePostFX" />
+			<modKnob controlsParam="lpfResonance" />
+			<modKnob controlsParam="lpfFrequency" />
+			<modKnob controlsParam="env1Release" />
+			<modKnob controlsParam="env1Attack" />
+			<modKnob controlsParam="delayFeedback" />
+			<modKnob controlsParam="delayRate" />
+			<modKnob controlsParam="reverbAmount" />
+			<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+			<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+			<modKnob controlsParam="lfo1Rate" />
+			<modKnob controlsParam="portamento" />
+			<modKnob controlsParam="stutterRate" />
+			<modKnob controlsParam="bitcrushAmount" />
+			<modKnob controlsParam="sampleRateReduction" />
+		</modKnobs>
 		</sound>
 		<sound
 			presetName="139 Detuned Saw Pad"
@@ -2584,7 +2739,7 @@
 			inKeyMode="1"
 			yScroll="37"
 			yScrollKeyboard="50"
-			instrumentPresetName="100 Noise Lead"
+			instrumentPresetName="Prophet 1 Lead"
 			instrumentPresetFolder="SYNTHS"
 			isPlaying="1"
 			isSoloing="0"
@@ -2633,25 +2788,27 @@
 				lockedOctaveSpreadArray="00000000000000000000000000000000"
 				notePattern="0000010003030505060601070A010B00" />
 			<soundParams
-				portamento="0xBE000000"
+				arpeggiatorGate="0x00000000"
+				portamento="0x80000000"
 				compressorShape="0xDC28F5B2"
-				oscAVolume="0x80000000"
+				oscAVolume="0x7FFFFFFF"
 				oscAPulseWidth="0x00000000"
 				oscAWavetablePosition="0x00000000"
-				oscBVolume="0x80000000"
+				oscBVolume="0x7FFFFFFF"
 				oscBPulseWidth="0x00000000"
 				oscBWavetablePosition="0x00000000"
-				noiseVolume="0x7FFFFFFF"
-				volume="0xD0000000"
+				noiseVolume="0x80000000"
+				volume="0x4CCCCCA8"
 				pan="0x00000000"
+				waveFold="0x80000000"
 				lpfFrequency="0x7FFFFFFF"
-				lpfResonance="0xEC000000"
-				hpfFrequency="0x40000000"
+				lpfResonance="0x80000000"
+				lpfMorph="0x80000000"
+				hpfFrequency="0x80000000"
 				hpfResonance="0x80000000"
-				lfo1Rate="0xA8CCA679"
-				lfo2Rate="0xC7AE146E"
-				lfo3Rate="0x1999997E"
-				lfo4Rate="0x00000000"
+				hpfMorph="0x80000000"
+				lfo1Rate="0x1999997E"
+				lfo2Rate="0x00000000"
 				modulator1Amount="0x80000000"
 				modulator1Feedback="0x80000000"
 				modulator2Amount="0x80000000"
@@ -2660,80 +2817,38 @@
 				carrier2Feedback="0x80000000"
 				modFXRate="0x00000000"
 				modFXDepth="0x00000000"
-				delayRate="0xF4000000"
+				delayRate="0x00000000"
 				delayFeedback="0x80000000"
-				reverbAmount="0xD0000000"
+				reverbAmount="0x80000000"
 				arpeggiatorRate="0x00000000"
-				stutterRate="0x28000000"
-				sampleRateReduction="0xBE000000"
-				bitCrush="0x58000000"
+				stutterRate="0x00000000"
+				sampleRateReduction="0x80000000"
+				bitCrush="0x80000000"
 				modFXOffset="0x00000000"
-				modFXFeedback="0x00000000"
-				compressorThreshold="0x00000000"
-				arpeggiatorGate="0x00000000"
-				noteProbability="0x7FFFFFFF"
-				bassProbability="0x80000000"
-				swapProbability="0x80000000"
-				glideProbability="0x80000000"
-				reverseProbability="0x80000000"
-				chordProbability="0x80000000"
-				ratchetProbability="0x80000000"
-				ratchetAmount="0x80000000"
-				sequenceLength="0x80000000"
-				chordPolyphony="0x80000000"
-				rhythm="0x80000000"
-				spreadVelocity="0x80000000"
-				spreadGate="0x80000000"
-				spreadOctave="0x80000000"
-				lpfMorph="0x80000000"
-				hpfMorph="0x80000000"
-				waveFold="0x80000000">
+				modFXFeedback="0x00000000">
 				<envelope1
-					attack="0x20000000"
+					attack="0x80000000"
 					decay="0xE6666654"
 					sustain="0x7FFFFFFF"
-					release="0x30000000" />
+					release="0x80000000" />
 				<envelope2
 					attack="0xE6666654"
 					decay="0xE6666654"
 					sustain="0xFFFFFFE9"
 					release="0xE6666654" />
-				<envelope3
-					attack="0x00000000"
-					decay="0x00000000"
-					sustain="0x00000000"
-					release="0x00000000" />
-				<envelope4
-					attack="0x00000000"
-					decay="0x00000000"
-					sustain="0x00000000"
-					release="0x00000000" />
 				<patchCables>
 					<patchCable
 						source="velocity"
 						destination="volume"
-						polarity="bipolar"
 						amount="0x3FFFFFE8" />
 					<patchCable
 						source="aftertouch"
 						destination="volume"
-						polarity="unipolar"
 						amount="0x2A3D7094" />
-					<patchCable
-						source="lfo2"
-						destination="lpfFrequency"
-						polarity="bipolar"
-						amount="0x09805742" />
 					<patchCable
 						source="y"
 						destination="lpfFrequency"
-						polarity="bipolar"
 						amount="0x19999990" />
-					<patchCable
-						source="envelope2"
-						destination="oscBPhaseWidth"
-						polarity="bipolar"
-						amount="0xC0000018" />
 				</patchCables>
 				<equalizer
 					bass="0x00000000"
