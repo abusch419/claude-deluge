@@ -1,8 +1,9 @@
 import random, sys, threading, time, rtmidi
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 
-DRONE, TOMS, RIDE, HAT, BELL, BASS = 1, 2, 3, 4, 7, 10
-BPM = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+DRONE, TOMS, RIDE, HAT, BELL, BASS, SAW = 1, 2, 3, 4, 7, 10, 11
+DAFT = "daft" in sys.argv
+BPM = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 100
 STEP = 60 / BPM / 4
 VAMP = [(40, [64, 67, 71, 74]), (40, [64, 67, 71, 74]), (45, [61, 64, 67, 71]), (45, [61, 64, 67, 71])]
 BASSLINES = [
@@ -44,8 +45,15 @@ def run():
         if bar % 4 == 0:
             hit(DRONE, root + 12, 40, gate=STEP * 16 * 4 * 0.95)
         line = BASSLINES[st["line"]]
+        sweep = 0.5 - 0.5 * __import__("math").cos(2 * 3.14159 * (bar % 8 + 0.5) / 8)
         for s in range(16):
-            if s in line:
+            if DAFT:
+                if s % 2 == 0:
+                    iv = (0, 12, 0, 12, 0, 12, 10, 12)[s // 2] if bar % 4 != 3 else (0, 12, 7, 12, 10, 12, 7, 5)[s // 2]
+                    pump = 1.0 if s % 4 == 2 else 0.72
+                    hit(BASS, root + iv, (55 + 50 * sweep) * pump, gate=STEP * 1.6)
+                    hit(SAW, root + iv + 12, (25 + 45 * sweep) * pump, gate=STEP * 1.2)
+            elif s in line:
                 iv, v, g = line[s]
                 hit(BASS, root + iv, v * 0.82 + random.randint(-5, 5), gate=STEP * g * 2)
             v = (70, 30, 48, 34)[s % 4] + random.randint(-6, 6)
