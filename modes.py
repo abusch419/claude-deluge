@@ -14,6 +14,7 @@ MODES = {
 }
 busy = threading.Lock()
 current = [None]
+pending = [None]
 
 
 def dl(*a):
@@ -21,26 +22,33 @@ def dl(*a):
 
 
 def switch(note):
+    pending[0] = note
     if not busy.acquire(blocking=False):
         return
     try:
-        if current[0] == note:
-            return
-        name = MODES[note]
-        print(time.strftime("%T"), "mode", note - 59, name, flush=True)
-        if "view session" not in dl("state"):
-            dl("press", "SESSION_VIEW")
-        if "playing" in dl("state").splitlines()[2]:
-            dl("press", "PLAY")
-        r = dl("load", "SONGS/CLAUDE/%s.XML" % name)
-        if "loaded" not in r:
-            print("load failed", r.strip(), flush=True)
-            return
-        time.sleep(1.5)
-        dl("press", "PLAY")
-        current[0] = note
+        while pending[0] is not None:
+            note, pending[0] = pending[0], None
+            load(note)
     finally:
         busy.release()
+
+
+def load(note):
+    if current[0] == note:
+        return
+    name = MODES[note]
+    print(time.strftime("%T"), "mode", note - 59, name, flush=True)
+    if "view session" not in dl("state"):
+        dl("press", "SESSION_VIEW")
+    if "playing" in dl("state").splitlines()[2]:
+        dl("press", "PLAY")
+    r = dl("load", "SONGS/CLAUDE/%s.XML" % name)
+    if "loaded" not in r:
+        print("load failed", r.strip(), flush=True)
+        return
+    time.sleep(1.5)
+    dl("press", "PLAY")
+    current[0] = note
 
 
 def on_msg(e, _):
