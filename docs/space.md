@@ -9,3 +9,9 @@ Run: Ether 2 loaded, 68 BPM, then `python3 -u space.py` in the background. One s
 - SPD-SX (arrives on Deluge Port 1, ch 10): 60 bell cascade, 61 echo throw on everything (Deluge + kit, 5 s fall), 62 two-bar chord swell, 63 drop to drone/pulse for 2 bars, 64 high shimmer, 65 laser tom fall, 66 filter sweep, 67 pad layer on/off, 68 re-roll the layers.
 - Simmons: 38/43/45 play laser toms in key, 46 hat noise, cymbals ride sizzle + bloom.
 - Logic in headphones: ST1 (CH 0x40; stereo channels are 40-42, inputs 20-3F) sends pre-fader to Mix 5-6 at 0x58, set 2026-11-20. Silent when Logic is stopped.
+
+## Modes on the SPD-SX (2026-11-20, replaces space.py's random conductor: "too random and disorganized")
+- SPD-SX has 9 pads, notes 60-68 on ch 10 via Deluge Port 1 (mapped 2026-11-20). Its 2 knobs sent no MIDI.
+- `python3 -u modes.py` in the background: each pad loads a song and presses PLAY (stop, load, play: a short gap). Pads: 1 Ether, 2 Ether 2, 3 Brent Drone 4, 4 Raga Drone 6, 5 Psych Pop 2, 6 Psych Dream, 7 Latin Psych 1, 8 Psych Fury, 9 Psych Run 1 (stand-in for a Pink Floyd mode still to build).
+- Simmons = extension of the acoustic kit, no Mac reactions.
+- Alex never touches the Deluge: the Mac presses PLAY.
