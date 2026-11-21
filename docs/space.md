@@ -8,4 +8,4 @@ Run: Ether 2 loaded, 68 BPM, then `python3 -u space.py` in the background. One s
 - Bloom: overheads loud (full band > -58) or a Simmons cymbal pad: pad/ride/toms in, Deluge into QU-16 echo, saw chord, drone filter opens. Back to calm 3 s after it drops below -66.
 - SPD-SX (arrives on Deluge Port 1, ch 10): 60 bell cascade, 61 echo throw on everything (Deluge + kit, 5 s fall), 62 two-bar chord swell, 63 drop to drone/pulse for 2 bars, 64 high shimmer, 65 laser tom fall, 66 filter sweep, 67 pad layer on/off, 68 re-roll the layers.
 - Simmons: 38/43/45 play laser toms in key, 46 hat noise, cymbals ride sizzle + bloom.
-- Logic in headphones: ST1 (CH 0x30) sends pre-fader to Mix 5-6 at 0x58, set 2026-11-20. Silent when Logic is stopped.
+- Logic in headphones: ST1 (CH 0x40; stereo channels are 40-42, inputs 20-3F) sends pre-fader to Mix 5-6 at 0x58, set 2026-11-20. Silent when Logic is stopped.
