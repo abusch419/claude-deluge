@@ -210,7 +210,7 @@
 				pingPong="0" />
 		</sound>
 		<sound
-			presetName="Prophet 4 Flute"
+			presetName="Mt Saw^Square"
 			presetFolder="SYNTHS"
 			defaultVelocity="64"
 			isArmedForRecording="0"
@@ -220,10 +220,8 @@
 			polyphonic="poly"
 			voicePriority="1"
 			mode="subtractive"
-			lpfMode="24dB"
-			hpfMode="HPLadder"
-			modFXType="none"
-			filterRoute="H2L">
+			lpfMode="24dBDrive"
+			modFXType="flanger">
 		<osc1
 			type="sample"
 			loopMode="2"
@@ -232,109 +230,708 @@
 			timeStretchAmount="0">
 			<sampleRanges>
 				<sampleRange
-					rangeTopNote="39"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-036 C1.WAV"
+					rangeTopNote="4"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-3.wav"
+					transpose="57">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="432699"
+						endLoopPos="486575" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="7"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-6.wav"
+					transpose="54">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="215397"
+						endLoopPos="269319" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="10"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A-2.wav"
+					transpose="51">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="96163"
+						endLoopPos="150088" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="13"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C-1.wav"
+					transpose="48">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="57997"
+						endLoopPos="84702" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="16"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-15.wav"
+					transpose="45">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="63944"
+						endLoopPos="86419" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="19"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-18.wav"
+					transpose="42">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="68072"
+						endLoopPos="87003" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="22"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A-1.wav"
+					transpose="39">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="69807"
+						endLoopPos="85746" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="25"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C0.wav"
+					transpose="36">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="73592"
+						endLoopPos="87016" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="28"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-D#0.wav"
+					transpose="33">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="75669"
+						endLoopPos="86969" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="31"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-F#0.wav"
+					transpose="30">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="77170"
+						endLoopPos="86679" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="34"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A0.wav"
+					transpose="27">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="67724"
+						endLoopPos="75719" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="37"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C1.wav"
 					transpose="24">
 					<zone
 						startSamplePos="0"
-						endSamplePos="374849"
-						startLoopPos="1629" />
+						endSamplePos="882000"
+						startLoopPos="80518"
+						endLoopPos="87244" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="45"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-042 Gb1.WAV"
+					rangeTopNote="40"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-D#1.wav"
+					transpose="21">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="64639"
+						endLoopPos="70298" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="43"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-F#1.wav"
 					transpose="18">
 					<zone
 						startSamplePos="0"
-						endSamplePos="374849"
-						startLoopPos="1641" />
+						endSamplePos="882000"
+						startLoopPos="82440"
+						endLoopPos="87201" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="51"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-048 C2.WAV"
+					rangeTopNote="46"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A1.wav"
+					transpose="15">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="63460"
+						endLoopPos="67464" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="49"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C2.wav"
 					transpose="12">
 					<zone
 						startSamplePos="0"
-						endSamplePos="374849"
-						startLoopPos="1554" />
+						endSamplePos="882000"
+						startLoopPos="83844"
+						endLoopPos="87211" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="57"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-054 Gb2.WAV"
+					rangeTopNote="52"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-D#2.wav"
+					transpose="9">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="36378"
+						endLoopPos="39209" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="55"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-F#2.wav"
 					transpose="6">
 					<zone
 						startSamplePos="0"
-						endSamplePos="374849"
-						startLoopPos="1553" />
+						endSamplePos="882000"
+						startLoopPos="67148"
+						endLoopPos="69529" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="63"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-060 C3.WAV">
+					rangeTopNote="58"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A2.wav"
+					transpose="3">
 					<zone
 						startSamplePos="0"
-						endSamplePos="374849"
-						startLoopPos="1562" />
+						endSamplePos="882000"
+						startLoopPos="45455"
+						endLoopPos="47457" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="69"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-066 Gb3.WAV"
+					rangeTopNote="61"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C3.wav">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="84598"
+						endLoopPos="86282" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="64"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-D#3.wav"
+					transpose="-3">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="85763"
+						endLoopPos="87178" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="67"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-F#3.wav"
 					transpose="-6">
 					<zone
 						startSamplePos="0"
-						endSamplePos="374849"
-						startLoopPos="1563" />
+						endSamplePos="882000"
+						startLoopPos="42573"
+						endLoopPos="43763" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="75"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-072 C4.WAV"
+					rangeTopNote="70"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A3.wav"
+					transpose="-9">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000"
+						startLoopPos="86252"
+						endLoopPos="87252" />
+				</sampleRange>
+				<sampleRange
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C4.wav"
 					transpose="-12">
 					<zone
 						startSamplePos="0"
-						endSamplePos="374849"
-						startLoopPos="1582" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="81"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-078 Gb4.WAV"
-					transpose="-18">
-					<zone
-						startSamplePos="0"
-						endSamplePos="374849"
-						startLoopPos="1560" />
-				</sampleRange>
-				<sampleRange
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-084 C5.WAV"
-					transpose="-24">
-					<zone
-						startSamplePos="0"
-						endSamplePos="374849"
-						startLoopPos="1533" />
+						endSamplePos="882000"
+						startLoopPos="86473"
+						endLoopPos="87314" />
 				</sampleRange>
 			</sampleRanges>
 		</osc1>
 		<osc2
-			type="square"
-			transpose="0"
-			cents="0"
-			retrigPhase="-1" />
-		<lfo1 type="triangle" syncType="0" syncLevel="0" />
+			type="sample"
+			loopMode="0"
+			reversed="0"
+			timeStretchEnable="0"
+			timeStretchAmount="0">
+			<sampleRanges>
+				<sampleRange
+					rangeTopNote="4"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-3.wav"
+					transpose="57">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="7"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-6.wav"
+					transpose="54">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="10"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A-2.wav"
+					transpose="51">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="13"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C-1.wav"
+					transpose="48">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="16"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-15.wav"
+					transpose="45">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="19"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-18.wav"
+					transpose="42">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="22"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A-1.wav"
+					transpose="39">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="25"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C0.wav"
+					transpose="36">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="28"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-D#0.wav"
+					transpose="33">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="31"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-F#0.wav"
+					transpose="30">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="34"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A0.wav"
+					transpose="27">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="37"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C1.wav"
+					transpose="24">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="40"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-D#1.wav"
+					transpose="21">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="43"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-F#1.wav"
+					transpose="18">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="46"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A1.wav"
+					transpose="15">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="49"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C2.wav"
+					transpose="12">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="52"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-D#2.wav"
+					transpose="9">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="55"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-F#2.wav"
+					transpose="6">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="58"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A2.wav"
+					transpose="3">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="61"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C3.wav">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="64"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-D#3.wav"
+					transpose="-3">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="67"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-F#3.wav"
+					transpose="-6">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					rangeTopNote="70"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A3.wav"
+					transpose="-9">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+				<sampleRange
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C4.wav"
+					transpose="-12">
+					<zone
+						startSamplePos="0"
+						endSamplePos="882000" />
+				</sampleRange>
+			</sampleRanges>
+		</osc2>
+		<lfo1 type="triangle" syncLevel="0" />
 		<lfo2 type="triangle" />
-		<unison num="1" detune="8" spread="0" />
-		<delay
-			pingPong="1"
-			analog="0"
-			syncType="0"
-			syncLevel="7" />
+		<unison num="1" detune="8" />
 		<compressor
-			syncType="0"
 			syncLevel="6"
 			attack="327244"
 			release="936" />
+		<delay
+			pingPong="1"
+			analog="0"
+			syncLevel="7" />
+		<midiKnobs>
+			<midiKnob
+				channel="14"
+				ccNumber="0"
+				relative="0"
+				controlsParam="env1Attack" />
+			<midiKnob
+				channel="14"
+				ccNumber="1"
+				relative="1"
+				controlsParam="env1Decay" />
+			<midiKnob
+				channel="14"
+				ccNumber="2"
+				relative="0"
+				controlsParam="env1Sustain" />
+			<midiKnob
+				channel="14"
+				ccNumber="3"
+				relative="0"
+				controlsParam="env1Release" />
+			<midiKnob
+				channel="14"
+				ccNumber="4"
+				relative="0"
+				controlsParam="hpfFrequency" />
+			<midiKnob
+				channel="14"
+				ccNumber="5"
+				relative="0"
+				controlsParam="hpfResonance" />
+			<midiKnob
+				channel="14"
+				ccNumber="6"
+				relative="0"
+				controlsParam="lpfResonance" />
+			<midiKnob
+				channel="14"
+				ccNumber="8"
+				relative="0"
+				controlsParam="volumePostFX" />
+			<midiKnob
+				channel="14"
+				ccNumber="9"
+				relative="0"
+				controlsParam="volumePostReverbSend"
+				patchAmountFromSource="compressor" />
+			<midiKnob
+				channel="14"
+				ccNumber="11"
+				relative="0"
+				controlsParam="lfo1Rate" />
+			<midiKnob
+				channel="14"
+				ccNumber="12"
+				relative="0"
+				controlsParam="sampleRateReduction" />
+			<midiKnob
+				channel="14"
+				ccNumber="13"
+				relative="0"
+				controlsParam="reverbAmount" />
+			<midiKnob
+				channel="14"
+				ccNumber="14"
+				relative="0"
+				controlsParam="delayFeedback" />
+			<midiKnob
+				channel="14"
+				ccNumber="15"
+				relative="0"
+				controlsParam="delayRate" />
+			<midiKnob
+				channel="14"
+				ccNumber="16"
+				relative="0"
+				controlsParam="env2Attack" />
+			<midiKnob
+				channel="14"
+				ccNumber="17"
+				relative="0"
+				controlsParam="env2Decay" />
+			<midiKnob
+				channel="14"
+				ccNumber="18"
+				relative="0"
+				controlsParam="env2Sustain" />
+			<midiKnob
+				channel="14"
+				ccNumber="20"
+				relative="0"
+				controlsParam="portamento" />
+			<midiKnob
+				channel="14"
+				ccNumber="21"
+				relative="0"
+				controlsParam="oscAPitch" />
+			<midiKnob
+				channel="14"
+				ccNumber="21"
+				relative="0"
+				controlsParam="oscBPitch" />
+			<midiKnob
+				channel="14"
+				ccNumber="22"
+				relative="0"
+				controlsParam="noiseVolume" />
+			<midiKnob
+				channel="14"
+				ccNumber="23"
+				relative="0"
+				controlsParam="modFXFeedback" />
+			<midiKnob
+				channel="14"
+				ccNumber="31"
+				relative="0"
+				controlsParam="modFXRate" />
+			<midiKnob
+				channel="14"
+				ccNumber="23"
+				relative="0"
+				controlsParam="modFXDepth" />
+			<midiKnob
+				channel="14"
+				ccNumber="26"
+				relative="0"
+				controlsParam="arpRate" />
+			<midiKnob
+				channel="14"
+				ccNumber="27"
+				relative="0"
+				controlsParam="arpGate" />
+			<midiKnob
+				channel="14"
+				ccNumber="28"
+				relative="1"
+				controlsParam="compressorShape" />
+			<midiKnob
+				channel="14"
+				ccNumber="29"
+				relative="0"
+				controlsParam="lfo2Rate" />
+			<midiKnob
+				channel="14"
+				ccNumber="7"
+				relative="0"
+				controlsParam="lpfFrequency" />
+			<midiKnob
+				channel="14"
+				ccNumber="24"
+				relative="0"
+				controlsParam="sampleRateReduction" />
+			<midiKnob
+				channel="14"
+				ccNumber="24"
+				relative="0"
+				controlsParam="bitcrushAmount" />
+			<midiKnob
+				channel="14"
+				ccNumber="56"
+				relative="1"
+				controlsParam="oscAVolume" />
+			<midiKnob
+				channel="14"
+				ccNumber="57"
+				relative="0"
+				controlsParam="oscBVolume" />
+			<midiKnob
+				channel="14"
+				ccNumber="58"
+				relative="0"
+				controlsParam="oscBPitch" />
+			<midiKnob
+				channel="14"
+				ccNumber="19"
+				relative="0"
+				controlsParam="lpfFrequency"
+				patchAmountFromSource="envelope2" />
+			<midiKnob
+				channel="14"
+				ccNumber="63"
+				relative="0"
+				controlsParam="lpfFrequency"
+				patchAmountFromSource="lfo1" />
+			<midiKnob
+				channel="14"
+				ccNumber="71"
+				relative="0"
+				controlsParam="delayRate" />
+			<midiKnob
+				channel="14"
+				ccNumber="71"
+				relative="0"
+				controlsParam="pitch" />
+			<midiKnob
+				channel="14"
+				ccNumber="72"
+				relative="1"
+				controlsParam="pan" />
+			<midiKnob
+				channel="14"
+				ccNumber="59"
+				relative="0"
+				controlsParam="bass" />
+			<midiKnob
+				channel="14"
+				ccNumber="60"
+				relative="1"
+				controlsParam="treble" />
+			<midiKnob
+				channel="14"
+				ccNumber="61"
+				relative="0"
+				controlsParam="oscAPhaseWidth"
+				patchAmountFromSource="random" />
+			<midiKnob
+				channel="14"
+				ccNumber="68"
+				relative="0"
+				controlsParam="sampleRateReduction" />
+			<midiKnob
+				channel="14"
+				ccNumber="68"
+				relative="0"
+				controlsParam="bitcrushAmount" />
+			<midiKnob
+				channel="14"
+				ccNumber="68"
+				relative="0"
+				controlsParam="modFXFeedback" />
+			<midiKnob
+				channel="1"
+				ccNumber="50"
+				relative="0"
+				controlsParam="pitch"
+				patchAmountFromSource="lfo2" />
+			<midiKnob
+				channel="14"
+				ccNumber="62"
+				relative="0"
+				controlsParam="lfo2Rate"
+				patchAmountFromSource="note" />
+			<midiKnob
+				channel="2"
+				ccNumber="1"
+				relative="0"
+				controlsParam="pitch"
+				patchAmountFromSource="lfo1" />
+		</midiKnobs>
 
 		<arpeggiator
 			mode="off"
 			numOctaves="2"
-			syncType="0"
 			syncLevel="7" />
 		<modKnobs>
 			<modKnob controlsParam="pan" />
@@ -349,10 +946,10 @@
 			<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
 			<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
 			<modKnob controlsParam="lfo1Rate" />
-			<modKnob controlsParam="portamento" />
+			<modKnob controlsParam="env2Attack" />
 			<modKnob controlsParam="stutterRate" />
-			<modKnob controlsParam="bitcrushAmount" />
-			<modKnob controlsParam="sampleRateReduction" />
+			<modKnob controlsParam="env2Sustain" />
+			<modKnob controlsParam="env2Decay" />
 		</modKnobs>
 		</sound>
 		<sound
@@ -2656,7 +3253,7 @@
 			inKeyMode="1"
 			yScroll="37"
 			yScrollKeyboard="50"
-			instrumentPresetName="Prophet 4 Flute"
+			instrumentPresetName="Mt Saw^Square"
 			instrumentPresetFolder="SYNTHS"
 			isPlaying="1"
 			isSoloing="0"
@@ -2705,67 +3302,62 @@
 				lockedOctaveSpreadArray="00000000000000000000000000000000"
 				notePattern="0000010003030505060601070A010B00" />
 			<soundParams
-				arpeggiatorGate="0x00000000"
+				arpeggiatorGate="0xFC000000"
 				portamento="0x80000000"
 				compressorShape="0xDC28F5B2"
-				oscAVolume="0x7FFFFFFF"
+				oscAVolume="0x1999997E"
 				oscAPulseWidth="0x00000000"
-				oscAWavetablePosition="0x00000000"
-				oscBVolume="0x80000000"
+				oscBVolume="0x00000000"
 				oscBPulseWidth="0x00000000"
-				oscBWavetablePosition="0x00000000"
 				noiseVolume="0x80000000"
-				volume="0x4CCCCCA8"
+				volume="0x428F5C06"
 				pan="0x00000000"
-				waveFold="0x80000000"
 				lpfFrequency="0x7FFFFFFF"
 				lpfResonance="0x80000000"
-				lpfMorph="0x80000000"
 				hpfFrequency="0x80000000"
 				hpfResonance="0x80000000"
-				hpfMorph="0x80000000"
-				lfo1Rate="0x1999997E"
-				lfo2Rate="0x00000000"
+				lfo1Rate="0x1EB851CF"
+				lfo2Rate="0x2A000000"
 				modulator1Amount="0x80000000"
 				modulator1Feedback="0x80000000"
 				modulator2Amount="0x80000000"
 				modulator2Feedback="0x80000000"
 				carrier1Feedback="0x80000000"
 				carrier2Feedback="0x80000000"
-				modFXRate="0x00000000"
-				modFXDepth="0x00000000"
+				modFXRate="0xC0000000"
+				modFXDepth="0x80000000"
 				delayRate="0x00000000"
 				delayFeedback="0x80000000"
-				reverbAmount="0x80000000"
-				arpeggiatorRate="0x00000000"
+				reverbAmount="0xC0000000"
+				arpeggiatorRate="0x0C000000"
 				stutterRate="0x00000000"
 				sampleRateReduction="0x80000000"
 				bitCrush="0x80000000"
 				modFXOffset="0x00000000"
-				modFXFeedback="0x00000000">
+				modFXFeedback="0x80000000">
 				<envelope1
-					attack="0x80000000"
+					attack="0x851EB851"
 					decay="0xE6666654"
 					sustain="0x7FFFFFFF"
-					release="0x80000000" />
+					release="0x86000000" />
 				<envelope2
-					attack="0xE6666654"
-					decay="0xE6666654"
-					sustain="0xFFFFFFE9"
-					release="0xE6666654" />
+					attack="0x0A3D708B"
+					decay="0xB333332A"
+					sustain="0x1EB851CF"
+					release="0x80000000" />
 				<patchCables>
 					<patchCable
 						source="velocity"
 						destination="volume"
 						amount="0x3FFFFFE8" />
 					<patchCable
-						source="aftertouch"
-						destination="volume"
-						amount="0x2A3D7094" />
+						source="lfo1"
+						destination="oscAPhaseWidth"
+						amount="0x0147AE14" />
 					<patchCable
-						source="y"
-						destination="lpfFrequency"
-						amount="0x19999990" />
+						source="random"
+						destination="pitch"
+						amount="0x0147AE14" />
 				</patchCables>
 				<equalizer
 					bass="0x00000000"
