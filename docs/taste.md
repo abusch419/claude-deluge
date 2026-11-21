@@ -57,3 +57,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-11-20 NEVER: '100 Noise Lead' as a lead: it sounds like static/feedback ('This static feedback is pissing me off'). For a Floyd-style lead use a clean tone, and test it alone before the band.
 - 2026-11-20 LIKED: percussion that changes generatively section to section (groove.py re-rolls every 16 bars): 'Keep doing that. Do it generatively.'
 - 2026-11-20 NEVER (as is): lead_react.py Prophet 1 Lead answering tom fills with slow canned E-dorian phrases + big reverb: 'ngl the lead sucks ass'. The fill trigger worked (9 answers in 4 min); the melody/sound is what failed.
+- 2026-11-20 NEVER: Prophet 4 Flute low-octave lead ('sucks'); Prophet 1 Lead with long release + big reverb ('weirdly reverby like it's in a tube and droning'). Deluge preset leads keep failing for the Shine On lead: next try a real synth (Moog One / Grandmother) played by hand or MIDI.

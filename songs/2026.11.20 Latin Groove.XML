@@ -210,7 +210,7 @@
 				pingPong="0" />
 		</sound>
 		<sound
-			presetName="Prophet 1 Lead"
+			presetName="Prophet 4 Flute"
 			presetFolder="SYNTHS"
 			defaultVelocity="64"
 			isArmedForRecording="0"
@@ -233,173 +233,90 @@
 			<sampleRanges>
 				<sampleRange
 					rangeTopNote="39"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-036 C1.WAV"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-036 C1.WAV"
 					transpose="24">
 					<zone
 						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="2088" />
+						endSamplePos="374849"
+						startLoopPos="1629" />
 				</sampleRange>
 				<sampleRange
 					rangeTopNote="45"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-042 Gb1.WAV"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-042 Gb1.WAV"
 					transpose="18">
 					<zone
 						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="2277" />
+						endSamplePos="374849"
+						startLoopPos="1641" />
 				</sampleRange>
 				<sampleRange
 					rangeTopNote="51"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-048 C2.WAV"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-048 C2.WAV"
 					transpose="12">
 					<zone
 						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1949" />
+						endSamplePos="374849"
+						startLoopPos="1554" />
 				</sampleRange>
 				<sampleRange
 					rangeTopNote="57"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-054 Gb2.WAV"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-054 Gb2.WAV"
 					transpose="6">
 					<zone
 						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1920" />
+						endSamplePos="374849"
+						startLoopPos="1553" />
 				</sampleRange>
 				<sampleRange
 					rangeTopNote="63"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-060 C3.WAV">
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-060 C3.WAV">
 					<zone
 						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1893" />
+						endSamplePos="374849"
+						startLoopPos="1562" />
 				</sampleRange>
 				<sampleRange
 					rangeTopNote="69"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-066 Gb3.WAV"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-066 Gb3.WAV"
 					transpose="-6">
 					<zone
 						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1985" />
+						endSamplePos="374849"
+						startLoopPos="1563" />
 				</sampleRange>
 				<sampleRange
 					rangeTopNote="75"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-072 C4.WAV"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-072 C4.WAV"
 					transpose="-12">
 					<zone
 						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1853" />
+						endSamplePos="374849"
+						startLoopPos="1582" />
 				</sampleRange>
 				<sampleRange
 					rangeTopNote="81"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-078 Gb4.WAV"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-078 Gb4.WAV"
 					transpose="-18">
 					<zone
 						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1904" />
+						endSamplePos="374849"
+						startLoopPos="1560" />
 				</sampleRange>
 				<sampleRange
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-084 C5.WAV"
+					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/514/514-084 C5.WAV"
 					transpose="-24">
 					<zone
 						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1872" />
+						endSamplePos="374849"
+						startLoopPos="1533" />
 				</sampleRange>
 			</sampleRanges>
 		</osc1>
 		<osc2
-			type="sample"
-			loopMode="2"
-			reversed="0"
-			timeStretchEnable="0"
-			timeStretchAmount="0">
-			<sampleRanges>
-				<sampleRange
-					rangeTopNote="39"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-036 C1.WAV"
-					transpose="24">
-					<zone
-						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="2088" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="45"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-042 Gb1.WAV"
-					transpose="18">
-					<zone
-						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="2277" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="51"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-048 C2.WAV"
-					transpose="12">
-					<zone
-						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1949" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="57"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-054 Gb2.WAV"
-					transpose="6">
-					<zone
-						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1920" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="63"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-060 C3.WAV">
-					<zone
-						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1893" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="69"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-066 Gb3.WAV"
-					transpose="-6">
-					<zone
-						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1985" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="75"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-072 C4.WAV"
-					transpose="-12">
-					<zone
-						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1853" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="81"
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-078 Gb4.WAV"
-					transpose="-18">
-					<zone
-						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1904" />
-				</sampleRange>
-				<sampleRange
-					fileName="SAMPLES/MULTISAMPLE/PROPHET 5/511/511-084 C5.WAV"
-					transpose="-24">
-					<zone
-						startSamplePos="0"
-						endSamplePos="926099"
-						startLoopPos="1872" />
-				</sampleRange>
-			</sampleRanges>
-		</osc2>
+			type="square"
+			transpose="0"
+			cents="0"
+			retrigPhase="-1" />
 		<lfo1 type="triangle" syncType="0" syncLevel="0" />
 		<lfo2 type="triangle" />
 		<unison num="1" detune="8" spread="0" />
@@ -2739,7 +2656,7 @@
 			inKeyMode="1"
 			yScroll="37"
 			yScrollKeyboard="50"
-			instrumentPresetName="Prophet 1 Lead"
+			instrumentPresetName="Prophet 4 Flute"
 			instrumentPresetFolder="SYNTHS"
 			isPlaying="1"
 			isSoloing="0"
@@ -2794,7 +2711,7 @@
 				oscAVolume="0x7FFFFFFF"
 				oscAPulseWidth="0x00000000"
 				oscAWavetablePosition="0x00000000"
-				oscBVolume="0x7FFFFFFF"
+				oscBVolume="0x80000000"
 				oscBPulseWidth="0x00000000"
 				oscBWavetablePosition="0x00000000"
 				noiseVolume="0x80000000"
@@ -2819,7 +2736,7 @@
 				modFXDepth="0x00000000"
 				delayRate="0x00000000"
 				delayFeedback="0x80000000"
-				reverbAmount="0x30000000"
+				reverbAmount="0x80000000"
 				arpeggiatorRate="0x00000000"
 				stutterRate="0x00000000"
 				sampleRateReduction="0x80000000"
