@@ -19,6 +19,7 @@ BASSLINES = [
 o = rtmidi.MidiOut()
 o.open_port(o.get_ports().index("Deluge Port 1"))
 held = set()
+listeners = []
 
 
 def hit(ch, n, v, gate=0.0):
@@ -36,8 +37,74 @@ def roll():
             "hat_open": random.choice([7, 11]), "stab": random.random() < 0.7}
 
 
+LEAD = "lead" in sys.argv
+LEAD_CH = 12
+LEAD_NOTES = [64, 66, 67, 69, 71, 74, 76]
+LEAD_PHRASES = [[(4, 8), (3, 4), (4, 20)], [(2, 6), (3, 2), (4, 8), (2, 16)], [(6, 12), (5, 4), (4, 16)],
+                [(0, 8), (2, 8), (3, 4), (4, 12)], [(4, 4), (5, 4), (6, 8), (4, 16)]]
+drums = {"hits": [], "toms": [], "fill": False}
+
+
+def drum_in(e, _):
+    m = e[0]
+    if len(m) != 3 or m[0] != 0x99 or not m[2]:
+        return
+    now = time.time()
+    drums["hits"].append(now)
+    if m[1] in (43, 45, 47, 48, 50):
+        drums["toms"] = [t for t in drums["toms"] if now - t < 1.5] + [now]
+        if len(drums["toms"]) >= 4:
+            drums["toms"] = []
+            drums["fill"] = True
+
+
+def busy():
+    now = time.time()
+    drums["hits"] = [t for t in drums["hits"] if now - t < 6]
+    return len(drums["hits"]) / 6 > 4.5
+
+
+def lead_on(section):
+    return section in (1, 3, 5) or section >= 6
+
+
+def lead_phrase(start_steps):
+    p = random.choice(LEAD_PHRASES)
+    shift = random.choice([0, 0, -1, 1])
+    v = 60 if busy() else 45
+    prev = None
+    for idx, steps in p:
+        n = LEAD_NOTES[max(0, min(len(LEAD_NOTES) - 1, idx + shift))]
+        o.send_message([0x90 + LEAD_CH, n, v])
+        o.send_message([0x90 + LEAD_CH, n - 12, int(v * 0.85)])
+        if prev:
+            o.send_message([0x80 + LEAD_CH, prev, 0])
+            o.send_message([0x80 + LEAD_CH, prev - 12, 0])
+        time.sleep(steps * STEP)
+        prev = n
+    o.send_message([0x80 + LEAD_CH, prev, 0])
+    o.send_message([0x80 + LEAD_CH, prev - 12, 0])
+
+
+def flourish():
+    import snare_throw as qu
+    threading.Thread(target=qu.throw, kwargs=dict(top=118, hold=1.0, fall=8, chans=qu.DELUGE), daemon=True).start()
+    for n in (64, 67, 69, 71):
+        o.send_message([0x90 + LEAD_CH, n, 55])
+        time.sleep(STEP)
+        o.send_message([0x80 + LEAD_CH, n, 0])
+
+
 def run():
     t0 = time.time()
+    start_bar = next((int(a[4:]) for a in sys.argv if a.startswith("bar=")), 0)
+    if LEAD:
+        for name in ("Deluge Port 1", "Simmons SD350"):
+            mi = rtmidi.MidiIn()
+            if name in mi.get_ports():
+                mi.open_port(mi.get_ports().index(name))
+                mi.set_callback(drum_in)
+                listeners.append(mi)
     st = roll()
     step_n = 0
     bar = next((int(a[4:]) for a in sys.argv if a.startswith("bar=")), 0)
@@ -45,6 +112,16 @@ def run():
         if bar % 16 == 0 and bar:
             st = roll()
             print(time.strftime("%T"), "bar", bar, "new variation", st["line"], st["tom_len"], flush=True)
+        if LEAD:
+            section = (bar - start_bar) // 16
+            if bar % 16 == 0:
+                print(time.strftime("%T"), "section", section, "lead", lead_on(section), flush=True)
+            if lead_on(section) and (bar - start_bar) % 4 == 0:
+                threading.Thread(target=lead_phrase, args=(0,), daemon=True).start()
+            if drums["fill"]:
+                drums["fill"] = False
+                print(time.strftime("%T"), "fill: flourish", flush=True)
+                threading.Thread(target=flourish, daemon=True).start()
         root, chord = VAMP[bar % 4]
         if bar % 4 == 0 and not GMA:
             hit(DRONE, root + 12, 40, gate=STEP * 16 * 4 * 0.95)
