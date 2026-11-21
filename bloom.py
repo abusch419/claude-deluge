@@ -3,11 +3,17 @@ import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(Sy
 
 SAW, DRONE = 11, 1
 CHORD = [42, 49, 54, 61, 66]
-RATE, WIN = 8000, 400
-UP_DB, DOWN_DB, HOLD = -68, -76, 1.5
+RATE, WIN = 24000, 1200
+UP_DB, DOWN_DB, HOLD = -58, -62, 1.5
+SIMMONS_CYMBALS = {49, 51, 52, 55, 57, 59}
 
 o = rtmidi.MidiOut()
 o.open_port(o.get_ports().index("Deluge Port 1"))
+sim = rtmidi.MidiIn()
+sim_hit = [0]
+if "Simmons SD350" in sim.get_ports():
+    sim.open_port(sim.get_ports().index("Simmons SD350"))
+    sim.set_callback(lambda e, _: e[0][0] & 0xF0 == 0x90 and e[0][2] and e[0][1] in SIMMONS_CYMBALS and sim_hit.__setitem__(0, time.time()))
 
 
 def cc(ch, n, v):
@@ -31,7 +37,7 @@ def main():
             rms = math.sqrt(sum(s * s for s in buf) / len(buf)) or 1
             db = 20 * math.log10(rms / 32768)
             level = max(db, level * 0.97 + db * 0.03)
-            loud = level > UP_DB
+            loud = level > UP_DB or time.time() - sim_hit[0] < 0.1
             if loud:
                 last_loud = time.time()
             if loud and not state:

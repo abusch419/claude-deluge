@@ -9,9 +9,9 @@ Alex's ask: "a heavily blooming thing ... when i hit the cymbals it should rock 
 
 ## How it works
 - Listens to the overhead mics (QU-16 ch 3+4 = USB input c2+c3 on avfoundation device ":5"), high-passed at 6 kHz so only cymbal/hat energy counts. Fast attack, slow fall.
-- Above UP_DB (-68): BLOOM = Detuned Saw Pad (MIDI ch byte 11) holds F# C# F# C# F# and the DRONE PAD filter (ch byte 1, CC74) opens to 120.
-- Below DOWN_DB (-76) and 1.5 s since the last loud bit: calm = notes off, filter back to 60.
-- Levels measured 2026-11-20: silence about -90, hi-hat groove -74 to -86 in that band, whole kit -40 to -48 full band. Crash level still to measure from the take below.
+- Above UP_DB (-58), or a Simmons crash/ride pad (notes 49/51/52/55/57/59): BLOOM = Detuned Saw Pad (MIDI ch byte 11) holds F# C# F# C# F# and the DRONE PAD filter (ch byte 1, CC74) opens to 120.
+- Below DOWN_DB (-62) and 1.5 s since the last loud bit: calm = notes off, filter back to 60.
+- Levels measured 2026-11-20: silence about -90, hi-hat groove -74 to -86 in that band, whole kit -40 to -48 full band. Capture at 24 kHz or more: at 8 kHz the 6 kHz high-pass leaves nothing and the bloom never fires (bug found 2026-11-20). From the take (smoothed, per second): crash sections -51 to -60, hi-hat sections -59 to -67.
 
 ## Song: Ether / Ether 2
 - `tools/build_ether.py <Brent Drone 4.XML> <out> [a|fs]`. Alex's Generative1 recipe: odd loop lengths (pulse 4 bars, pad 12, drone 13, bells 5, hat 7 beats, ride 11, toms 13) and dice on bells/hat/ride/toms.
@@ -22,3 +22,8 @@ Alex's ask: "a heavily blooming thing ... when i hit the cymbals it should rock 
 - Simmons SD350 shows on the Mac as MIDI input "Simmons SD350" once powered (USB). First two 30-60 s listens got no notes while he wasn't playing; see the take.
 - Roland SPD-SX has no USB MIDI to the Mac; it reaches the Mac (if at all) through the Deluge DIN thru.
 - Take 2026-11-20: scratchpad take.wav (all 24 mixer channels) + midi_take.txt, Alex playing crash, hi-hat, Simmons, Roland in that order.
+
+## What each drum sends (take 2026-11-20)
+- Simmons SD350 (USB, MIDI ch 10): 38 snare, 43/45 toms, 46 open hat, 49 crash, 51 ride.
+- Deluge Port 1 (DIN thru from the trigger box, ch 10): 35 kick, 38 snare, 40, 43/45/48 toms, and 60-68 = Roland SPD-SX pads. So the SPD-SX does reach the Mac.
+- Order he played: crash ~18-47 s, hats ~48-70 s, Simmons ~78-89 s, Roland ~89-107 s.
