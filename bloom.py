@@ -4,7 +4,7 @@ import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(Sy
 SAW, DRONE = 11, 1
 CHORD = [42, 49, 54, 61, 66]
 RATE, WIN = 24000, 1200
-UP_DB, DOWN_DB, HOLD = -58, -62, 1.5
+UP_DB, DOWN_DB, HOLD = -57, -62, 4
 SIMMONS_CYMBALS = {49, 51, 52, 55, 57, 59}
 
 o = rtmidi.MidiOut()
