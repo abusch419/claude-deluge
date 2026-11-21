@@ -30,3 +30,4 @@ Alex: BMSR + Tobacco + Phish + trance, something to play for 30 minutes that sta
 - The Mac plays every part live at 118 BPM in D dorian: dawn 3 min, groove 4, build 4, breakdown 2, peak 4, type II (+2 semitones, gritty toms) 4, space (half time) 3, peak 2 4, comedown 2. About 29 min. Changes on 8-bar phrases.
 - Big playing (more than 3.5 drum hits a second over 8 s) in build/breakdown moves on early.
 - Channel bytes in that song all sound (tested 2026-11-20). Peak section measured -8 dBFS on the Deluge: no clipping.
+- Logic MIDI inputs (Settings > MIDI > Inputs): Deluge Ports 1-3 unchecked 2026-11-20, so notes the Deluge echoes to USB (e.g. Grandmother bass on ch 14) stop playing Logic's Simmons kit. Simmons SD350 stays on.
