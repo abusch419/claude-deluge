@@ -5,7 +5,7 @@ import snare_throw as qu
 COOL = 4.0
 last = {"snare": 0.0, "crash": 0.0, "fill": 0.0}
 toms = []
-deluge_db = [0x4E]
+deluge_db = [0x42]
 
 
 def throw(kind, **kw):
@@ -47,14 +47,14 @@ def energy():
             level = level * 0.995 + db * 0.005
             cur = deluge_db[0]
             target = cur
-            if level > -58 and cur != 0x58:
-                target = 0x58
-            elif level < -62 and cur == 0x58:
-                target = 0x4E
-            elif level < -70 and cur == 0x4E:
-                target = 0x44
-            elif level > -66 and cur == 0x44:
-                target = 0x4E
+            if level > -58 and cur != 0x4C:
+                target = 0x4C
+            elif level < -62 and cur == 0x4C:
+                target = 0x42
+            elif level < -70 and cur == 0x42:
+                target = 0x38
+            elif level > -66 and cur == 0x38:
+                target = 0x42
             if target != cur:
                 deluge_db[0] = target
                 print(time.strftime("%T"), "deluge level", hex(target), "%.0f dB" % level, flush=True)
@@ -63,10 +63,10 @@ def energy():
     finally:
         ff.terminate()
         for c in (0x26, 0x27):
-            qu.send(0x4E, (c, 0x20, 0x04))
+            qu.send(0x42, (c, 0x20, 0x04))
 
 
-TABLE = [(100, 0x44 * 128 + 0x31), (200, 0x4E * 128 + 0x22), (400, 0x64 * 128 + 0x05), (800, 0x73 * 128 + 0x70), (1360, 16383)]
+TABLE = [(100, 0x38 * 128 + 0x31), (200, 0x42 * 128 + 0x22), (400, 0x64 * 128 + 0x05), (800, 0x73 * 128 + 0x70), (1360, 16383)]
 
 
 def delay_value(ms):
@@ -100,7 +100,7 @@ def tempo_sync():
         time.sleep(2)
 
 
-assert delay_value(100) == (0x44, 0x31) and delay_value(400) == (0x64, 0x05) and delay_value(800) == (0x73, 0x70)
+assert delay_value(100) == (0x38, 0x31) and delay_value(400) == (0x64, 0x05) and delay_value(800) == (0x73, 0x70)
 ins = []
 for name, cb in (("Deluge Port 1", on_triggers), ("Simmons SD350", on_simmons)):
     i = rtmidi.MidiIn()
