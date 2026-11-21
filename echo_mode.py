@@ -1,4 +1,4 @@
-import array, math, subprocess, threading, time, rtmidi
+import array, math, re, subprocess, sys, threading, time, rtmidi
 import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(SystemExit))
 import snare_throw as qu
 
@@ -66,6 +66,41 @@ def energy():
             qu.send(0x62, (c, 0x20, 0x04))
 
 
+TABLE = [(100, 0x44 * 128 + 0x31), (200, 0x54 * 128 + 0x22), (400, 0x64 * 128 + 0x05), (800, 0x73 * 128 + 0x70), (1360, 16383)]
+
+
+def delay_value(ms):
+    ms = max(100, min(1360, ms))
+    for (a, va), (b, vb) in zip(TABLE, TABLE[1:]):
+        if ms <= b:
+            f = math.log2(ms / a) / math.log2(b / a)
+            v = round(va + f * (vb - va))
+            return v >> 7, v & 0x7F
+
+
+def set_delay(bpm):
+    beat = 60000 / bpm
+    for vx, ms in ((0x05, beat * 0.75), (0x07, beat)):
+        while ms > 1360:
+            ms /= 2
+        msb, lsb = delay_value(ms)
+        qu.nrpn(0x01, 0x48, msb, vx)
+        qu.nrpn(0x01, 0x49, lsb, vx)
+    print(time.strftime("%T"), "echo synced to %d bpm" % bpm, flush=True)
+
+
+def tempo_sync():
+    bpm = None
+    while True:
+        st = subprocess.run([sys.executable, "deluge.py", "state"], capture_output=True, text=True).stdout
+        m = re.search(r"(\d+) bpm", st)
+        if m and int(m.group(1)) != bpm:
+            bpm = int(m.group(1))
+            set_delay(bpm)
+        time.sleep(2)
+
+
+assert delay_value(100) == (0x44, 0x31) and delay_value(400) == (0x64, 0x05) and delay_value(800) == (0x73, 0x70)
 ins = []
 for name, cb in (("Deluge Port 1", on_triggers), ("Simmons SD350", on_simmons)):
     i = rtmidi.MidiIn()
@@ -73,5 +108,6 @@ for name, cb in (("Deluge Port 1", on_triggers), ("Simmons SD350", on_simmons)):
         i.open_port(i.get_ports().index(name))
         i.set_callback(cb)
         ins.append(i)
-print("react on", flush=True)
+threading.Thread(target=tempo_sync, daemon=True).start()
+print("echo mode on", flush=True)
 energy()

@@ -23,3 +23,4 @@ Works the same in every mode because it only moves QU-16 sends. Run alongside mo
 - Simmons cymbal = 5 s echo tail on the Deluge.
 - Overhead loudness (slow average) with hysteresis: >-58 up to +4 dB (0x6C), back to 0 dB below -62; <-70 down to 0x58, back up above -66. (First run flapped 13 times at a single -66 line.)
 - SPD-SX pads now: 1 Steady Drone 1 (Brent Drone 4 has no notes: silent without drone.py), 2 Raga Drone 6, 3 Psych Pop 2, 4 Psych Dream, 5 Latin Psych 1, 6 Psych Fury, 7 Psych Run 1, 8 Dub Machine Play 6; 9 unused. Ether 1/2 off the pads until Alex says they're ready.
+- Echo follows the tempo: every 2 s it reads the Deluge BPM and sets FX2 delay (CH 01, IDs 48/49) to dotted 8th left (VX 05) and quarter right (VX 07), using the manual's ms table. Alex: echo mode is only cool if the delay matches the tempo. Not yet confirmed by ear.
