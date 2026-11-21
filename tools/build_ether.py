@@ -5,9 +5,13 @@ from build_black_moth import tempo
 
 S16, BEAT, BAR = 384, 1536, 6144
 BPM = 72
-CHORDS = [[57, 61, 64, 71], [54, 57, 61, 64], [50, 57, 62, 66], [55, 59, 62, 66]]
-ROOTS = [45, 42, 38, 43]
-BELLS = [69, 71, 73, 74, 76, 78, 79, 81]
+KEYS = {
+    "a": (9, [0, 2, 4, 5, 7, 9, 10], [[57, 61, 64, 71], [54, 57, 61, 64], [50, 57, 62, 66], [55, 59, 62, 66]],
+          [45, 42, 38, 43], [69, 71, 73, 74, 76, 78, 79, 81]),
+    "fs": (6, [0, 2, 3, 5, 7, 9, 10], [[54, 57, 61, 68], [59, 63, 66, 68], [52, 56, 59, 63], [49, 52, 56, 61]],
+           [42, 47, 40, 49], [66, 68, 69, 71, 73, 75, 76, 78]),
+}
+ROOT, MODE, CHORDS, ROOTS, BELLS = KEYS["a"]
 
 
 def data(notes, limit):
@@ -38,7 +42,7 @@ def parts(rnd):
     for i, ch in enumerate(CHORDS):
         for n in ch:
             add(pad, n, i * 3 * BAR + BEAT, 3 * BAR - 2 * BEAT, 50)
-    add(drone, 45, 0, 13 * BAR - S16, 60)
+    add(drone, ROOTS[0], 0, 13 * BAR - S16, 60)
     pos = 0
     while pos < 5 * BAR:
         add(bells, rnd.choice(BELLS), pos, 2 * S16, rnd.randint(35, 60), rnd.choice([6, 8, 10, 12]))
@@ -48,7 +52,7 @@ def parts(rnd):
     for s in range(0, 11 * 4, 3):
         add(ride, 57, s * S16, 2 * S16, 40, 7)
     for s in (6, 22, 38):
-        add(toms, rnd.choice([50, 55, 57]), s * S16, 2 * S16, 55, 5)
+        add(toms, rnd.choice([n for n in (50, 55, 57, 52, 54) if (n - ROOT) % 12 in MODE][:3]), s * S16, 2 * S16, 55, 5)
     return {"054 Ghostly Sines": ("PULSE", pulse, 4 * BAR),
             "119 Stars Of The Bin Pad": ("PAD", pad, 12 * BAR),
             "DRONE PAD": ("DRONE", drone, 13 * BAR),
@@ -60,6 +64,8 @@ def parts(rnd):
 
 def build(src, out, seed=7):
     x = open(src, encoding="utf-8").read()
+    x = re.sub(r'rootNote="\d+"', 'rootNote="%d"' % ROOT, x, count=1)
+    x = re.sub(r"<modeNotes>.*?</modeNotes>", "<modeNotes>" + "".join("\n\t\t<modeNote>%d</modeNote>" % m for m in MODE) + "\n\t</modeNotes>", x, count=1, flags=re.S)
     x = re.sub(r'yScrollSongView="-?\d+"', 'yScrollSongView="0"', x)
     t, f = tempo(BPM)
     x = re.sub(r'timePerTimerTick="\d+"', 'timePerTimerTick="%d"' % t, x, count=1)
@@ -79,6 +85,8 @@ def build(src, out, seed=7):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 3:
+        ROOT, MODE, CHORDS, ROOTS, BELLS = KEYS[sys.argv[3]]
     x = build(sys.argv[1], sys.argv[2])
     assert x.count("<noteRows>") == 7
     mode = {int(m) for m in re.findall(r"<modeNote>(\d+)</modeNote>", x)}
