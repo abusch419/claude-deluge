@@ -210,7 +210,7 @@
 				pingPong="0" />
 		</sound>
 		<sound
-			presetName="Mt Saw^Square"
+			presetName="Mt Wahm!"
 			presetFolder="SYNTHS"
 			defaultVelocity="64"
 			isArmedForRecording="0"
@@ -224,453 +224,220 @@
 			modFXType="flanger">
 		<osc1
 			type="sample"
-			loopMode="2"
-			reversed="0"
-			timeStretchEnable="0"
-			timeStretchAmount="0">
-			<sampleRanges>
-				<sampleRange
-					rangeTopNote="4"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-3.wav"
-					transpose="57">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="432699"
-						endLoopPos="486575" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="7"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-6.wav"
-					transpose="54">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="215397"
-						endLoopPos="269319" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="10"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A-2.wav"
-					transpose="51">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="96163"
-						endLoopPos="150088" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="13"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C-1.wav"
-					transpose="48">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="57997"
-						endLoopPos="84702" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="16"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-15.wav"
-					transpose="45">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="63944"
-						endLoopPos="86419" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="19"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-18.wav"
-					transpose="42">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="68072"
-						endLoopPos="87003" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="22"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A-1.wav"
-					transpose="39">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="69807"
-						endLoopPos="85746" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="25"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C0.wav"
-					transpose="36">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="73592"
-						endLoopPos="87016" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="28"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-D#0.wav"
-					transpose="33">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="75669"
-						endLoopPos="86969" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="31"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-F#0.wav"
-					transpose="30">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="77170"
-						endLoopPos="86679" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="34"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A0.wav"
-					transpose="27">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="67724"
-						endLoopPos="75719" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="37"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C1.wav"
-					transpose="24">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="80518"
-						endLoopPos="87244" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="40"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-D#1.wav"
-					transpose="21">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="64639"
-						endLoopPos="70298" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="43"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-F#1.wav"
-					transpose="18">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="82440"
-						endLoopPos="87201" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="46"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A1.wav"
-					transpose="15">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="63460"
-						endLoopPos="67464" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="49"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C2.wav"
-					transpose="12">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="83844"
-						endLoopPos="87211" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="52"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-D#2.wav"
-					transpose="9">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="36378"
-						endLoopPos="39209" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="55"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-F#2.wav"
-					transpose="6">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="67148"
-						endLoopPos="69529" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="58"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A2.wav"
-					transpose="3">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="45455"
-						endLoopPos="47457" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="61"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C3.wav">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="84598"
-						endLoopPos="86282" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="64"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-D#3.wav"
-					transpose="-3">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="85763"
-						endLoopPos="87178" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="67"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-F#3.wav"
-					transpose="-6">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="42573"
-						endLoopPos="43763" />
-				</sampleRange>
-				<sampleRange
-					rangeTopNote="70"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-A3.wav"
-					transpose="-9">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="86252"
-						endLoopPos="87252" />
-				</sampleRange>
-				<sampleRange
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/LOOPED basics/Saw/SAWst-C4.wav"
-					transpose="-12">
-					<zone
-						startSamplePos="0"
-						endSamplePos="882000"
-						startLoopPos="86473"
-						endLoopPos="87314" />
-				</sampleRange>
-			</sampleRanges>
-		</osc1>
-		<osc2
-			type="sample"
 			loopMode="0"
 			reversed="0"
 			timeStretchEnable="0"
 			timeStretchAmount="0">
 			<sampleRanges>
 				<sampleRange
-					rangeTopNote="4"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-3.wav"
-					transpose="57">
+					rangeTopNote="2"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-1.wav"
+					transpose="59">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="7"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-6.wav"
-					transpose="54">
+					rangeTopNote="5"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-E-2.wav"
+					transpose="56">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="10"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A-2.wav"
-					transpose="51">
+					rangeTopNote="8"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-G-2.wav"
+					transpose="53">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="13"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C-1.wav"
-					transpose="48">
+					rangeTopNote="11"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-10.wav"
+					transpose="50">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="16"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-15.wav"
-					transpose="45">
+					rangeTopNote="14"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-13.wav"
+					transpose="47">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="19"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-18.wav"
-					transpose="42">
+					rangeTopNote="17"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-E-1.wav"
+					transpose="44">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="22"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A-1.wav"
-					transpose="39">
+					rangeTopNote="20"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-G-1.wav"
+					transpose="41">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="25"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C0.wav"
-					transpose="36">
+					rangeTopNote="23"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-22.wav"
+					transpose="38">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="28"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-D#0.wav"
-					transpose="33">
+					rangeTopNote="26"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-C#0.wav"
+					transpose="35">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="31"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-F#0.wav"
-					transpose="30">
+					rangeTopNote="29"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-E0.wav"
+					transpose="32">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="34"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A0.wav"
-					transpose="27">
+					rangeTopNote="32"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-G0.wav"
+					transpose="29">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="37"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C1.wav"
-					transpose="24">
+					rangeTopNote="35"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-A#0.wav"
+					transpose="26">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="40"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-D#1.wav"
-					transpose="21">
+					rangeTopNote="38"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-C#1.wav"
+					transpose="23">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="43"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-F#1.wav"
-					transpose="18">
+					rangeTopNote="41"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-E1.wav"
+					transpose="20">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="46"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A1.wav"
-					transpose="15">
+					rangeTopNote="44"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-G1.wav"
+					transpose="17">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="49"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C2.wav"
-					transpose="12">
+					rangeTopNote="47"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-A#1.wav"
+					transpose="14">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="52"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-D#2.wav"
-					transpose="9">
+					rangeTopNote="50"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-C#2.wav"
+					transpose="11">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="55"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-F#2.wav"
-					transpose="6">
+					rangeTopNote="53"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-E2.wav"
+					transpose="8">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="58"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A2.wav"
-					transpose="3">
+					rangeTopNote="56"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-G2.wav"
+					transpose="5">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="61"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C3.wav">
+					rangeTopNote="59"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-A#2.wav"
+					transpose="2">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="64"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-D#3.wav"
-					transpose="-3">
+					rangeTopNote="62"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-C#3.wav"
+					transpose="-1">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="67"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-F#3.wav"
-					transpose="-6">
+					rangeTopNote="65"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-E3.wav"
+					transpose="-4">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					rangeTopNote="70"
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-A3.wav"
-					transpose="-9">
+					rangeTopNote="68"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-G3.wav"
+					transpose="-7">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 				<sampleRange
-					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Square/square-C4.wav"
+					rangeTopNote="71"
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-A#3.wav"
+					transpose="-10">
+					<zone
+						startSamplePos="0"
+						endSamplePos="486114" />
+				</sampleRange>
+				<sampleRange
+					fileName="SAMPLES/Multisamples/Minitaur Multisamples/Basic/Wahm/wahm-C4.wav"
 					transpose="-12">
 					<zone
 						startSamplePos="0"
-						endSamplePos="882000" />
+						endSamplePos="486114" />
 				</sampleRange>
 			</sampleRanges>
-		</osc2>
+		</osc1>
+		<osc2
+			type="square"
+			transpose="-12"
+			cents="0"
+			retrigPhase="-1" />
 		<lfo1 type="triangle" syncLevel="0" />
 		<lfo2 type="triangle" />
-		<unison num="1" detune="8" />
+		<unison num="1" detune="5" />
 		<compressor
 			syncLevel="6"
 			attack="327244"
@@ -946,10 +713,10 @@
 			<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
 			<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
 			<modKnob controlsParam="lfo1Rate" />
-			<modKnob controlsParam="env2Attack" />
+			<modKnob controlsParam="portamento" />
 			<modKnob controlsParam="stutterRate" />
-			<modKnob controlsParam="env2Sustain" />
-			<modKnob controlsParam="env2Decay" />
+			<modKnob controlsParam="bitcrushAmount" />
+			<modKnob controlsParam="sampleRateReduction" />
 		</modKnobs>
 		</sound>
 		<sound
@@ -2101,7 +1868,7 @@
 				oscBPulseWidth="0x00000000"
 				oscBWavetablePosition="0x00000000"
 				noiseVolume="0x80000000"
-				volume="0x570A3D4A"
+				volume="0xE0000000"
 				pan="0x00000000"
 				lpfFrequency="0x7FFFFFFF"
 				lpfResonance="0x80000000"
@@ -2257,7 +2024,7 @@
 				oscBPulseWidth="0x00000000"
 				oscBWavetablePosition="0x00000000"
 				noiseVolume="0x7FFFFFFF"
-				volume="0xB0000000"
+				volume="0xA8000000"
 				pan="0x00000000"
 				lpfFrequency="0x7FFFFFFF"
 				lpfResonance="0x80000000"
@@ -3253,7 +3020,7 @@
 			inKeyMode="1"
 			yScroll="37"
 			yScrollKeyboard="50"
-			instrumentPresetName="Mt Saw^Square"
+			instrumentPresetName="Mt Wahm!"
 			instrumentPresetFolder="SYNTHS"
 			isPlaying="1"
 			isSoloing="0"
@@ -3305,12 +3072,12 @@
 				arpeggiatorGate="0xFC000000"
 				portamento="0x80000000"
 				compressorShape="0xDC28F5B2"
-				oscAVolume="0x1999997E"
+				oscAVolume="0x00000000"
 				oscAPulseWidth="0x00000000"
-				oscBVolume="0x00000000"
+				oscBVolume="0x80000000"
 				oscBPulseWidth="0x00000000"
 				noiseVolume="0x80000000"
-				volume="0x428F5C06"
+				volume="0xE8000000"
 				pan="0x00000000"
 				lpfFrequency="0x7FFFFFFF"
 				lpfResonance="0x80000000"
@@ -3339,11 +3106,11 @@
 					attack="0x851EB851"
 					decay="0xE6666654"
 					sustain="0x7FFFFFFF"
-					release="0x86000000" />
+					release="0x80000000" />
 				<envelope2
-					attack="0x0A3D708B"
-					decay="0xB333332A"
-					sustain="0x1EB851CF"
+					attack="0x80000000"
+					decay="0x7FFFFFFF"
+					sustain="0x80000000"
 					release="0x80000000" />
 				<patchCables>
 					<patchCable
@@ -3361,7 +3128,7 @@
 				</patchCables>
 				<equalizer
 					bass="0x00000000"
-					treble="0x00000000"
+					treble="0x0F5C28DC"
 					bassFrequency="0x00000000"
 					trebleFrequency="0x00000000" />
 			</soundParams>

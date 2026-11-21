@@ -70,12 +70,12 @@ def run():
             if not GMA:
                 hit(HAT, 60 if step_n % st["hat_open"] else 64, max(4, v * (0.05 if GMA else 1)))
             tumbao = {4: (64, 80), 7: (52, 65), 12: (64, 85), 14: (52, 70), 15: (52, 55)} if GMA else {0: (57, 40), 2: (57, 30), 4: (64, 85), 6: (57, 45), 7: (52, 70), 8: (57, 38), 10: (57, 30), 11: (52, 60), 12: (64, 90), 14: (52, 75), 15: (52, 65)}
-            if layer >= 2 and s in tumbao and random.random() < 0.92:
+            if layer >= 2 and s in tumbao:
                 n, v = tumbao[s]
                 hit(TOMS, n, (v + random.randint(-8, 8)) * (0.6 if GMA else 1))
             elif not GMA and st["tom"][step_n % st["tom_len"]] and s % 2 and random.random() < 0.3:
                 hit(TOMS, random.choice([60, 64]), random.randint(30, 55))
-            if layer >= 3 and s in ((0, 10) if GMA else (0, 3, 6, 10, 12)) and random.random() < 0.4:
+            if layer >= 3 and s in ((0, 6, 10) if GMA else (0, 3, 6, 10, 12)):
                 hit(RIDE, 60, random.randint(22, 38))
             if st["stab"] and not GMA and s in (6, 14) and random.random() < 0.6:
                 for n in chord[1:]:

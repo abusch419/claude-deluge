@@ -79,6 +79,7 @@ try:
             cue.clear()
             time.sleep(BEAT * 0.5)
             phrase()
+            cue.clear()
         elif rate() > BUSY:
             print(time.strftime("%T"), "busy: lead in", flush=True)
             phrase()
