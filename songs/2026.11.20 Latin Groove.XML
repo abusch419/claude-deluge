@@ -1032,7 +1032,7 @@
 			maxVoices="8">
 			<osc1
 				type="sample"
-				loopMode="1"
+				loopMode="0"
 				reversed="0"
 				timeStretchEnable="0"
 				timeStretchAmount="0">
@@ -1150,7 +1150,7 @@
 			maxVoices="8">
 			<osc1
 				type="sample"
-				loopMode="1"
+				loopMode="0"
 				reversed="0"
 				timeStretchEnable="0"
 				timeStretchAmount="0">
@@ -1236,7 +1236,7 @@
 			maxVoices="8">
 			<osc1
 				type="sample"
-				loopMode="1"
+				loopMode="0"
 				reversed="0"
 				timeStretchEnable="0"
 				timeStretchAmount="0">
