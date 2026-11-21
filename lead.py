@@ -3,7 +3,7 @@ import signal; signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(Sy
 
 CH = int(next((a[3:] for a in sys.argv if a.startswith("ch=")), 11))
 BPM = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 96
-BEAT = 60 / BPM
+BEAT = 60 / BPM * 1.5
 NOTES = [64, 66, 67, 69, 71, 74, 76]
 PHRASES = [
     [(4, 2), (3, 1), (4, 5)],
