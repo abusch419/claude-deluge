@@ -75,7 +75,7 @@ def run():
                 hit(TOMS, n, (v + random.randint(-8, 8)) * (0.6 if GMA else 1))
             elif not GMA and st["tom"][step_n % st["tom_len"]] and s % 2 and random.random() < 0.3:
                 hit(TOMS, random.choice([60, 64]), random.randint(30, 55))
-            if not GMA and layer >= 3 and s in ((0, 10) if GMA else (0, 3, 6, 10, 12)) and random.random() < 0.4:
+            if layer >= 3 and s in ((0, 10) if GMA else (0, 3, 6, 10, 12)) and random.random() < 0.4:
                 hit(RIDE, 60, random.randint(22, 38))
             if st["stab"] and not GMA and s in (6, 14) and random.random() < 0.6:
                 for n in chord[1:]:
