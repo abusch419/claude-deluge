@@ -34,7 +34,7 @@ def add(rows, n, p, l, v, pr=20):
 
 
 def parts(rnd):
-    pulse, pad, drone, bells, hat, ride, toms = {}, {}, {}, {}, {}, {}, {}
+    pulse, pad, drone, bells, hat, ride, toms, pluck = {}, {}, {}, {}, {}, {}, {}, {}
     for bar in range(4):
         r = ROOTS[bar]
         for b in range(4):
@@ -47,19 +47,26 @@ def parts(rnd):
     while pos < 5 * BAR:
         add(bells, rnd.choice(BELLS), pos, 2 * S16, rnd.randint(35, 60), rnd.choice([6, 8, 10, 12]))
         pos += S16 * rnd.choice([3, 3, 5, 6])
-    for s in range(0, 7 * 4, 2):
-        add(hat, 57, s * S16, S16, 45 if s % 4 else 60, 20 if s % 4 == 0 else 9)
+    for s in range(7 * 4):
+        sw = 96 if s % 2 else 0
+        v = (62, 30, 44, 34)[s % 4]
+        add(hat, 57, s * S16 + sw, S16 - sw, v, 20 if s % 4 == 0 else 15 if s % 2 == 0 else 8)
     for s in range(0, 11 * 4, 3):
         add(ride, 57, s * S16, 2 * S16, 40, 7)
-    for s in (6, 22, 38):
-        add(toms, rnd.choice([n for n in (50, 55, 57, 52, 54) if (n - ROOT) % 12 in MODE][:3]), s * S16, 2 * S16, 55, 5)
+    tom_notes = [n for n in (50, 52, 54, 55, 57, 59, 61) if (n - ROOT) % 12 in MODE]
+    for s in (6, 7, 22, 30, 31, 38, 46, 47):
+        add(toms, rnd.choice(tom_notes), s * S16, S16, rnd.randint(45, 70), rnd.choice([6, 9, 12]))
+    for s in range(0, 9 * 4, 2):
+        if rnd.random() < 0.5:
+            add(pluck, rnd.choice(BELLS) - 12, s * S16, S16, rnd.randint(40, 65), rnd.choice([8, 10, 14]))
     return {"054 Ghostly Sines": ("PULSE", pulse, 4 * BAR),
             "119 Stars Of The Bin Pad": ("PAD", pad, 12 * BAR),
             "DRONE PAD": ("DRONE", drone, 13 * BAR),
             "056 FM Bell Modulation": ("BELLS", bells, 5 * BAR),
             "HAT NOISE": ("HAT", hat, 7 * BEAT),
             "RIDE SIZZLE": ("RIDE", ride, 11 * BEAT),
-            "LASER TOMS": ("TOMS", toms, 13 * BEAT)}
+            "LASER TOMS": ("TOMS", toms, 13 * BEAT),
+            "170 Sitar": ("PLUCK", pluck, 9 * BEAT)}
 
 
 def build(src, out, seed=7):
@@ -77,7 +84,7 @@ def build(src, out, seed=7):
         c = c.replace('clipName=""', 'clipName="%s"' % label, 1)
         c = c.replace("</columnControls>", "</columnControls>\n\t\t\t" + rows_xml(rows, ln), 1)
         x = x[:a] + c + x[b:]
-    for name in ("170 Sitar", "100 Noise Lead", "139 Detuned Saw Pad"):
+    for name in ("100 Noise Lead", "139 Detuned Saw Pad"):
         a, b, c = clip(x, name)
         x = x[:a] + c.replace('isPlaying="1"', 'isPlaying="0"', 1) + x[b:]
     open(out, "w", encoding="utf-8").write(x)
@@ -88,11 +95,11 @@ if __name__ == "__main__":
     if len(sys.argv) > 3:
         ROOT, MODE, CHORDS, ROOTS, BELLS = KEYS[sys.argv[3]]
     x = build(sys.argv[1], sys.argv[2])
-    assert x.count("<noteRows>") == 7
+    assert x.count("<noteRows>") == 8
     mode = {int(m) for m in re.findall(r"<modeNote>(\d+)</modeNote>", x)}
     root = int(re.search(r'rootNote="(\d+)"', x).group(1))
     ys = [int(y) for y in re.findall(r'<noteRow\n\t*y="(\d+)"', x)]
     assert all((y - root) % 12 in mode for y in ys), ys
-    for label in ("PULSE", "PAD", "DRONE", "BELLS", "HAT", "RIDE", "TOMS"):
+    for label in ("PULSE", "PAD", "DRONE", "BELLS", "HAT", "RIDE", "TOMS", "PLUCK"):
         assert 'clipName="%s"' % label in x
     print("ok", tempo(BPM))
