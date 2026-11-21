@@ -72,3 +72,13 @@ See `CLAUDE.md` (rules, jam checklist, lessons) and `docs/firmware-notes.md` (cu
 - guard.py stays OFF during sets (it cut held drones).
 - Brent Drone 4 needs drone.py (Mac plays the drone, silent until first hit). Verified with simulated hits via a virtual "Preview Kit" port. Not yet self-contained; rebuild as a pure Deluge song is still owed.
 - Rehearsed the set (conduct.py) on the mixer: Steady Drone -15, Raga Dub -12, Psych Run -9, Psych Pop -11, Latin Psych -15, Psych Dream -18, Psych Fury -23 dB, all sustained, silence after stop.
+
+## 2026-11-20 night: "Latin funk space" jam (pick up here tomorrow)
+Alex liked it and wants to keep working on it. To restart exactly:
+1. Deluge: `deluge.py press SESSION_VIEW`, `deluge.py load "SONGS/CLAUDE/2026.11.20 Latin Groove.XML"`, set tempo to 96 (song loads at 100: `knob TEMPO -4`), `press PLAY`.
+2. Mixer: Deluge (0x26/27) in Mix 5-6 at 0x54, post-fader (his faders work). ST1 (Logic, CH 0x40) is MUTED since the feedback hunt; FX2 return 0x09 unmuted; Deluge also sent to FX1 at 0x58 (assumed reverb, unconfirmed).
+3. Cables: Deluge MIDI OUT -> Grandmother MIDI IN only. Grandmother THRU -> Moog One is UNPLUGGED (it looped back into the Deluge = the first "feedback").
+4. `python3 -u groove.py 96 gma perc lead`: Grandmother plays the funk bass (via the song's MIDI track, input ch 14), bass alone 16 bars, then congas + buried shaker build in; percussion re-rolls every 16 bars (he loves that). Lead (Alex's "Mt Wahm!" Minitaur patch, doubled an octave down) enters section 2, every other section, then always from section 7. Tom fills add a run + echo throw; busy playing makes it fuller.
+5. Grandmother patch: set by hand (16' saw, low cutoff + env amount, short decay, mid resonance).
+Liked: the groove, generative perc changes, Mt Wahm as "closest so far", echo mode. Hated tonight: Noise Lead (static), Detuned Saw lead (self-feedback), Prophet leads, loud shaker (RIDE SIZZLE noise, now buried), canned lead phrases, perc dropping in and out.
+Next: (a) lead "more spacey, serious, Shine On" still not nailed; consider a real synth (Moog One) for it. (b) Sound map page of all his synth patches (his idea) so voices are picked by ear/character. (c) Simmons as Latin perc (simmons_latin.py) needs the Simmons on USB.
