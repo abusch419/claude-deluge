@@ -59,3 +59,5 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-11-20 NEVER (as is): lead_react.py Prophet 1 Lead answering tom fills with slow canned E-dorian phrases + big reverb: 'ngl the lead sucks ass'. The fill trigger worked (9 answers in 4 min); the melody/sound is what failed.
 - 2026-11-20 NEVER: Prophet 4 Flute low-octave lead ('sucks'); Prophet 1 Lead with long release + big reverb ('weirdly reverby like it's in a tube and droning'). Deluge preset leads keep failing for the Shine On lead: next try a real synth (Moog One / Grandmother) played by hand or MIDI.
 - 2026-11-20 NEVER: Mt Saw^Square slow serious E-minor part ('terrible'); Ambient Occlusion Lead with glide ('cat like, not quite'). After 4 misses: let Alex pick the lead voice by ear (audition), don't guess.
+
+- 2026-11-23: Latin Funk bass "close" = Worrell-style Minimoog: saw + square sub, ladder filter half open, low resonance, medium pluck, a little glide (groove.py `funk`). "Laser beamy" = too much resonance sweeping; avoid.

@@ -19,8 +19,8 @@ BASSLINES = [
 
 o = rtmidi.MidiOut()
 o.open_port(o.get_ports().index("Deluge Port 1"))
-QUACK = {6: 118, 7: 58, 16: 0, 17: 30, 18: 0, 19: 127, 20: 14}
-if "quack" in sys.argv:
+QUACK = {6: 20, 7: 45, 16: 0, 17: 55, 18: 0, 19: 70, 20: 20}
+if "funk" in sys.argv:
     for cc, val in QUACK.items():
         o.send_message([0xBF, cc, val])
 held = set()
@@ -141,7 +141,7 @@ def run():
                     hit(SAW, root + iv + 12, (25 + 45 * sweep) * pump, gate=STEP * 1.2)
             elif s in line:
                 iv, v, g = line[s]
-                hit(BASS, root + iv - (12 if GMA else 0), v * 0.82 + random.randint(-5, 5), gate=STEP * g * 2)
+                hit(BASS, root + iv - 12, v * 0.82 + random.randint(-5, 5), gate=STEP * g * 2)
             v = (70, 30, 48, 34)[s % 4] + random.randint(-6, 6)
             layer = 0 if not PERC else min(3, bar // 16) if GMA else 3
             if layer == 0:
