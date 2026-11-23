@@ -31,5 +31,5 @@ Alex's setup (2026-11-12): snare on input 2, kit inputs 1-4 (inferred from Logic
 - `snare_throw.py` setup() builds that every start: FX2 assign + pre on kit, FX2 master/return at 0 dB and unmuted, ST1 PAFL off, Mix 5-6 PAFL on. It never raises LR.
 - Ear test that proved it: Deluge FX2 send 127 for 4 s bursts -> "sick, yes it's working".
 
-- Scene recall: `B0 00 00, B0 20 00, C0 SS` (SS = scene-1). Scene 7 = "Dub" (saved 2026-11-12). Scenes can be recalled but not stored over MIDI.
+- Scene recall: `B0 00 00, B0 20 00, C0 SS` (SS = scene-1). Scene 7 = "Dub" (saved 2026-11-12). Scene 3 = "drumz", the drum recording setup (saved 2026-11-23): recall with `B0 00 00, B0 20 00, C0 02`. Scenes can be recalled but not stored over MIDI.
 - FX2 delay time over MIDI (2026-11-13): CH 01, ID 48 (MSB)/49 (LSB), VX 05 left / 07 right, 06 link. 14-bit value ~= 8753 + 2030*log2(ms/100) (manual table: 100ms 44/31, 200ms 54/22, 400ms 64/05, 800ms 73/70, 1.36s 7F/7F). Black Moth 92 BPM: left 652 ms (quarter), right 435 ms (swung). Not yet confirmed by ear that CH 01 is FX2.

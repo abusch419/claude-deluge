@@ -50,7 +50,7 @@ All drums arrive on channel 10, on both Deluge Port 1 and Port 2 (duplicates: re
 
 Alex's call: raw and natural beats heavily processed. Every big chain (presets, gate, Enveloper, crush, 50% tape) sounded worse. Start here and add one touch at a time, his OK each.
 
-Board (QU-16): gains kick +20, snare +21, OH +20/+20; kick polarity flipped (reaches the recording). Board EQ/comp only affect phones, never the recording.
+Board (QU-16): saved as scene 3 "drumz". Gains kick +20, snare +21, OH +20/+20; kick polarity flipped (reaches the recording). Board EQ/comp only affect phones, never the recording.
 
 Logic ("Claude Jams?"): kick, snare, oh r, oh l sit in a summing stack "Drum Mix" (Sum 3).
 - Levels: kick -11, snare -11, oh r -13, oh l about -14. OH pan about ±30.
