@@ -805,7 +805,7 @@
 			voicePriority="1"
 			mode="subtractive"
 			lpfMode="24dB"
-			modFXType="none">
+			modFXType="chorus">
 		<osc1
 			type="square"
 			transpose="0"
@@ -818,7 +818,7 @@
 			retrigPhase="-1" />
 		<lfo1 type="triangle" syncLevel="0" />
 		<lfo2 type="triangle" />
-		<unison num="1" detune="8" />
+		<unison num="2" detune="10" />
 		<delay
 			pingPong="1"
 			analog="0"
@@ -2501,15 +2501,15 @@
 				arpeggiatorGate="0x00000000"
 				portamento="0x80000000"
 				compressorShape="0xDC28F5B2"
-				oscAVolume="0x70A3D6DF"
+				oscAVolume="0x20000000"
 				oscAPulseWidth="0x47AE1460"
 				oscBVolume="0x5C28F59B"
 				oscBPulseWidth="0x00000000"
 				noiseVolume="0x80000000"
 				volume="0x4CCCCCA8"
 				pan="0x00000000"
-				lpfFrequency="0x50000000"
-				lpfResonance="0xD6000000"
+				lpfFrequency="0xD0000000"
+				lpfResonance="0x10000000"
 				hpfFrequency="0x80000000"
 				hpfResonance="0x80000000"
 				lfo1Rate="0x1999997E"
@@ -2521,10 +2521,10 @@
 				carrier1Feedback="0x80000000"
 				carrier2Feedback="0x80000000"
 				modFXRate="0x00000000"
-				modFXDepth="0x00000000"
+				modFXDepth="0xC0000000"
 				delayRate="0x00000000"
 				delayFeedback="0x80000000"
-				reverbAmount="0x80000000"
+				reverbAmount="0xA0000000"
 				arpeggiatorRate="0x00000000"
 				stutterRate="0x00000000"
 				sampleRateReduction="0x80000000"
@@ -2537,10 +2537,10 @@
 					sustain="0x7FFFFFD2"
 					release="0x80000000" />
 				<envelope2
-					attack="0x33333313"
-					decay="0xE6666654"
+					attack="0x80000000"
+					decay="0xB0000000"
 					sustain="0x80000000"
-					release="0x80000000" />
+					release="0x98000000" />
 				<patchCables>
 					<patchCable
 						source="velocity"
@@ -2549,7 +2549,7 @@
 					<patchCable
 						source="envelope2"
 						destination="lpfFrequency"
-						amount="0xE000000C" />
+						amount="0x38000000" />
 				</patchCables>
 				<equalizer
 					bass="0x00000000"
