@@ -72,3 +72,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Alex likes the funk bass's percussive bite (filter snapping open on each note). Keep it.
 - Bass click fix: ENV1 release 0 -> 5 on the funk bass (note endings clicked). Latin Funk 9 = keeper.
 - Latin Funk 10 = section A: funk bass + maraca (+ a) + jam block rumba clave (Free slate Percussion Jam BlocksSmf7, row level 20, repeat ONCE). New kit rows default to LOOP: set ONCE.
+- Latin Funk 11: section A (blue) = bass + maraca + rumba clave 3-2; section B (pink) = copies with clave reversed 2-3 (16ths 2,4,8,11,14). Launch with the section pads in song view.
