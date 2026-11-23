@@ -75,3 +75,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Latin Funk 11: section A (blue) = bass + maraca + rumba clave 3-2; section B (pink) = copies with clave reversed 2-3 (16ths 2,4,8,11,14). Launch with the section pads in song view.
 - Latin Funk AB: one 2-bar kit clip, bar 1 = A (clave + a on beats 1 and 3), bar 2 = B (rumba clave, last hit moved to e of 4). Loops forever with plain PLAY; no section switching needed.
 - Deluge lessons: launching a section starts every clip in it (old muted clips too); the song stops after the last section; SHIFT+turn X for clip length can jump many bars; undo is unreliable for that. Use PLAY, not section pads, unless sections are clean.
+- Latin Funk AB 2: Alex set swing to taste on top of the A/B clave (saved in the song).
