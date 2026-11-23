@@ -2715,11 +2715,11 @@
 				noiseVolume="0x80000000"
 				volume="0x26000000"
 				pan="0x00000000"
-				lpfFrequency="0x30000000"
-				lpfResonance="0x00000000"
+				lpfFrequency="0x7FFFFFFF"
+				lpfResonance="0x80000000"
 				hpfFrequency="0x80000000"
 				hpfResonance="0x80000000"
-				lfo1Rate="0x33333313"
+				lfo1Rate="0x00000000"
 				lfo2Rate="0xB333332A"
 				lfo3Rate="0x1999997E"
 				lfo4Rate="0x00000000"
@@ -2730,7 +2730,7 @@
 				carrier1Feedback="0x80000000"
 				carrier2Feedback="0x80000000"
 				modFXRate="0x000000D4"
-				modFXDepth="0xB333332A"
+				modFXDepth="0x80000000"
 				delayRate="0x00000000"
 				delayFeedback="0x80000000"
 				reverbAmount="0x80000000"
@@ -2761,9 +2761,9 @@
 				waveFold="0x80000000">
 				<envelope1
 					attack="0x80000000"
-					decay="0xE0000000"
-					sustain="0x50000000"
-					release="0x98000000" />
+					decay="0x00000000"
+					sustain="0x7FFFFFFF"
+					release="0x90000000" />
 				<envelope2
 					attack="0x80000000"
 					decay="0xC0000000"
@@ -2783,63 +2783,7 @@
 					<patchCable
 						source="velocity"
 						destination="volume"
-						polarity="bipolar"
 						amount="0x3FFFFFE8" />
-					<patchCable
-						source="aftertouch"
-						destination="volume"
-						polarity="unipolar"
-						amount="0x2A3D7094" />
-					<patchCable
-						source="velocity"
-						destination="oscAVolume"
-						polarity="bipolar"
-						amount="0xC0000018" />
-					<patchCable
-						source="lfo2"
-						destination="oscAPitch"
-						polarity="bipolar"
-						amount="0x028F5C28" />
-					<patchCable
-						source="envelope1"
-						destination="modulator2Volume"
-						polarity="bipolar"
-						amount="0x0F5C28F0" />
-					<patchCable
-						source="envelope2"
-						destination="modulator1Volume"
-						polarity="bipolar"
-						amount="0x08F5C28C" />
-					<patchCable
-						source="note"
-						destination="modulator1Volume"
-						polarity="bipolar"
-						amount="0xC0000018" />
-					<patchCable
-						source="y"
-						destination="modulator1Volume"
-						polarity="bipolar"
-						amount="0x1333332C" />
-					<patchCable
-						source="velocity"
-						destination="oscBVolume"
-						polarity="bipolar"
-						amount="0x3FFFFFE8" />
-					<patchCable
-						source="note"
-						destination="carrier1Feedback"
-						polarity="bipolar"
-						amount="0xD99999A8" />
-					<patchCable
-						source="note"
-						destination="carrier2Feedback"
-						polarity="bipolar"
-						amount="0xE147AE20" />
-					<patchCable
-						source="envelope2"
-						destination="lpfFrequency"
-						polarity="bipolar"
-						amount="0x10000000" />
 				</patchCables>
 				<equalizer
 					bass="0x00000000"
