@@ -71,3 +71,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Deluge SAVE (SAVE then SELECT) writes a new numbered version (Latin Funk 5, 6, 7, 8...), never overwrites. Latest number = latest save.
 - Alex likes the funk bass's percussive bite (filter snapping open on each note). Keep it.
 - Bass click fix: ENV1 release 0 -> 5 on the funk bass (note endings clicked). Latin Funk 9 = keeper.
+- Latin Funk 10 = section A: funk bass + maraca (+ a) + jam block rumba clave (Free slate Percussion Jam BlocksSmf7, row level 20, repeat ONCE). New kit rows default to LOOP: set ONCE.
