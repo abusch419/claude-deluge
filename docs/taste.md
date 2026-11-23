@@ -81,4 +81,5 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Bass EQ low boost caused a boomy low "feedback" hum on held notes: keep bass EQ flat. Woodblock earworm (AB 8): small filter resonance, quiet 16th ping-pong echo, random->pitch tiny, velocity->filter.
 - Alex LOVES the AB 8 jam-block timbre ("asmr-ey"): reuse this recipe for small perc.
 - Bass "low feedback" hum = the chorus on the bass. Chorus off fixed it (AB 10). Keep bass chorus off.
-- Alex wants the play cursor ON (Fast) to see where he is in the track.
+- Alex wants the play cursor ON (Slow) to see where he is in the track.
+- Bass sub: sine at the same octave as the triangle (not an octave down). An octave-down sine on low E gave a muddy resonance. Latin Funk AB 12 = keeper.
