@@ -1602,7 +1602,7 @@
 		<instrumentClip
 			clipName="WOODBLOCK"
 			inKeyMode="1"
-			yScroll="28"
+			yScroll="52"
 			yScrollKeyboard="50"
 			instrumentPresetName="LASER TOMS"
 			instrumentPresetFolder="SYNTHS"
@@ -1763,7 +1763,7 @@
 		<instrumentClip
 			clipName="CLAVE"
 			inKeyMode="1"
-			yScroll="28"
+			yScroll="57"
 			yScrollKeyboard="50"
 			instrumentPresetName="RIDE SIZZLE"
 			instrumentPresetFolder="SYNTHS"
@@ -1924,7 +1924,7 @@
 		<instrumentClip
 			clipName="SHAKER"
 			inKeyMode="1"
-			yScroll="28"
+			yScroll="57"
 			yScrollKeyboard="50"
 			instrumentPresetName="HAT NOISE"
 			instrumentPresetFolder="SYNTHS"
@@ -2462,7 +2462,7 @@
 		<instrumentClip
 			clipName="BASS"
 			inKeyMode="1"
-			yScroll="37"
+			yScroll="28"
 			yScrollKeyboard="50"
 			instrumentPresetName="215-FUNK"
 			instrumentPresetFolder="SYNTHS"
