@@ -1,6 +1,6 @@
 import array, math, re, subprocess, threading, time, rtmidi
 
-PAD, HARP, BASS, BASS_VOL = 15, 16, 8, 28
+PAD, HARP, BASS, BASS_VOL = 15, 16, 8, 18
 LEVELS = {"soft": (10, 6), "mid": (10, 6), "big": (13, 8)}
 BAR = 6144
 TOMS = (43, 45, 48)
@@ -50,6 +50,31 @@ def drop_bass():
         busy.release()
 
 
+ROUND = 8 * BAR
+ENTER_AT = 2 * ROUND
+SEC_PER_TICK = 2.5 / BAR
+
+
+def rounds():
+    last = 0
+    while True:
+        t = tick()
+        if t is None:
+            time.sleep(0.5)
+            continue
+        if t < last:
+            bass_in[0] = False
+            vol(BASS, 0)
+            log("restart: bass out")
+        last = t
+        if not bass_in[0] and ENTER_AT - BAR // 4 <= t < ENTER_AT + BAR:
+            time.sleep(max(0, (ENTER_AT - t) * SEC_PER_TICK - 0.05))
+            bass_in[0] = True
+            vol(BASS, BASS_VOL)
+            log("round 3: bass IN")
+        time.sleep(0.1)
+
+
 def heard(e, _):
     m = e[0]
     if len(m) == 3 and m[0] & 0xF0 == 0x90 and m[2] and m[1] in TOMS:
@@ -76,7 +101,7 @@ assert state_for(-60, "big") == "big" and state_for(-64, "big") == "mid"
 if __name__ == "__main__":
     listener = rtmidi.MidiIn()
     listener.open_port(rtmidi.MidiIn().get_ports().index("Deluge Port 1"))
-    listener.set_callback(heard)
+    threading.Thread(target=rounds, daemon=True).start()
     ff = subprocess.Popen(["ffmpeg", "-loglevel", "error", "-f", "avfoundation", "-i", ":5", "-af",
                            "pan=mono|c0=0.5*c2+0.5*c3", "-ar", "24000", "-f", "s16le", "-"], stdout=subprocess.PIPE)
     level, cur = -90.0, "mid"
