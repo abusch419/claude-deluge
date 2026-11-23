@@ -84,3 +84,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Alex wants the play cursor ON (Slow) to see where he is in the track.
 - Bass sub: sine at the same octave as the triangle (not an octave down). An octave-down sine on low E gave a muddy resonance. Latin Funk AB 12 = keeper.
 - "Obtuse" = weird you feel but cannot point at (subtle random filter/pan/resonance), not obviously weirder.
+- Echo throws are for dub reggae only. Do not suggest them unless Alex asks; suggest effect ideas half as often. Hold off on tying FX to his kick/snare until he asks (2026-11-23).
