@@ -80,3 +80,5 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Latin Funk AB 6: one 8-bar bassline = groove bar (root held 2 beats + octave/b7/5th pickup) x3, then the busy line as a spice bar; twice. Bass EQ low boost +, bass track volume down so peaks stay ~-6 dB.
 - Bass EQ low boost caused a boomy low "feedback" hum on held notes: keep bass EQ flat. Woodblock earworm (AB 8): small filter resonance, quiet 16th ping-pong echo, random->pitch tiny, velocity->filter.
 - Alex LOVES the AB 8 jam-block timbre ("asmr-ey"): reuse this recipe for small perc.
+- Bass "low feedback" hum = the chorus on the bass. Chorus off fixed it (AB 10). Keep bass chorus off.
+- Alex wants the play cursor ON (Fast) to see where he is in the track.
