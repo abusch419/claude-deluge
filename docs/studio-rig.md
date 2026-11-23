@@ -45,3 +45,16 @@ All drums arrive on channel 10, on both Deluge Port 1 and Port 2 (duplicates: re
 - Headphones: QU-16 phone jack = Mix 5-6 PAFL only. phones.py setup/solo/all controls it (kit, Deluge, Logic ST1, pre-fader). Logic input monitoring off.
 - Kick mic polarity is reversed against the overheads (cancelled ~3 dB below 100 Hz). Board ch1 polarity flipped 2026-11-23. Overhead pair itself is phase-OK.
 - Snare gain raised to +21 dB (VA 0x32) 2026-11-23. OH placement: snare reaches both overheads within ~6 cm (take 94, 25 hits, 150-1500 Hz per-hit correlation). Keep this position.
+
+## Drum mix starting point (blessed 2026-11-23)
+
+Alex's call: raw and natural beats heavily processed. Every big chain (presets, gate, Enveloper, crush, 50% tape) sounded worse. Start here and add one touch at a time, his OK each.
+
+Board (QU-16): gains kick +20, snare +21, OH +20/+20; kick polarity flipped (reaches the recording). Board EQ/comp only affect phones, never the recording.
+
+Logic ("Claude Jams?"): kick, snare, oh r, oh l sit in a summing stack "Drum Mix" (Sum 3).
+- Levels: kick -11, snare -11, oh r -13, oh l about -14. OH pan about ±30.
+- kick: no plugins.
+- snare, oh r, oh l: Channel EQ with only the low cut on, 60 Hz. No sends.
+- Drum bus: Compressor (Vintage VCA, threshold -21 dB, ratio 2.1:1, attack about 41 ms, auto gain off), then ChromaGlow (Magnetic, drive 10%, filters off).
+- Snare mic is right on the head; about 22 dB snare-over-cymbal separation is normal. No gate.
