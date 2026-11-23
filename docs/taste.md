@@ -79,3 +79,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Latin Funk AB 5 (keeper 2026-11-23): A bass = root held 2 beats + pickup (octave, b7, 5th) into the bar; B bass = original busy line; Alex likes B a lot.
 - Latin Funk AB 6: one 8-bar bassline = groove bar (root held 2 beats + octave/b7/5th pickup) x3, then the busy line as a spice bar; twice. Bass EQ low boost +, bass track volume down so peaks stay ~-6 dB.
 - Bass EQ low boost caused a boomy low "feedback" hum on held notes: keep bass EQ flat. Woodblock earworm (AB 8): small filter resonance, quiet 16th ping-pong echo, random->pitch tiny, velocity->filter.
+- Alex LOVES the AB 8 jam-block timbre ("asmr-ey"): reuse this recipe for small perc.
