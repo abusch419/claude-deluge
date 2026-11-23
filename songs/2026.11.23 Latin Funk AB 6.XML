@@ -3449,7 +3449,7 @@
 				oscBPulseWidth="0x00000000"
 				oscBWavetablePosition="0x00000000"
 				noiseVolume="0x80000000"
-				volume="0x4CCCCCA8"
+				volume="0x10000000"
 				pan="0x00000000"
 				lpfFrequency="0xE0000000"
 				lpfResonance="0xF0000000"
@@ -3528,7 +3528,7 @@
 						amount="0x38000000" />
 				</patchCables>
 				<equalizer
-					bass="0x30000000"
+					bass="0x20000000"
 					treble="0x00000000"
 					bassFrequency="0xE0000000"
 					trebleFrequency="0x00000000" />

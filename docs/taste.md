@@ -77,3 +77,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Deluge lessons: launching a section starts every clip in it (old muted clips too); the song stops after the last section; SHIFT+turn X for clip length can jump many bars; undo is unreliable for that. Use PLAY, not section pads, unless sections are clean.
 - Latin Funk AB 2: Alex set swing to taste on top of the A/B clave (saved in the song).
 - Latin Funk AB 5 (keeper 2026-11-23): A bass = root held 2 beats + pickup (octave, b7, 5th) into the bar; B bass = original busy line; Alex likes B a lot.
+- Latin Funk AB 6: one 8-bar bassline = groove bar (root held 2 beats + octave/b7/5th pickup) x3, then the busy line as a spice bar; twice. Bass EQ low boost +, bass track volume down so peaks stay ~-6 dB.
