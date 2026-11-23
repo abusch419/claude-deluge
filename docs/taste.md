@@ -66,3 +66,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-11-23: Deluge jams use only the Deluge's onboard FX. No mixer FX sends (FX1/FX2) on the Deluge channels.
 - Bootsy bass target: real electric bass samples + envelope-filter quack, no synth oscillators, no reverb/delay.
 - 2026-11-23 funk synth bass that worked: triangle top + sine sub an octave down (no squares/saws = "abrasive"), filter mostly closed, low resonance, quick filter pluck, 2-voice unison, onboard chorus + a touch of reverb. Latin Funk 3.
+- Alex counts 16ths as 1 e + a. "1e" = 16ths 1-2 of the beat, "+a" = 16ths 3-4.
