@@ -44,3 +44,4 @@ All drums arrive on channel 10, on both Deluge Port 1 and Port 2 (duplicates: re
 - Drum gains 2026-11-23 (QU-16 preamp): kick +20, snare +17, OH R +20, OH L +20 dB; loud hits peak about -10 to -12 dB.
 - Headphones: QU-16 phone jack = Mix 5-6 PAFL only. phones.py setup/solo/all controls it (kit, Deluge, Logic ST1, pre-fader). Logic input monitoring off.
 - Kick mic polarity is reversed against the overheads (cancelled ~3 dB below 100 Hz). Board ch1 polarity flipped 2026-11-23. Overhead pair itself is phase-OK.
+- Snare gain raised to +21 dB (VA 0x32) 2026-11-23. OH placement: snare reaches both overheads within ~6 cm (take 94, 25 hits, 150-1500 Hz per-hit correlation). Keep this position.
