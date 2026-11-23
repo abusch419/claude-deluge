@@ -83,3 +83,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Bass "low feedback" hum = the chorus on the bass. Chorus off fixed it (AB 10). Keep bass chorus off.
 - Alex wants the play cursor ON (Slow) to see where he is in the track.
 - Bass sub: sine at the same octave as the triangle (not an octave down). An octave-down sine on low E gave a muddy resonance. Latin Funk AB 12 = keeper.
+- "Obtuse" = weird you feel but cannot point at (subtle random filter/pan/resonance), not obviously weirder.
