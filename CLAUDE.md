@@ -109,3 +109,16 @@ Before using any Deluge feature, read `docs/deluge-brain/README.md` (full featur
 
 ## Modes must be repeatable (2026-11-14, Alex)
 A mode = a Deluge song that sounds the same every time you load it and press PLAY, with nothing on the Mac running. No guard, react script or Mac-played note may be needed for its core sound. Before calling a mode done: load it cold with every Mac script stopped, record 30 s on the mixer, and compare to its SoundCloud take. Drum reactions are optional extras on top, never required.
+
+## Working the Deluge together (2026-11-23)
+
+- The Deluge plays itself. Never stream notes from the Mac into it (a hook, `~/bin/no-mac-notes-to-deluge`, blocks it). Work it like a human: buttons, pads, knobs, the browser, or song-file edits loaded with LOAD.
+- Alex drums and listens; Claude drives the Deluge, mixer and Logic. He likes to hear changes while we work.
+- Onboard Deluge FX only. No mixer FX sends on the Deluge channels.
+- Percussion sits buried in the mix. New kit rows from the browser start on LOOP: set repeat to ONCE (SHIFT + pad 0,0) right away.
+- Before picking a sound, search everything on the card: SAMPLES folders, sounds inside prebuilt KITS, SYNTHS (grep `card-backups/<latest>/`).
+- After every knob turn or browser step, read the screen. Turn one step at a time; turns accelerate. Never turn SELECT unless the browser or menu is confirmed open (in clip view it flips presets).
+- Don't launch section pads unless every clip in the section is wanted; the song stops after the last section. For A/B, put both in one longer clip and use PLAY.
+- SAVE then SELECT writes a new numbered copy. Back up each save to `songs/` and push.
+- Check the level after every change (`ffmpeg ... c6+c7 astats`); keep peaks under about -6 dB.
+- Alex counts 16ths as 1 e + a.
