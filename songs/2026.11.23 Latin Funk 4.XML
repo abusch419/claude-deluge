@@ -1318,11 +1318,11 @@
 				<sampleRanges>
 					<sampleRange
 						rangeTopNote="127"
-						fileName="SAMPLES/DRUMS/Shaker/Linndrum Cabasa.wav"
+						fileName="SAMPLES/CLAUDE/Shekere Hit.wav"
 						transpose="0">
 						<zone
 							startSamplePos="0"
-							endSamplePos="3481" />
+							endSamplePos="7938" />
 					</sampleRange>
 				</sampleRanges>
 			</osc1>
