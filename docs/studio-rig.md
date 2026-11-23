@@ -43,3 +43,4 @@ All drums arrive on channel 10, on both Deluge Port 1 and Port 2 (duplicates: re
 - Alex 2026-11-09: triggers are on the acoustic kick, snare and 3 toms only. Hi-hat and cymbal sounds come from the Simmons (USB to Mac) or his real acoustic hats (no trigger).
 - Drum gains 2026-11-23 (QU-16 preamp): kick +20, snare +17, OH R +20, OH L +20 dB; loud hits peak about -10 to -12 dB.
 - Headphones: QU-16 phone jack = Mix 5-6 PAFL only. phones.py setup/solo/all controls it (kit, Deluge, Logic ST1, pre-fader). Logic input monitoring off.
+- Kick mic polarity is reversed against the overheads (cancelled ~3 dB below 100 Hz). Board ch1 polarity flipped 2026-11-23. Overhead pair itself is phase-OK.
