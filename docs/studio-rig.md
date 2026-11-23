@@ -58,3 +58,8 @@ Logic ("Claude Jams?"): kick, snare, oh r, oh l sit in a summing stack "Drum Mix
 - snare, oh r, oh l: Channel EQ with only the low cut on, 60 Hz. No sends.
 - Drum bus: Compressor (Vintage VCA, threshold -21 dB, ratio 2.1:1, attack about 41 ms, auto gain off), then ChromaGlow (Magnetic, drive 10%, filters off).
 - Snare mic is right on the head; about 22 dB snare-over-cymbal separation is normal. No gate.
+
+## Recording vs playback (Claude handles it, never Alex)
+- Recording a take: ST1 (Logic) send to Mix 5-6 = off (`63 40, 62 20, 06 00, 26 04`), so old Deluge takes don't double the live Deluge in his phones.
+- Listening back: ST1 send to Mix 5-6 back to 0x62.
+- Phones for jams (2026-11-23): kit 0x4C/0x4C, OH 0x44/0x44, Deluge 0x62.
