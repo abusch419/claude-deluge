@@ -69,3 +69,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - Alex counts 16ths as 1 e + a. "1e" = 16ths 1-2 of the beat, "+a" = 16ths 3-4.
 - 2026-11-23 Latin Funk 8 (Alex's keeper): shaker = 808 Maraca (DRUMS/Shaker) in a kit row, only on "+" and "a" of beat 1 (2 hits per bar), row level ~22/50, filters open. Thin and tiny beats shekere/cabasa ("noisy, too thick").
 - Deluge SAVE (SAVE then SELECT) writes a new numbered version (Latin Funk 5, 6, 7, 8...), never overwrites. Latest number = latest save.
+- Alex likes the funk bass's percussive bite (filter snapping open on each note). Keep it.
