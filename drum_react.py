@@ -28,9 +28,14 @@ def wait_downbeat():
 
 
 bass_in = [False]
+big_since = [None]
+ARM_AFTER = 20
 
 
 def drop_bass():
+    if not bass_in[0] and (big_since[0] is None or time.time() - big_since[0] < ARM_AFTER):
+        log("fill ignored: not taking off yet")
+        return
     if not busy.acquire(blocking=False):
         return
     try:
@@ -83,6 +88,7 @@ if __name__ == "__main__":
             new = state_for(level, cur)
             if new != cur:
                 cur = new
+                big_since[0] = time.time() if cur == "big" else None
                 p, h = LEVELS[cur]
                 log(cur, "%.0f dB" % level, "pad", p, "harp", h)
                 vol(PAD, p)
