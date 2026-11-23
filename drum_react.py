@@ -1,6 +1,6 @@
 import array, math, re, subprocess, threading, time, rtmidi
 
-PAD, HARP, BASS, BASS_VOL = 15, 16, 8, 18
+PAD, HARP, BASS, BASS_VOL = 15, 16, 8, 6
 LEVELS = {"soft": (10, 6), "mid": (10, 6), "big": (13, 8)}
 BAR = 6144
 TOMS = (43, 45, 48)
@@ -51,7 +51,7 @@ def drop_bass():
 
 
 ROUND = 8 * BAR
-ENTER_AT = 2 * ROUND
+ENTER_AT = 3 * ROUND
 SEC_PER_TICK = 2.5 / BAR
 
 
@@ -71,7 +71,7 @@ def rounds():
             time.sleep(max(0, (ENTER_AT - t) * SEC_PER_TICK - 0.05))
             bass_in[0] = True
             vol(BASS, BASS_VOL)
-            log("round 3: bass IN")
+            log("round 4: bass IN")
         time.sleep(0.1)
 
 
