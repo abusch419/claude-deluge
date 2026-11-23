@@ -65,3 +65,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - HARD RULE (2026-11-23): never stream notes from the Mac into the Deluge. Music lives in the Deluge clips and plays from its transport; Claude only works it like a human (buttons, knobs, clip launch/mute, song file edits).
 - 2026-11-23: Deluge jams use only the Deluge's onboard FX. No mixer FX sends (FX1/FX2) on the Deluge channels.
 - Bootsy bass target: real electric bass samples + envelope-filter quack, no synth oscillators, no reverb/delay.
+- 2026-11-23 funk synth bass that worked: triangle top + sine sub an octave down (no squares/saws = "abrasive"), filter mostly closed, low resonance, quick filter pluck, 2-voice unison, onboard chorus + a touch of reverb. Latin Funk 3.
