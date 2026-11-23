@@ -86,3 +86,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - "Obtuse" = weird you feel but cannot point at (subtle random filter/pan/resonance), not obviously weirder.
 - Echo throws are for dub reggae only. Do not suggest them unless Alex asks; suggest effect ideas half as often. Hold off on tying FX to his kick/snare until he asks (2026-11-23).
 - Latin Funk AB 20 (keeper): two maracas, dry hard left (level 5, plain + a groove) under the weird one hard right (~10, filter/echo/random). Dry layer keeps the groove pronounced. Back up AB 20 to songs/ when the Deluge is stopped.
+- 2026-11-23: Alex calls 119 Stars Of The Bin Pad 'the accordion thing' and wants it gone. Never use it again (also Mt Wahm! as a lead). Fresh BMSR direction: grainy Panic Blooms rock; first new element kept: 098 Saturated Sync fuzz riff, low under the funk.
