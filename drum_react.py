@@ -1,7 +1,7 @@
 import array, math, re, subprocess, threading, time, rtmidi
 
 PAD, HARP, BASS, BASS_VOL = 15, 16, 8, 28
-LEVELS = {"soft": (8, 4), "mid": (10, 6), "big": (13, 8)}
+LEVELS = {"soft": (10, 6), "mid": (10, 6), "big": (13, 8)}
 BAR = 6144
 TOMS = (43, 45, 48)
 toms, busy = [], threading.Lock()
@@ -33,16 +33,18 @@ ARM_AFTER = 20
 
 
 def drop_bass():
-    if not bass_in[0] and (big_since[0] is None or time.time() - big_since[0] < ARM_AFTER):
+    if bass_in[0]:
+        return
+    if (big_since[0] is None or time.time() - big_since[0] < ARM_AFTER):
         log("fill ignored: not taking off yet")
         return
     if not busy.acquire(blocking=False):
         return
     try:
-        bass_in[0] = not bass_in[0]
+        bass_in[0] = True
         wait_downbeat()
-        vol(BASS, BASS_VOL if bass_in[0] else 0)
-        log("fill: bass", "IN (finale)" if bass_in[0] else "out")
+        vol(BASS, BASS_VOL)
+        log("fill: bass IN (finale)")
         time.sleep(2.5)
     finally:
         busy.release()
@@ -89,6 +91,10 @@ if __name__ == "__main__":
             if new != cur:
                 cur = new
                 big_since[0] = time.time() if cur == "big" else None
+                if cur == "soft" and bass_in[0]:
+                    bass_in[0] = False
+                    vol(BASS, 0)
+                    log("soft: bass out")
                 p, h = LEVELS[cur]
                 log(cur, "%.0f dB" % level, "pad", p, "harp", h)
                 vol(PAD, p)
