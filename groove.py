@@ -9,6 +9,7 @@ if GMA:
     BASS = 13
 BPM = int(sys.argv[1]) if len(sys.argv) > 1 and sys.argv[1].isdigit() else 100
 STEP = 60 / BPM / 4
+GAIN = 0.55
 VAMP = [(40, [64, 67, 71, 74]), (40, [64, 67, 71, 74]), (45, [61, 64, 67, 71]), (45, [61, 64, 67, 71])]
 BASSLINES = [
     {0: (0, 112, .5), 3: (0, 55, .3), 4: (12, 100, .4), 6: (10, 92, .4), 7: (0, 50, .3), 10: (7, 96, .5), 11: (0, 66, .3), 12: (12, 106, .4), 14: (10, 84, .4), 15: (9, 70, .3)},
@@ -18,12 +19,16 @@ BASSLINES = [
 
 o = rtmidi.MidiOut()
 o.open_port(o.get_ports().index("Deluge Port 1"))
+QUACK = {6: 118, 7: 58, 16: 0, 17: 30, 18: 0, 19: 127, 20: 14}
+if "quack" in sys.argv:
+    for cc, val in QUACK.items():
+        o.send_message([0xBF, cc, val])
 held = set()
 listeners = []
 
 
 def hit(ch, n, v, gate=0.0):
-    o.send_message([0x90 + ch, n, max(1, min(127, int(v)))])
+    o.send_message([0x90 + ch, n, max(1, min(127, int(v * GAIN)))])
     if gate:
         held.add((ch, n))
         threading.Timer(gate, lambda: (o.send_message([0x80 + ch, n, 0]), held.discard((ch, n)))).start()
@@ -47,7 +52,7 @@ drums = {"hits": [], "toms": [], "fill": False}
 
 def drum_in(e, _):
     m = e[0]
-    if len(m) != 3 or m[0] != 0x99 or not m[2]:
+    if len(m) != 3 or m[0] != 0x99 or not m[2] or 60 <= m[1] <= 68:
         return
     now = time.time()
     drums["hits"].append(now)
@@ -99,7 +104,7 @@ def run():
     t0 = time.time()
     start_bar = next((int(a[4:]) for a in sys.argv if a.startswith("bar=")), 0)
     if LEAD:
-        for name in ("Deluge Port 1", "Simmons SD350"):
+        for name in ("Deluge Port 1",):
             mi = rtmidi.MidiIn()
             if name in mi.get_ports():
                 mi.open_port(mi.get_ports().index(name))
@@ -141,11 +146,11 @@ def run():
             layer = 0 if not PERC else min(3, bar // 16) if GMA else 3
             if layer == 0:
                 step_n += 1
-                t0 += STEP * (1.08 if s % 2 == 0 else 0.92)
+                t0 += STEP
                 time.sleep(max(0, t0 - time.time()))
                 continue
             if not GMA:
-                hit(HAT, 60 if step_n % st["hat_open"] else 64, max(4, v * (0.05 if GMA else 1)))
+                hit(HAT, 60 if step_n % st["hat_open"] else 64, max(4, v * (0.05 if GMA else 0.3)))
             tumbao = {4: (64, 80), 7: (52, 65), 12: (64, 85), 14: (52, 70), 15: (52, 55)} if GMA else {0: (57, 40), 2: (57, 30), 4: (64, 85), 6: (57, 45), 7: (52, 70), 8: (57, 38), 10: (57, 30), 11: (52, 60), 12: (64, 90), 14: (52, 75), 15: (52, 65)}
             if layer >= 2 and s in tumbao:
                 n, v = tumbao[s]
@@ -158,7 +163,7 @@ def run():
                 for n in chord[1:]:
                     hit(BELL, n, 42, gate=STEP * 0.8)
             step_n += 1
-            t0 += STEP * (1.08 if s % 2 == 0 else 0.92)
+            t0 += STEP
             time.sleep(max(0, t0 - time.time()))
         bar += 1
 
