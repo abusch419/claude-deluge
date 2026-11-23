@@ -61,3 +61,5 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-11-20 NEVER: Mt Saw^Square slow serious E-minor part ('terrible'); Ambient Occlusion Lead with glide ('cat like, not quite'). After 4 misses: let Alex pick the lead voice by ear (audition), don't guess.
 
 - 2026-11-23: Latin Funk bass "close" = Worrell-style Minimoog: saw + square sub, ladder filter half open, low resonance, medium pluck, a little glide (groove.py `funk`). "Laser beamy" = too much resonance sweeping; avoid.
+
+- HARD RULE (2026-11-23): never stream notes from the Mac into the Deluge. Music lives in the Deluge clips and plays from its transport; Claude only works it like a human (buttons, knobs, clip launch/mute, song file edits).
