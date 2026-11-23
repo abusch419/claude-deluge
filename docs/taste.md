@@ -63,3 +63,5 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-11-23: Latin Funk bass "close" = Worrell-style Minimoog: saw + square sub, ladder filter half open, low resonance, medium pluck, a little glide (groove.py `funk`). "Laser beamy" = too much resonance sweeping; avoid.
 
 - HARD RULE (2026-11-23): never stream notes from the Mac into the Deluge. Music lives in the Deluge clips and plays from its transport; Claude only works it like a human (buttons, knobs, clip launch/mute, song file edits).
+- 2026-11-23: Deluge jams use only the Deluge's onboard FX. No mixer FX sends (FX1/FX2) on the Deluge channels.
+- Bootsy bass target: real electric bass samples + envelope-filter quack, no synth oscillators, no reverb/delay.

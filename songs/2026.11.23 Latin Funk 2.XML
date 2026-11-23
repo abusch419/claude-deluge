@@ -810,10 +810,38 @@
 			filterRoute="H2L"
 			maxVoices="8">
 			<osc1
-				type="saw"
-				transpose="0"
-				cents="0"
-				retrigPhase="0" />
+				type="sample"
+				loopMode="0"
+				reversed="0"
+				timeStretchEnable="0"
+				timeStretchAmount="0">
+				<sampleRanges>
+					<sampleRange
+						rangeTopNote="30"
+						fileName="SAMPLES/CLAUDE/EBASS_E.wav"
+						transpose="32">
+						<zone
+							startSamplePos="0"
+							endSamplePos="114660" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="35"
+						fileName="SAMPLES/CLAUDE/EBASS_A.wav"
+						transpose="27">
+						<zone
+							startSamplePos="0"
+							endSamplePos="114660" />
+					</sampleRange>
+					<sampleRange
+						rangeTopNote="127"
+						fileName="SAMPLES/CLAUDE/EBASS_D.wav"
+						transpose="22">
+						<zone
+							startSamplePos="0"
+							endSamplePos="113553" />
+					</sampleRange>
+				</sampleRanges>
+			</osc1>
 			<osc2
 				type="square"
 				transpose="-12"
@@ -2676,19 +2704,19 @@
 				lockedOctaveSpreadArray="00000000000000000000000000000000"
 				notePattern="0001020304050406070307050A080A0A" />
 			<soundParams
-				portamento="0xA850A142"
+				portamento="0x80000000"
 				compressorShape="0xDC28F5B2"
 				oscAVolume="0x7FFFFFFF"
 				oscAPulseWidth="0x00000000"
 				oscAWavetablePosition="0x00000000"
-				oscBVolume="0x30000000"
+				oscBVolume="0x80000000"
 				oscBPulseWidth="0x00000000"
 				oscBWavetablePosition="0x00000000"
 				noiseVolume="0x80000000"
 				volume="0x26000000"
 				pan="0x00000000"
-				lpfFrequency="0xDAB56AD5"
-				lpfResonance="0xA850A142"
+				lpfFrequency="0x10000000"
+				lpfResonance="0x00000000"
 				hpfFrequency="0x80000000"
 				hpfResonance="0x80000000"
 				lfo1Rate="0x33333313"
@@ -2738,9 +2766,9 @@
 					release="0x98000000" />
 				<envelope2
 					attack="0x80000000"
-					decay="0xB8000000"
+					decay="0xC0000000"
 					sustain="0x80000000"
-					release="0x98000000" />
+					release="0x90000000" />
 				<envelope3
 					attack="0x00000000"
 					decay="0x00000000"
@@ -2811,7 +2839,7 @@
 						source="envelope2"
 						destination="lpfFrequency"
 						polarity="bipolar"
-						amount="0x30000000" />
+						amount="0x28000000" />
 				</patchCables>
 				<equalizer
 					bass="0x00000000"
