@@ -67,12 +67,12 @@ def rounds():
             vol(BASS, 0)
             log("restart: bass out")
         last = t
-        if not bass_in[0] and ENTER_AT - BAR // 4 <= t < ENTER_AT + BAR:
+        if not bass_in[0] and ENTER_AT - BAR // 2 <= t < ENTER_AT + BAR:
             time.sleep(max(0, (ENTER_AT - t) * SEC_PER_TICK - 0.05))
             bass_in[0] = True
             vol(BASS, BASS_VOL)
             log("round 3: bass IN")
-        time.sleep(0.1)
+        time.sleep(0.5)
 
 
 def heard(e, _):
