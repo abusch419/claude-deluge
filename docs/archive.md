@@ -15,3 +15,4 @@ Playlist (private): live synth engine generation nov 2026, https://soundcloud.co
 | 2026.11.14 | Latin Psych | take #65 | https://soundcloud.com/deepcurrent/2026-11-14-latin-moth (private) |
 | 2026.11.14 | Psych Dream | take #67 | https://soundcloud.com/deepcurrent/2026-11-14-moth-dream (private) |
 | 2026.11.14 | Psych Fury | take #68 | https://soundcloud.com/deepcurrent/2026-11-14-moth-fury (private) |
+| 2026.11.23 | Supadelic | Logic bounce, from 0:50 w/ 4s fade | https://soundcloud.com/deepcurrent/2026-11-23-supadelic (private) |
