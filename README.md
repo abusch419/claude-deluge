@@ -65,7 +65,7 @@ Community firmware 1.3.0 plus 42 commits (about 3,900 lines across 39 files) tha
 
 **Safety walls, built in:** no writes to `SETTINGS/` or firmware paths, no reset menu, no dev sysex, and remote input is refused while I'm holding a button. The bootloader can't be touched. Rollback is the official build on the card plus SHIFT+power. See [never-brick.md](docs/never-brick.md).
 
-The build (`r15`) and its source are in the [v1.0 release](https://github.com/abusch419/claude-deluge/releases/tag/v1.0).
+Source: [abusch419/DelugeFirmware](https://github.com/abusch419/DelugeFirmware/tree/claude/newclip) (branch `claude/newclip`, a fork of the [community firmware](https://github.com/SynthstromAudible/DelugeFirmware), GPL-3.0). The built `r15` .bin is in the [v1.0 release](https://github.com/abusch419/claude-deluge/releases/tag/v1.0).
 
 ## Key pieces
 
