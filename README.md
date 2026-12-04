@@ -2,9 +2,9 @@
 
 # 🥁 claude-deluge
 
-**A drummer with no band builds one out of his studio.**
+**I play drums. Software plays the rest of my studio along with me.**
 
-Acoustic drums in. A hacked Synthstrom Deluge plays the band. The mixer rides itself like a dub engineer.
+I put triggers on my acoustic drums, wrote a custom firmware for my Synthstrom Deluge, and hooked up my mixer so it reacts to what I play.
 
 ![Demo](docs/media/demo.gif)
 
@@ -16,14 +16,14 @@ Acoustic drums in. A hacked Synthstrom Deluge plays the band. The mixer rides it
 
 ## What this is
 
-I play drums. Everything else in the room reacts.
+I've drummed since I was 10. I don't have a band right now, so I set up my studio to play along with me.
 
 - **The Deluge plays the band** from its own clips: bass, keys, pads, percussion. Songs live on the SD card and sound the same with or without a laptop.
-- **My drums talk to the studio.** Triggers on the kit send every hit as MIDI. Small Python scripts listen and react.
-- **The mixer is a bandmate.** On the dub setup, every snare hit throws echo on the Allen & Heath QU-16, and the reverb swells and falls on its own.
-- **Claude Code is the studio tech.** I give creative direction in plain English. Claude writes clips onto the Deluge, turns its knobs, sets the mixer, records and bounces in Logic.
+- **My drums send MIDI.** Triggers on the kit send every hit to the Mac. Small Python scripts listen and react.
+- **The mixer reacts to my snare.** On the dub setup, each snare hit turns up the echo on my Allen & Heath QU-16 for a moment, and a script slowly raises and lowers the reverb.
+- **I use Claude Code to do the setup work.** I describe what I want. Claude writes clips onto the Deluge, turns its knobs, sets the mixer, and records and bounces in Logic.
 
-I'd never written firmware or C++. With AI I wrote a custom Deluge firmware in about three days so software could use the box exactly like a person does: every button, every knob, every pad.
+I'm a software engineer, but I'd never written firmware or C++. With AI's help I wrote a custom Deluge firmware in about three days so software can use it the way I do: buttons, knobs and pads.
 
 ## How it fits together
 
@@ -80,7 +80,7 @@ The build (`r15`) and its source are in the [v1.0 release](https://github.com/ab
 
 Mixer control is plain USB MIDI to the QU-16: scene recalls, fader and send moves as NRPN. Full map in [qu16-midi.md](docs/qu16-midi.md).
 
-## Rules learned the hard way
+## Rules I learned by breaking things
 
 - **The Deluge plays itself.** The Mac never streams notes into it. A Claude Code hook blocks it. Claude works it like a person: buttons, knobs, clip edits, save.
 - **Never load a song while one plays.** It hung and needed a power cycle.

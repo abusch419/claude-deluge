@@ -1,7 +1,7 @@
 import array, math, re, subprocess, threading, time, rtmidi
 
 PAD, HARP, BASS, BASS_VOL = 2, 3, 1, 6
-LEVELS = {"soft": (10, 6), "mid": (10, 6), "big": (13, 8)}
+LEVELS = {"soft": (3, 0), "mid": (10, 6), "big": (20, 15)}
 BAR = 6144
 TOMS = (43, 45, 48)
 toms, busy = [], threading.Lock()
