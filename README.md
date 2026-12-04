@@ -6,7 +6,9 @@
 
 I put triggers on my acoustic drums, wrote a custom firmware for my Synthstrom Deluge, and hooked up my mixer so it reacts to what I play.
 
-![Demo](docs/media/demo.gif)
+[![Demo](docs/media/demo.gif)](docs/media/demo.mp4)
+
+[▶ Watch the full 2:19 take with sound](docs/media/demo.mp4)
 
 [**Download v1.0**](https://github.com/abusch419/claude-deluge/releases/tag/v1.0) (code, custom firmware, demo video) · [Start here](docs/START-HERE.md) · [Full handoff](docs/HANDOFF.md)
 
