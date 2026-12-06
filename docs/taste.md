@@ -114,3 +114,5 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-12-06: headphone click = one identical short click on every 16th (mixed high/low/tick tones = "weird noise").
 
 - 2026-12-06: when Alex gives an arrangement (ABCDABCDAAA) it plays ONCE and stops, never loops back into the start. Deluge clips loop, so pad rows with silence after the end.
+
+- 2026-12-06 (Alex furious): an arrangement must STOP the Deluge at its end. Silence-padding is not enough (it loops back). Run `endstop.py <bars>` whenever a fixed arrangement plays.
