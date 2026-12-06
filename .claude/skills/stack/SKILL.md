@@ -17,3 +17,6 @@ How the stack works on this Deluge
 - `/stack undo`: pop `history`, send the old value.
 
 Hard rules (Alex's): the Deluge plays itself, the Mac only turns knobs and presses buttons, never sends notes. Nothing reaches his ears unmeasured: mute Deluge 7/8 on the QU (phones.py mute) and check peak < -10 dB before unmuting. No loads/presses while playing except knob CCs. One-line replies.
+
+## Song swaps (Alex 2026-12-06)
+Every song swap uses `python3 swap.py "SONGS/CLAUDE/<name>.XML"`: Deluge fades out of his phones over 5 s, loads, level check, fades back in over 5 s, then a loud vuvuzela horn so he knows it happened. Never a hard cut.
