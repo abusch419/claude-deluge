@@ -82,3 +82,8 @@ Alex liked it and wants to keep working on it. To restart exactly:
 5. Grandmother patch: set by hand (16' saw, low cutoff + env amount, short decay, mid resonance).
 Liked: the groove, generative perc changes, Mt Wahm as "closest so far", echo mode. Hated tonight: Noise Lead (static), Detuned Saw lead (self-feedback), Prophet leads, loud shaker (RIDE SIZZLE noise, now buried), canned lead phrases, perc dropping in and out.
 Next: (a) lead "more spacey, serious, Shine On" still not nailed; consider a real synth (Moog One) for it. (b) Sound map page of all his synth patches (his idea) so voices are picked by ear/character. (c) Simmons as Latin perc (simmons_latin.py) needs the Simmons on USB.
+
+## 2026-12-06: remote jam with Brent over Zoom
+- New skill `/remote-jam` (~/.claude/skills/remote-jam) + `tools/remote_jam.sh`: Brent in Alex's headphones via `tools/zoom_to_phones.py` (BlackHole -> QU USB 17-18 = ST1, ST1 off the mains, big buffer). Took 90 min to find; next time is one pass.
+- Misses: Santana Fest 1 quickie (deleted from card, logged in taste.md). Deluge left on a blank new song for Brent to prompt.
+- Bridge may still be running after the call: `pkill -f zoom_to_phones; python3 phones.py set logic 00`.
