@@ -100,3 +100,5 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-12-06 ICE WALL (Raga Swells 4): 056 FM Bell cascade, C maj pentatonic 96->60, accelerating spill, 47-bar rows, cascades at bars 0/11/29 (~22-36 snare hits apart). Reaction pending.
 
 - 2026-12-06 dub bass (Alex pattern AAAAB B A A B BB / AAAAB B A A B B, quarters): wanted an octave down (A0/B0) and "clean plucks no wiggles": moved off the Ghostly Sines swell track onto 004 Dubby Bass, notes 60% of a quarter.
+
+- 2026-12-06 NEVER: medley that fades the Deluge in and out every 30 s ("you keep fading in and out please stop that"). Stay on one song unless asked.
