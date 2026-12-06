@@ -1,0 +1,1049 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="4.1.4-alpha"
+	earliestCompatibleFirmware="4.1.0-alpha"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="24dB"
+	hpfMode="HPLadder"
+	modFXType="none"
+	filterRoute="H2L">
+	<osc1
+		type="sample"
+		loopMode="0"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="33"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-021--a-1.wav"
+				transpose="51"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439777" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="34"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-022--a#-1.wav"
+				transpose="50"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="438884" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="35"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-023--h-1.wav"
+				transpose="49"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439898" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="36"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-024--c0.wav"
+				transpose="48"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439484" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-025--c#0.wav"
+				transpose="47"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439466" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="38"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-026--d0.wav"
+				transpose="46"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439693" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="39"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-027--d#0.wav"
+				transpose="45"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439988" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-028--e0.wav"
+				transpose="44"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439737" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="41"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-029--f0.wav"
+				transpose="43"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439970" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="42"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-030--f#0.wav"
+				transpose="42"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439761" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-031--g0.wav"
+				transpose="41"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439966" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="44"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-032--g#0.wav"
+				transpose="40"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439829" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="45"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-033--a0.wav"
+				transpose="39"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439603" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-034--a#0.wav"
+				transpose="38"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439789" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="47"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-035--h0.wav"
+				transpose="37"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440008" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="48"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-036--c1.wav"
+				transpose="36"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439606" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-037--c#1.wav"
+				transpose="35"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440009" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="50"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-038--d1.wav"
+				transpose="34"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439814" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="51"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-039--d#1.wav"
+				transpose="33"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439831" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-040--e1.wav"
+				transpose="32"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440050" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="53"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-041--f1.wav"
+				transpose="31"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439983" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="54"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-042--f#1.wav"
+				transpose="30"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439557" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-043--g1.wav"
+				transpose="29"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439831" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="56"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-044--g#1.wav"
+				transpose="28"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439854" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="57"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-045--a1.wav"
+				transpose="27"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440057" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-046--a#1.wav"
+				transpose="26"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439807" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="59"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-047--h1.wav"
+				transpose="25"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440032" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="60"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-048--c2.wav"
+				transpose="24"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439892" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-049--c#2.wav"
+				transpose="23"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440006" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="62"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-050--d2.wav"
+				transpose="22"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440017" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="63"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-051--d#2.wav"
+				transpose="21"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439976" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-052--e2.wav"
+				transpose="20"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440064" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="65"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-053--f2.wav"
+				transpose="19"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439901" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="66"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-054--f#2.wav"
+				transpose="18"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439989" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-055--g2.wav"
+				transpose="17"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439994" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="68"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-056--g#2.wav"
+				transpose="16"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439972" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="69"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-057--a2.wav"
+				transpose="15"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440018" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-058--a#2.wav"
+				transpose="14"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440057" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="71"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-059--h2.wav"
+				transpose="13"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440040" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="72"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-060--c3.wav"
+				transpose="12"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440035" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-061--c#3.wav"
+				transpose="11"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439998" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="74"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-062--d3.wav"
+				transpose="10"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="439959" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="75"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-063--d#3.wav"
+				transpose="9"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440047" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-064--e3.wav"
+				transpose="8"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440025" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="77"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-065--f3.wav"
+				transpose="7"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440024" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="78"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-066--f#3.wav"
+				transpose="6"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440074" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="79"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-067--g3.wav"
+				transpose="5"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440059" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="80"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-068--g#3.wav"
+				transpose="4"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440051" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="81"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-069--a3.wav"
+				transpose="3"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440040" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-070--a#3.wav"
+				transpose="2"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440021" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="83"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-071--h3.wav"
+				transpose="1"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440041" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="84"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-072--c4.wav"
+				transpose="0"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440056" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="85"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-073--c#4.wav"
+				transpose="-1"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440067" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="86"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-074--d4.wav"
+				transpose="-2"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440057" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="87"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-075--d#4.wav"
+				transpose="-3"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440062" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="88"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-076--e4.wav"
+				transpose="-4"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440025" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="89"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-077--f4.wav"
+				transpose="-5"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440056" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="90"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-078--f#4.wav"
+				transpose="-6"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440058" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="91"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-079--g4.wav"
+				transpose="-7"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440071" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="92"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-080--g#4.wav"
+				transpose="-8"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440048" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="93"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-081--a4.wav"
+				transpose="-9"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440045" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="94"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-082--a#4.wav"
+				transpose="-10"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440070" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="95"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-083--h4.wav"
+				transpose="-11"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440068" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="96"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-084--c5.wav"
+				transpose="-12"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440060" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="97"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-085--c#5.wav"
+				transpose="-13"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440060" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="98"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-086--d5.wav"
+				transpose="-14"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440068" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="99"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-087--d#5.wav"
+				transpose="-15"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440059" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="100"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-088--e5.wav"
+				transpose="-16"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440066" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="101"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-089--f5.wav"
+				transpose="-17"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440069" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="102"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-090--f#5.wav"
+				transpose="-18"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440069" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="103"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-091--g5.wav"
+				transpose="-19"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440068" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="104"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-092--g#5.wav"
+				transpose="-20"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440071" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="105"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-093--a5.wav"
+				transpose="-21"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440073" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="106"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-094--a#5.wav"
+				transpose="-22"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440072" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="107"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-095--h5.wav"
+				transpose="-23"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440046" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="108"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-096--c6.wav"
+				transpose="-24"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440065" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="109"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-097--c#6.wav"
+				transpose="-25"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440067" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="110"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-098--d6.wav"
+				transpose="-26"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440072" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="111"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-099--d#6.wav"
+				transpose="-27"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440071" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="112"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-100--e6.wav"
+				transpose="-28"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440060" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="113"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-101--f6.wav"
+				transpose="-29"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440063" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="114"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-102--f#6.wav"
+				transpose="-30"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440066" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="115"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-103--g6.wav"
+				transpose="-31"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440074" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="116"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-104--g#6.wav"
+				transpose="-32"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440073" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="117"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-105--a6.wav"
+				transpose="-33"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440066" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="118"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-106--a#6.wav"
+				transpose="-34"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440073" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="119"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-107--h6.wav"
+				transpose="-35"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440074" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="120"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-108--c7.wav"
+				transpose="-36"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440068" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="121"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-109--c#7.wav"
+				transpose="-37"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440072" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="122"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-110--d7.wav"
+				transpose="-38"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440064" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="123"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-111--d#7.wav"
+				transpose="-39"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440074" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="124"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-112--e7.wav"
+				transpose="-40"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440074" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="125"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-113--f7.wav"
+				transpose="-41"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440073" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="126"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-114--f#7.wav"
+				transpose="-42"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440072" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="127"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-115--g7.wav"
+				transpose="-43"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440067" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="127"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-116--g#7.wav"
+				transpose="-44"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440073" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="127"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-117--a7.wav"
+				transpose="-45"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440073" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="127"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-118--a#7.wav"
+				transpose="-46"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440073" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="127"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-119--h7.wav"
+				transpose="-47"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440071" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="127"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-120--c8.wav"
+				transpose="-48"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440074" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="127"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-121--c#8.wav"
+				transpose="-49"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440074" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="127"
+				fileName="SAMPLES/Multisamples/TAL multisamples/HS Pro5 fat PWM/TAL-29-TAL HS PRO5 Fat pwm-122--d8.wav"
+				transpose="-50"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="440074" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncType="0" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="8" spread="0" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncType="0"
+		syncLevel="7" />
+	<compressor
+		syncType="0"
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscAWavetablePosition="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		oscBWavetablePosition="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0x4CCCCCA8"
+		pan="0x00000000"
+		waveFold="0x80000000"
+		lpfFrequency="0x7FFFFFFF"
+		lpfResonance="0x80000000"
+		lpfMorph="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		hpfMorph="0x80000000"
+		lfo1Rate="0x1999997E"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0x00000000"
+		modFXDepth="0x00000000"
+		delayRate="0x00000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0x80000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x00000000">
+		<envelope1
+			attack="0x84000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0xB8000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="aftertouch"
+				destination="volume"
+				amount="0x2A3D7094" />
+			<patchCable
+				source="y"
+				destination="lpfFrequency"
+				amount="0x19999990" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncType="0"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>

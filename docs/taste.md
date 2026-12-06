@@ -102,3 +102,15 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-12-06 dub bass (Alex pattern AAAAB B A A B BB / AAAAB B A A B B, quarters): wanted an octave down (A0/B0) and "clean plucks no wiggles": moved off the Ghostly Sines swell track onto 004 Dubby Bass, notes 60% of a quarter.
 
 - 2026-12-06 NEVER: medley that fades the Deluge in and out every 30 s ("you keep fading in and out please stop that"). Stay on one song unless asked.
+
+- 2026-12-06 LOVED: GoldenEye cover (VGMusic MIDI) on Real El Bass + Mellotron Strings + Telecaster carrying the melody, no Deluge drums, Alex drumming a breakbeat over it ("love this"). Mellotron brass melody = "chinese cheap keyboard"; Telecaster playing the distortion riff = "ridiculous".
+
+- 2026-12-06: Linndrum closed hat on every beat as a guide = "annoying". Use a soft low kick on the one (+ quieter on 3) to show the downbeat instead.
+
+- 2026-12-06 NEVER mid-jam: muting the Deluge on the board for level checks ("going in and out of my headphones ... annoying"). While he plays, make changes quietly (low velocity/volume) and raise in steps, measuring live instead of muting.
+
+- 2026-12-06: headphone click = one identical short click on every 16th (mixed high/low/tick tones = "weird noise").
+
+- 2026-12-06: headphone click = one identical short click on every 16th (mixed high/low/tick tones = "weird noise").
+
+- 2026-12-06: when Alex gives an arrangement (ABCDABCDAAA) it plays ONCE and stops, never loops back into the start. Deluge clips loop, so pad rows with silence after the end.
