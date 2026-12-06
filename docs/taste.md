@@ -98,3 +98,5 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-12-06 ask: tanpura overtone changes only every 6-20 bars, slow subtle swells (Ghostly Sines rows A/C#/E/G/A at 7/11/13/17/19-bar cycles, vel 45, track vol 10). Reaction pending.
 
 - 2026-12-06 ICE WALL (Raga Swells 4): 056 FM Bell cascade, C maj pentatonic 96->60, accelerating spill, 47-bar rows, cascades at bars 0/11/29 (~22-36 snare hits apart). Reaction pending.
+
+- 2026-12-06 dub bass (Alex pattern AAAAB B A A B BB / AAAAB B A A B B, quarters): wanted an octave down (A0/B0) and "clean plucks no wiggles": moved off the Ghostly Sines swell track onto 004 Dubby Bass, notes 60% of a quarter.

@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sound
+	firmwareVersion="4.1.4-alpha"
+	earliestCompatibleFirmware="4.1.0-alpha"
+	polyphonic="poly"
+	voicePriority="1"
+	mode="subtractive"
+	lpfMode="24dB"
+	hpfMode="HPLadder"
+	modFXType="none"
+	filterRoute="H2L">
+	<osc1
+		type="sample"
+		loopMode="0"
+		reversed="0"
+		timeStretchEnable="0"
+		timeStretchAmount="0">
+		<sampleRanges>
+			<sampleRange
+				rangeTopNote="25"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-024--c0.wav"
+				transpose="36"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483010" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="28"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-027--d#0.wav"
+				transpose="33"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483140" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="31"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-030--f#0.wav"
+				transpose="30"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483166" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="34"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-033--a0.wav"
+				transpose="27"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483108" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="37"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-036--c1.wav"
+				transpose="24"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483123" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="40"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-039--d#1.wav"
+				transpose="21"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483176" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="43"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-042--f#1.wav"
+				transpose="18"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="482968" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="46"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-045--a1.wav"
+				transpose="15"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483205" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="49"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-048--c2.wav"
+				transpose="12"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483228" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="52"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-051--d#2.wav"
+				transpose="9"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483190" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="55"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-054--f#2.wav"
+				transpose="6"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483202" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="58"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-057--a2.wav"
+				transpose="3"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483215" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="61"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-060--c3.wav"
+				transpose="0"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483224" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="64"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-063--d#3.wav"
+				transpose="-3"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483222" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="67"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-066--f#3.wav"
+				transpose="-6"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483218" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="70"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-069--a3.wav"
+				transpose="-9"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483225" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="73"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-072--c4.wav"
+				transpose="-12"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483211" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="76"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-075--d#4.wav"
+				transpose="-15"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483220" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="79"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-078--f#4.wav"
+				transpose="-18"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483221" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="82"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-081--a4.wav"
+				transpose="-21"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483209" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="85"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-084--c5.wav"
+				transpose="-24"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483222" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="88"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-087--d#5.wav"
+				transpose="-27"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483217" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="91"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-090--f#5.wav"
+				transpose="-30"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483219" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="94"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-093--a5.wav"
+				transpose="-33"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483221" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="97"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-096--c6.wav"
+				transpose="-36"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483226" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="100"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-099--d#6.wav"
+				transpose="-39"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483220" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="103"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-102--f#6.wav"
+				transpose="-42"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483226" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="106"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-105--a6.wav"
+				transpose="-45"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483227" />
+			</sampleRange>
+			<sampleRange
+				rangeTopNote="127"
+				fileName="SAMPLES/Multisamples/TAL multisamples/#MORE HS/STEREO/Mellotron Brass/tal2-47-Fairlight Mellotron Brass-108--c7.wav"
+				transpose="-48"
+				cents="0">
+				<zone
+					startSamplePos="0"
+					endSamplePos="483229" />
+			</sampleRange>
+		</sampleRanges>
+	</osc1>
+	<osc2
+		type="square"
+		transpose="0"
+		cents="0"
+		retrigPhase="-1" />
+	<lfo1 type="triangle" syncType="0" syncLevel="0" />
+	<lfo2 type="triangle" />
+	<unison num="1" detune="8" spread="0" />
+	<delay
+		pingPong="1"
+		analog="0"
+		syncType="0"
+		syncLevel="7" />
+	<compressor
+		syncType="0"
+		syncLevel="6"
+		attack="327244"
+		release="936" />
+	<defaultParams
+		arpeggiatorGate="0x00000000"
+		portamento="0x80000000"
+		compressorShape="0xDC28F5B2"
+		oscAVolume="0x7FFFFFFF"
+		oscAPulseWidth="0x00000000"
+		oscAWavetablePosition="0x00000000"
+		oscBVolume="0x80000000"
+		oscBPulseWidth="0x00000000"
+		oscBWavetablePosition="0x00000000"
+		noiseVolume="0x80000000"
+		volume="0x4CCCCCA8"
+		pan="0x00000000"
+		waveFold="0x80000000"
+		lpfFrequency="0x7FFFFFFF"
+		lpfResonance="0x80000000"
+		lpfMorph="0x80000000"
+		hpfFrequency="0x80000000"
+		hpfResonance="0x80000000"
+		hpfMorph="0x80000000"
+		lfo1Rate="0x1999997E"
+		lfo2Rate="0x00000000"
+		modulator1Amount="0x80000000"
+		modulator1Feedback="0x80000000"
+		modulator2Amount="0x80000000"
+		modulator2Feedback="0x80000000"
+		carrier1Feedback="0x80000000"
+		carrier2Feedback="0x80000000"
+		modFXRate="0x00000000"
+		modFXDepth="0x00000000"
+		delayRate="0x00000000"
+		delayFeedback="0x80000000"
+		reverbAmount="0x80000000"
+		arpeggiatorRate="0x00000000"
+		stutterRate="0x00000000"
+		sampleRateReduction="0x80000000"
+		bitCrush="0x80000000"
+		modFXOffset="0x00000000"
+		modFXFeedback="0x00000000">
+		<envelope1
+			attack="0x80000000"
+			decay="0xE6666654"
+			sustain="0x7FFFFFFF"
+			release="0x80000000" />
+		<envelope2
+			attack="0xE6666654"
+			decay="0xE6666654"
+			sustain="0xFFFFFFE9"
+			release="0xE6666654" />
+		<patchCables>
+			<patchCable
+				source="velocity"
+				destination="volume"
+				amount="0x3FFFFFE8" />
+			<patchCable
+				source="aftertouch"
+				destination="volume"
+				amount="0x2A3D7094" />
+			<patchCable
+				source="y"
+				destination="lpfFrequency"
+				amount="0x19999990" />
+		</patchCables>
+		<equalizer
+			bass="0x00000000"
+			treble="0x00000000"
+			bassFrequency="0x00000000"
+			trebleFrequency="0x00000000" />
+	</defaultParams>
+	<arpeggiator
+		mode="off"
+		numOctaves="2"
+		syncType="0"
+		syncLevel="7" />
+	<modKnobs>
+		<modKnob controlsParam="pan" />
+		<modKnob controlsParam="volumePostFX" />
+		<modKnob controlsParam="lpfResonance" />
+		<modKnob controlsParam="lpfFrequency" />
+		<modKnob controlsParam="env1Release" />
+		<modKnob controlsParam="env1Attack" />
+		<modKnob controlsParam="delayFeedback" />
+		<modKnob controlsParam="delayRate" />
+		<modKnob controlsParam="reverbAmount" />
+		<modKnob controlsParam="volumePostReverbSend" patchAmountFromSource="compressor" />
+		<modKnob controlsParam="pitch" patchAmountFromSource="lfo1" />
+		<modKnob controlsParam="lfo1Rate" />
+		<modKnob controlsParam="portamento" />
+		<modKnob controlsParam="stutterRate" />
+		<modKnob controlsParam="bitcrushAmount" />
+		<modKnob controlsParam="sampleRateReduction" />
+	</modKnobs>
+</sound>
