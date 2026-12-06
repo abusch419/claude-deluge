@@ -94,3 +94,7 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-11-23: 'clipping' Alex heard = sample clicks, not overs (recording peaked -14 dB). Cause: 808 Maraca row with release 0 cut off every hit (clicks on its grid). Fix: ENV1 release 3 on the row. Rule: every new percussion row gets a short release, not just play-once. Also the phones mix overloaded when Deluge sat at 0 dB in Mix 5-6 with the kit; keep Deluge 0x50 there.
 
 - 2026-12-06 NEVER: "Santana Fest 1" quickie (139 BPM, A mixolydian, 215-FUNK tumbao root/octave/root A|D, FM Bell offbeat A/D stabs, nothing else): Alex "this is gay". Plain bass + bell stabs is not Santana energy.
+
+- 2026-12-06 ask: tanpura overtone changes only every 6-20 bars, slow subtle swells (Ghostly Sines rows A/C#/E/G/A at 7/11/13/17/19-bar cycles, vel 45, track vol 10). Reaction pending.
+
+- 2026-12-06 ICE WALL (Raga Swells 4): 056 FM Bell cascade, C maj pentatonic 96->60, accelerating spill, 47-bar rows, cascades at bars 0/11/29 (~22-36 snare hits apart). Reaction pending.
