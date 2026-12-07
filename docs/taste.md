@@ -116,3 +116,4 @@ Read this before choosing or shaping any sound, part or arrangement. When Alex r
 - 2026-12-06: when Alex gives an arrangement (ABCDABCDAAA) it plays ONCE and stops, never loops back into the start. Deluge clips loop, so pad rows with silence after the end.
 
 - 2026-12-06 (Alex furious): an arrangement must STOP the Deluge at its end. Silence-padding is not enough (it loops back). Run `endstop.py <bars>` whenever a fixed arrangement plays.
+- 2026-12-06 (Alex angry): arrangement sections must be even bar counts. Never add a 1-bar gap that makes a 9-bar phrase. GoldenEye ending he blessed: 2 bars stabs, 2 bars rest, x4 (Arrangement 5, 114 bars).
