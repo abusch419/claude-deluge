@@ -1,7 +1,7 @@
 """Make a Deluge synth preset from a folder of TAL multisamples named '...-<midi>--<note>.wav'.
 usage: build_multisample.py <card folder under SAMPLES/...> <out.XML>   (template: Telecaster Clean.XML)"""
 import os, re, sys, wave
-CARD = os.path.expanduser("~/dev/deluge/card-backups/2026-11-09/")
+CARD = os.path.expanduser(os.environ.get("CARD", "~/dev/deluge/card-backups/2026-11-09/"))
 
 def build(folder, out, sustain=False):
     sh = 12 if any("TAL HS" in f for f in os.listdir(CARD + folder)) else 0   # TAL "HS" sets are numbered an octave above their real pitch (measured)
