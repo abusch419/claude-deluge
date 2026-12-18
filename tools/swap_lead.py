@@ -1,5 +1,6 @@
 import re, sys
-CARD = "/Users/alexandereversbusch/dev/deluge/card-backups/2026-11-09/SYNTHS/"
+import os
+CARD = os.path.expanduser(os.environ.get("CARD", "~/dev/deluge/card-backups/2026-11-09/")) + "SYNTHS/"
 
 
 def swap(song, old, preset, ch=12, reverb="0xC0000000"):
