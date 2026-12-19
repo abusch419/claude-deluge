@@ -4,6 +4,7 @@ Read this at the start of every session, and update it before ending one. Newest
 
 ## 2026-12-19
 
+- **Robot vocals (`tools/vocoder.py`), Alex: "extremely strong, needs refinement, more musical".** Typed lyrics -> macOS `say` voice -> saw vocoder on given notes, glide, delayed vibrato, octave-down double, echoes. v2 on card: `SAMPLES/CLAUDE/VOCALS/CEREAL_BOWL_V2.wav` (D minor, 92 BPM). Next: he tries v2 on a track; then voice choice, harmony stack, fit to a real song.
 - **Next (Alex, this afternoon): sing-to-clip test.** `tools/hum_take.py "songs/2026.12.18 Logic Band Test.XML" "000 Rich Saw Bass" 4 "Hum 1"` presses PLAY, records the QU-16, finds the voice (loudest input other than Deluge 7-8), aligns to the Deluge's bar 1, writes the clip, uploads and loads it. Needs a mic on a free input (e.g. 9). Ask him which sound the melody track should use first. Only tested on synthetic audio (`tools/hum.py --test`).
 
 ## 2026-11-12

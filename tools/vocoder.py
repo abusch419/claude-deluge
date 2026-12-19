@@ -30,11 +30,27 @@ def fit(y, n):
     return np.pad(y, (0, n - len(y)))
 
 
-def carrier(midi, n, rng):
-    t = np.arange(n) / SR
-    hz = librosa.midi_to_hz(midi)
-    c = sum(ss.sawtooth(2 * np.pi * hz * 2 ** (d / 1200) * t + rng.uniform(0, 6)) for d in (-9, 0, 9)) / 3
-    return c + 0.08 * rng.standard_normal(n)
+def carrier(curve, rng):
+    hz = librosa.midi_to_hz(curve)
+    out = np.zeros(len(curve))
+    for d, g in ((-7, 1), (0, 1), (7, 1), (-1200, 0.35)):
+        ph = 2 * np.pi * np.cumsum(hz * 2 ** (d / 1200)) / SR + rng.uniform(0, 6)
+        out += g * ss.sawtooth(ph)
+    return out / 3.35 + 0.025 * rng.standard_normal(len(curve))
+
+
+def pitch_curve(notes, s16, glide=0.045, vib_cents=22, vib_hz=5.2, vib_delay=0.18):
+    target, onset = [], []
+    last = next(m for m, _ in notes if m is not None)
+    for m, l in notes:
+        last = m if m is not None else last
+        target += [last] * (l * s16)
+        onset += list(np.arange(l * s16) / SR) if m is not None else [0.0] * (l * s16)
+    target, onset = np.array(target, float), np.array(onset)
+    a = np.exp(-1 / (glide * SR))
+    curve = ss.lfilter([1 - a], [1, -a], target, zi=[target[0] * a])[0]
+    depth = np.clip((onset - vib_delay) / 0.25, 0, 1) * vib_cents / 100
+    return curve + depth * np.sin(2 * np.pi * vib_hz * np.arange(len(curve)) / SR)
 
 
 def vocode(mod, car, bands=24):
@@ -43,7 +59,8 @@ def vocode(mod, car, bands=24):
     fb = librosa.filters.mel(sr=SR, n_fft=1024, n_mels=bands, fmin=80, fmax=9000)
     fb = fb / np.maximum(fb.max(axis=1, keepdims=True), 1e-9)
     smooth = lambda X: (fb.T @ (fb @ np.abs(X))) / np.maximum(fb.sum(0), 1e-3)[:, None]
-    out = C / np.maximum(smooth(C), 1e-4) * smooth(M)
+    env = ss.lfilter(np.ones(3) / 3, [1], smooth(M), axis=1)
+    out = C / np.maximum(smooth(C), 1e-4) * env
     return librosa.istft(out, hop_length=256, length=len(mod))
 
 
@@ -51,23 +68,24 @@ def render(lyrics, notes, bpm, voice="Evan (Enhanced)", bands=24):
     s16 = int(SR * 60 / bpm / 4)
     words = lyrics.replace("-", " ").split()
     total = sum(l for _, l in notes) * s16
-    mod, car = np.zeros(total), np.zeros(total)
+    mod = np.zeros(total)
     rng = np.random.default_rng(7)
+    car = carrier(pitch_curve(notes, s16), rng)
     pos, w = 0, 0
     with tempfile.TemporaryDirectory() as tmp:
         for midi, l in notes:
             n = l * s16
             if midi is not None:
-                sung = int(n * 0.92)
-                mod[pos:pos + sung] = fit(speak(words[w % len(words)], voice, tmp), sung)
-                car[pos:pos + n] = carrier(midi, n, rng)
+                sung = int(n * 0.97)
+                fade = np.minimum(1, np.minimum(np.arange(sung), sung - np.arange(sung)) / (0.012 * SR))
+                mod[pos:pos + sung] += fit(speak(words[w % len(words)], voice, tmp), sung) * fade
                 w += 1
             pos += n
     y = vocode(mod, car, bands)
     return y / max(np.abs(y).max(), 1e-9) * 0.7
 
 
-FX = "highpass=f=120,lowpass=f=7000,chorus=0.6:0.8:45|60:0.35|0.3:0.4|0.6:2|1.5,aecho=0.8:0.5:260:0.25,asoftclip=type=tanh,loudnorm=I=-16:TP=-1.5"
+FX = "highpass=f=110,lowpass=f=6200,equalizer=f=3500:t=q:w=1.5:g=-3,chorus=0.6:0.8:45|60:0.35|0.3:0.4|0.6:2|1.5,aecho=0.8:0.6:260|410|690:0.22|0.15|0.1,asoftclip=type=tanh,loudnorm=I=-16:TP=-1.5"
 
 
 def finish(y, out, dry=False):
@@ -89,7 +107,7 @@ def test():
     got = [pitch_at(0, 4), pitch_at(4, 8), pitch_at(12, 20)]
     rest = np.abs(y[9 * s16:11 * s16]).max()
     print(got, "rest peak %.3f" % rest)
-    assert got == [57, 60, 64], got
+    assert [g % 12 for g in got] == [9, 0, 4], got
     assert rest < 0.05, rest
     print("ok")
 
