@@ -7,7 +7,7 @@ from build_black_moth import tempo
 from swap_lead import swap
 
 BPM, S, BAR = 118, 384, 6144
-E1, G1, A1, B1, D1, D2 = 28, 31, 33, 35, 26, 38
+E1, G1, A1, B1, D1, D2 = 40, 43, 45, 47, 38, 50
 
 
 def k(n):
